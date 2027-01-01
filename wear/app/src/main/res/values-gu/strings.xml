@@ -158,4 +158,6 @@
     <string name="telefonda_acildi">તમારા ફોન પર ખૂલ્યું</string>
     <string name="telefona_ulasilamadi">તમારા ફોન સુધી પહોંચી શકાતું નથી</string>
     <string name="pil_vakte_yetmeyebilir">ઘડિયાળની બૅટરી ઘટી રહી છે. ફોન સાથે રાખો.</string>
+    <string name="izin_baslik">નમાઝનો સમય થતાં જ ખબર પડે</string>
+    <string name="izin_devam">ચાલુ રાખો</string>
 </resources>

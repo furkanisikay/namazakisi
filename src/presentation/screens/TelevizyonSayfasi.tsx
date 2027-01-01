@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, ScrollView, Text, TouchableOpacity, View, type ScrollViewInstance } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import { izinAl, modalKapansin } from '../components/izin';
 import { useRenkler } from '../../core/theme';
 import { useAppSelector } from '../store/hooks';
 import { konumMetniHesapla } from '../../core/ayarlar/konumMetni';
@@ -31,7 +32,7 @@ import type { TvDerinParametreleri } from '../../navigation/ayarlarEkranlari';
 import { bicim, metin } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
 
-type Hata = Exclude<EslesmeSonucu, 'onay' | 'iptal'> | 'gecersizQr' | 'cihazKodu' | 'eskiTv' | 'tarayiciYok' | 'kameraIzniYok';
+type Hata = Exclude<EslesmeSonucu, 'onay' | 'iptal'> | 'gecersizQr' | 'cihazKodu' | 'eskiTv' | 'tarayiciYok';
 
 /** Hata cümlesi (sözlük `cihaz.tv.hata`); ulaşılamadıysa iPhone'a yerel ağ izni notu eklenir. */
 function hataMetni(hata: Hata): string {
@@ -115,10 +116,12 @@ export const TelevizyonSayfasi: React.FC = () => {
             setOnayBekleyen(null);
             if (islemde.current) return;
             islemde.current = true;
-            setHata(null);
-            setDurum('gonderiliyor');
-            setTvOnayiBekleniyor(true);
             try {
+                await modalKapansin();
+                if (!(await izinAl('yerelAg'))) return;
+                setHata(null);
+                setDurum('gonderiliyor');
+                setTvOnayiBekleniyor(true);
                 const sonuc = await esles(qr, { iptalMi: () => !bagli.current });
                 if (!bagli.current) return;
                 setTvOnayiBekleniyor(false);
@@ -144,9 +147,10 @@ export const TelevizyonSayfasi: React.FC = () => {
         if (islemde.current || !konumVar) return;
         setHata(null);
         setDurum('hazir');
+        if (!(await izinAl('qr'))) return;
         const okuma = await TvEslemeServisi.qrOku();
         if (okuma.tur === 'okundu') await metniIsle(okuma.metin);
-        else if (okuma.tur === 'tarayiciYok' || okuma.tur === 'kameraIzniYok') {
+        else if (okuma.tur === 'tarayiciYok') {
             setDurum('hata');
             setHata(okuma.tur);
             koduGoster();

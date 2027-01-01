@@ -9,6 +9,7 @@
 import * as React from 'react';
 import { AccessibilityInfo, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { izinAl, modalKapansin } from '../components/izin';
 import { useRenkler } from '../../core/theme';
 import { BildirimModali } from '../components/common/BildirimModali';
 import { KareKod } from '../components/cihazlar/KareKod';
@@ -99,9 +100,9 @@ export const CihazEkleSayfasi: React.FC = () => {
     const okut = React.useCallback(async () => {
         if (islemde.current) return;
         setDurum({ tur: 'bos' });
+        if (!(await izinAl('qr'))) return;
         const okuma = await TvEslemeServisi.qrOku();
         if (okuma.tur === 'okundu') metniIsle(okuma.metin);
-        else if (okuma.tur === 'kameraIzniYok') setDurum({ tur: 'hata', metin: m.kameraIzni });
         else if (okuma.tur === 'tarayiciYok') setDurum({ tur: 'hata', metin: m.kameraYok });
     }, [metniIsle, m]);
 
@@ -110,6 +111,8 @@ export const CihazEkleSayfasi: React.FC = () => {
         if (islemde.current) return;
         islemde.current = true;
         try {
+            await modalKapansin();
+            if (!(await izinAl('yerelAg'))) return;
             const s = CihazEsServisi.getInstance();
             const port = await s.dinlemeyiBaslat(true);
             const adres = await s.yerelAdres();

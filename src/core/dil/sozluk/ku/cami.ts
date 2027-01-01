@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Dîmena mîhengan venebû; hûn dikarin wê di Mîheng > Agahdarî > Gihîştina Do Not Disturb a telefona xwe de vekin.',
     modAyariAcilamadi: 'Dîmena mîhengan venebû; hûn dikarin wê di mîhengên Do Not Disturb/modê yên telefona xwe de vekin.',
   },
-  rehber: {
-    adimlar: ['Di lîsteya ku vedibe de Namaz Akışı bibînin.', 'Destûra gihîştina Do Not Disturb bidin.', 'Vegerin vir.'],
-    kapat: 'Bigirin',
-    baslik: 'Gihîştin ji bo moda nimêjê',
-    aciklama:
-      'Ji bo vekirin û girtina modê, destûra “Do Not Disturb access” ya telefona we pêwîst e. Hûn hîn jî hilbijêrin ka bang û agahdarî di modê de çi dikin.',
-    gizlilik: 'Sepan destûrê ji we naxwaze; tenê dîmena mîhengên telefona we vedike. Destûra SMS an bangê ne pêwîst e.',
-    erisimAyari: 'Mîhengên gihîştinê vekin',
-    vazgecinErisim: 'Betal bikin',
-    vazgec: 'Betal bikin',
-  },
   ozet: {
     kapali: 'Girtî',
     camidesiniz: 'Hûn niha li mizgeftê ne',

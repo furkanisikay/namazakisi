@@ -20,8 +20,6 @@ import {
     ActivityIndicator,
     Modal,
     TextInput,
-    Linking,
-    Platform,
 } from 'react-native';
 import { Anahtar } from '../components/common/Anahtar';
 import * as Location from 'expo-location';
@@ -38,7 +36,7 @@ import { ilceKoordinatiBul } from '../../core/konum/ilceKoordinati';
 import { KonumTakipServisi } from '../../domain/services/KonumTakipServisi';
 import { useFeedback } from '../../core/feedback';
 import { Logger } from '../../core/utils/Logger';
-import { KonumIzniDisclosureModali, IzinTipi } from '../components/KonumIzniDisclosureModali';
+import { izinAl } from '../components/izin';
 import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { useKonumMetni } from '../hooks/useKonumMetni';
 import { IlIlceSecici } from '../components/IlIlceSecici';
@@ -51,7 +49,7 @@ import { AyarCapasi } from '../components/ayar/AyarCapasi';
 import { useKonumYenile } from '../hooks/useKonumYenile';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { useMetin } from '../hooks/useMetin';
-import { bicim, metin, sayili } from '../../core/dil/aktifDil';
+import { bicim, sayili } from '../../core/dil/aktifDil';
 import { yerBilgisiniBul } from '../../data/local/yerBilgisi';
 import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
@@ -116,10 +114,6 @@ const KonumAyarlariIcerik: React.FC = () => {
     const [seciliHassasiyet, setSeciliHassasiyet] = useState<TakipHassasiyeti>(
         konumAyarlari.takipHassasiyeti || VARSAYILAN_TAKIP_HASSASIYETI
     );
-    const [disclosureGorunur, setDisclosureGorunur] = useState(false);
-    const [disclosureTipi, setDisclosureTipi] = useState<IzinTipi>('onPlan');
-    const disclosureKabulRef = useRef<(() => void) | null>(null);
-
     // Alert.alert yerine tema-uyumlu bildirim modalı
     const [bildirim, setBildirim] = useState<KonumBildirimi>({
         gorunur: false,
@@ -131,42 +125,6 @@ const KonumAyarlariIcerik: React.FC = () => {
         () => setBildirim((onceki) => ({ ...onceki, gorunur: false })),
         []
     );
-    // Arka plan izni verilemediğinde: kullanıcıyı sistem ayarlarına yönlendiren onay modalı
-    const izinGerekliBildiriminiGoster = useCallback(() => {
-        setBildirim({
-            gorunur: true,
-            tip: 'bilgi',
-            // iPhone'da ret hata değil: konum açılışta yenilenmeye devam eder (#249).
-            baslik: Platform.OS === 'ios' ? metin().konum.ayarlar.yolculuktaGuncelle : metin().konum.ayarlar.izinGerekli,
-            mesaj: Platform.OS === 'ios' ? metin().konum.ayarlar.izinYokIos : metin().konum.ayarlar.izinGerekliMesaj,
-            birincilEtiket: metin().konum.ayarlar.ayarlaraGit,
-            birincilIkon: 'cog',
-            onBirincil: () => {
-                setBildirim((onceki) => ({ ...onceki, gorunur: false }));
-                Linking.openSettings();
-            },
-            kapatEtiketi: metin().genel.ortak.vazgec,
-        });
-    }, []);
-
-    const disclosureGoster = useCallback((tip: IzinTipi, onKabul: () => void) => {
-        setDisclosureTipi(tip);
-        disclosureKabulRef.current = onKabul;
-        setDisclosureGorunur(true);
-    }, []);
-
-    const disclosureKabulEt = useCallback(() => {
-        setDisclosureGorunur(false);
-        const devam = disclosureKabulRef.current;
-        disclosureKabulRef.current = null;
-        if (devam) devam();
-    }, []);
-
-    const disclosureReddet = useCallback(() => {
-        setDisclosureGorunur(false);
-        disclosureKabulRef.current = null;
-    }, []);
-
     useEffect(() => {
         const takipDurumunuKontrolEt = async () => {
             const aktifMi = await KonumTakipServisi.getInstance().aktifMi();
@@ -227,32 +185,12 @@ const KonumAyarlariIcerik: React.FC = () => {
             const servis = KonumTakipServisi.getInstance();
 
             if (aktif) {
-                const arkaPlanIzniVar = await servis.arkaPlanIzniVarMi();
-                if (!arkaPlanIzniVar) {
-                    setTakipDurumuYukleniyor(false);
-                    disclosureGoster('arkaPlan', async () => {
-                        setTakipDurumuYukleniyor(true);
-                        try {
-                            const basarili = await takibiBaslat();
-                            if (basarili) {
-                                setTakipAktif(true);
-                                dispatch(konumAyarlariniGuncelle({ akilliTakipAktif: true }));
-                            } else {
-                                izinGerekliBildiriminiGoster();
-                            }
-                        } finally {
-                            setTakipDurumuYukleniyor(false);
-                        }
-                    });
-                    return;
-                }
-
-                const basarili = await takibiBaslat();
-                if (basarili) {
+                if (!(await izinAl('yol'))) return;
+                if (await takibiBaslat()) {
                     setTakipAktif(true);
                     dispatch(konumAyarlariniGuncelle({ akilliTakipAktif: true }));
                 } else {
-                    izinGerekliBildiriminiGoster();
+                    setBildirim({ gorunur: true, tip: 'hata', baslik: m.hataBaslik, mesaj: m.takipHatasi });
                 }
             } else {
                 await servis.durdur();
@@ -284,24 +222,6 @@ const KonumAyarlariIcerik: React.FC = () => {
         const gecersizMi = () => tur !== konumTuru.current;
         setYukleniyor(true);
         try {
-            const izin = await Location.requestForegroundPermissionsAsync();
-            if (gecersizMi()) return;
-            if (izin.status !== 'granted') {
-                setBildirim({
-                    gorunur: true,
-                    tip: 'bilgi',
-                    baslik: m.izinGerekli,
-                    mesaj: s.konum.yenile.izinYok,
-                    birincilEtiket: m.ayarlaraGit,
-                    birincilIkon: 'cog',
-                    onBirincil: () => {
-                        bildirimKapat();
-                        Linking.openSettings();
-                    },
-                    kapatEtiketi: s.genel.ortak.vazgec,
-                });
-                return;
-            }
             const { coords } = await zamanAsimiyla(
                 Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
                 GPS_ZAMAN_ASIMI_MS,
@@ -332,18 +252,7 @@ const KonumAyarlariIcerik: React.FC = () => {
     const handleKonumOto = async () => {
         await butonTiklandiFeedback();
 
-        // Prominent Disclosure: sistem izin diyaloğu açılmadan önce konum
-        // verisinin neden istendiği, nasıl kullanıldığı ve paylaşılmadığı
-        // açıkça bildirilir (Google Play User Data policy gereği).
-        const mevcutIzin = await Location.getForegroundPermissionsAsync();
-        if (mevcutIzin.status !== 'granted') {
-            disclosureGoster('onPlan', () => {
-                guncelleKonumOtoInternal();
-            });
-            return;
-        }
-
-        await guncelleKonumOtoInternal();
+        if (await izinAl('konum')) await guncelleKonumOtoInternal();
     };
 
     const handleKonumSecimi = async (il: Il, ilce?: Ilce) => {
@@ -814,12 +723,6 @@ const KonumAyarlariIcerik: React.FC = () => {
 
             <View className="h-10" />
         </ScrollView>
-        <KonumIzniDisclosureModali
-            gorunur={disclosureGorunur}
-            tip={disclosureTipi}
-            onKabul={disclosureKabulEt}
-            onReddet={disclosureReddet}
-        />
         {/* Bilgi/hata bildirimi — Alert.alert yerine tema-uyumlu modal */}
         <BildirimModali
             gorunur={bildirim.gorunur}

@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Dasal na {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Ang oras ng simula at pagtatapos lang ng mga event sa inyong kalendaryo, at kung "buong araw" o "abala" ang mga ito, ang binabasa.',
-      ad: 'Bilang default, hindi ipinapakita sa notification ang pangalan ng event; "{etkinlik}" ang nakasulat. Maaari ninyong piliing ipakita ang pangalan; kung gagawin ninyo, maaari rin itong lumabas sa lock screen at sa mga relo, wristband o katulad na app na kumokopya ng notification. Hindi kailanman ginagamit ang pangalan sa pagbasa nang malakas o sa screen ng tunay na alarm.',
-      cihaz: 'Nangyayari ang lahat sa device na ito lang. Hindi iniimbak, hindi bina-back up at hindi ipinapadala saanman ang impormasyon ng inyong kalendaryo.',
-      kapatma: 'Mao-off ninyo ang alerto anumang oras; mababawi rin ninyo ang pahintulot sa kalendaryo sa mga setting ng system.',
-    },
-    vazgecin: 'Kanselahin',
-    baslik: 'Payagang basahin ang inyong kalendaryo?',
-    altBaslik: 'Kailangan para sa mga alerto ng sabay na event',
-    aciklama:
-      'Para mabalaan kayo nang maaga kapag halos walang natitirang oras bago matapos ang oras ng dasal dahil sa isang event, kailangan naming tingnan ang mga kalendaryo sa inyong device.',
-    izinNotu: 'Kapag tinanggap ninyo, hihingi ang system ng pahintulot sa kalendaryo.',
-    vazgec: 'Kanselahin',
-    kabulEtiketi: 'Tinatanggap ko, hingin ang pahintulot sa kalendaryo',
-    kabul: 'Tinatanggap ko',
-  },
   cakisma: {
     yonGerekce: 'Dumarating ang alerto bago ang inyong event; nakadepende ang oras nito sa oras ng event.',
     baslik: 'Sabay na event',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Hindi mabasa ang mga kalendaryo.',
     yakinEtkinlik: 'Mga event sa 7 araw: {n}',
     yakinEtkinlikYok: 'Walang event sa 7 araw',
-    izinYokBaslik: 'Hindi naibigay ang pahintulot sa kalendaryo',
-    izinYokTekrar: 'Kailangan ng mga alerto ang pahintulot sa kalendaryo para gumana. Maaari ninyong piliin ang "Payagan" sa window ng pahintulot.',
-    izinYokAyarlar: 'Kailangan ng mga alerto ang pahintulot sa kalendaryo para gumana. Maibibigay ninyo ito sa mga setting ng app sa Mga pahintulot > Kalendaryo.',
   },
   bilesen: {
     bildirimiKapatin: 'Isara ang mensahe',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Idagdag sa kalendaryo ({n} araw)', other: 'Idagdag sa kalendaryo ({n} araw)' }),
     silin: 'Burahin ang mga event',
     bilgi: 'Sa bawat pagdagdag, binubura at isinusulat muli ang mga lumang event ng app na ito.',
-    rizaBaslik: 'Access sa inyong kalendaryo',
-    rizaMaddeler: {
-      ekler: 'Idinadagdag ang mga oras ng dasal sa kalendaryong pipiliin ninyo.',
-      siler: 'Binubura lang ang mga event na idinagdag nito.',
-      cihaz: 'Nananatili ang lahat sa inyong device.',
-    },
-    simdiDegil: 'Hindi ngayon',
     eklendi: 'Naidagdag sa inyong kalendaryo',
     vakitlerinizTakvimde: 'Nasa inyong kalendaryo na ang mga oras ng dasal.',
     eklenecekYok: 'Walang dasal na idaragdag; i-on ang isa sa itaas.',

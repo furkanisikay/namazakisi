@@ -1,13 +1,11 @@
 /**
  * Takvim entegrasyonu (sade tasarım Dalga 4):
- *  - ana anahtar açılırken izin yoksa ÖNCE açıklama (rıza) modalı; sistem diyaloğu
- *    yalnız kabulden sonra (modal kapanınca) — doğrudan istenmez,
+ *  - ana anahtar izni ortak karttan (`izinAl('takvimEkle')`) geçirir; verilmezse açılmaz,
  *  - izin yokken "takvim bulunamadı" denmez; sebep + tek düğme,
  *  - son aktarımdan beri ayar değiştiyse kalıcı "bekleyen değişiklik" bandı.
  */
 import React from 'react';
-import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
-import { Linking } from 'react-native';
+import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import { aktarimOzeti } from '../../../core/takvim/aktarimOzeti';
 import { VARSAYILAN_TAKVIM_AYARLARI } from '../../store/takvimSlice';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
@@ -27,11 +25,12 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 }));
 
 const mockIzin = { durum: 'verildi' as 'verildi' | 'sorulabilir' | 'reddedildi' | null };
-const mockIste = jest.fn(async () => ({ status: 'granted' }));
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('../../../domain/services/CihazDurumOkuyucu', () => ({
-  alaniOku: jest.fn(async () => mockIzin.durum),
+  surumuOku: () => null,
+  cihazDurumunuOku: async () => ({ takvimIzni: mockIzin.durum }),
 }));
-jest.mock('expo-calendar/legacy', () => ({ requestCalendarPermissionsAsync: () => mockIste() }));
 
 const mockTakvimler = jest.fn(async () => [{ id: 'k1', title: 'Kişisel', color: '#00f' }]);
 const mockOlustur = jest.fn();
@@ -106,19 +105,6 @@ beforeEach(() => {
 });
 
 describe('TakvimAyarlariSayfasi — izin akışı', () => {
-  it('izin yokken anahtarı açmak önce açıklama modalını açar, sistem diyaloğunu DOĞRUDAN istemez', async () => {
-    mockIzin.durum = 'sorulabilir';
-    const Sayfa = sayfa();
-    const { getAllByLabelText, getByTestId } = render(<Sayfa />);
-    await act(async () => {
-      await Promise.resolve();
-    });
-    fireEvent.press(getAllByLabelText('Takvime ekleme')[0]);
-    expect(getByTestId('takvim-riza-modali')).toBeTruthy();
-    expect(mockIste).not.toHaveBeenCalled();
-    expect(mockDispatch).not.toHaveBeenCalledWith({ type: 'takvim/guncelle', payload: { aktif: true } });
-  });
-
   it('açıkken izin yoksa "takvim bulunamadı" denmez; izin satırı çıkar ve takvim listesi OKUNMAZ', async () => {
     mockIzin.durum = 'reddedildi';
     mockState.takvim.ayarlar = { ...VARSAYILAN_TAKVIM_AYARLARI, aktif: true };
@@ -139,37 +125,32 @@ describe('TakvimAyarlariSayfasi — izin akışı (inceleme düzeltmeleri)', () 
     });
   };
 
-  it('izin VERİLMİŞSE anahtar modal açmadan doğrudan açılır', async () => {
-    mockIzin.durum = 'verildi';
+  it('izin verilince anahtar açılır', async () => {
     const Sayfa = sayfa();
-    const r = render(<Sayfa />);
-    await ac(r);
+    await ac(render(<Sayfa />));
     await waitFor(() => expect(mockDispatch).toHaveBeenCalledWith({ type: 'takvim/guncelle', payload: { aktif: true } }));
-    expect(r.queryByTestId('takvim-riza-modali')).toBeNull();
+    expect(mockIzinAl).toHaveBeenCalledWith('takvimEkle');
   });
 
-  it('kalıcı redde anahtar Ayarları açar, anahtar KAPALI kalır (aktif yazılmaz)', async () => {
-    mockIzin.durum = 'reddedildi';
-    const ayarlar = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
-    const Sayfa = sayfa();
-    const r = render(<Sayfa />);
-    await ac(r);
-    await waitFor(() => expect(ayarlar).toHaveBeenCalled());
-    expect(mockDispatch).not.toHaveBeenCalledWith({ type: 'takvim/guncelle', payload: { aktif: true } });
-    ayarlar.mockRestore();
-  });
-
-  it('rıza sonrası izin VERİLMEZSE aktif yazılmaz, izin satırı görünür', async () => {
+  it('izin verilmezse anahtar KAPALI kalır (aktif yazılmaz)', async () => {
     mockIzin.durum = 'sorulabilir';
+    mockIzinAl.mockResolvedValueOnce(false);
+    const Sayfa = sayfa();
+    await ac(render(<Sayfa />));
+    await waitFor(() => expect(mockIzinAl).toHaveBeenCalled());
+    expect(mockDispatch).not.toHaveBeenCalledWith({ type: 'takvim/guncelle', payload: { aktif: true } });
+  });
+
+  it('izin satırındaki düğme de takvime EKLEME kartını açar (okuma kartını değil)', async () => {
+    mockIzin.durum = 'reddedildi';
+    mockState.takvim.ayarlar = { ...VARSAYILAN_TAKVIM_AYARLARI, aktif: true };
     const Sayfa = sayfa();
     const r = render(<Sayfa />);
-    await ac(r);
+    await r.findByTestId('takvim-izin-satiri');
     await act(async () => {
-      fireEvent.press(r.getByLabelText('Devam edin'));
+      fireEvent.press(within(r.getByTestId('takvim-izin-satiri')).getByRole('button'));
     });
-    await waitFor(() => expect(mockIste).toHaveBeenCalled());
-    expect(await r.findByTestId('takvim-izin-satiri')).toBeTruthy();
-    expect(mockDispatch).not.toHaveBeenCalledWith({ type: 'takvim/guncelle', payload: { aktif: true } });
+    expect(mockIzinAl).toHaveBeenCalledWith('takvimEkle');
   });
 
   it('izin okunamazsa kart boş kalmaz: sebep + "Tekrar deneyin"', async () => {
@@ -325,17 +306,11 @@ describe('TakvimAyarlariSayfasi — İngilizce', () => {
   });
   afterEach(() => act(() => geriAl()));
 
-  it('rıza modalı, izin reddi ve izin okunamadı durumları', async () => {
+  it('kapalı hâl, izin reddi ve izin okunamadı durumları', async () => {
     mockIzin.durum = 'sorulabilir';
     const Sayfa = sayfa();
     const r = render(<Sayfa />);
     await waitFor(() => expect(r.getAllByLabelText('Add to calendar').length).toBeGreaterThan(0));
-    expect(kalan(r)).toEqual([]);
-    await act(async () => {
-      fireEvent.press(r.getAllByLabelText('Add to calendar')[0]);
-      await Promise.resolve();
-    });
-    expect(r.getByTestId('takvim-riza-modali')).toBeTruthy();
     expect(kalan(r)).toEqual([]);
     r.unmount();
 

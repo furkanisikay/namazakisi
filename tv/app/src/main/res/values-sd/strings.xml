@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="konum_izni_baslik">وقت اوهان جي جڳهه مطابق</string>
+    <string name="izin_cumle">نماز جا وقت ۽ قبلو ڳولڻ لاءِ اوهان جي جڳهه استعمال ٿئي ٿي.</string>
+    <string name="izin_devam">جاري رکو</string>
 </resources>

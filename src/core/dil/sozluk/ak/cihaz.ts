@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Wɔamfa anka ho. Wobɛtumi ayɛ kood no foforo na san bɔ mmɔden.',
     yabanciKod: 'QR kood yi nyɛ Namaz Akışı deɛ. Wɔ afidie foforo no so, bue “Kyerɛ kood wɔ afidie yi so”.',
     tvKodu: 'Kood yi yɛ TV deɛ. Fa TV no ka ho firi Me afidie › Fa TV ka ho.',
-    kameraIzni: 'Ɛhia kamera kwan ansa na woahwɛ kood no. Bue kamera wɔ wo fon nhyehyɛe mu.',
     kameraYok: 'Kamera no antumi ammue wɔ afidie yi so.',
     agYokIkisi: 'Ɛte sɛ afidie yi nni ntam nkitahodie bi so. Ɛsɛ sɛ afidie mmienu no wɔ Wi-Fi koro so.',
     ekleyinDokunun: 'Mia “Fa ka ho” so wɔ {ad} so…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı a ɛwɔ TV no so no nyɛ foforo. Yɛ no foforo firi Google Play wɔ TV no so; kosi saa no, wobɛtumi de nɔma 7 kood a ɛwɔ aseɛ ha no de wo beaeɛ akɔ.',
       tarayiciYok: 'Kamera no antumi ammue wɔ fon yi so. Kyerɛw nɔma 7 kood a ɛwɔ aseɛ ha no wɔ TV no so.',
-      kameraIzniYok: 'Ɛhia kamera kwan ansa na woahwɛ kood no. Bue kamera wɔ wo fon nhyehyɛe mu anaa kyerɛw nɔma 7 kood a ɛwɔ aseɛ ha no wɔ TV no so.',
     },
     eklendiErisim: 'Wɔde {ad} aka ho',
     giris:

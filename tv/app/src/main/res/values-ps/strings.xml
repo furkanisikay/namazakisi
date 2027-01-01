@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="konum_izni_baslik">وختونه ستاسو د ځای له مخې</string>
+    <string name="izin_cumle">ستاسو موقعیت د لمانځه وختونو او قبلې موندلو لپاره کارول کېږي.</string>
+    <string name="izin_devam">ادامه ورکړئ</string>
 </resources>

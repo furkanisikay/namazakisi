@@ -14,7 +14,7 @@
  *  - Tablette "ana cihaz mı" sorusu burada değil ana ekranda sorulur (`CihazRoluSorusu`).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Linking, ScrollView, StatusBar, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Animated, ScrollView, StatusBar, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -24,6 +24,7 @@ import { Coordinates, Qibla } from 'adhan';
 import { useDispatch, useSelector } from 'react-redux';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import { izinAl } from '../components/izin/izinAl';
 import { useRenkler, useTema } from '../../core/theme';
 import { saatMetni } from '../../core/anaEkran/vakitAraligi';
 import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
@@ -115,10 +116,7 @@ const vazgecisBandi = (dispatch: AppDispatch): void => {
         sureMs: 10000,
         geriAl: async () => {
             await hatirlatmalariYaz(dispatch, true);
-            if ((await bildirimIzniOku()) !== 'verildi') {
-                await bildirimIzniIste();
-                if ((await bildirimIzniOku()) === 'reddedildi') await Linking.openSettings();
-            }
+            await izinAl('bildirim');
             await dispatch(konumuYay());
         },
     });

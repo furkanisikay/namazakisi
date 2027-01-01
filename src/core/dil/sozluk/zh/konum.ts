@@ -22,10 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: '获取您当前的位置，并据此更新礼拜时间',
   },
   ayarlar: {
-    izinGerekli: '需要权限',
-    izinGerekliMesaj: '未授予后台位置权限。在系统设置中进入“位置”，开启“始终允许”。',
-    izinYokIos: "没关系：每次打开应用时都会刷新您的位置。如果希望应用关闭时也能更新，请在设置中将定位权限改为“始终”。",
-    ayarlaraGit: '前往设置',
     hataBaslik: '出现问题',
     takipHatasi: '设置位置跟踪时出现问题。再试一次。',
     azOnce: '刚刚更新',
@@ -105,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ other: '已列出{n}个区县' }),
     sonucYok: '没有“{arama}”的结果',
     ilceVerisiYok: '该省份没有区县数据',
-  },
-  izin: {
-    onPlan: {
-      baslik: '位置数据的使用',
-      altBaslik: '继续之前，了解您的位置信息将如何使用。',
-      maddeler: [
-        { baslik: '礼拜时间', aciklama: 'GPS 坐标仅用于计算您所在地的礼拜时间。' },
-        { baslik: '礼拜朝向', aciklama: '经纬度用于将朝向指南针准确对准天房。' },
-        { baslik: '仅在您的设备上', aciklama: '您的数据仅在您的设备上处理和存储，不会发送到我们的服务器，也不会与第三方共享。' },
-        { baslik: '无广告或分析', aciklama: '位置数据绝不用于广告、跟踪或分析。' },
-      ],
-      kabulButonMetni: '继续并打开权限界面',
-      reddetButonMetni: '以后再说',
-    },
-    kapatIos: "可以在应用中关闭此功能，或在 iPhone 设置 → Namaz Akışı → 定位 中更改定位权限。",
-    yedekIos: "如果您备份手机，这些数据也会包含在您自己的备份中。",
-    arkaPlan: {
-      baslik: '后台位置的使用',
-      altBaslik: '开启旅行时自动更新之前，了解后台位置数据将如何使用。',
-      maddeler: [
-        { baslik: '旅行时自动更新', aciklama: '即使应用已关闭，您在城市之间旅行时，礼拜时间也会按您的位置悄悄更新。' },
-        { baslik: '省电的触发方式', aciklama: '按您选择的灵敏度（2–10公里 / 5–30分钟）触发；不会持续读取 GPS。' },
-        { baslik: '进入清真寺时开启礼拜模式', aciklama: '如果您开启“在清真寺”功能，应用会在礼拜时间附近检测到您在清真寺，并开启手机的礼拜模式。' },
-        { baslik: '仅在您的设备上处理', aciklama: '在后台收集的位置数据仅在您的设备上使用；不会发送到我们的服务器，也不会与第三方共享。' },
-        { baslik: '随时关闭', aciklama: '可以在应用中关闭此功能，或在 Android 设置 → 应用 → 权限 中撤销“始终允许”权限。' },
-      ],
-      kabulButonMetni: '继续并打开权限界面',
-      reddetButonMetni: '取消',
-    },
-    camideyim: {
-      baslik: '“在清真寺”的位置权限',
-      altBaslik: '要在您进入清真寺时开启礼拜模式，位置权限必须设为“始终允许”。继续之前，了解其使用方式。',
-      maddeler: [
-        { baslik: '进入清真寺时开启礼拜模式', aciklama: '即使应用已关闭，应用也会在礼拜时间附近检测到您在清真寺停留了几分钟，并开启手机的礼拜模式。' },
-        { baslik: '不会持续读取位置', aciklama: '手机自身的定位服务会关注附近清真寺周围的区域；只有在您于清真寺等候时，应用才读取一次位置。' },
-        { baslik: '仅在您的设备上处理', aciklama: '您去哪座清真寺只保存在您的手机上；不会发送到我们的服务器，也不会与第三方共享。' },
-        { baslik: '随时关闭', aciklama: '可以在“在清真寺”设置中关闭，或在 Android 设置 → 应用 → 权限 中撤销“始终允许”权限。' },
-      ],
-      kabulButonMetni: '继续并打开权限界面',
-      reddetButonMetni: '取消',
-    },
   },
 };

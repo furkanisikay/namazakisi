@@ -139,17 +139,6 @@ export const cami: Sozluk['cami'] = {
       'Parametrlər ekranı açılmadı; telefonunuzun Parametrlər > Bildirişlər > "Narahat etməyin" girişi bölməsindən aça bilərsiniz.',
     modAyariAcilamadi: 'Parametrlər ekranı açılmadı; telefonunuzun "Narahat etməyin"/rejim parametrlərindən aça bilərsiniz.',
   },
-  rehber: {
-    adimlar: ['Açılan siyahıda Namaz Akışı tətbiqini tapın.', '"Narahat etməyin" girişinə icazə verin.', 'Bura qayıdın.'],
-    kapat: 'Bağla',
-    baslik: 'Namaz rejimi üçün giriş',
-    aciklama:
-      'Rejimi aça və bağlaya bilməyimiz üçün telefonunuzun "Narahat etməyin girişi" icazəsi lazımdır. Zənglərin və bildirişlərin rejimdə nə edəcəyini yenə özünüz seçirsiniz.',
-    gizlilik: 'Tətbiq sizdən icazə istəmir; yalnız telefonunuzun parametrlər ekranını açır. SMS və ya zəng icazəsi lazım deyil.',
-    erisimAyari: 'Giriş parametrini açın',
-    vazgecinErisim: 'Ləğv edin',
-    vazgec: 'Ləğv et',
-  },
   ozet: {
     kapali: 'Bağlı',
     camidesiniz: 'Hazırda məsciddəsiniz',

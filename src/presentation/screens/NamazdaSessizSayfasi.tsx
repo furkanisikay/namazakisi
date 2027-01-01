@@ -9,8 +9,7 @@
  *
  * Native ve veri davranışı DEĞİŞMEDİ: Camideyim yazımı `useCamideyim`, Namaz modu
  * `useNamazModu` (kaynak native SharedPreferences, Redux kopyası yok). "Her zaman"
- * konum izni öncesi açıklama (`KonumIzniDisclosureModali tip="camideyim"`) ve izin
- * uyarısı korunur. Rota adları (`CamideyimAyarlari`, `NamazModuAyarlari`) bu sayfayı
+ * konum izni ortak karttan istenir (`izinAl('cami')`). Rota adları (`CamideyimAyarlari`, `NamazModuAyarlari`) bu sayfayı
  * açar — derin bağlantı `namazakisi://camideyim` ve saat W3 çalışmaya devam eder.
  *
  * "Namaz vakitlerinde" anahtarı: açmak modu etkinleştirir (hiçbir tetik seçili değilse
@@ -19,19 +18,16 @@
  */
 import * as React from 'react';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { YonluIkon } from '../components/common/YonluIkon';
-import * as Location from 'expo-location';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { LocalKapatmaOncesiSecim } from '../../data/local/LocalKapatmaOncesiSecim';
 import { useRenkler } from '../../core/theme';
 import { SayisalSecici } from '../components/common/SayisalSecici';
-import { BildirimModali } from '../components/common/BildirimModali';
 import { kisaBildirimGoster } from '../components/common/KisaBildirim';
 import { AyarKutusu } from '../components/ayar/AyarKutusu';
-import { KonumIzniDisclosureModali } from '../components/KonumIzniDisclosureModali';
-import { NamazModuRehberModal } from '../components/namazModu/NamazModuRehberi';
+import { izinAl } from '../components/izin';
 import { useCamideyim } from '../hooks/useCamideyim';
 import { useNamazModu } from '../hooks/useNamazModu';
 import {
@@ -141,8 +137,6 @@ export const NamazdaSessizSayfasi: React.FC = () => {
     const c = useCamideyim();
     const m = useNamazModu();
     const { ayarlar, durum } = c;
-    const [disclosure, setDisclosure] = useState(false);
-    const [izinUyarisi, setIzinUyarisi] = useState(false);
     const [acikYer, setAcikYer] = useState<string | null>(null);
     const [ekleniyor, setEkleniyor] = useState(false);
     const [ayrinti, setAyrinti] = useState(false);
@@ -164,11 +158,6 @@ export const NamazdaSessizSayfasi: React.FC = () => {
         }, [camiYenile, modYenile])
     );
 
-    const aktiflestir = useCallback(async () => {
-        const sonuc = await c.guncelle({ aktif: true });
-        if (sonuc === 'izinYok') setIzinUyarisi(true);
-    }, [c]);
-
     const camiyeGirince = useCallback(
         async (v: boolean) => {
             if (!v) {
@@ -178,34 +167,10 @@ export const NamazdaSessizSayfasi: React.FC = () => {
                 if (m.ayarlar.etkin && !m.ayarlar.cuma && !m.ayarlar.vakit) await m.guncelle({ etkin: false });
                 return;
             }
-            const arka = await Location.getBackgroundPermissionsAsync().catch(() => null);
-            if (arka?.status === 'granted') {
-                await aktiflestir();
-            } else {
-                setDisclosure(true);
-            }
+            if (await izinAl('cami')) await c.guncelle({ aktif: true });
         },
-        [c, m, aktiflestir]
+        [c, m]
     );
-
-    const disclosureKabul = useCallback(async () => {
-        setDisclosure(false);
-        try {
-            const on = await Location.requestForegroundPermissionsAsync();
-            if (on?.status !== 'granted') {
-                setIzinUyarisi(true);
-                return;
-            }
-            const arka = await Location.requestBackgroundPermissionsAsync();
-            if (arka?.status !== 'granted') {
-                setIzinUyarisi(true);
-                return;
-            }
-            await aktiflestir();
-        } catch {
-            setIzinUyarisi(true);
-        }
-    }, [aktiflestir]);
 
     // ── Namaz vakitlerinde (Namaz modunun zamanlı tetikleri) ──
     const mod = m.ayarlar;
@@ -538,7 +503,7 @@ export const NamazdaSessizSayfasi: React.FC = () => {
                                     : t.izinGenel,
                             eylem: 'uygulamaAyarlari',
                         }}
-                        onEylem={() => Linking.openSettings().catch(() => undefined)}
+                        onEylem={() => camiyeGirince(true)}
                     />
                 ) : null}
                 {erisimYok ? (
@@ -546,7 +511,7 @@ export const NamazdaSessizSayfasi: React.FC = () => {
                         testID="namaz-modu-erisim-uyarisi"
                         style={{ marginTop: 12 }}
                         durum={{ tip: 'uyari', metin: t.erisimYok, eylem: 'dnd' }}
-                        onEylem={() => m.rehberiAc()}
+                        onEylem={m.erisimAl}
                     />
                 ) : null}
                 {kuralKapali ? (
@@ -915,21 +880,6 @@ export const NamazdaSessizSayfasi: React.FC = () => {
                 ) : null}
             </ScrollView>
 
-            <KonumIzniDisclosureModali gorunur={disclosure} tip="camideyim" onKabul={disclosureKabul} onReddet={() => setDisclosure(false)} />
-            <BildirimModali
-                gorunur={izinUyarisi}
-                tip="bilgi"
-                baslik={t.herZamanBaslik}
-                mesaj={t.herZamanMesaj}
-                birincilEtiket={t.ayarlariAcin}
-                birincilIkon="external-link-alt"
-                onBirincil={() => {
-                    setIzinUyarisi(false);
-                    Linking.openSettings().catch(() => undefined);
-                }}
-                onKapat={() => setIzinUyarisi(false)}
-            />
-            <NamazModuRehberModal gorunur={m.rehberGorunur} onAc={m.erisimAyariniAc} onKapat={m.rehberiKapat} />
         </View>
     );
 };

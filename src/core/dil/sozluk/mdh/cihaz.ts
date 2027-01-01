@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Di inisama. Mabagwin nu su code endu ulit manem.',
     yabanciKod: 'Kena Namaz Akışı su QR code ini. Sa salakaw a device, bukatan su “Ipailay su code sa device ini”.',
     tvKodu: 'Su code ini na para sa TV. Isama su TV ebpun sa Manga device ku › Isama su TV.',
-    kameraIzni: 'Kailangan su permiso sa kamera para ilayn su code. I-on su kamera sa manga setting nu telepono nu.',
     kameraYok: 'Di nabukatan su kamera sa device ini.',
     agYokIkisi: 'Mailay a di nakakonekta su device ini sa local network. Kailangan i lu sa isa bu a Wi-Fi su dua a device.',
     ekleyinDokunun: 'I-tap su “Isama” sa {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Daan su Namaz Akışı sa TV. I-update sya ebpun sa Google Play sa TV; taman lun, malipat nu su lokasyun nu sa code a 7 a numeru sa baba.',
       tarayiciYok: 'Di nabukatan su kamera sa telepono ini. Isulat sa TV su code a 7 a numeru sa baba.',
-      kameraIzniYok: 'Kailangan su permiso sa kamera para ilayn su code. I-on su kamera sa manga setting nu telepono nu atawka isulat sa TV su code a 7 a numeru sa baba.',
     },
     eklendiErisim: 'Inisama su {ad}',
     giris:

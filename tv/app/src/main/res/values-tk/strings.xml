@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu ekber</string>
+    <string name="konum_izni_baslik">Wagtlar bolýan ýeriňize görä</string>
+    <string name="izin_cumle">Ýerleşişiňiz namaz wagtlaryny we kyblany tapmak üçin ulanylýar.</string>
+    <string name="izin_devam">Dowam ediň</string>
 </resources>

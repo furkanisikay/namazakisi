@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Ɛhwehwɛ wo beaeɛ seesei na ɛyɛ Nyamefrɛ mmerɛ no foforo ma no',
   },
   ayarlar: {
-    izinGerekli: 'Ɛhia kwan',
-    izinGerekliMesaj:
-      'Wɔamfa beaeɛ kwan a ɛyɛ adwuma wɔ akyi no amma. Kɔ sistem nhyehyɛe mu, "Location" na bue "Allow all the time".',
-    izinYokIos: "Ɛnyɛ hwee: bere biara a wobɛbue app no, yɛsesa wo beae. Sɛ wopɛ sɛ ɛsesa bere a app no to mu nso a, yɛ Location kwan no \"Always\" wɔ Settings mu.",
-    ayarlaraGit: 'Kɔ nhyehyɛe mu',
     hataBaslik: 'Biribi ankɔ yie',
     takipHatasi: 'Biribi ankɔ yie berɛ a wɔresiesie beaeɛ akyidie no. San bɔ mmɔden.',
     azOnce: 'Wɔayɛ no foforo seesei ara',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Ɔmantam {n} wɔ nsensanee no mu', other: 'Ɔmantam {n} wɔ nsensanee no mu' }),
     sonucYok: 'Biribiara amma "{arama}" ho',
     ilceVerisiYok: 'Ɔmantam ho nsɛm biara nni mantam yi ho',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Sɛdeɛ wɔde beaeɛ nsɛm di dwuma',
-      altBaslik: 'Ansa na wobɛtoa so no, hwɛ sɛdeɛ wɔde wo beaeɛ ho nsɛm bedi dwuma.',
-      maddeler: [
-        { baslik: 'Nyamefrɛ mmerɛ', aciklama: 'Wɔde GPS kɔɔdinet bu Nyamefrɛ mmerɛ ma baabi a wowɔ nko ara.' },
-        { baslik: 'Qibla fam', aciklama: 'Wɔde latitude ne longitude siesie Qibla kompas no ma ɛkyerɛ Ka’aba fam yie.' },
-        { baslik: 'Wo afidie so nko ara', aciklama: 'Wɔyɛ wo nsɛm ho adwuma na wɔkora wɔ wo afidie so nko ara. Wɔmfa nkɔ yɛn sɛva so na wɔmfa mma afoforo.' },
-        { baslik: 'Dwadie anaa nhwehwɛmu biara nni hɔ', aciklama: 'Wɔmfa beaeɛ nsɛm nyɛ dwadie nkra, akyidie anaa nhwehwɛmu da.' },
-      ],
-      kabulButonMetni: 'Toa so na bue kwan skrin no',
-      reddetButonMetni: 'Ɛnnɛ deɛ, daabi',
-    },
-    kapatIos: "Wobɛtumi adum yei wɔ app no mu anaa wosesa Location kwan no wɔ iPhone Settings → Namaz Akışı → Location mu.",
-    yedekIos: "Sɛ wokora wo fon so nsɛm a, ɛbɛwɔ w’ankasa wo korabea mu nso.",
-    arkaPlan: {
-      baslik: 'Beaeɛ a wɔde di dwuma wɔ akyi',
-      altBaslik: 'Ansa na wobɛbue nsakraeɛ ankasa wɔ akwantuo mu no, hwɛ sɛdeɛ wɔde beaeɛ nsɛm a ɛyɛ adwuma wɔ akyi bedi dwuma.',
-      maddeler: [
-        { baslik: 'Nsakraeɛ ankasa wɔ akwantuo mu', aciklama: 'Ɛmpo sɛ app no ato mu a, sɛ wotu kwan firi kuropɔn kɔ kuropɔn a, wɔyɛ Nyamefrɛ mmerɛ foforo komm ma wo beaeɛ.' },
-        { baslik: 'Ɛhwɛ batri so', aciklama: 'Ɛyɛ adwuma sɛdeɛ pɛpɛɛpɛyɛ a woapaw te (2–10 km / sima 5–30); wɔnkenkan GPS daa.' },
-        { baslik: 'Nyamefrɛ tebea sɛ wokɔ masjid mu a', aciklama: 'Sɛ wobue "Mewɔ masjid" a, app no hunu sɛ wowɔ masjid mu berɛ a Nyamefrɛ berɛ abɛn na ɛbue wo fon Nyamefrɛ tebea.' },
-        { baslik: 'Wɔyɛ ho adwuma wɔ wo afidie so nko ara', aciklama: 'Beaeɛ nsɛm a wɔboa ano wɔ akyi no, wɔde di dwuma wɔ wo afidie so nko ara; wɔmfa nkɔ yɛn sɛva so na wɔmfa mma afoforo.' },
-        { baslik: 'Dum no berɛ biara', aciklama: 'Wobɛtumi adum yei wɔ app no mu anaa woayi "Allow all the time" kwan no wɔ Android Settings → Apps → Permissions mu.' },
-      ],
-      kabulButonMetni: 'Toa so na bue kwan skrin no',
-      reddetButonMetni: 'Gyae',
-    },
-    camideyim: {
-      baslik: 'Beaeɛ ma "Mewɔ masjid"',
-      altBaslik: 'Sɛ wopɛ sɛ Nyamefrɛ tebea bue sɛ wokɔ masjid mu a, ɛsɛ sɛ beaeɛ kwan yɛ "Allow all the time". Ansa na wobɛtoa so no, hwɛ sɛdeɛ wɔde di dwuma.',
-      maddeler: [
-        { baslik: 'Nyamefrɛ tebea sɛ wokɔ masjid mu a', aciklama: 'Ɛmpo sɛ app no ato mu a, app no hunu sɛ woatena masjid mu sima kakra berɛ a Nyamefrɛ berɛ abɛn na ɛbue wo fon Nyamefrɛ tebea.' },
-        { baslik: 'Wɔnkenkan beaeɛ daa', aciklama: 'Wo fon ankasa beaeɛ dwumadie hwɛ masjid a ɛbɛn wo no ho; app no kenkan prɛko pɛ berɛ a woretwɛn wɔ masjid mu nko ara.' },
-        { baslik: 'Wɔyɛ ho adwuma wɔ wo afidie so nko ara', aciklama: 'Masjid a wokɔ hɔ no tena wo fon so; wɔmfa nkɔ yɛn sɛva so na wɔmfa mma afoforo.' },
-        { baslik: 'Dum no berɛ biara', aciklama: 'Wobɛtumi adum no wɔ "Mewɔ masjid" nhyehyɛe mu anaa woayi "Allow all the time" kwan no wɔ Android Settings → Apps → Permissions mu.' },
-      ],
-      kabulButonMetni: 'Toa so na bue kwan skrin no',
-      reddetButonMetni: 'Gyae',
-    },
   },
 };

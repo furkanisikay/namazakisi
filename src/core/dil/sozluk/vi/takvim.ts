@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Salah {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Chỉ đọc giờ bắt đầu và kết thúc của các sự kiện trong lịch, và sự kiện đó là “cả ngày” hay “bận”.',
-      ad: 'Theo mặc định, tên sự kiện không hiện trong thông báo; thông báo ghi “{etkinlik}”. Bạn có thể chọn hiện tên; khi đó tên cũng có thể xuất hiện trên màn hình khóa và trong đồng hồ, vòng đeo tay hoặc ứng dụng tương tự sao chép thông báo. Tên không bao giờ được dùng khi đọc to hay trên màn hình báo thức thật.',
-      cihaz: 'Mọi thứ chỉ diễn ra trên thiết bị này. Thông tin lịch của bạn không được lưu, không được sao lưu và không được gửi đi đâu.',
-      kapatma: 'Bạn có thể tắt cảnh báo bất cứ lúc nào; bạn cũng có thể thu hồi quyền lịch trong cài đặt hệ thống.',
-    },
-    vazgecin: 'Hủy',
-    baslik: 'Cho phép đọc lịch của bạn?',
-    altBaslik: 'Cần cho cảnh báo trùng lịch',
-    aciklama:
-      'Để cảnh báo trước khi một sự kiện chỉ còn rất ít thời gian trước khi hết giờ Salah, chúng tôi cần xem các lịch trên thiết bị của bạn.',
-    izinNotu: 'Khi bạn đồng ý, hệ thống sẽ hỏi quyền truy cập lịch.',
-    vazgec: 'Hủy',
-    kabulEtiketi: 'Tôi đồng ý, yêu cầu quyền lịch',
-    kabul: 'Tôi đồng ý',
-  },
   cakisma: {
     yonGerekce: 'Cảnh báo đến trước sự kiện; thời điểm phụ thuộc vào giờ của sự kiện.',
     baslik: 'Trùng lịch',
@@ -50,9 +33,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Không đọc được lịch.',
     yakinEtkinlik: 'Sự kiện trong 7 ngày: {n}',
     yakinEtkinlikYok: 'Không có sự kiện trong 7 ngày',
-    izinYokBaslik: 'Chưa cấp quyền lịch',
-    izinYokTekrar: 'Cảnh báo cần quyền lịch để hoạt động. Bạn có thể chọn “Cho phép” trong cửa sổ cấp quyền.',
-    izinYokAyarlar: 'Cảnh báo cần quyền lịch để hoạt động. Bạn có thể cấp trong cài đặt ứng dụng tại Quyền > Lịch.',
   },
   bilesen: {
     bildirimiKapatin: 'Đóng thông báo',
@@ -175,13 +155,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ other: 'Thêm vào lịch ({n} ngày)' }),
     silin: 'Xóa sự kiện',
     bilgi: 'Mỗi lần thêm, các sự kiện cũ của ứng dụng này sẽ bị xóa và ghi lại.',
-    rizaBaslik: 'Truy cập lịch của bạn',
-    rizaMaddeler: {
-      ekler: 'Thêm giờ Salah vào lịch bạn chọn.',
-      siler: 'Chỉ xóa các sự kiện do ứng dụng thêm.',
-      cihaz: 'Mọi thứ được giữ trên thiết bị của bạn.',
-    },
-    simdiDegil: 'Để sau',
     eklendi: 'Đã thêm vào lịch',
     vakitlerinizTakvimde: 'Giờ Salah của bạn đã có trong lịch.',
     eklenecekYok: 'Không có giờ Salah nào để thêm; hãy bật ở trên.',

@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Mga oras sa inyong nahimutangan</string>
+    <string name="izin_cumle">Gamiton ang inyong lokasyon aron makita ang mga oras sa Salah ug ang Qibla.</string>
+    <string name="izin_devam">Padayon</string>
 </resources>

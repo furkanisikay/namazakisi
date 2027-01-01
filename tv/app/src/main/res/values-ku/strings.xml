@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Elhemdulillah</string>
     <string name="tesbih_allahuekber">Allahu ekber</string>
+    <string name="konum_izni_baslik">Dem li gorî cihê we</string>
+    <string name="izin_cumle">Cihê we ji bo dîtina demên nimêjê û qibleyê tê bikaranîn.</string>
+    <string name="izin_devam">Bidomînin</string>
 </resources>

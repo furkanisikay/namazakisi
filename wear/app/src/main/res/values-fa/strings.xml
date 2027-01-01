@@ -158,4 +158,6 @@
     <string name="telefonda_acildi">روی تلفن باز شد</string>
     <string name="telefona_ulasilamadi">به تلفن شما دسترسی نشد</string>
     <string name="pil_vakte_yetmeyebilir">باتری ساعت رو به اتمام است. تلفنتان را همراه داشته باشید.</string>
+    <string name="izin_baslik">با رسیدن وقت نماز باخبر شوید</string>
+    <string name="izin_devam">ادامه</string>
 </resources>

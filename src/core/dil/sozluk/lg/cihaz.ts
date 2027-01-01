@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Tekigattiddwako. Osobola okuzza obuggya koodi oddemu ogezeeko.',
     yabanciKod: 'Koodi eno eya QR si ya Namaz Akışı. Ku kyuma ekirala, ggulawo “Laga koodi ku kyuma kino”.',
     tvKodu: 'Koodi eno ya TV. Gattako TV okuva mu Ebyuma byange › Gattako TV.',
-    kameraIzni: 'Olukusa lwa kamera lwetaagisa okusoma koodi. Teekako kamera mu ntegeka z’essimu yo.',
     kameraYok: 'Kamera tesobodde kugguka ku kyuma kino.',
     agYokIkisi: 'Ekyuma kino kirabika nga tekiri ku mukutu gw’omu kitundu. Ebyuma byombi birina okuba ku Wi-Fi y’emu.',
     ekleyinDokunun: 'Nyiga “Gattako” ku {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı ku TV nkadde. Gilongoose okuva ku Google Play ku TV; okutuusa olwo osobola okusindika ekifo kyo ne koodi ey’ennamba 7 eri wansi.',
       tarayiciYok: 'Kamera tesobodde kugguka ku ssimu eno. Wandiika koodi ey’ennamba 7 eri wansi ku TV.',
-      kameraIzniYok: 'Olukusa lwa kamera lwetaagisa okusoma koodi. Teekako kamera mu ntegeka z’essimu yo oba wandiika koodi ey’ennamba 7 eri wansi ku TV.',
     },
     eklendiErisim: '{ad} egattiddwako',
     giris:

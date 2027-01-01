@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Obține locația curentă și actualizează orele de rugăciune pentru ea',
   },
   ayarlar: {
-    izinGerekli: 'Permisiune necesară',
-    izinGerekliMesaj:
-      'Permisiunea de locație în fundal nu a fost acordată. În setările sistemului, accesați „Locație” și activați „Permiteți tot timpul”.',
-    izinYokIos: "Nicio problemă: locația se reîmprospătează de fiecare dată când deschideți aplicația. Ca să se actualizeze și cu aplicația închisă, setați permisiunea de localizare la „Întotdeauna” în Configurări.",
-    ayarlaraGit: 'Accesați setările',
     hataBaslik: 'Ceva nu a mers bine',
     takipHatasi: 'Ceva nu a mers bine la configurarea urmăririi locației. Încercați din nou.',
     azOnce: 'Actualizat chiar acum',
@@ -106,77 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} district listat', few: '{n} districte listate', other: '{n} de districte listate' }),
     sonucYok: 'Niciun rezultat pentru „{arama}”',
     ilceVerisiYok: 'Nu există date despre districte pentru această provincie',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Folosirea datelor de locație',
-      altBaslik: 'Înainte de a continua, verificați cum vor fi folosite informațiile despre locație.',
-      maddeler: [
-        { baslik: 'Orele de rugăciune', aciklama: 'Coordonatele GPS sunt folosite doar pentru a calcula orele de rugăciune pentru locul în care vă aflați.' },
-        { baslik: 'Direcția Qiblei', aciklama: 'Latitudinea și longitudinea sunt folosite pentru a orienta corect busola Qiblei spre Kaaba.' },
-        {
-          baslik: 'Doar pe dispozitiv',
-          aciklama: 'Datele sunt procesate și stocate doar pe dispozitiv. Nu sunt trimise pe serverele noastre și nu sunt partajate cu terți.',
-        },
-        { baslik: 'Fără reclame sau analize', aciklama: 'Datele de locație nu sunt folosite niciodată pentru publicitate, urmărire sau analize.' },
-      ],
-      kabulButonMetni: 'Continuați și deschideți ecranul de permisiuni',
-      reddetButonMetni: 'Nu acum',
-    },
-    kapatIos: "Puteți dezactiva această funcție în aplicație sau puteți schimba permisiunea de localizare din Configurări iPhone → Namaz Akışı → Localizare.",
-    yedekIos: "Dacă faceți backup telefonului, ele se află și în propriul backup.",
-    arkaPlan: {
-      baslik: 'Folosirea locației în fundal',
-      altBaslik: 'Înainte de activarea actualizărilor automate în călătorie, verificați cum vor fi folosite datele de locație în fundal.',
-      maddeler: [
-        {
-          baslik: 'Actualizări automate în călătorie',
-          aciklama: 'Chiar și când aplicația este închisă, orele de rugăciune se actualizează discret pentru noua locație când călătoriți între orașe.',
-        },
-        {
-          baslik: 'Declanșare economică pentru baterie',
-          aciklama: 'Se declanșează după profilul de sensibilitate ales (2–10 km / 5–30 min); GPS-ul nu este citit continuu.',
-        },
-        {
-          baslik: 'Modul rugăciune la intrarea în moschee',
-          aciklama: 'Dacă activați funcția La moschee, aplicația detectează că sunteți la o moschee aproape de ora rugăciunii și activează Modul rugăciune al telefonului.',
-        },
-        {
-          baslik: 'Procesate doar pe dispozitiv',
-          aciklama: 'Datele de locație colectate în fundal sunt folosite doar pe dispozitiv; nu sunt trimise pe serverele noastre și nu sunt partajate cu terți.',
-        },
-        {
-          baslik: 'Dezactivați oricând',
-          aciklama: 'Puteți dezactiva această funcție în aplicație sau puteți revoca permisiunea „Permiteți tot timpul” din Setări Android → Aplicații → Permisiuni.',
-        },
-      ],
-      kabulButonMetni: 'Continuați și deschideți ecranul de permisiuni',
-      reddetButonMetni: 'Anulați',
-    },
-    camideyim: {
-      baslik: 'Locația pentru La moschee',
-      altBaslik:
-        'Pentru ca Modul rugăciune să se activeze când intrați într-o moschee, permisiunea de locație trebuie setată la „Permiteți tot timpul”. Înainte de a continua, verificați cum este folosită.',
-      maddeler: [
-        {
-          baslik: 'Modul rugăciune la intrarea în moschee',
-          aciklama: 'Chiar și când aplicația este închisă, aplicația detectează că ați stat câteva minute la o moschee aproape de ora rugăciunii și activează Modul rugăciune al telefonului.',
-        },
-        {
-          baslik: 'Locația nu este citită continuu',
-          aciklama: 'Serviciul de localizare al telefonului urmărește zona din jurul moscheilor apropiate; aplicația face o singură citire doar când așteptați la o moschee.',
-        },
-        {
-          baslik: 'Procesate doar pe dispozitiv',
-          aciklama: 'Moscheea la care mergeți rămâne pe telefon; nu este trimisă pe serverele noastre și nu este partajată cu terți.',
-        },
-        {
-          baslik: 'Dezactivați oricând',
-          aciklama: 'O puteți dezactiva din setările La moschee sau puteți revoca permisiunea „Permiteți tot timpul” din Setări Android → Aplicații → Permisiuni.',
-        },
-      ],
-      kabulButonMetni: 'Continuați și deschideți ecranul de permisiuni',
-      reddetButonMetni: 'Anulați',
-    },
   },
 };

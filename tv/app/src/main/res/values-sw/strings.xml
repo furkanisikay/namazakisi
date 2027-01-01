@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Nyakati za mahali ulipo</string>
+    <string name="izin_cumle">Mahali ulipo panatumika kupata nyakati za Swala na Kibla.</string>
+    <string name="izin_devam">Endelea</string>
 </resources>

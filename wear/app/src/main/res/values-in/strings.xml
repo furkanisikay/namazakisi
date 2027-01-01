@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Dibuka di ponsel Anda</string>
     <string name="telefona_ulasilamadi">Ponsel Anda tidak dapat dijangkau</string>
     <string name="pil_vakte_yetmeyebilir">Baterai jam tangan hampir habis. Bawa ponsel Anda.</string>
+    <string name="izin_baslik">Tahu saat waktu salat masuk</string>
+    <string name="izin_devam">Lanjutkan</string>
 </resources>

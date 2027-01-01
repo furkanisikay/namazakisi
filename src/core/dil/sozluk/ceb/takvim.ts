@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Salah sa {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Ang oras sa pagsugod ug pagtapos lang sa mga kalihokan sa inyong mga kalendaryo, ug kon "tibuok adlaw" o "busy" ba kini, ang basahon.',
-      ad: 'Sa default dili ipakita sa pahibalo ang ngalan sa kalihokan; "{etkinlik}" ang isulti niini. Mahimo ninyong pilion nga ipakita ang ngalan; kon buhaton ninyo, mahimo usab kining makita sa lock screen ug sa mga relo, band o samang app nga mokopya sa mga pahibalo. Ang ngalan dili gayod gamiton sa pagbasa og kusog o sa screen sa tinuod nga alarm.',
-      cihaz: 'Ang tanan mahitabo niining device lang. Ang impormasyon sa inyong kalendaryo dili tipigan, dili i-backup ug dili ipadala bisan asa.',
-      kapatma: 'Ma-off ninyo ang alerto bisan kanus-a; mabawi usab ninyo ang pagtugot sa kalendaryo sa mga setting sa sistema.',
-    },
-    vazgecin: 'Kanselaha',
-    baslik: 'Tugotan ba ang pagbasa sa inyong kalendaryo?',
-    altBaslik: 'Kinahanglan alang sa alerto sa pagsumpaki sa kalendaryo',
-    aciklama:
-      'Aron mapasidan-an kamo daan kon ang usa ka kalihokan mobilin og gamay kaayong oras una matapos ang oras sa Salah, kinahanglan namong tan-awon ang mga kalendaryo sa inyong device.',
-    izinNotu: 'Kon modawat kamo, pangayoon sa sistema ang pagtugot sa kalendaryo.',
-    vazgec: 'Kanselaha',
-    kabulEtiketi: 'Mouyon ko, pangayoa ang pagtugot sa kalendaryo',
-    kabul: 'Mouyon ko',
-  },
   cakisma: {
     yonGerekce: 'Moabot ang alerto una ang inyong kalihokan; ang oras niini nagdepende sa oras sa kalihokan.',
     baslik: 'Pagsumpaki sa kalendaryo',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Dili mabasa ang mga kalendaryo.',
     yakinEtkinlik: 'Mga panghitabo sulod sa 7 ka adlaw: {n}',
     yakinEtkinlikYok: 'Walay panghitabo sulod sa 7 ka adlaw',
-    izinYokBaslik: 'Wala gitugoti ang kalendaryo',
-    izinYokTekrar: 'Kinahanglan sa mga alerto ang pagtugot sa kalendaryo aron molihok. Mapili ninyo ang "Allow" sa bintana sa pagtugot.',
-    izinYokAyarlar: 'Kinahanglan sa mga alerto ang pagtugot sa kalendaryo aron molihok. Mahatag ninyo kini sa mga setting sa app ubos sa Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Isira ang mensahe',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Idugang sa kalendaryo ({n} ka adlaw)', other: 'Idugang sa kalendaryo ({n} ka adlaw)' }),
     silin: 'Papasa ang mga kalihokan',
     bilgi: 'Matag pagdugang, papason ug isulat pag-usab ang karaang mga kalihokan niining app.',
-    rizaBaslik: 'Access sa inyong kalendaryo',
-    rizaMaddeler: {
-      ekler: 'Idugang ang mga oras sa Salah sa kalendaryo nga inyong gipili.',
-      siler: 'Papason lang ang mga kalihokan nga gidugang niini.',
-      cihaz: 'Ang tanan magpabilin sa inyong device.',
-    },
-    simdiDegil: 'Dili karon',
     eklendi: 'Gidugang sa inyong kalendaryo',
     vakitlerinizTakvimde: 'Anaa na sa inyong kalendaryo ang inyong mga oras sa Salah.',
     eklenecekYok: 'Walay Salah nga idugang; i-on ang usa sa ibabaw.',

@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Yeroowwan bakka jirtaniif</string>
+    <string name="izin_cumle">Bakki keessan yeroo salaataa fi qiblaa argachuuf fayyada.</string>
+    <string name="izin_devam">Itti fufaa</string>
 </resources>

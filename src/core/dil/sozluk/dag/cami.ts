@@ -137,17 +137,6 @@ export const cami: Sozluk['cami'] = {
       'Malizali yaɣili bi tooi yooi; yi ni tooi yooi li yi tilifoŋ Settings > Notifications > Do Not Disturb access ni.',
     modAyariAcilamadi: 'Malizali yaɣili bi tooi yooi; yi ni tooi yooi li yi tilifoŋ Do Not Disturb malizali ni.',
   },
-  rehber: {
-    adimlar: ['Bɔmi ya Namaz Akışı doya din yooi maa ni.', 'Timi ya Do Not Disturb soli.', 'Labimi ya kpe.'],
-    kapat: 'Kpihimi ya',
-    baslik: 'Soli n-ti Jiŋli soli',
-    aciklama:
-      'Yi yi bɔri ni yi yooi ka kpari soli maa, ti bɔrila yi tilifoŋ “Do Not Disturb access” soli. Yi n-na piri shɛm tilifoŋ booni mini lahabaya ni niŋ soli maa ni.',
-    gizlilik: 'App maa bi bɔri soli yi sani; di yooiri yi tilifoŋ malizali yaɣili koŋko. Bɛ bi bɔri SMS bee tilifoŋ booni soli.',
-    erisimAyari: 'Yoomi ya soli malizali',
-    vazgecinErisim: 'Nyahimi ya',
-    vazgec: 'Nyahimi ya',
-  },
   ozet: {
     kapali: 'Kpariya',
     camidesiniz: 'Yi be jiŋli ni pumpɔŋɔ',

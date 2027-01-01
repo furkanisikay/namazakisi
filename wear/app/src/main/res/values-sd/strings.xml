@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">فون تي کليو</string>
     <string name="telefona_ulasilamadi">اوهان جي فون سان رابطو نه ٿي سگهيو</string>
     <string name="pil_vakte_yetmeyebilir">واچ جي بيٽري گهٽجي رهي آهي. فون پاڻ سان رکو.</string>
+    <string name="izin_baslik">نماز جو وقت ٿيندي ئي خبر پوي</string>
+    <string name="izin_devam">جاري رکو</string>
 </resources>

@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">სუბჰანალლაჰ</string>
     <string name="tesbih_elhamdulillah">ალჰამდულილლაჰ</string>
     <string name="tesbih_allahuekber">ალლაჰუ აქბარ</string>
+    <string name="konum_izni_baslik">დროები თქვენი ადგილის მიხედვით</string>
+    <string name="izin_cumle">თქვენი მდებარეობა ლოცვის დროებისა და ყიბლის დასადგენად გამოიყენება.</string>
+    <string name="izin_devam">გაგრძელება</string>
 </resources>

@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Telefonunuzu şaquli tutub ətrafınıza baxdıqda Kəbə işarəsi qiblə istiqamətində görünür. Bunun üçün kamera icazəsi lazımdır; görüntü yazılmır və telefonunuzdan çıxmır.',
     kamerayiAcin: 'Kameranı açın',
-    izinKapaliBaslik: 'Kamera icazəsi bağlıdır',
-    izinKapaliMetin: 'Kamera görünüşü üçün Parametrlərdən kamera icazəsini aça bilərsiniz. Kompas icazəsiz də işləyir.',
-    ayarlariAcin: 'Parametrləri açın',
     acilamadiBaslik: 'Kamera açılmadı',
     acilamadiMetin: 'Kamera hazırda istifadə edilə bilməz. Qiblə istiqamətini kompasla tapa bilərsiniz.',
     hesaplaniyor: 'İstiqamət hesablanır…',

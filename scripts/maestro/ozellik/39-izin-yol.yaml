@@ -1,0 +1,51 @@
+# tohum: ozellik
+# hazirlik: izinsiz
+# Yolculuk karti (arka plan konumu).
+appId: com.furkanisikay.namazakisi
+env:
+  IZINSIZ: "1"
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Namaz vakitleri|Prayer times)\\..*"
+- tapOn:
+    text: "(Namaz vakitleri|Prayer times)\\..*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    text: "(Konum|Location)\\..*"
+- waitForAnimationToEnd:
+    timeout: 3000
+# Yolculuk ayari yalniz otomatik konumda gorunur; gecis konum kartini acar.
+- tapOn: "(Otomatik \\(GPS\\)|Automatic \\(GPS\\)).*"
+- extendedWaitUntil:
+    visible:
+      id: "izin-karti-konum"
+    timeout: 15000
+- tapOn:
+    id: "izin-devam"
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+- extendedWaitUntil:
+    notVisible:
+      id: "izin-karti-konum"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "(Yolculukta vakitleri güncelleyin|Update prayer times when traveling)"
+    direction: DOWN
+    centerElement: true
+    timeout: 300000
+    waitToSettleTimeoutMs: 1500
+- tapOn:
+    text: "(Yolculukta vakitleri güncelleyin|Update prayer times when traveling)"
+    index: 1
+- extendedWaitUntil:
+    visible:
+      id: "izin-karti-yol"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-diger-yol

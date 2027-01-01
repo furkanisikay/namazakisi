@@ -137,17 +137,6 @@ export const cami: Sozluk['cami'] = {
       "Fuulli qindaa'inaa banamuu hin dandeenye; Settings > Notifications > Do Not Disturb access bilbila keessanii keessatti banuu dandeessu.",
     modAyariAcilamadi: "Fuulli qindaa'inaa banamuu hin dandeenye; qindaa'ina \"Hin jeeqinaa\"/haala bilbila keessanii keessatti banuu dandeessu.",
   },
-  rehber: {
-    adimlar: ['Tarree banamu keessatti Namaz Akışı barbaadaa.', 'Hayyama "Hin jeeqinaa" kennaa.', "Gara asiitti deebi'aa."],
-    kapat: 'Cufaa',
-    baslik: 'Hayyama Haala salaataatiif',
-    aciklama:
-      'Haala sana banuufi cufuuf, hayyama "Do Not Disturb access" bilbila keessanii barbaanna. Haala sana keessatti bilbilliifi beeksisni maal akka godhan ammallee isintu filata.',
-    gizlilik: "Appichi eeyyama isin hin gaafatu; fuula qindaa'ina bilbila keessanii qofa bana. Eeyyamni SMS ykn bilbilaa hin barbaachisu.",
-    erisimAyari: "Qindaa'ina hayyamaa banaa",
-    vazgecinErisim: 'Dhiisaa',
-    vazgec: 'Dhiisaa',
-  },
   ozet: {
     kapali: 'Cufaa',
     camidesiniz: 'Amma masjiida keessa jirtu',

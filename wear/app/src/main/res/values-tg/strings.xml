@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Дар телефонатон кушода шуд</string>
     <string name="telefona_ulasilamadi">Ба телефонатон дастрасӣ нашуд</string>
     <string name="pil_vakte_yetmeyebilir">Батареяи соат кам мешавад. Телефонатонро бо худ гиред.</string>
+    <string name="izin_baslik">Аз даромадани вақти намоз огоҳ шавед</string>
+    <string name="izin_devam">Идома</string>
 </resources>

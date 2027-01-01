@@ -137,17 +137,6 @@ export const cami: Sozluk['cami'] = {
       'Yaynirde teelte udditaaki; hiɗon mbaawi huɓɓinde ɗum e Teelte talifon mon > Tintine > Naatgol "Wota haɓɓu".',
     modAyariAcilamadi: 'Yaynirde teelte udditaaki; hiɗon mbaawi huɓɓinde ɗum e teelte "Wota haɓɓu"/mode talifon mon.',
   },
-  rehber: {
-    adimlar: ['Yiylee Namaz Akışı e doggol udditoowol ngol.', 'Jamiree naatgol "Wota haɓɓu".', 'Ruttee ɗoo.'],
-    kapat: 'Uddee',
-    baslik: 'Naatgol ngam Mode juulde',
-    aciklama:
-      'Ngam huɓɓinde e ñifde mode oo, min njiɗi jamirol talifon mon "Naatgol Wota haɓɓu". Ko onon suɓata tawo ko noddaaɗe e tintine waɗata e mode oo.',
-    gizlilik: 'Jaaɓngal ngal ƴamataa on jamirol; hino uddita tan yaynirde teelte talifon mon. Jamirol SMS walla noddaango haanaani.',
-    erisimAyari: 'Udditee teelte naatgol',
-    vazgecinErisim: 'Haaytee',
-    vazgec: 'Haaytee',
-  },
   ozet: {
     kapali: 'Ñifaa',
     camidesiniz: 'Hiɗon e juulirde jooni',

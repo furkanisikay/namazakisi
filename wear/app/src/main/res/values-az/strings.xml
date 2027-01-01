@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Telefonunuzda açıldı</string>
     <string name="telefona_ulasilamadi">Telefonunuzla əlaqə qurulmadı</string>
     <string name="pil_vakte_yetmeyebilir">Saatın batareyası azalır. Telefonunuzu yanınıza götürün.</string>
+    <string name="izin_baslik">Namaz vaxtı girəndə xəbəriniz olsun</string>
+    <string name="izin_devam">Davam edin</string>
 </resources>

@@ -195,4 +195,7 @@
     <string name="tesbih_subhanallah">ស៊ូប់ហាណាល់ឡោះ</string>
     <string name="tesbih_elhamdulillah">អាល់ហាំឌូលីលឡះ</string>
     <string name="tesbih_allahuekber">អល់ឡោះហ៊ូអាក់ហ្ពារ</string>
+    <string name="konum_izni_baslik">ម៉ោងតាមកន្លែងដែលអ្នកនៅ</string>
+    <string name="izin_cumle">ទីតាំងរបស់អ្នកប្រើដើម្បីរកម៉ោងសឡាត និងទិសគិបឡាត់។</string>
+    <string name="izin_devam">បន្ត</string>
 </resources>

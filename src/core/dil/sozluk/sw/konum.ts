@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Hupata mahali ulipo sasa na kusasisha nyakati za Swala kwa ajili yake',
   },
   ayarlar: {
-    izinGerekli: 'Ruhusa inahitajika',
-    izinGerekliMesaj:
-      'Ruhusa ya mahali chinichini haikutolewa. Katika mipangilio ya mfumo, nenda kwenye "Mahali" na uwashe "Ruhusu wakati wote".',
-    izinYokIos: "Si tatizo: mahali ulipo husasishwa kila unapofungua programu. Ukitaka isasishwe hata programu ikiwa imefungwa, weka ruhusa ya mahali kuwa \"Kila wakati\" katika Mipangilio.",
-    ayarlaraGit: 'Nenda kwenye mipangilio',
     hataBaslik: 'Hitilafu imetokea',
     takipHatasi: 'Hitilafu imetokea wakati wa kuweka ufuatiliaji wa mahali. Jaribu tena.',
     azOnce: 'Imesasishwa sasa hivi',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Wilaya {n} imeorodheshwa', other: 'Wilaya {n} zimeorodheshwa' }),
     sonucYok: 'Hakuna matokeo ya "{arama}"',
     ilceVerisiYok: 'Hakuna data ya wilaya kwa mkoa huu',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Matumizi ya data ya mahali',
-      altBaslik: 'Kabla ya kuendelea, kagua jinsi taarifa za mahali ulipo zitakavyotumika.',
-      maddeler: [
-        { baslik: 'Nyakati za Swala', aciklama: 'Viwianishi vya GPS vinatumika tu kukokotoa nyakati za Swala za mahali ulipo.' },
-        { baslik: 'Mwelekeo wa Kibla', aciklama: 'Latitudo na longitudo zinatumika kuelekeza dira ya Kibla kwa usahihi kuelekea Al-Kaaba.' },
-        { baslik: 'Kwenye kifaa chako tu', aciklama: 'Data yako inachakatwa na kuhifadhiwa kwenye kifaa chako tu. Haitumwi kwenye seva zetu wala kushirikiwa na wengine.' },
-        { baslik: 'Hakuna matangazo wala takwimu', aciklama: 'Data ya mahali haitumiki kamwe kwa matangazo, ufuatiliaji wala takwimu.' },
-      ],
-      kabulButonMetni: 'Endelea na ufungue skrini ya ruhusa',
-      reddetButonMetni: 'Si sasa',
-    },
-    kapatIos: "Unaweza kuzima kipengele hiki ndani ya programu au kubadilisha ruhusa ya mahali katika Mipangilio ya iPhone → Namaz Akışı → Mahali.",
-    yedekIos: "Ukiweka nakala ya simu yako, data hii pia huwa kwenye nakala yako mwenyewe.",
-    arkaPlan: {
-      baslik: 'Matumizi ya mahali chinichini',
-      altBaslik: 'Kabla masasisho ya kiotomatiki ukiwa safarini hayajawashwa, kagua jinsi data ya mahali chinichini itakavyotumika.',
-      maddeler: [
-        { baslik: 'Masasisho ya kiotomatiki ukiwa safarini', aciklama: 'Hata programu ikiwa imefungwa, nyakati za Swala zinasasishwa kimya kwa mahali ulipo unaposafiri kati ya miji.' },
-        { baslik: 'Uanzishaji unaookoa betri', aciklama: 'Huanzishwa kulingana na kiwango cha unyeti unachochagua (km 2–10 / dakika 5–30); GPS haisomwi mfululizo.' },
-        { baslik: 'Hali ya Swala unapoingia msikitini', aciklama: 'Ukiwasha kipengele cha Niko msikitini, programu inatambua kuwa uko msikitini karibu na wakati wa Swala na kuwasha Hali ya Swala ya simu yako.' },
-        { baslik: 'Inachakatwa kwenye kifaa chako tu', aciklama: 'Data ya mahali inayokusanywa chinichini inatumika kwenye kifaa chako tu; haitumwi kwenye seva zetu wala kushirikiwa na wengine.' },
-        { baslik: 'Kizime wakati wowote', aciklama: 'Unaweza kuzima kipengele hiki ndani ya programu au kuondoa ruhusa ya "Ruhusu wakati wote" katika Mipangilio ya Android → Programu → Ruhusa.' },
-      ],
-      kabulButonMetni: 'Endelea na ufungue skrini ya ruhusa',
-      reddetButonMetni: 'Ghairi',
-    },
-    camideyim: {
-      baslik: 'Mahali kwa ajili ya Niko msikitini',
-      altBaslik: 'Ili Hali ya Swala iwashwe unapoingia msikitini, ruhusa ya mahali lazima iwe "Ruhusu wakati wote". Kabla ya kuendelea, kagua jinsi inavyotumika.',
-      maddeler: [
-        { baslik: 'Hali ya Swala unapoingia msikitini', aciklama: 'Hata programu ikiwa imefungwa, programu inatambua kuwa umekaa dakika chache msikitini karibu na wakati wa Swala na kuwasha Hali ya Swala ya simu yako.' },
-        { baslik: 'Mahali hapasomwi mfululizo', aciklama: 'Huduma ya mahali ya simu yako yenyewe inachunga eneo linalozunguka misikiti iliyo karibu; programu inasoma mara moja tu unapokuwa unasubiri msikitini.' },
-        { baslik: 'Inachakatwa kwenye kifaa chako tu', aciklama: 'Msikiti unaoenda unabaki kwenye simu yako; hautumwi kwenye seva zetu wala kushirikiwa na wengine.' },
-        { baslik: 'Kizime wakati wowote', aciklama: 'Unaweza kukizima katika mipangilio ya Niko msikitini au kuondoa ruhusa ya "Ruhusu wakati wote" katika Mipangilio ya Android → Programu → Ruhusa.' },
-      ],
-      kabulButonMetni: 'Endelea na ufungue skrini ya ruhusa',
-      reddetButonMetni: 'Ghairi',
-    },
   },
 };

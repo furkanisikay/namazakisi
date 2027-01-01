@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Gebedstijden voor waar u bent</string>
+    <string name="izin_cumle">Uw locatie wordt gebruikt voor de gebedstijden en de qibla.</string>
+    <string name="izin_devam">Doorgaan</string>
 </resources>

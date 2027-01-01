@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Ìrun {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Àkókò ìbẹ̀rẹ̀ àti ìparí àwọn ìṣẹ̀lẹ̀ nínú kàlẹ́ńdà yín nìkan, àti bóyá wọ́n jẹ́ "ọjọ́ gbogbo" tàbí "ọwọ́ dí", ni a ń kà.',
-      ad: 'Ní àṣà, a kì í fi orúkọ ìṣẹ̀lẹ̀ hàn nínú ìfitónilétí; ó ń sọ pé "{etkinlik}". Ẹ lè yàn láti fi orúkọ hàn; tí ẹ bá ṣe bẹ́ẹ̀, ó lè hàn lórí ojú-ìbòjú títì àti nínú aago ọwọ́, ẹ̀gbà ọwọ́ tàbí ìṣàfilọ́lẹ̀ tí ń ṣe àfihàn ìfitónilétí. A kì í lo orúkọ náà nínú kíkà sókè tàbí lórí ojú-ìbòjú aago ìdágìrì gidi láéláé.',
-      cihaz: 'Ohun gbogbo ń ṣẹlẹ̀ lórí ẹ̀rọ yìí nìkan. A kì í tọ́jú àlàyé kàlẹ́ńdà yín, a kì í ṣe ẹ̀dà ìpamọ́ rẹ̀, a kì í sì fi ránṣẹ́ sí ibikíbi.',
-      kapatma: 'Ẹ lè pa ìkìlọ̀ náà nígbàkúùgbà; ẹ tún lè fagilé àṣẹ kàlẹ́ńdà nínú ètò ẹ̀rọ.',
-    },
-    vazgecin: 'Fagilé',
-    baslik: 'Ṣé kí a ka kàlẹ́ńdà yín?',
-    altBaslik: 'A nílò rẹ̀ fún ìkìlọ̀ ìkọlù kàlẹ́ńdà',
-    aciklama:
-      'Láti kìlọ̀ fún yín ṣáájú nígbà tí ìṣẹ̀lẹ̀ kan bá fi àkókò díẹ̀ gan-an sílẹ̀ kí àkókò ìrun tó parí, a nílò láti wo àwọn kàlẹ́ńdà lórí ẹ̀rọ yín.',
-    izinNotu: 'Nígbà tí ẹ bá gbà, ẹ̀rọ yóò béèrè àṣẹ kàlẹ́ńdà lọ́wọ́ yín.',
-    vazgec: 'Fagilé',
-    kabulEtiketi: 'Mo gbà, béèrè àṣẹ kàlẹ́ńdà',
-    kabul: 'Mo gbà',
-  },
   cakisma: {
     yonGerekce: 'Ìkìlọ̀ náà ń dé ṣáájú ìṣẹ̀lẹ̀ yín; àkókò rẹ̀ gbára lé àkókò ìṣẹ̀lẹ̀ náà.',
     baslik: 'Ìkọlù kàlẹ́ńdà',
@@ -50,9 +33,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'A kò lè ka àwọn kàlẹ́ńdà.',
     yakinEtkinlik: 'Ìṣẹ̀lẹ̀ láàrín ọjọ́ 7: {n}',
     yakinEtkinlikYok: 'Kò sí ìṣẹ̀lẹ̀ láàrín ọjọ́ 7',
-    izinYokBaslik: 'A kò fún ní àṣẹ kàlẹ́ńdà',
-    izinYokTekrar: 'Àwọn ìkìlọ̀ nílò àṣẹ kàlẹ́ńdà láti ṣiṣẹ́. Ẹ lè yan "Allow" nínú fèrèsé àṣẹ.',
-    izinYokAyarlar: 'Àwọn ìkìlọ̀ nílò àṣẹ kàlẹ́ńdà láti ṣiṣẹ́. Ẹ lè fún un ní àṣẹ nínú ètò ìṣàfilọ́lẹ̀ lábẹ́ Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Pa ọ̀rọ̀ náà rẹ́',
@@ -175,13 +155,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ other: 'Fi kún kàlẹ́ńdà (ọjọ́ {n})' }),
     silin: 'Parẹ́ àwọn ìṣẹ̀lẹ̀',
     bilgi: 'Ní ìgbà kọ̀ọ̀kan tí ẹ bá fi kún un, a ó parẹ́ àwọn ìṣẹ̀lẹ̀ àtijọ́ ìṣàfilọ́lẹ̀ yìí, a ó sì tún kọ wọ́n.',
-    rizaBaslik: 'Ìwọlé sí kàlẹ́ńdà yín',
-    rizaMaddeler: {
-      ekler: 'Ó ń fi àwọn àkókò ìrun kún kàlẹ́ńdà tí ẹ yàn.',
-      siler: 'Àwọn ìṣẹ̀lẹ̀ tí ó fi kún un nìkan ni ó ń parẹ́.',
-      cihaz: 'Ohun gbogbo ń wà lórí ẹ̀rọ yín.',
-    },
-    simdiDegil: 'Kì í ṣe báyìí',
     eklendi: 'A ti fi kún kàlẹ́ńdà yín',
     vakitlerinizTakvimde: 'Àwọn àkókò ìrun yín wà nínú kàlẹ́ńdà yín.',
     eklenecekYok: 'Kò sí ìrun tí a ó fi kún un; ẹ tan ọ̀kan lókè.',

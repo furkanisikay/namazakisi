@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Ẹ di fóònù yín mú ní ìdúró kí ẹ sì wò yíká; àmì Ka‘bah yóò hàn ní ìhà Ƙiblah. Èyí nílò àṣẹ kámẹ́rà; a kò ní gba àwòrán sílẹ̀, kò sì ní kúrò lórí fóònù yín láéláé.',
     kamerayiAcin: 'Tan kámẹ́rà',
-    izinKapaliBaslik: 'Àṣẹ kámẹ́rà ti wà ní pípa',
-    izinKapaliMetin: 'Ẹ lè gba kámẹ́rà láàyè nínú Ètò fún ìfihàn kámẹ́rà. Kọ́ńpáàsì ń ṣiṣẹ́ láìsí i.',
-    ayarlariAcin: 'Ṣí Ètò',
     acilamadiBaslik: 'Kámẹ́rà kò lè ṣí',
     acilamadiMetin: 'Kámẹ́rà kò sí ní báyìí. Ẹ lè rí Ƙiblah pẹ̀lú kọ́ńpáàsì.',
     hesaplaniyor: 'À ń wá ìhà náà…',

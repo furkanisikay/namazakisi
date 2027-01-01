@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Sinni asaaku arac beyaah salat wakti too aracah qusbisa',
   },
   ayarlar: {
-    izinGerekli: 'Idni faxxima',
-    izinGerekliMesaj:
-      'Duma arac idni acuwime wee. Sistem massossiyya addal "Location" fan gexaay "Allow all the time" faka.',
-    izinYokIos: "Umaane mali: app fakkaanam fan sinni ayro haddaw edde haytaanam. App alifimtek tekkek, Settings addal Location idni \"Always\" abaanam.",
-    ayarlaraGit: 'Massossiyya fan gexa',
     hataBaslik: 'Hoxa tekke',
     takipHatasi: 'Arac raacsiyya massossaanam waqdi hoxa tekke. Kaadu mokkora.',
     azOnce: 'Asaaku qusbisime',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} qunxa gabla ubbulta', other: '{n} qunxa gabla ubbulta' }),
     sonucYok: '"{arama}"h tu mali',
     ilceVerisiYok: 'Ama gablah qunxa gablah maxco mali',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Arac maxco taamitto',
-      altBaslik: 'Gexxaanam dumak, sinni arac maxco elle taamitimtam ubla.',
-      maddeler: [
-        { baslik: 'Salat wakti', aciklama: 'GPS koordineet isin tanin araci salat wakti cisaabsaanamah sa taamitimta.' },
-        { baslik: 'Kiblat gita', aciklama: 'Qardi kee tuul kiblat kompaas Kaqba fanah meqeh massossaanamah taamitimta.' },
-        { baslik: 'Sinni aalatal sa', aciklama: 'Sinni maxco sinni aalatal sa taamitimtaah dacrisimta. Ni server fan ma rubimta, aka marah ma acuwimta.' },
-        { baslik: 'Iclaan hinnay cisab mali', aciklama: 'Arac maxco iclaan, raacsiyya hinnay cisaabah ma taamitimta.' },
-      ],
-      kabulButonMetni: 'Gexaay idni fooca faka',
-      reddetButonMetni: 'Asaaku hinna',
-    },
-    kapatIos: "Ama taama app addal alifaanam hinnay iPhone Settings → Namaz Akışı → Location addal Location idni beddelaanam duddan.",
-    yedekIos: "Telefoon kooppiya abtaanik, sin kooppiyal kaadu geytimta.",
-    arkaPlan: {
-      baslik: 'Duma arac taamitto',
-      altBaslik: 'Safaral isih qusbisiyya fakimam dumak, duma arac maxco elle taamitimtam ubla.',
-      maddeler: [
-        { baslik: 'Safaral isih qusbisiyya', aciklama: 'App alifimuk kaadu, magaalak magaala safarteenik salat wakti sinni aracah xongolo malik qusbisimta.' },
-        { baslik: 'Baatrih meqe qimbiso', aciklama: 'Dooritteen caddo elle qimbisa (2–10 km / 5–30 daq); GPS ayyu wakti ma ikriyimta.' },
-        { baslik: 'Masgid culteenik Salat caala', aciklama: 'Masgidil an faktaanamik, app salat wakti xayyo waqdi masgidil tanim ubtaah sinni telefoonih Salat caala fakta.' },
-        { baslik: 'Sinni aalatal sa taamitimta', aciklama: 'Dumal geyime arac maxco sinni aalatal sa taamitimta; ni server fan ma rubimta, aka marah ma acuwimta.' },
-        { baslik: 'Ayyu wakti alifaanam duddan', aciklama: 'Ama taama app addal alifaanam hinnay Android Settings → Apps → Permissions addal "Allow all the time" idni kalaanam duddan.' },
-      ],
-      kabulButonMetni: 'Gexaay idni fooca faka',
-      reddetButonMetni: 'Caba',
-    },
-    camideyim: {
-      baslik: 'Masgidil anih arac',
-      altBaslik: 'Masgid culteenik Salat caala fakimamkeh, arac idni "Allow all the time" tekkem faxxa. Gexxaanam dumak elle taamitimtam ubla.',
-      maddeler: [
-        { baslik: 'Masgid culteenik Salat caala', aciklama: 'App alifimuk kaadu, salat wakti xayyo waqdi masgidil dago daqiiqa raaqteenim app ubtaah sinni telefoonih Salat caala fakta.' },
-        { baslik: 'Arac ayyu wakti ma ikriyimta', aciklama: 'Sinni telefoonih isi arac caagid xayyo tan masgiidih alle dacrisa; masgidil qambaaltaanam waqdi sa app inki adda ikriya.' },
-        { baslik: 'Sinni aalatal sa taamitimta', aciklama: 'Ayyi masgid fan gexxeenim sinni telefoonal raaqta; ni server fan ma rubimta, aka marah ma acuwimta.' },
-        { baslik: 'Ayyu wakti alifaanam duddan', aciklama: 'Masgidil an massossiyya addal alifaanam hinnay Android Settings → Apps → Permissions addal "Allow all the time" idni kalaanam duddan.' },
-      ],
-      kabulButonMetni: 'Gexaay idni fooca faka',
-      reddetButonMetni: 'Caba',
-    },
   },
 };

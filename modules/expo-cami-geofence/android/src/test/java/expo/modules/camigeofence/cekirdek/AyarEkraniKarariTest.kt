@@ -14,7 +14,7 @@ class AyarEkraniKarariTest {
     @Test
     fun erisimYokkenDndEkraniOnceYedeklerSonra() {
         assertEquals(
-            listOf(AyarHedefi.DND_ERISIMI, AyarHedefi.MODLAR, AyarHedefi.UYGULAMA_AYRINTI),
+            listOf(AyarHedefi.DND_UYGULAMA, AyarHedefi.DND_ERISIMI, AyarHedefi.MODLAR, AyarHedefi.UYGULAMA_AYRINTI),
             AyarEkraniKarari.erisimEkranlari(false),
         )
     }

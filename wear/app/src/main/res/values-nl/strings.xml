@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Geopend op uw telefoon</string>
     <string name="telefona_ulasilamadi">Uw telefoon is niet bereikbaar</string>
     <string name="pil_vakte_yetmeyebilir">De batterij van het horloge raakt leeg. Neem uw telefoon mee.</string>
+    <string name="izin_baslik">Weet wanneer het gebedstijd is</string>
+    <string name="izin_devam">Doorgaan</string>
 </resources>

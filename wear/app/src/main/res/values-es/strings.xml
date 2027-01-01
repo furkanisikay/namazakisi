@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Abierto en su teléfono</string>
     <string name="telefona_ulasilamadi">No se puede conectar con su teléfono</string>
     <string name="pil_vakte_yetmeyebilir">La batería del reloj se está agotando. Lleve el teléfono con usted.</string>
+    <string name="izin_baslik">Entérese cuando llegue la hora del rezo</string>
+    <string name="izin_devam">Continuar</string>
 </resources>

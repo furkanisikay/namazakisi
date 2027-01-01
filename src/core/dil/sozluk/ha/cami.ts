@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Shafin saituna bai buɗe ba; kuna iya kunna shi a Saituna > Sanarwa > Damar Kada a dame ni na wayarku.',
     modAyariAcilamadi: 'Shafin saituna bai buɗe ba; kuna iya kunna shi a saitunan Kada a dame ni/yanayi na wayarku.',
   },
-  rehber: {
-    adimlar: ['Ku nemi Namaz Akışı a jerin da zai buɗe.', 'Ku ba da damar Kada a dame ni.', 'Ku dawo nan.'],
-    kapat: 'Rufe',
-    baslik: 'Dama don Yanayin salla',
-    aciklama:
-      'Don kunnawa da kashe yanayin, muna buƙatar izinin "Damar Kada a dame ni" na wayarku. Ku ne har yanzu kuke zaɓar abin da kira da sanarwa ke yi a yanayin.',
-    gizlilik: 'Manhajar ba ta neman izini daga gare ku; tana buɗe shafin saitunan wayarku ne kawai. Ba a buƙatar izinin SMS ko kira.',
-    erisimAyari: 'Buɗe saitunan dama',
-    vazgecinErisim: 'Soke',
-    vazgec: 'Soke',
-  },
   ozet: {
     kapali: 'A kashe',
     camidesiniz: 'Kuna masallaci yanzu',

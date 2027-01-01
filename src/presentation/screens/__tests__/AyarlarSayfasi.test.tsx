@@ -7,7 +7,6 @@
  * beklenebilir (sahte zamanlayıcıya gerek yok, AGENTS.md test dersleri).
  */
 import React from 'react';
-import { Linking } from 'react-native';
 import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { useNavigation } from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
@@ -22,6 +21,8 @@ import { KildimGuvenServisi } from '../../../domain/services/KildimGuvenServisi'
 import { VARSAYILAN_NAFILE_AYARLARI } from '../../../core/nafile/nafileTipleri';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: jest.fn(),
   useFocusEffect: (cb: () => void | (() => void)) => {
@@ -280,8 +281,7 @@ describe('AyarlarSayfasi', () => {
     });
   });
 
-  it('sağlık kartı: sistem ayarları eylemi Linking.openSettings çağırır', async () => {
-    const openSettingsSpy = jest.spyOn(Linking, 'openSettings').mockImplementation(() => Promise.resolve());
+  it('sağlık kartı: bildirim izni ortak açıklama kartından istenir', async () => {
     (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
 
     const { getByText } = render(<AyarlarSayfasi />);
@@ -291,8 +291,7 @@ describe('AyarlarSayfasi', () => {
     });
     fireEvent.press(getByText('İzni açın'));
 
-    expect(openSettingsSpy).toHaveBeenCalled();
-    openSettingsSpy.mockRestore();
+    await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('bildirim'));
   });
 
   it('Titreşim satırındaki toggle useFeedback.titresimDurumunuDegistir çağırır', async () => {

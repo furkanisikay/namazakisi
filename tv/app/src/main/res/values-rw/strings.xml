@@ -195,4 +195,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Ibihe by’aho muri</string>
+    <string name="izin_cumle">Aho muri hakoreshwa mu kumenya ibihe by’iswala na Qibla.</string>
+    <string name="izin_devam">Gukomeza</string>
 </resources>

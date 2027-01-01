@@ -77,6 +77,8 @@ fun tahminEt(arama: SehirArama): Sehir? = arama.tahmin(televizyonunDilimi())
 
 private sealed class Adim {
     data object Tahmin : Adim()
+    /** Konum penceresinden önceki açıklama. */
+    data object Izin : Adim()
     data object Araniyor : Adim()
     data class Bulundu(val sehir: Sehir) : Adim()
 }
@@ -103,18 +105,13 @@ fun IlkAcilisEkrani(
     val baglam = LocalContext.current
     val dil = stringResource(R.string.dil_kodu)
     val tahmin = remember(arama) { tahminEt(arama) }
-    var adim by remember { mutableStateOf<Adim>(Adim.Tahmin) }
+    val izinVar = { baglam.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED }
+    val bulAdimi: () -> Adim = { if (izinVar()) Adim.Araniyor else Adim.Izin }
+    var adim by remember { mutableStateOf<Adim>(if (hemenBul) bulAdimi() else Adim.Tahmin) }
     val izin = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { verildi ->
         if (verildi) adim = Adim.Araniyor else onAra(false)
     }
-    val bul = {
-        if (baglam.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            adim = Adim.Araniyor
-        } else {
-            izin.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-        }
-    }
-    LaunchedEffect(Unit) { if (hemenBul) bul() }
+    val bul = { adim = bulAdimi() }
     LaunchedEffect(adim) {
         if (adim != Adim.Araniyor) return@LaunchedEffect
         val yer = televizyonunKonumu(baglam)?.let { arama.enYakin(it.latitude, it.longitude) }
@@ -126,7 +123,12 @@ fun IlkAcilisEkrani(
     Box(Modifier.fillMaxSize()) {
         when {
             a is Adim.Bulundu -> Oneri(a.sehir, hesapla(a.sehir), dil, onSec, listOf(baska), onGeri)
-            a == Adim.Araniyor || hemenBul -> {
+            a == Adim.Izin -> SoruSahnesi(
+                vakitSahnesi(Vakit.IKINDI), stringResource(R.string.konum_izni_baslik), stringResource(R.string.izin_cumle),
+                listOf(Dugme(stringResource(R.string.izin_devam), R.drawable.ic_konum) { izin.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }, baska),
+                onGeri = if (hemenBul) onGeri else ({ adim = Adim.Tahmin }),
+            )
+            a == Adim.Araniyor -> {
                 Sahne(vakitSahnesi(Vakit.IKINDI), 0)
                 Box(Modifier.fillMaxSize().yaziPerdesi(1f, LocalLayoutDirection.current == LayoutDirection.Rtl)) {
                     SahneYazisi(
@@ -142,7 +144,7 @@ fun IlkAcilisEkrani(
             )
             else -> Oneri(tahmin, hesapla(tahmin), dil, onSec, listOf(Dugme(stringResource(R.string.ilk_sehrimi_bul), R.drawable.ic_konum, bul), baska), onGeri)
         }
-        if (a != Adim.Tahmin) Igne(a is Adim.Bulundu, Modifier.align(Alignment.TopEnd).offset(x = (-105).dp, y = 60.dp))
+        if (a != Adim.Tahmin) Igne(a != Adim.Araniyor, Modifier.align(Alignment.TopEnd).offset(x = (-105).dp, y = 60.dp))
     }
 }
 

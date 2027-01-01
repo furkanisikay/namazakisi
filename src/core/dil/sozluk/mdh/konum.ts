@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Pedkwaen su lokasyun nu saguna endu pedbagwin su manga waktu nu sambayang para lun',
   },
   ayarlar: {
-    izinGerekli: 'Kailangan su permiso',
-    izinGerekliMesaj:
-      'Da nenggay su permiso sa lokasyun sa background. Sa manga setting nu system, lumakaw sa "Location" endu i-on su "Allow all the time".',
-    izinYokIos: "Da problema: ma-refresh su lokasyon nu uman bukasan nu su app. Amay kyug nu a ma-update bun apiya nakasara su app, baloya a \"Always\" su permiso sa lokasyon kanu Settings.",
-    ayarlaraGit: 'Lumakaw sa manga setting',
     hataBaslik: 'Aden sala',
     takipHatasi: 'Aden sala sa kapagbetad sa kapagsunud sa lokasyun. Ulit manem.',
     azOnce: 'Nailisan saguna bu',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} a distrito sa listahan', other: '{n} a distrito sa listahan' }),
     sonucYok: 'Da nakwa para sa "{arama}"',
     ilceVerisiYok: 'Da datos nu distrito para sa probinsya ini',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Kagamit sa datos nu lokasyun',
-      altBaslik: 'Sa di pan ituluy, ilay pan i panun su kagamit sa impormasyun nu lokasyun nu.',
-      maddeler: [
-        { baslik: 'Manga waktu nu sambayang', aciklama: 'Su manga koordinat nu GPS na gamiten bu para kwentan su manga waktu nu sambayang sa lugar nu.' },
-        { baslik: 'Tampal nu Qiblat', aciklama: "Su latitude endu longitude na gamiten para matidtu su kompas nu Qiblat pabpun sa Ka'bah." },
-        { baslik: 'Sa device nu bu', aciklama: 'Su datos nu na pedgalebeken endu pedtaguen sa device nu bu. Di sya ipedsugu sa manga server nami endu di ipenggay sa salakaw a manga taw.' },
-        { baslik: 'Da ads atawka analytics', aciklama: 'Di gamiten su datos nu lokasyun para sa ads, tracking atawka analytics.' },
-      ],
-      kabulButonMetni: 'Ituluy endu bukatan su screen nu permiso',
-      reddetButonMetni: 'Di pan saguna',
-    },
-    kapatIos: "Ma-off nu ini sa app atawka saliyan su permiso sa lokasyon kanu iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "Amayka mag-backup kanu sa telepono nu, kaped bun sa backup nu.",
-    arkaPlan: {
-      baslik: 'Kagamit sa lokasyun sa background',
-      altBaslik: 'Sa di pan ma-on su otomatik a kalalin amayka pedlakaw, ilay pan i panun su kagamit sa datos nu lokasyun sa background.',
-      maddeler: [
-        { baslik: 'Otomatik a kalalin amayka pedlakaw', aciklama: 'Apiya nakatakep su app, pedilisan sa da suara su manga waktu nu sambayang para sa lokasyun nu amayka pedlakaw kanu sa manga inged.' },
-        { baslik: 'Mapya sa baterya', aciklama: 'Pedgalebek sunud sa sensitivity a napili nu (2–10 km / 5–30 min); di pedbasaen uman timpu su GPS.' },
-        { baslik: 'Mode a sambayang amayka lumudep sa masjid', aciklama: 'Amayka i-on nu su Sa masjid ako, katawan nu app i lu kanu sa masjid sa masiken sa waktu nu sambayang endu i-on nin su Mode a sambayang sa telepono nu.' },
-        { baslik: 'Pedgalebeken sa device nu bu', aciklama: 'Su datos nu lokasyun a nakwa sa background na gamiten sa device nu bu; di sya ipedsugu sa manga server nami endu di ipenggay sa salakaw a manga taw.' },
-        { baslik: 'I-off apiya ngin a timpu', aciklama: 'Ma-off nu ini sa app atawka kwaan su permiso a "Allow all the time" kanu Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Ituluy endu bukatan su screen nu permiso',
-      reddetButonMetni: 'Ibatal',
-    },
-    camideyim: {
-      baslik: 'Lokasyun para sa Sa masjid ako',
-      altBaslik: 'Para ma-on su Mode a sambayang amayka lumudep kanu sa masjid, kailangan i "Allow all the time" su permiso sa lokasyun. Sa di pan ituluy, ilay pan i panun su kagamit lun.',
-      maddeler: [
-        { baslik: 'Mode a sambayang amayka lumudep sa masjid', aciklama: 'Apiya nakatakep su app, katawan nin i nakatagak kanu sa paydu a minutu sa masjid sa masiken sa waktu nu sambayang endu i-on nin su Mode a sambayang sa telepono nu.' },
-        { baslik: 'Di pedbasaen uman timpu su lokasyun', aciklama: 'Su serbisyu nu lokasyun nu telepono nu i pedbantay sa palibut nu manga masjid a masiken; isa bu a kabasa i ped-kwaen nu app amayka pedtagad kanu sa masjid.' },
-        { baslik: 'Pedgalebeken sa device nu bu', aciklama: 'Su masjid a pedlakawan nu na matagak sa telepono nu; di sya ipedsugu sa manga server nami endu di ipenggay sa salakaw a manga taw.' },
-        { baslik: 'I-off apiya ngin a timpu', aciklama: 'Ma-off nu sya sa manga setting nu Sa masjid ako atawka kwaan su permiso a "Allow all the time" kanu Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Ituluy endu bukatan su screen nu permiso',
-      reddetButonMetni: 'Ibatal',
-    },
   },
 };

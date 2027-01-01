@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Ojú-ìwé ètò kò lè ṣí; ẹ lè tàn án nínú Settings > Notifications > Do Not Disturb access fóònù yín.',
     modAyariAcilamadi: 'Ojú-ìwé ètò kò lè ṣí; ẹ lè tàn án nínú ètò “Má ṣe yọ mí lẹ́nu”/ipò fóònù yín.',
   },
-  rehber: {
-    adimlar: ['Ẹ wá Namaz Akışı nínú àkójọ tí yóò ṣí.', 'Ẹ gba ìwọlé “Má ṣe yọ mí lẹ́nu” láàyè.', 'Ẹ padà síbí.'],
-    kapat: 'Pa á dé',
-    baslik: 'Ìwọlé fún Ipò ìrun',
-    aciklama:
-      'Láti tan ipò náà àti láti pa á, a nílò àṣẹ "Do Not Disturb access" fóònù yín. Ẹ̀yin ṣì ni ẹ ó yan ohun tí ìpè àti ìfitónilétí ń ṣe nínú ipò náà.',
-    gizlilik: 'Ìṣàfilọ́lẹ̀ kò béèrè àṣẹ lọ́wọ́ yín; ó kàn ń ṣí ojú-ìwé ètò fóònù yín ni. A kò nílò àṣẹ SMS tàbí ìpè.',
-    erisimAyari: 'Ṣí ètò ìwọlé',
-    vazgecinErisim: 'Fagilé',
-    vazgec: 'Fagilé',
-  },
   ozet: {
     kapali: 'Ó wà ní pípa',
     camidesiniz: 'Ẹ wà ní mọ́sálásí báyìí',

@@ -205,4 +205,7 @@
     <string name="tesbih_subhanallah">Субханаллах</string>
     <string name="tesbih_elhamdulillah">Альхамдулиллях</string>
     <string name="tesbih_allahuekber">Аллаху акбар</string>
+    <string name="konum_izni_baslik">Время намаза там, где вы</string>
+    <string name="izin_cumle">Местоположение нужно для времени намаза и направления киблы.</string>
+    <string name="izin_devam">Продолжить</string>
 </resources>

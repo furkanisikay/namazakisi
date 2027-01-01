@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Bangonga ya esika bozali</string>
+    <string name="izin_cumle">Esika na bino esalelamaka mpɔ na koyeba bangonga ya losambo mpe Qibla.</string>
+    <string name="izin_devam">Bokoba</string>
 </resources>

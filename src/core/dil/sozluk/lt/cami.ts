@@ -138,17 +138,6 @@ export const cami: Sozluk['cami'] = {
       'Nepavyko atidaryti nustatymų ekrano; jį galite atidaryti telefono skiltyje Nustatymai > Pranešimai > Prieiga prie „Netrukdyti“.',
     modAyariAcilamadi: 'Nepavyko atidaryti nustatymų ekrano; jį galite atidaryti telefono „Netrukdyti“ / režimų nustatymuose.',
   },
-  rehber: {
-    adimlar: ['Atsidariusiame sąraše raskite „Namaz Akışı“.', 'Leiskite prieigą prie „Netrukdyti“.', 'Grįžkite čia.'],
-    kapat: 'Uždaryti',
-    baslik: 'Prieiga Maldos režimui',
-    aciklama:
-      'Kad galėtume režimą įjungti ir išjungti, reikia jūsų telefono leidimo „Prieiga prie „Netrukdyti““. Ką šiuo režimu daro skambučiai ir pranešimai, vis tiek pasirenkate patys.',
-    gizlilik: 'Programa neprašo jūsų leidimo; ji tik atidaro telefono nustatymų ekraną. SMS ar skambučių leidimo nereikia.',
-    erisimAyari: 'Atidaryti prieigos nustatymą',
-    vazgecinErisim: 'Atšaukti',
-    vazgec: 'Atšaukti',
-  },
   ozet: {
     kapali: 'Išjungta',
     camidesiniz: 'Dabar esate mečetėje',

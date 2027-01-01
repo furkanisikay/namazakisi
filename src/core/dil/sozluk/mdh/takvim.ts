@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Sambayang a {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Su oras a kapamula endu kalipus bu nu manga event sa kalendaryo nu, endu u "all day" atawka "busy" silan, i pedbasaen.',
-      ad: 'Sa default, di mailay sa notification su ingalan nu event; "{etkinlik}" i pedtalun nin. Mapamili nu i ipailay su ingalan; amayka ipailay, maaden a mailay bun sya sa lock screen endu sa manga relo, band atawka salakaw a app a pedpailay sa manga notification. Di gamiten su ingalan sa kabatya atawka sa screen nu benal a alarm.',
-      cihaz: 'Su langun na pedgalebek sa device ini bu. Di pedtaguen, di pedbackup endu di ipedsugu su impormasyun nu kalendaryo nu.',
-      kapatma: 'Ma-off nu su pakatawan apiya ngin a timpu; makwa nu bun su permiso sa kalendaryo sa manga setting nu system.',
-    },
-    vazgecin: 'Ibatal',
-    baslik: 'Inggay su permiso a basaen su kalendaryo nu?',
-    altBaslik: 'Kailangan para sa pakatawan sa kapedsugat nu kalendaryo',
-    aciklama:
-      'Para makapakatawan sa lekanu sa unaan amayka aden event a paydu bu i pedtagak a timpu sa di pan malipus su waktu nu sambayang, kailangan nami ilayn su manga kalendaryo sa device nu.',
-    izinNotu: 'Amayka talimaen nu, ipangeni nu system sa lekanu su permiso sa kalendaryo.',
-    vazgec: 'Ibatal',
-    kabulEtiketi: 'Talimaen ku, ipangeni su permiso sa kalendaryo',
-    kabul: 'Talimaen ku',
-  },
   cakisma: {
     yonGerekce: 'Makawma su pakatawan sa di pan su event nu; su oras nin na nasabap sa oras nu event.',
     baslik: 'Kapedsugat nu kalendaryo',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Di nabatyan su mga kalendaryo.',
     yakinEtkinlik: 'Mga kapedsugat sa 7 gay: {n}',
     yakinEtkinlikYok: 'Dala kapedsugat sa 7 gay',
-    izinYokBaslik: 'Da nenggay su permiso sa kalendaryo',
-    izinYokTekrar: 'Kailangan nu manga pakatawan su permiso sa kalendaryo. Mapamili nu su "Allow" sa window nu permiso.',
-    izinYokAyarlar: 'Kailangan nu manga pakatawan su permiso sa kalendaryo. Mainggay nu sya sa manga setting nu app kanu Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Takepen su mensahe',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Isama sa kalendaryo ({n} gay)', other: 'Isama sa kalendaryo ({n} gay)' }),
     silin: 'Kwaan su manga event',
     bilgi: 'Uman isama nu, kwaan su manga nawna a event nu app ini endu isulat manem.',
-    rizaBaslik: 'Kaludep sa kalendaryo nu',
-    rizaMaddeler: {
-      ekler: 'Pedisama su manga waktu nu sambayang sa kalendaryo a napili nu.',
-      siler: 'Pedkwaen nin bu su manga event a inisama nin.',
-      cihaz: 'Su langun na matagak sa device nu.',
-    },
-    simdiDegil: 'Di pan saguna',
     eklendi: 'Inisama sa kalendaryo nu',
     vakitlerinizTakvimde: 'Lu sa kalendaryo nu su manga waktu nu sambayang nu.',
     eklenecekYok: 'Da sambayang a isama; i-on su isa sa itaas.',

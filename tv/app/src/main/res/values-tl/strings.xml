@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Mga oras ayon sa kinaroroonan ninyo</string>
+    <string name="izin_cumle">Ginagamit ang lokasyon ninyo para sa mga oras ng dasal at sa Qiblah.</string>
+    <string name="izin_devam">Magpatuloy</string>
 </resources>

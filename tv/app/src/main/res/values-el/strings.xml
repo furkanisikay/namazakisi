@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Σουμπχαναλλάχ</string>
     <string name="tesbih_elhamdulillah">Αλχαμντουλιλλάχ</string>
     <string name="tesbih_allahuekber">Αλλάχου Άκμπαρ</string>
+    <string name="konum_izni_baslik">Ώρες για το μέρος όπου είστε</string>
+    <string name="izin_cumle">Η τοποθεσία σας χρησιμοποιείται για τις ώρες προσευχής και την Κίμπλα.</string>
+    <string name="izin_devam">Συνέχεια</string>
 </resources>

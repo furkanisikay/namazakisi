@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Telefona xwe rast bigirin û li dora xwe binêrin; nîşana Kabeyê li aliyê Qibleyê xuya dibe. Ji bo vê destûra kamerayê pêwîst e; wêne nayê tomarkirin û qet ji telefona we dernakeve.',
     kamerayiAcin: 'Kamerayê vekin',
-    izinKapaliBaslik: 'Destûra kamerayê girtî ye',
-    izinKapaliMetin: 'Ji bo dîtina kamerayê hûn dikarin di Mîhengan de destûra kamerayê bidin. Qiblenima bêyî wê jî dixebite.',
-    ayarlariAcin: 'Mîhengan vekin',
     acilamadiBaslik: 'Kamera venebû',
     acilamadiMetin: 'Kamera niha ne amade ye. Hûn dikarin Qibleyê bi qiblenimayê bibînin.',
     hesaplaniyor: 'Alî tê dîtin…',

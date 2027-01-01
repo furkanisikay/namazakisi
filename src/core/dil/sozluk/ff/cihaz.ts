@@ -124,7 +124,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Ɓeydaaka. Hiɗon mbaawi hesɗitinde kod ngo, etee kadi.',
     yabanciKod: 'Kod QR ngoo wonaa Namaz Akışı. E kaɓirgal goɗngal, udditee “Hollee kod e kaɓirgal ngal”.',
     tvKodu: 'Kod ngoo ko telewisiyon. Ɓeydee telewisiyon iwrude e Kaɓirɗe am › Ɓeydee telewisiyon.',
-    kameraIzni: 'Jamirol kamera hino haani ngam janngude kod. Huɓɓinee kamera e teelte talifon mon.',
     kameraYok: 'Kamera udditaaki e kaɓirgal ngal.',
     agYokIkisi: 'Kaɓirgal ngal hino wa no wonaa e laylaytol nokku. Kaɓirɗe ɗiɗi ɗin hino haani wonde e Wi-Fi gootol.',
     ekleyinDokunun: 'Dobee “Ɓeydee” e {ad}…',
@@ -165,7 +164,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı e telewisiyon hesɗitinaaka. Hesɗitinee ɗum iwrude e Google Play e telewisiyon; haa ɗuum hiɗon mbaawi nelde nokkuure mon e kod tongooji 7 les ngoo.',
       tarayiciYok: 'Kamera udditaaki e talifon ngon. Naatnee kod tongooji 7 les ngoo e telewisiyon ngon.',
-      kameraIzniYok: 'Jamirol kamera hino haani ngam janngude kod. Huɓɓinee kamera e teelte talifon mon walla naatnee kod tongooji 7 les ngoo e telewisiyon ngon.',
     },
     eklendiErisim: '{ad} ɓeydaama',
     giris:

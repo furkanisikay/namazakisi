@@ -145,17 +145,6 @@ export const cami: Sozluk['cami'] = {
       'No se pudo abrir la pantalla de ajustes; puede abrirla en Ajustes > Notificaciones > Acceso a «No molestar» de su teléfono.',
     modAyariAcilamadi: 'No se pudo abrir la pantalla de ajustes; puede abrirla desde los ajustes de «No molestar»/modos de su teléfono.',
   },
-  rehber: {
-    adimlar: ['En la lista que se abre, busque Namaz Akışı.', 'Permita el acceso a «No molestar».', 'Vuelva aquí.'],
-    kapat: 'Cerrar',
-    baslik: 'Acceso para el modo rezo',
-    aciklama:
-      'Para poder activar y desactivar el modo, necesitamos el permiso «Acceso a No molestar» de su teléfono. Usted sigue eligiendo qué hacen las llamadas y las notificaciones en ese modo.',
-    gizlilik: 'La aplicación no le pide ningún permiso; solo abre la pantalla de ajustes de su teléfono. No hace falta permiso de SMS ni de llamadas.',
-    erisimAyari: 'Abrir el ajuste de acceso',
-    vazgecinErisim: 'Cancelar',
-    vazgec: 'Cancelar',
-  },
   ozet: {
     kapali: 'Desactivado',
     camidesiniz: 'Ahora está en la mezquita',

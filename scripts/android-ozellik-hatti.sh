@@ -351,6 +351,19 @@ hazirlik_uygula() {
 ' | tr '
 ' ' ')"
       ;;
+    izinsiz)
+      # Izin karti akislari: izinler geri alinir, "bir daha sorma" izi silinir (telefon pencereyi yeniden acabilsin).
+      for a in POST_NOTIFICATIONS ACCESS_BACKGROUND_LOCATION ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION CAMERA READ_CALENDAR WRITE_CALENDAR; do
+        adb shell pm revoke "$PAKET" "android.permission.$a" >/dev/null 2>&1 || true
+        adb shell pm clear-permission-flags "$PAKET" "android.permission.$a" user-set user-fixed >/dev/null 2>&1 || true
+      done
+      adb shell cmd notification disallow_dnd "$PAKET" || true
+      # Onceki akisin actigi ayar sayfasi yiginda kalmasin ("geri" uygulamaya donsun).
+      adb shell am force-stop com.android.settings || true
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 1
+      done
+      ;;
     animasyon-acik)
       # Hareketin kendisi kanit (ekran kaydi): emulator-runner animasyonlari kapatir,
       # Reanimated bunu "hareketi azalt" sayar. Kayit suresince acilir, hazirlik_bitir kapatir.
@@ -522,6 +535,16 @@ hazirlik_bitir() {
       ;;
     bildirim-kartlari)
       bash scripts/android-bildirim-kartlari.sh "$PAKET" "$CIKIS/${PROFIL}-$2/bildirim" "$2" || echo "UYARI: bildirim kartlari cekilemedi"
+      ;;
+    izinsiz)
+      # Uygulamanin actigi ayar sayfasinin kimligi (Rahatsiz Etmeyin'in kendi sayfasi acildi mi?).
+      adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" || true
+      for a in POST_NOTIFICATIONS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION ACCESS_BACKGROUND_LOCATION; do
+        adb shell pm grant "$PAKET" "android.permission.$a" || true
+      done
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do
+        adb shell settings put global "$a" 0
+      done
       ;;
     animasyon-acik)
       for a in window_animation_scale transition_animation_scale animator_duration_scale; do

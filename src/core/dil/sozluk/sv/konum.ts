@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Hämtar din nuvarande plats och uppdaterar bönetiderna för den',
   },
   ayarlar: {
-    izinGerekli: 'Behörighet behövs',
-    izinGerekliMesaj:
-      'Behörighet för plats i bakgrunden beviljades inte. Gå till ”Plats” i systeminställningarna och slå på ”Tillåt alltid”.',
-    izinYokIos: "Det gör inget: din plats uppdateras varje gång du öppnar appen. Om den ska uppdateras även när appen är stängd ställer du in platsbehörigheten på ”Alltid” i Inställningar.",
-    ayarlaraGit: 'Gå till inställningar',
     hataBaslik: 'Något gick fel',
     takipHatasi: 'Något gick fel när platsspårningen ställdes in. Försök igen.',
     azOnce: 'Uppdaterad nyss',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} distrikt listat', other: '{n} distrikt listade' }),
     sonucYok: 'Inga resultat för ”{arama}”',
     ilceVerisiYok: 'Inga distriktsdata för den här provinsen',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Användning av platsdata',
-      altBaslik: 'Innan du fortsätter, läs hur din platsinformation används.',
-      maddeler: [
-        { baslik: 'Bönetider', aciklama: 'GPS-koordinaterna används endast för att beräkna bönetiderna för platsen där du är.' },
-        { baslik: 'Böneriktning (Qibla)', aciklama: 'Latitud och longitud används för att rikta Qibla-kompassen korrekt mot Kaba.' },
-        { baslik: 'Bara på din enhet', aciklama: 'Dina data behandlas och lagras endast på din enhet. De skickas inte till våra servrar och delas inte med tredje part.' },
-        { baslik: 'Inga annonser eller analyser', aciklama: 'Platsdata används aldrig för annonsering, spårning eller analys.' },
-      ],
-      kabulButonMetni: 'Fortsätt och öppna behörighetsskärmen',
-      reddetButonMetni: 'Inte nu',
-    },
-    kapatIos: "Du kan stänga av funktionen i appen eller ändra platsbehörigheten i iPhone Inställningar → Namaz Akışı → Plats.",
-    yedekIos: "Om du säkerhetskopierar telefonen finns de även i din egen säkerhetskopia.",
-    arkaPlan: {
-      baslik: 'Användning av plats i bakgrunden',
-      altBaslik: 'Innan automatiska uppdateringar på resa slås på, läs hur platsdata i bakgrunden används.',
-      maddeler: [
-        { baslik: 'Automatiska uppdateringar på resa', aciklama: 'Även när appen är stängd uppdateras bönetiderna tyst för din plats när du reser mellan städer.' },
-        { baslik: 'Batterisnål utlösning', aciklama: 'Utlöses enligt den känslighetsprofil du väljer (2–10 km / 5–30 min); GPS läses inte kontinuerligt.' },
-        { baslik: 'Böneläge när du går in i en moské', aciklama: 'Om du slår på funktionen I moskén känner appen av att du är i en moské nära bönetiden och slår på telefonens Böneläge.' },
-        { baslik: 'Behandlas bara på din enhet', aciklama: 'Platsdata som samlas in i bakgrunden används bara på din enhet; de skickas inte till våra servrar och delas inte med tredje part.' },
-        { baslik: 'Stäng av när som helst', aciklama: 'Du kan stänga av funktionen i appen eller återkalla behörigheten ”Tillåt alltid” i Android Inställningar → Appar → Behörigheter.' },
-      ],
-      kabulButonMetni: 'Fortsätt och öppna behörighetsskärmen',
-      reddetButonMetni: 'Avbryt',
-    },
-    camideyim: {
-      baslik: 'Plats för I moskén',
-      altBaslik: 'För att Böneläge ska slås på när du går in i en moské måste platsbehörigheten vara inställd på ”Tillåt alltid”. Innan du fortsätter, läs hur den används.',
-      maddeler: [
-        { baslik: 'Böneläge när du går in i en moské', aciklama: 'Även när appen är stängd känner appen av att du har stannat några minuter i en moské nära bönetiden och slår på telefonens Böneläge.' },
-        { baslik: 'Platsen läses inte kontinuerligt', aciklama: 'Telefonens egen platstjänst bevakar området kring närliggande moskéer; appen gör en enda avläsning bara när du väntar i en moské.' },
-        { baslik: 'Behandlas bara på din enhet', aciklama: 'Vilken moské du går till stannar på din telefon; det skickas inte till våra servrar och delas inte med tredje part.' },
-        { baslik: 'Stäng av när som helst', aciklama: 'Du kan stänga av det i inställningarna för I moskén eller återkalla behörigheten ”Tillåt alltid” i Android Inställningar → Appar → Behörigheter.' },
-      ],
-      kabulButonMetni: 'Fortsätt och öppna behörighetsskärmen',
-      reddetButonMetni: 'Avbryt',
-    },
   },
 };

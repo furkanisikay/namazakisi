@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Esswala ya {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Ebisomebwa byokka bye biseera emikolo mu kalenda zo lwe gitandika n’okuggwaako, n’oba nga “olunaku lwonna” oba “ndi mu mulimu”.',
-      ad: 'Mu bulijjo erinnya ly’omukolo teririrabika mu bubaka; buwandiika “{etkinlik}”. Osobola okulonda okulaga erinnya; bw’okola bw’otyo, liyinza okulabika ne ku lupapula lw’okusiba ne mu ssaawa, ebyuma by’omukono oba app ezifaananako eziraga obubaka. Erinnya terikozesebwa mu kusoma mu ddoboozi wadde ku lupapula lwa alaamu entuufu.',
-      cihaz: 'Byonna bibeera ku kyuma kino kyokka. Ebikwata ku kalenda yo tebiterekebwa, tebikolebwako kopi era tebisindikibwa wantu wonna.',
-      kapatma: 'Osobola okuggyako okulabula ekiseera kyonna; osobola n’okuggyawo olukusa lwa kalenda mu ntegeka za sisitemu.',
-    },
-    vazgecin: 'Sazaamu',
-    baslik: 'Kkiriza okusoma kalenda yo?',
-    altBaslik: 'Kyetaagisa ku kulabula ku kutomeragana kwa kalenda',
-    aciklama:
-      'Okukulabula nga bukyali omukolo bwe guleka ekiseera ekitono ennyo ng’ekiseera ky’esswala tekinnaggwaako, twetaaga okutunuulira kalenda eziri ku kyuma kyo.',
-    izinNotu: 'Bw’okkiriza, sisitemu ejja kukusaba olukusa lwa kalenda.',
-    vazgec: 'Sazaamu',
-    kabulEtiketi: 'Nkkiriza, saba olukusa lwa kalenda',
-    kabul: 'Nkkiriza',
-  },
   cakisma: {
     yonGerekce: 'Okulabula kutuuka ng’omukolo gwo tegunnatandika; ekiseera kyakwo kisinziira ku kiseera ky’omukolo.',
     baslik: 'Okutomeragana kwa kalenda',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalenda tezisobodde kusomebwa.',
     yakinEtkinlik: 'Emikolo mu nnaku 7: {n}',
     yakinEtkinlikYok: 'Tewali mukolo mu nnaku 7',
-    izinYokBaslik: 'Olukusa lwa kalenda teluweereddwa',
-    izinYokTekrar: 'Okulabula kwetaaga olukusa lwa kalenda okukola. Osobola okulonda “Allow” mu kadirisa k’olukusa.',
-    izinYokAyarlar: 'Okulabula kwetaaga olukusa lwa kalenda okukola. Osobola okuluwaayo mu ntegeka za app wansi wa Permissions > Calendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Ggalawo obubaka',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Gatta ku kalenda (olunaku {n})', other: 'Gatta ku kalenda (ennaku {n})' }),
     silin: 'Sangula emikolo',
     bilgi: 'Buli lw’ogatta, emikolo emikadde egy’app eno gisangulibwa ne giddamu okuwandiikibwa.',
-    rizaBaslik: 'Okutuuka ku kalenda yo',
-    rizaMaddeler: {
-      ekler: 'Egatta ebiseera by’esswala ku kalenda gy’olonze.',
-      siler: 'Esangula emikolo gy’eyagatta yokka.',
-      cihaz: 'Byonna bisigala ku kyuma kyo.',
-    },
-    simdiDegil: 'Si kati',
     eklendi: 'Kigattiddwa ku kalenda yo',
     vakitlerinizTakvimde: 'Ebiseera byo eby’esswala biri mu kalenda yo.',
     eklenecekYok: 'Tewali sswala ya kugatta; giteekeko waggulu.',

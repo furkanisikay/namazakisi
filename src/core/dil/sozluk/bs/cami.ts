@@ -142,17 +142,6 @@ export const cami: Sozluk['cami'] = {
       'Ekran postavki se nije mogao otvoriti; možete ga otvoriti u Postavke > Obavještenja > Pristup opciji Ne ometaj na telefonu.',
     modAyariAcilamadi: 'Ekran postavki se nije mogao otvoriti; možete ga otvoriti u postavkama Ne ometaj/načina na telefonu.',
   },
-  rehber: {
-    adimlar: ['Na listi koja se otvori pronađite Namaz Akışı.', 'Dozvolite pristup opciji Ne ometaj.', 'Vratite se ovdje.'],
-    kapat: 'Zatvorite',
-    baslik: 'Pristup za Režim namaza',
-    aciklama:
-      'Da bismo mogli uključivati i isključivati režim, potrebna je dozvola „Pristup opciji Ne ometaj” na Vašem telefonu. Šta će se dešavati s pozivima i obavještenjima u tom načinu i dalje birate Vi.',
-    gizlilik: 'Aplikacija ne traži dozvolu od Vas; samo otvara ekran postavki telefona. Nije potrebna dozvola za SMS ni pozive.',
-    erisimAyari: 'Otvorite postavku pristupa',
-    vazgecinErisim: 'Odustanite',
-    vazgec: 'Odustanite',
-  },
   ozet: {
     kapali: 'Isključeno',
     camidesiniz: 'Sada ste u džamiji',

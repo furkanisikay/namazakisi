@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Mbajeni telefonin drejt dhe shikoni përreth; shenja e Qabes shfaqet në drejtim të kibles. Për këtë nevojitet leja e kamerës; pamja nuk regjistrohet dhe nuk del nga telefoni juaj.',
     kamerayiAcin: 'Hapni kamerën',
-    izinKapaliBaslik: 'Leja e kamerës është e çaktivizuar',
-    izinKapaliMetin: 'Për pamjen me kamerë mund ta lejoni kamerën te Cilësimet. Busulla punon edhe pa të.',
-    ayarlariAcin: 'Hapni Cilësimet',
     acilamadiBaslik: 'Kamera nuk u hap',
     acilamadiMetin: 'Kamera nuk është në dispozicion tani. Kiblen mund ta gjeni me busullë.',
     hesaplaniyor: 'Po gjendet drejtimi…',

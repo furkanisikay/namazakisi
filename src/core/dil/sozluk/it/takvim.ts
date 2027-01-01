@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Preghiera di {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Vengono letti solo l’ora di inizio e di fine degli eventi nei suoi calendari e se sono «tutto il giorno» od «occupato».',
-      ad: 'Per impostazione predefinita il nome dell’evento non compare nella notifica; si legge «{etkinlik}». Può scegliere di mostrare il nome; in tal caso può comparire anche sulla schermata di blocco e negli orologi, braccialetti o app simili che replicano le notifiche. Il nome non viene mai usato nella lettura ad alta voce né nella schermata della sveglia.',
-      cihaz: 'Tutto avviene solo su questo dispositivo. Le informazioni del calendario non vengono conservate, non vengono incluse nei backup e non vengono inviate da nessuna parte.',
-      kapatma: 'Può disattivare l’avviso in qualsiasi momento; può anche revocare l’autorizzazione al calendario nelle impostazioni di sistema.',
-    },
-    vazgecin: 'Annullare',
-    baslik: 'Consentire la lettura del calendario?',
-    altBaslik: 'Serve per gli avvisi di sovrapposizione con il calendario',
-    aciklama:
-      'Per avvisarla in anticipo quando un evento lascia pochissimo tempo prima della fine di un orario di preghiera, dobbiamo consultare i calendari del dispositivo.',
-    izinNotu: 'Quando accetta, il sistema le chiederà l’autorizzazione al calendario.',
-    vazgec: 'Annullare',
-    kabulEtiketi: 'Accetto, chiedere l’autorizzazione al calendario',
-    kabul: 'Accetto',
-  },
   cakisma: {
     yonGerekce: 'L’avviso arriva prima dell’evento; il momento dipende dall’orario dell’evento.',
     baslik: 'Sovrapposizione con il calendario',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Impossibile leggere i calendari.',
     yakinEtkinlik: 'Eventi in 7 giorni: {n}',
     yakinEtkinlikYok: 'Nessun evento in 7 giorni',
-    izinYokBaslik: 'Autorizzazione al calendario non concessa',
-    izinYokTekrar: 'Gli avvisi richiedono l’autorizzazione al calendario. Può scegliere «Consenti» nella finestra di autorizzazione.',
-    izinYokAyarlar: 'Gli avvisi richiedono l’autorizzazione al calendario. Può concederla nelle impostazioni dell’app in Autorizzazioni > Calendario.',
   },
   bilesen: {
     bildirimiKapatin: 'Chiudere il messaggio',
@@ -177,13 +157,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Aggiungere al calendario ({n} giorno)', many: 'Aggiungere al calendario ({n} di giorni)', other: 'Aggiungere al calendario ({n} giorni)' }),
     silin: 'Eliminare gli eventi',
     bilgi: 'A ogni aggiunta, i vecchi eventi di questa app vengono eliminati e riscritti.',
-    rizaBaslik: 'Accesso al calendario',
-    rizaMaddeler: {
-      ekler: 'Aggiunge gli orari di preghiera al calendario scelto.',
-      siler: 'Elimina solo gli eventi che ha aggiunto.',
-      cihaz: 'Tutto resta sul dispositivo.',
-    },
-    simdiDegil: 'Non ora',
     eklendi: 'Aggiunti al calendario',
     vakitlerinizTakvimde: 'Gli orari di preghiera sono nel suo calendario.',
     eklenecekYok: 'Nessuna preghiera da aggiungere; ne attivi una qui sopra.',

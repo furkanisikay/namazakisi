@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">ሱብሓነላህ</string>
     <string name="tesbih_elhamdulillah">አልሐምዱሊላህ</string>
     <string name="tesbih_allahuekber">አላሁ አክበር</string>
+    <string name="konum_izni_baslik">ሰዓቶች ባሉበት ቦታ መሠረት</string>
+    <string name="izin_cumle">አካባቢዎ የሶላት ሰዓቶችንና ቂብላን ለማግኘት ይውላል።</string>
+    <string name="izin_devam">ቀጥል</string>
 </resources>

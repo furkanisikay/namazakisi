@@ -158,4 +158,6 @@
     <string name="telefonda_acildi">ඔබගේ දුරකථනයේ විවෘත කළා</string>
     <string name="telefona_ulasilamadi">ඔබගේ දුරකථනයට ළඟා විය නොහැක</string>
     <string name="pil_vakte_yetmeyebilir">ඔරලෝසුවේ බැටරිය අඩු වෙමින් පවතී. දුරකථනය ළඟ තබා ගන්න.</string>
+    <string name="izin_baslik">සලාත් වේලාව පැමිණි විට දැනගන්න</string>
+    <string name="izin_devam">ඉදිරියට</string>
 </resources>

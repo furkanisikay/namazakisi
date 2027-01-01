@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Lấy vị trí hiện tại và cập nhật giờ Salah theo vị trí đó',
   },
   ayarlar: {
-    izinGerekli: 'Cần cấp quyền',
-    izinGerekliMesaj:
-      'Quyền vị trí nền chưa được cấp. Trong cài đặt hệ thống, hãy vào “Vị trí” và bật “Luôn cho phép”.',
-    izinYokIos: "Không sao: vị trí của bạn được làm mới mỗi lần bạn mở ứng dụng. Để cập nhật cả khi ứng dụng đã đóng, hãy đặt quyền vị trí thành \"Luôn luôn\" trong Cài đặt.",
-    ayarlaraGit: 'Đi tới cài đặt',
     hataBaslik: 'Đã xảy ra lỗi',
     takipHatasi: 'Đã xảy ra lỗi khi thiết lập theo dõi vị trí. Hãy thử lại.',
     azOnce: 'Vừa cập nhật',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ other: 'Có {n} quận' }),
     sonucYok: 'Không có kết quả cho “{arama}”',
     ilceVerisiYok: 'Không có dữ liệu quận cho tỉnh này',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Sử dụng dữ liệu vị trí',
-      altBaslik: 'Trước khi tiếp tục, hãy xem cách thông tin vị trí của bạn được sử dụng.',
-      maddeler: [
-        { baslik: 'Giờ Salah', aciklama: 'Tọa độ GPS chỉ được dùng để tính giờ Salah tại nơi bạn đang ở.' },
-        { baslik: 'Hướng Qiblah', aciklama: 'Vĩ độ và kinh độ được dùng để căn la bàn Qiblah chính xác về phía Ka‘bah.' },
-        { baslik: 'Chỉ trên thiết bị của bạn', aciklama: 'Dữ liệu của bạn chỉ được xử lý và lưu trên thiết bị. Dữ liệu không được gửi đến máy chủ của chúng tôi hay chia sẻ với bên thứ ba.' },
-        { baslik: 'Không quảng cáo hay phân tích', aciklama: 'Dữ liệu vị trí không bao giờ được dùng cho quảng cáo, theo dõi hay phân tích.' },
-      ],
-      kabulButonMetni: 'Tiếp tục và mở màn hình cấp quyền',
-      reddetButonMetni: 'Để sau',
-    },
-    kapatIos: "Bạn có thể tắt tính năng này trong ứng dụng hoặc đổi quyền vị trí trong Cài đặt iPhone → Namaz Akışı → Vị trí.",
-    yedekIos: "Nếu bạn sao lưu điện thoại, dữ liệu này cũng có trong bản sao lưu của chính bạn.",
-    arkaPlan: {
-      baslik: 'Sử dụng vị trí nền',
-      altBaslik: 'Trước khi bật tự động cập nhật khi đi xa, hãy xem cách dữ liệu vị trí nền được sử dụng.',
-      maddeler: [
-        { baslik: 'Tự động cập nhật khi đi xa', aciklama: 'Ngay cả khi ứng dụng đã đóng, giờ Salah vẫn được cập nhật âm thầm theo vị trí khi bạn đi giữa các thành phố.' },
-        { baslik: 'Kích hoạt tiết kiệm pin', aciklama: 'Được kích hoạt theo mức độ nhạy bạn chọn (2–10 km / 5–30 phút); GPS không được đọc liên tục.' },
-        { baslik: 'Chế độ Salah khi vào Masjid', aciklama: 'Nếu bạn bật tính năng Tại Masjid, ứng dụng sẽ phát hiện bạn đang ở Masjid gần giờ Salah và bật Chế độ Salah trên điện thoại.' },
-        { baslik: 'Chỉ xử lý trên thiết bị của bạn', aciklama: 'Dữ liệu vị trí thu thập ở chế độ nền chỉ được dùng trên thiết bị của bạn; không được gửi đến máy chủ của chúng tôi hay chia sẻ với bên thứ ba.' },
-        { baslik: 'Tắt bất cứ lúc nào', aciklama: 'Bạn có thể tắt tính năng này trong ứng dụng hoặc thu hồi quyền “Luôn cho phép” trong Cài đặt Android → Ứng dụng → Quyền.' },
-      ],
-      kabulButonMetni: 'Tiếp tục và mở màn hình cấp quyền',
-      reddetButonMetni: 'Hủy',
-    },
-    camideyim: {
-      baslik: 'Vị trí cho Tại Masjid',
-      altBaslik: 'Để Chế độ Salah bật khi bạn vào Masjid, quyền vị trí phải được đặt là “Luôn cho phép”. Trước khi tiếp tục, hãy xem cách quyền này được sử dụng.',
-      maddeler: [
-        { baslik: 'Chế độ Salah khi vào Masjid', aciklama: 'Ngay cả khi ứng dụng đã đóng, ứng dụng sẽ phát hiện bạn đã ở Masjid vài phút gần giờ Salah và bật Chế độ Salah trên điện thoại.' },
-        { baslik: 'Vị trí không được đọc liên tục', aciklama: 'Dịch vụ vị trí của chính điện thoại theo dõi khu vực quanh các Masjid gần đó; ứng dụng chỉ đọc vị trí một lần khi bạn đang chờ tại Masjid.' },
-        { baslik: 'Chỉ xử lý trên thiết bị của bạn', aciklama: 'Masjid bạn đến được giữ trên điện thoại; không được gửi đến máy chủ của chúng tôi hay chia sẻ với bên thứ ba.' },
-        { baslik: 'Tắt bất cứ lúc nào', aciklama: 'Bạn có thể tắt trong cài đặt Tại Masjid hoặc thu hồi quyền “Luôn cho phép” trong Cài đặt Android → Ứng dụng → Quyền.' },
-      ],
-      kabulButonMetni: 'Tiếp tục và mở màn hình cấp quyền',
-      reddetButonMetni: 'Hủy',
-    },
   },
 };

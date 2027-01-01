@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Ku riƙe wayarku a tsaye ku duba kewaye; alamar Kaʼaba za ta bayyana a hanyar Alƙibla. Wannan yana buƙatar izinin kyamara; ba a naɗar hoton kuma ba ya barin wayarku.',
     kamerayiAcin: 'Kunna kyamara',
-    izinKapaliBaslik: 'Izinin kyamara a kashe yake',
-    izinKapaliMetin: 'Kuna iya ba da izinin kyamara a Saituna don kallon kyamara. Kamfas yana aiki ba tare da shi ba.',
-    ayarlariAcin: 'Buɗe Saituna',
     acilamadiBaslik: 'Kyamara ba ta buɗe ba',
     acilamadiMetin: 'Kyamara ba ta samuwa a yanzu. Kuna iya gano Alƙibla da kamfas.',
     hesaplaniyor: 'Ana gano hanya…',

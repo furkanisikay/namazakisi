@@ -4,23 +4,6 @@ import type { Sozluk } from '../tr';
 /** Takvim "kalɛnda", etkinlik "yɛli" (çoğul "yɛla"); İngilizce kökenli ve betimleyici, türetildi. */
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} jiŋli',
-  riza: {
-    maddeler: {
-      saatler: 'Yɛla shɛŋa be yi kalɛnda nima ni piligibu mini naabu saha koŋko, mini di yi nyɛ “dabsili zaa” bee “tuma be”, ka bɛ karindi.',
-      ad: 'Bɛ bi wuhiri yɛli maa yuli lahabali ni; di yɛliri “{etkinlik}”. Yi ni tooi piri ni bɛ wuhi yuli maa; yi yi niŋ lala, di ni tooi yi kparibu yaɣili zuɣu mini wɔɔchi bee app shɛŋa din wuhiri lahabaya ni. Bɛ bi zaŋdi yuli maa kukoli karimbu ni bee alaam yaɣili zuɣu abada.',
-      cihaz: 'Binshɛɣu kam niŋdi tilifoŋ ŋɔ zuɣu koŋko. Bɛ bi zaliri yi kalɛnda lahabali, bɛ bi guri li, bɛ mi bi tumdi li luɣ’ shɛli.',
-      kapatma: 'Yi ni tooi kpari kpaŋsibu maa saha kam; yi lahi ni tooi yihi kalɛnda soli tilifoŋ malizali ni.',
-    },
-    vazgecin: 'Nyahimi ya',
-    baslik: 'Yi ti soli ka bɛ karim yi kalɛnda?',
-    altBaslik: 'Bɛ bɔrila li kalɛnda laɣibu kpaŋsibu zuɣu',
-    aciklama:
-      'Yɛli shɛli yi ni chɛ saha biɛla koŋko pɔi ka jiŋli saha naai, ti ni kpaŋsi ya tooni; dinzuɣu ti bɔrila ni ti lihi kalɛnda nima din be yi tilifoŋ zuɣu.',
-    izinNotu: 'Yi yi saɣi, tilifoŋ maa ni bohi ya kalɛnda soli.',
-    vazgec: 'Nyahimi ya',
-    kabulEtiketi: 'N saɣiya, bɔmi ya kalɛnda soli',
-    kabul: 'N saɣiya',
-  },
   cakisma: {
     yonGerekce: 'Kpaŋsibu maa kanaa pɔi ka yi yɛli maa piligi; di saha doli la yɛli maa saha.',
     baslik: 'Kalɛnda laɣibu',
@@ -49,9 +32,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Bɛ bi tooi karim kalɛnda nima.',
     yakinEtkinlik: 'Yɛla dabsa 7 ni: {n}',
     yakinEtkinlikYok: 'Yɛli kani dabsa 7 ni',
-    izinYokBaslik: 'Bɛ bi ti kalɛnda soli',
-    izinYokTekrar: 'Kpaŋsibu bɔrila kalɛnda soli ka tum. Yi ni tooi piri “Allow” soli yaɣili ni.',
-    izinYokAyarlar: 'Kpaŋsibu bɔrila kalɛnda soli ka tum. Yi ni tooi ti li app malizali ni Permissions > Calendar ni.',
   },
   bilesen: {
     bildirimiKapatin: 'Kpihimi ya lahabali maa',
@@ -174,13 +154,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Pahimi ya kalɛnda ni (dabsa {n})', other: 'Pahimi ya kalɛnda ni (dabsa {n})' }),
     silin: 'Yihimi ya yɛla',
     bilgi: 'Saha kam yi ni pahiri, bɛ yihiri app ŋɔ yɛla din gari ka lahi sabi ba.',
-    rizaBaslik: 'Yi kalɛnda soli',
-    rizaMaddeler: {
-      ekler: 'Di pahiri jiŋli saha kalɛnda shɛli yi ni piri ni.',
-      siler: 'Di yihiri yɛla shɛŋa di ni pahi koŋko.',
-      cihaz: 'Binshɛɣu kam kpalimdi yi tilifoŋ zuɣu.',
-    },
-    simdiDegil: 'Pa pumpɔŋɔ',
     eklendi: 'Bɛ pahi li yi kalɛnda ni',
     vakitlerinizTakvimde: 'Yi jiŋli saha be yi kalɛnda ni.',
     eklenecekYok: 'Jiŋli shɛli bɛ ni yɛn pahi kani; yoomi ya yini zuɣusaa.',

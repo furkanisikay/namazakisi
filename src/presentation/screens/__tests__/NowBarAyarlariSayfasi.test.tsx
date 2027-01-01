@@ -10,6 +10,8 @@ import { useRenkler } from '../../../core/theme';
 import { VARSAYILAN_NOW_BAR_AYARLARI, nowBarAyariniBirlestir, type NowBarAyarlari } from '../../../core/sayac/nowBar';
 import { nowBarOgesiniGuncelle } from '../../store/nowBarSlice';
 
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 jest.mock('../../store/hooks');
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('../../store/nowBarSlice', () => ({
@@ -89,7 +91,7 @@ describe('NowBarAyarlariSayfasi', () => {
     expect(ekran.queryByTestId('now-bar-politika')).toBeNull();
     expect(ekran.queryByText('Now Bar ve Canlı Sayaçlar')).toBeNull();
     expect(ekran.getByText('Canlı güncellemeler açık')).toBeTruthy();
-    expect(ekran.queryByLabelText('Sistem ayarlarını açın')).toBeNull();
+    expect(ekran.queryByTestId('now-bar-izin')).toBeNull();
   });
 
   it('vakit sayacı KAPALIYKEN: üstte TEK satır + "Açın"; "Sayaçla" devre dışı, etkin seçim "Vakit girince"', async () => {
@@ -160,12 +162,12 @@ describe('NowBarAyarlariSayfasi', () => {
     expect(mockYedekYenidenDene).toHaveBeenCalled();
   });
 
-  it('sistemde kapalıyken "Sistem ayarlarını açın" eylemi çıkar ve ayarı açar', async () => {
+  it('sistemde kapalıyken satır çıkar, düğme ortak izin kartını açar', async () => {
     mockCanliDurumu.mockResolvedValue('kapali');
     const ekran = await kur();
     expect(ekran.getByText('Canlı güncellemeler kapalı')).toBeTruthy();
-    fireEvent.press(ekran.getByLabelText('Sistem ayarlarını açın'));
-    await waitFor(() => expect(mockCanliAyarlariniAc).toHaveBeenCalled());
+    fireEvent.press(ekran.getByTestId('now-bar-izin'));
+    await waitFor(() => expect(mockIzinAl).toHaveBeenCalledWith('sayac'));
   });
 
   it('Android 16 öncesinde GERÇEK sürümle söylenir; Wear cümlesi yalnız bağlı saat varken', async () => {
@@ -175,7 +177,7 @@ describe('NowBarAyarlariSayfasi', () => {
     expect(ekran.getByText('Bu telefonda canlı sayaç yok')).toBeTruthy();
     expect(ekran.getByText(/bu telefon Android 14/)).toBeTruthy();
     expect(ekran.queryByText(/Wear OS/)).toBeNull();
-    expect(ekran.queryByLabelText('Sistem ayarlarını açın')).toBeNull();
+    expect(ekran.queryByTestId('now-bar-izin')).toBeNull();
   });
 
   it('Android 16+ cihazda "desteklenmiyor" (geçici hata) → sürüm cümlesi YOK (sus)', async () => {

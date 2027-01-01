@@ -196,4 +196,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Waktu solat mengikut tempat anda</string>
+    <string name="izin_cumle">Lokasi anda digunakan untuk mencari waktu solat dan kiblat.</string>
+    <string name="izin_devam">Teruskan</string>
 </resources>

@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Impossibile aprire la schermata delle impostazioni; può attivarlo in Impostazioni del telefono > Notifiche > Accesso a Non disturbare.',
     modAyariAcilamadi: 'Impossibile aprire la schermata delle impostazioni; può attivarlo nelle impostazioni Non disturbare/modalità del telefono.',
   },
-  rehber: {
-    adimlar: ['Trovi Namaz Akışı nell’elenco che si apre.', 'Consenta l’accesso a Non disturbare.', 'Torni qui.'],
-    kapat: 'Chiudere',
-    baslik: 'Accesso per la modalità preghiera',
-    aciklama:
-      'Per attivare e disattivare la modalità serve l’autorizzazione «Accesso a Non disturbare» del telefono. Cosa fanno chiamate e notifiche nella modalità lo sceglie comunque lei.',
-    gizlilik: 'L’app non le chiede alcuna autorizzazione; apre solo la schermata delle impostazioni del telefono. Non servono autorizzazioni per SMS o chiamate.',
-    erisimAyari: 'Aprire le impostazioni di accesso',
-    vazgecinErisim: 'Annullare',
-    vazgec: 'Annullare',
-  },
   ozet: {
     kapali: 'Disattivato',
     camidesiniz: 'Ora è in moschea',

@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad}-namaz',
-  riza: {
-    maddeler: {
-      saatler: 'Iz događaja u Vašim kalendarima čitaju se samo vrijeme početka i kraja te podatak „cijeli dan” i „zauzeto”.',
-      ad: 'Naziv događaja se po zadanom ne prikazuje u obavještenju; piše „{etkinlik}”. Prikaz naziva možete sami uključiti; ako ga uključite, naziv se uz obavještenje može vidjeti i na zaključanom ekranu te na satovima, narukvicama ili sličnim aplikacijama koje preslikavaju obavještenja. U čitanju naglas i na ekranu pravog alarma naziv se nikada ne koristi.',
-      cihaz: 'Obrada se odvija samo na ovom uređaju. Podaci iz kalendara se ne čuvaju, ne ulaze u rezervnu kopiju i nigdje se ne šalju.',
-      kapatma: 'Upozorenje možete isključiti bilo kada; dozvolu za kalendar možete opozvati i u postavkama sistema.',
-    },
-    vazgecin: 'Odustanite',
-    baslik: 'Dozvoliti čitanje kalendara?',
-    altBaslik: 'Potrebno za upozorenje o preklapanju s kalendarom',
-    aciklama:
-      'Da bismo Vas unaprijed upozorili kada događaj po završetku ostavlja vrlo malo vremena do isteka vakta, moramo pogledati kalendare na Vašem uređaju.',
-    izinNotu: 'Kada prihvatite, sistem će od Vas tražiti dozvolu za kalendar.',
-    vazgec: 'Odustanite',
-    kabulEtiketi: 'Prihvatam, zatražite dozvolu za kalendar',
-    kabul: 'Prihvatam',
-  },
   cakisma: {
     yonGerekce: 'Upozorenje stiže prije Vašeg događaja; vrijeme zavisi od termina događaja.',
     baslik: 'Preklapanje s kalendarom',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalendari se ne mogu pročitati.',
     yakinEtkinlik: 'Događaji u 7 dana: {n}',
     yakinEtkinlikYok: 'Nema događaja u 7 dana',
-    izinYokBaslik: 'Dozvola za kalendar nije data',
-    izinYokTekrar: 'Za rad upozorenja potrebna je dozvola za kalendar. U prozoru za dozvolu možete odabrati „Dozvoli”.',
-    izinYokAyarlar: 'Za rad upozorenja potrebna je dozvola za kalendar. Možete je dati u postavkama aplikacije, pod Dozvole > Kalendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Zatvorite poruku',
@@ -177,13 +157,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Dodajte u kalendar ({n} dan)', few: 'Dodajte u kalendar ({n} dana)', other: 'Dodajte u kalendar ({n} dana)' }),
     silin: 'Izbrišite događaje',
     bilgi: 'Pri svakom dodavanju stari događaji ove aplikacije brišu se i ponovo upisuju.',
-    rizaBaslik: 'Pristup Vašem kalendaru',
-    rizaMaddeler: {
-      ekler: 'Dodaje namaska vremena u kalendar koji odaberete.',
-      siler: 'Briše samo događaje koje je sama dodala.',
-      cihaz: 'Sve ostaje na Vašem uređaju.',
-    },
-    simdiDegil: 'Ne sada',
     eklendi: 'Dodano u Vaš kalendar',
     vakitlerinizTakvimde: 'Vaša namaska vremena su u kalendaru.',
     eklenecekYok: 'Nema vakata za dodavanje; uključite jedan iznad.',

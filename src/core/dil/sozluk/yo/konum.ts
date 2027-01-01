@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Ó ń gba ibùdó yín lọ́wọ́lọ́wọ́, ó sì ń ṣe àfikún àwọn àkókò ìrun fún un',
   },
   ayarlar: {
-    izinGerekli: 'A nílò àṣẹ',
-    izinGerekliMesaj:
-      'A kò fún ní àṣẹ ibùdó lẹ́yìn. Nínú ètò ẹ̀rọ, ẹ lọ sí "Location", kí ẹ sì tan "Allow all the time".',
-    izinYokIos: "Kò burú: a máa ń ṣe àtúnṣe ibi tí ẹ wà nígbàkúùgbà tí ẹ bá ṣí ìṣàfilọ́lẹ̀ náà. Tí ẹ bá fẹ́ kí ó máa ṣe àtúnṣe kódà tí ìṣàfilọ́lẹ̀ bá ti pa, ẹ ṣe àṣẹ ibùdó ní \"Always\" nínú Settings.",
-    ayarlaraGit: 'Lọ sí ètò',
     hataBaslik: 'Nǹkan kan kò lọ dáadáa',
     takipHatasi: 'Nǹkan kan kò lọ dáadáa nígbà tí a ń ṣètò ìtọpa ibùdó. Ẹ gbìyànjú lẹ́ẹ̀kan sí i.',
     azOnce: 'A ṣe àfikún rẹ̀ báyìí báyìí',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ other: 'Agbègbè {n} wà nínú àkójọ' }),
     sonucYok: 'Kò sí èsì fún "{arama}"',
     ilceVerisiYok: 'Kò sí dátà agbègbè fún ìpínlẹ̀ yìí',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Lílo dátà ibùdó',
-      altBaslik: 'Kí ẹ tó tẹ̀síwájú, ẹ ṣàyẹ̀wò bí a ó ṣe lo àlàyé ibùdó yín.',
-      maddeler: [
-        { baslik: 'Àwọn àkókò ìrun', aciklama: 'A ń lo kóódínétì GPS láti ṣírò àwọn àkókò ìrun fún ibi tí ẹ wà nìkan.' },
-        { baslik: 'Ìhà Ƙiblah', aciklama: 'A ń lo ìbú àti òòró láti tọ́ kọ́ńpáàsì Ƙiblah sí ọ̀nà Ka‘bah dáadáa.' },
-        { baslik: 'Lórí ẹ̀rọ yín nìkan', aciklama: 'Lórí ẹ̀rọ yín nìkan ni a ti ń ṣiṣẹ́ lórí dátà yín tí a sì ń tọ́jú rẹ̀. A kì í fi ránṣẹ́ sí àwọn olupin wa, a kì í sì pín in pẹ̀lú ẹlòmíràn.' },
-        { baslik: 'Kò sí ìpolówó tàbí àtúpalẹ̀', aciklama: 'A kì í lo dátà ibùdó fún ìpolówó, ìtọpinpin tàbí àtúpalẹ̀ láéláé.' },
-      ],
-      kabulButonMetni: 'Tẹ̀síwájú, kí ẹ sì ṣí ojú-ìwé àṣẹ',
-      reddetButonMetni: 'Kì í ṣe báyìí',
-    },
-    kapatIos: "Ẹ lè pa ẹ̀yà yìí nínú ìṣàfilọ́lẹ̀ tàbí kí ẹ yí àṣẹ ibùdó padà nínú iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "Bí ẹ bá ṣe ẹ̀dà ìpamọ́ fóònù yín, ó tún máa wà nínú ẹ̀dà ìpamọ́ tiyín.",
-    arkaPlan: {
-      baslik: 'Lílo ibùdó lẹ́yìn',
-      altBaslik: 'Kí a tó tan àfikún aládàáṣe nígbà ìrìn-àjò, ẹ ṣàyẹ̀wò bí a ó ṣe lo dátà ibùdó lẹ́yìn.',
-      maddeler: [
-        { baslik: 'Àfikún aládàáṣe nígbà ìrìn-àjò', aciklama: 'Kódà nígbà tí ìṣàfilọ́lẹ̀ bá wà ní pípa, a ó ṣe àfikún àwọn àkókò ìrun fún ibùdó yín ní ìdákẹ́jẹ́ẹ́ nígbà tí ẹ bá ń rìnrìn-àjò láàrin àwọn ìlú.' },
-        { baslik: 'Ìmúṣiṣẹ́ tí ó jẹ́ ọ̀rẹ́ bátírì', aciklama: 'Ó ń ṣiṣẹ́ gẹ́gẹ́ bí ìfura tí ẹ yàn (km 2–10 / ìṣẹ́jú 5–30); a kì í ka GPS nígbà gbogbo.' },
-        { baslik: 'Ipò ìrun nígbà tí ẹ bá wọ mọ́sálásí', aciklama: 'Tí ẹ bá tan ẹ̀yà Ní mọ́sálásí, ìṣàfilọ́lẹ̀ yóò mọ̀ pé ẹ wà ní mọ́sálásí nítòsí àkókò ìrun, yóò sì tan Ipò ìrun fóònù yín.' },
-        { baslik: 'Lórí ẹ̀rọ yín nìkan ni a ti ń ṣiṣẹ́ lórí rẹ̀', aciklama: 'Lórí ẹ̀rọ yín nìkan ni a ń lo dátà ibùdó tí a gbà lẹ́yìn; a kì í fi ránṣẹ́ sí àwọn olupin wa, a kì í sì pín in pẹ̀lú ẹlòmíràn.' },
-        { baslik: 'Ẹ lè pa á nígbàkúùgbà', aciklama: 'Ẹ lè pa ẹ̀yà yìí nínú ìṣàfilọ́lẹ̀ tàbí kí ẹ fagilé àṣẹ "Allow all the time" nínú Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Tẹ̀síwájú, kí ẹ sì ṣí ojú-ìwé àṣẹ',
-      reddetButonMetni: 'Fagilé',
-    },
-    camideyim: {
-      baslik: 'Ibùdó fún Ní mọ́sálásí',
-      altBaslik: 'Kí Ipò ìrun lè tàn nígbà tí ẹ bá wọ mọ́sálásí, àṣẹ ibùdó gbọ́dọ̀ jẹ́ "Allow all the time". Kí ẹ tó tẹ̀síwájú, ẹ ṣàyẹ̀wò bí a ṣe ń lò ó.',
-      maddeler: [
-        { baslik: 'Ipò ìrun nígbà tí ẹ bá wọ mọ́sálásí', aciklama: 'Kódà nígbà tí ìṣàfilọ́lẹ̀ bá wà ní pípa, ìṣàfilọ́lẹ̀ yóò mọ̀ pé ẹ ti lo ìṣẹ́jú díẹ̀ ní mọ́sálásí nítòsí àkókò ìrun, yóò sì tan Ipò ìrun fóònù yín.' },
-        { baslik: 'A kì í ka ibùdó nígbà gbogbo', aciklama: 'Iṣẹ́ ibùdó fóònù yín fúnra rẹ̀ ló ń ṣọ́ agbègbè àwọn mọ́sálásí tó wà nítòsí; ìṣàfilọ́lẹ̀ ń ka ibùdó lẹ́ẹ̀kan ṣoṣo nígbà tí ẹ bá ń dúró ní mọ́sálásí.' },
-        { baslik: 'Lórí ẹ̀rọ yín nìkan ni a ti ń ṣiṣẹ́ lórí rẹ̀', aciklama: 'Mọ́sálásí tí ẹ ń lọ ń wà lórí fóònù yín; a kì í fi ránṣẹ́ sí àwọn olupin wa, a kì í sì pín in pẹ̀lú ẹlòmíràn.' },
-        { baslik: 'Ẹ lè pa á nígbàkúùgbà', aciklama: 'Ẹ lè pa á nínú ètò Ní mọ́sálásí tàbí kí ẹ fagilé àṣẹ "Allow all the time" nínú Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Tẹ̀síwájú, kí ẹ sì ṣí ojú-ìwé àṣẹ',
-      reddetButonMetni: 'Fagilé',
-    },
   },
 };

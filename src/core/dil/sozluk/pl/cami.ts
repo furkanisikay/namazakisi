@@ -152,17 +152,6 @@ export const cami: Sozluk['cami'] = {
       'Nie udało się otworzyć ekranu ustawień; możesz to włączyć w Ustawienia > Powiadomienia > Dostęp do trybu Nie przeszkadzać.',
     modAyariAcilamadi: 'Nie udało się otworzyć ekranu ustawień; możesz to włączyć w ustawieniach Nie przeszkadzać/trybów telefonu.',
   },
-  rehber: {
-    adimlar: ['Znajdź Namaz Akışı na otwartej liście.', 'Zezwól na dostęp do trybu Nie przeszkadzać.', 'Wróć tutaj.'],
-    kapat: 'Zamknij',
-    baslik: 'Dostęp dla Trybu modlitwy',
-    aciklama:
-      'Aby włączać i wyłączać tryb, potrzebna jest zgoda telefonu „Dostęp do trybu Nie przeszkadzać”. Nadal to Ty wybierasz, co robią połączenia i powiadomienia w tym trybie.',
-    gizlilik: 'Aplikacja nie prosi o zgodę; otwiera tylko ekran ustawień telefonu. Nie jest potrzebna zgoda na SMS-y ani połączenia.',
-    erisimAyari: 'Otwórz ustawienia dostępu',
-    vazgecinErisim: 'Anuluj',
-    vazgec: 'Anuluj',
-  },
   ozet: {
     kapali: 'Wył.',
     camidesiniz: 'Teraz w meczecie',

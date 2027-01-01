@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Sazlamalar ekrany açylmady; ony telefonyňyzyň Sazlamalar > Habarnamalar > "Biynjalyk etmeli däl" elýeterliligi bölüminde açyp bilersiňiz.',
     modAyariAcilamadi: 'Sazlamalar ekrany açylmady; ony telefonyňyzyň "Biynjalyk etmeli däl"/tertip sazlamalarynda açyp bilersiňiz.',
   },
-  rehber: {
-    adimlar: ['Açylan sanawda Namaz Akışı-ny tapyň.', '"Biynjalyk etmeli däl" elýeterliligine rugsat beriň.', 'Şu ýere gaýdyp geliň.'],
-    kapat: 'Ýapyň',
-    baslik: 'Namaz tertibi üçin elýeterlilik',
-    aciklama:
-      'Tertibi açyp-öçürmek üçin telefonyňyzyň "Biynjalyk etmeli däl elýeterliligi" rugsady gerek. Jaňlaryň we habarnamalaryň tertipde näme etjekdigini ýene-de siz saýlaýarsyňyz.',
-    gizlilik: 'Programma sizden rugsat soramaýar; diňe telefonyňyzyň sazlamalar ekranyny açýar. SMS ýa-da jaň rugsady gerek däl.',
-    erisimAyari: 'Elýeterlilik sazlamalaryny açyň',
-    vazgecinErisim: 'Ýatyryň',
-    vazgec: 'Ýatyryň',
-  },
   ozet: {
     kapali: 'Öçük',
     camidesiniz: 'Häzir metjitdesiňiz',

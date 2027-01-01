@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Yõk-y y telefõnã n yals-a la y ges y gilli; Kaaba yell-wilgrã na n puk Kiblã wɛɛngẽ. B data kameera sore; b pa bĩngd foto wã ye, la a pa yit y telefõnã pʋgẽ ye.',
     kamerayiAcin: 'Pak-y kameerã',
-    izinKapaliBaslik: 'Kameera sorã pagame',
-    izinKapaliMetin: 'Y tõe n kõ kameera sore Seglgã pʋgẽ, kameera wilgrã yĩnga. Busolã tʋmda baa ne a ka be.',
-    ayarlariAcin: 'Pak-y Seglgã',
     acilamadiBaslik: 'Kameerã pa tõog n pak ye',
     acilamadiMetin: 'Kameerã pa be masã ye. Y tõe n bao Kiblã ne busolã.',
     hesaplaniyor: 'D baoda wɛɛngã…',

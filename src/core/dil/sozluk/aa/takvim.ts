@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad} salat',
-  riza: {
-    maddeler: {
-      saatler: 'Sinni kalendaril tan taamah qimbiso kee ellecabo wakti, kee "ayro inkih" hinnay "taamal" kinnim sa ikriyimta.',
-      ad: 'Isih taamah migaq warsal ma ubbulta; "{etkinlik}" iyya. Migaq ubulsam dooraanam duddan; ubulsiteenik, alifo foocal kee warsa ubulsa gaba saaqat hinnay aka app addal ubbulam duddu. Migaq afak kawsiyyal hinnay diggah le alarm foocal ayyu wakti ma taamitimta.',
-      cihaz: 'Inkih ama aalatal sa tekke. Sinni kalendarih maxco ma dacrisimta, kooppiya ma abimta, ayyu arac fan ma rubimta.',
-      kapatma: 'Kassisiyya ayyu wakti alifaanam duddan; sistem massossiyya addal kalendar idni kalaanam kaadu duddan.',
-    },
-    vazgecin: 'Caba',
-    baslik: 'Sinni kalendar ikriyaanam idni acuwtaanaa?',
-    altBaslik: 'Kalendar geyto kassisiyyah faxxima',
-    aciklama:
-      'Taama salat wakti gexam dumak dago wakti cabtek dumal siinih warisnaanamkeh, sinni aalatal tan kalendar ublaanam faxxa.',
-    izinNotu: 'Oggolteenik, sistem kalendar idni sin essera.',
-    vazgec: 'Caba',
-    kabulEtiketi: 'Oggole, kalendar idni essera',
-    kabul: 'Oggole',
-  },
   cakisma: {
     yonGerekce: 'Kassisiyya sinni taamak dumak yamaate; kay wakti taamah wakti elle tan.',
     baslik: 'Kalendar geyto',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalendarwa ma ikriyimin.',
     yakinEtkinlik: '7 ayrod taama: {n}',
     yakinEtkinlikYok: '7 ayrod taama mali',
-    izinYokBaslik: 'Kalendar idni acuwime wee',
-    izinYokTekrar: 'Kassisiyya taamitamkeh kalendar idni faxxima. Idni foocal "Allow" dooraanam duddan.',
-    izinYokAyarlar: 'Kassisiyya taamitamkeh kalendar idni faxxima. App massossiyya addal Permissions > Calendar addal acuwaanam duddan.',
   },
   bilesen: {
     bildirimiKapatin: 'Warsa alifa',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Kalendaril ossa ({n} ayro)', other: 'Kalendaril ossa ({n} ayro)' }),
     silin: 'Taama bayisa',
     bilgi: 'Osseenik ayyu adda, ama apph duma taama bayimaah qagitak uktubimta.',
-    rizaBaslik: 'Sinni kalendar culo',
-    rizaMaddeler: {
-      ekler: 'Salat wakti dooritteen kalendaril ossa.',
-      siler: 'Isi osse taama sa bayisa.',
-      cihaz: 'Inkih sinni aalatal raaqta.',
-    },
-    simdiDegil: 'Asaaku hinna',
     eklendi: 'Sinni kalendaril osime',
     vakitlerinizTakvimde: 'Sinni salat wakti sinni kalendaril tan.',
     eklenecekYok: 'Osimta salat mali; fayya le gital inki faka.',

@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Bakka keessan amma jiru fudhatee yeroo salaataa isaaf haaromsa',
   },
   ayarlar: {
-    izinGerekli: 'Eeyyamni barbaachisa',
-    izinGerekliMesaj:
-      "Eeyyamni bakka duubaa hin kennamne. Qindaa'ina sirnaa keessatti gara \"Location\" deemaatii \"Allow all the time\" banaa.",
-    izinYokIos: "Rakkoo hin qabu: yeroo appicha banattan hunda bakki keessan ni haaromfama. Yeroo appichi cufamees akka haaromfamu yoo barbaaddan, Settings keessatti eeyyama bakkaa \"Always\" godhaa.",
-    ayarlaraGit: "Gara qindaa'inaa deemaa",
     hataBaslik: 'Wanti tokko dogoggoreera',
     takipHatasi: "Yeroo hordoffiin bakkaa qophaa'u wanti tokko dogoggoreera. Irra deebi'aa yaalaa.",
     azOnce: 'Amma haaromfame',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Aanaan {n} tarreeffameera', other: 'Aanaaleen {n} tarreeffamaniiru' }),
     sonucYok: "\"{arama}\"f bu'aan hin jiru",
     ilceVerisiYok: 'Kutaa bulchiinsaa kanaaf odeeffannoon aanaa hin jiru',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Itti fayyadama odeeffannoo bakkaa',
-      altBaslik: 'Osoo itti hin fufin dura, odeeffannoon bakka keessanii akkamitti akka itti fayyadamu ilaalaa.',
-      maddeler: [
-        { baslik: 'Yeroo salaataa', aciklama: 'Koordineetiin GPS yeroo salaataa bakka jirtaniif herreguuf qofa fayyada.' },
-        { baslik: 'Kallattii qiblaa', aciklama: "Laattiitiyuudiifi loongiitiyuudiin kompaasii qiblaa gara Ka'abaatti sirriitti qajeelchuuf fayyadu." },
-        { baslik: 'Meeshaa keessan irratti qofa', aciklama: 'Odeeffannoon keessan meeshaa keessan irratti qofa hojjetamee kuufama. Gara sarvarii keenyaa hin ergamu, qaama sadaffaa wajjinis hin qoodamu.' },
-        { baslik: 'Beeksisni daldalaa ykn xiinxalli hin jiru', aciklama: 'Odeeffannoon bakkaa gonkumaa beeksisa daldalaatiif, hordoffiif ykn xiinxalaaf hin fayyadu.' },
-      ],
-      kabulButonMetni: 'Itti fufaatii fuula eeyyamaa banaa',
-      reddetButonMetni: 'Amma miti',
-    },
-    kapatIos: "Amala kana appicha keessatti cufuu ykn eeyyama bakkaa iPhone Settings → Namaz Akışı → Location keessatti jijjiiruu dandeessu.",
-    yedekIos: "Garagalcha eegumsaa bilbila keessanii yoo uumtan, garagalcha mataa keessanii keessattis ni argama.",
-    arkaPlan: {
-      baslik: 'Itti fayyadama bakka duubaa',
-      altBaslik: 'Osoo haaromsi ofumaa yeroo imalaa hin banamin dura, odeeffannoon bakka duubaa akkamitti akka itti fayyadamu ilaalaa.',
-      maddeler: [
-        { baslik: 'Haaromsa ofumaa yeroo imalaa', aciklama: "Appichi cufaa ta'ullee, yeroo magaalota gidduu imaltan yeroon salaataa bakka keessaniif callisaan haaromfama." },
-        { baslik: 'Kaasuu baatirii qusatu', aciklama: "Akka piroofayilii miiraa isin filattaniitti ka'a (km 2–10 / daqiiqaa 5–30); GPS yeroo hunda hin dubbifamu." },
-        { baslik: 'Haala salaataa yeroo masjiida seentan', aciklama: 'Yoo amala Masjiida keessa jira bantan, appichi yeroo salaataatti dhiyoo masjiida keessa akka jirtan hubatee Haala salaataa bilbila keessanii bana.' },
-        { baslik: 'Meeshaa keessan irratti qofa hojjetama', aciklama: 'Odeeffannoon bakkaa duubaan walitti qabame meeshaa keessan irratti qofa fayyada; gara sarvarii keenyaa hin ergamu, qaama sadaffaa wajjinis hin qoodamu.' },
-        { baslik: 'Yeroo kamiyyuu cufaa', aciklama: 'Amala kana appicha keessatti cufuu ykn eeyyama "Allow all the time" Android Settings → Apps → Permissions keessatti deebisuu dandeessu.' },
-      ],
-      kabulButonMetni: 'Itti fufaatii fuula eeyyamaa banaa',
-      reddetButonMetni: 'Dhiisaa',
-    },
-    camideyim: {
-      baslik: 'Bakka Masjiida keessa jiraaf',
-      altBaslik: "Yeroo masjiida seentan Haalli salaataa akka banamuuf, eeyyamni bakkaa \"Allow all the time\" ta'uu qaba. Osoo itti hin fufin dura, akkamitti akka itti fayyadamu ilaalaa.",
-      maddeler: [
-        { baslik: 'Haala salaataa yeroo masjiida seentan', aciklama: "Appichi cufaa ta'ullee, yeroo salaataatti dhiyoo daqiiqaa muraasaaf masjiida keessa akka turtan hubatee Haala salaataa bilbila keessanii bana." },
-        { baslik: 'Bakki yeroo hunda hin dubbifamu', aciklama: "Tajaajilli bakkaa bilbila keessanii naannoo masjiidota dhiyoo jiranii eega; appichi yeroo masjiida keessatti eegdan qofa si'a tokko dubbisa." },
-        { baslik: 'Meeshaa keessan irratti qofa hojjetama', aciklama: 'Masjiidni isin deemtan bilbila keessan irra hafa; gara sarvarii keenyaa hin ergamu, qaama sadaffaa wajjinis hin qoodamu.' },
-        { baslik: 'Yeroo kamiyyuu cufaa', aciklama: "Qindaa'ina Masjiida keessa jira keessatti cufuu ykn eeyyama \"Allow all the time\" Android Settings → Apps → Permissions keessatti deebisuu dandeessu." },
-      ],
-      kabulButonMetni: 'Itti fufaatii fuula eeyyamaa banaa',
-      reddetButonMetni: 'Dhiisaa',
-    },
   },
 };

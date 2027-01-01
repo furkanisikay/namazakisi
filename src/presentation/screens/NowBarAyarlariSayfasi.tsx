@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
+import { izinAl } from '../components/izin';
 import { useRenkler } from '../../core/theme';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { nowBarAyarlariniYukle, nowBarOgesiniGuncelle } from '../store/nowBarSlice';
@@ -318,9 +319,10 @@ export const NowBarAyarlariSayfasi: React.FC = () => {
 
         {durum === 'kapali' && (
           <TouchableOpacity
+            testID="now-bar-izin"
             className="flex-row items-center justify-center mt-4 py-3 rounded-2xl border"
             style={{ backgroundColor: renkler.arkaplan, borderColor: renkler.sinir, minHeight: 44 }}
-            onPress={ayarlariAc}
+            onPress={ios ? ayarlariAc : () => void izinAl('sayac').then(durumuOku)}
             accessibilityRole="button"
             accessibilityLabel={ms.sistemAyarlari}
           >

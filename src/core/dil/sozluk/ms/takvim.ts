@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Solat {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Hanya masa mula dan tamat acara dalam kalendar anda, serta sama ada ia "sepanjang hari" atau "sibuk", yang dibaca.',
-      ad: 'Secara lalai, nama acara tidak dipaparkan dalam pemberitahuan; ia menyatakan "{etkinlik}". Anda boleh memilih untuk memaparkan nama; jika anda berbuat demikian, nama itu juga mungkin kelihatan pada skrin kunci dan dalam jam tangan, gelang atau aplikasi serupa yang mencerminkan pemberitahuan. Nama tidak sekali-kali digunakan dalam bacaan suara atau pada skrin penggera sebenar.',
-      cihaz: 'Semuanya berlaku dalam peranti ini sahaja. Maklumat kalendar anda tidak disimpan, tidak disandarkan dan tidak dihantar ke mana-mana.',
-      kapatma: 'Anda boleh mematikan amaran ini bila-bila masa; anda juga boleh menarik balik kebenaran kalendar dalam tetapan sistem.',
-    },
-    vazgecin: 'Batal',
-    baslik: 'Benarkan kalendar anda dibaca?',
-    altBaslik: 'Diperlukan untuk amaran pertembungan kalendar',
-    aciklama:
-      'Untuk memberi amaran awal apabila sesuatu acara meninggalkan masa yang sangat singkat sebelum waktu solat tamat, kami perlu melihat kalendar dalam peranti anda.',
-    izinNotu: 'Apabila anda bersetuju, sistem akan meminta kebenaran kalendar daripada anda.',
-    vazgec: 'Batal',
-    kabulEtiketi: 'Saya bersetuju, minta kebenaran kalendar',
-    kabul: 'Saya bersetuju',
-  },
   cakisma: {
     yonGerekce: 'Amaran datang sebelum acara anda; masanya bergantung pada waktu acara.',
     baslik: 'Pertembungan kalendar',
@@ -48,9 +31,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalendar tidak dapat dibaca.',
     yakinEtkinlik: 'Acara dalam 7 hari: {n}',
     yakinEtkinlikYok: 'Tiada acara dalam 7 hari',
-    izinYokBaslik: 'Kebenaran kalendar tidak diberikan',
-    izinYokTekrar: 'Amaran memerlukan kebenaran kalendar untuk berfungsi. Anda boleh memilih "Benarkan" dalam tetingkap kebenaran.',
-    izinYokAyarlar: 'Amaran memerlukan kebenaran kalendar untuk berfungsi. Anda boleh memberikannya dalam tetapan aplikasi di bawah Kebenaran > Kalendar.',
   },
   bilesen: {
     bildirimiKapatin: 'Tutup mesej',
@@ -173,13 +153,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ other: 'Tambah ke kalendar ({n} hari)' }),
     silin: 'Padam acara',
     bilgi: 'Setiap kali anda menambah, acara lama aplikasi ini dipadam dan ditulis semula.',
-    rizaBaslik: 'Akses ke kalendar anda',
-    rizaMaddeler: {
-      ekler: 'Menambah waktu solat ke kalendar yang anda pilih.',
-      siler: 'Hanya memadam acara yang ditambahnya sendiri.',
-      cihaz: 'Semuanya kekal dalam peranti anda.',
-    },
-    simdiDegil: 'Bukan sekarang',
     eklendi: 'Ditambah ke kalendar anda',
     vakitlerinizTakvimde: 'Waktu solat anda kini dalam kalendar anda.',
     eklenecekYok: 'Tiada waktu untuk ditambah; hidupkan satu di atas.',

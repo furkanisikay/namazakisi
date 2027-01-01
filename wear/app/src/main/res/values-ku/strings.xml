@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Li ser telefona we vebû</string>
     <string name="telefona_ulasilamadi">Negihîşt telefona we</string>
     <string name="pil_vakte_yetmeyebilir">Bateriya saetê kêm dibe. Telefona xwe bi xwe re bibin.</string>
+    <string name="izin_baslik">Dema nimêjê ket, haya we jê hebe</string>
+    <string name="izin_devam">Bidomînin</string>
 </resources>

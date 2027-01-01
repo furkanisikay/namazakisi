@@ -204,4 +204,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Godziny dla miejsca, w którym Państwo są</string>
+    <string name="izin_cumle">Lokalizacja służy do ustalenia godzin modlitw i kibli.</string>
+    <string name="izin_devam">Dalej</string>
 </resources>

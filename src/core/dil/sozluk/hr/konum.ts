@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Dohvaća vašu trenutačnu lokaciju i prema njoj ažurira vremena namaza',
   },
   ayarlar: {
-    izinGerekli: 'Potrebno je dopuštenje',
-    izinGerekliMesaj:
-      'Dopuštenje za lokaciju u pozadini nije dano. U postavkama sustava otvorite „Lokacija“ i uključite „Dopusti cijelo vrijeme“.',
-    izinYokIos: "U redu je: lokacija se osvježava svaki put kad otvorite aplikaciju. Ako želite da se ažurira i kad je aplikacija zatvorena, u Postavkama postavite dopuštenje za lokaciju na „Uvijek”.",
-    ayarlaraGit: 'Idite u postavke',
     hataBaslik: 'Nešto je pošlo po zlu',
     takipHatasi: 'Došlo je do pogreške pri postavljanju praćenja lokacije. Pokušajte ponovno.',
     azOnce: 'Ažurirano upravo sada',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Naveden je {n} okrug', few: 'Navedena su {n} okruga', other: 'Navedeno je {n} okruga' }),
     sonucYok: 'Nema rezultata za „{arama}“',
     ilceVerisiYok: 'Za ovu pokrajinu nema podataka o okruzima',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Korištenje podataka o lokaciji',
-      altBaslik: 'Prije nastavka pogledajte kako će se koristiti informacije o vašoj lokaciji.',
-      maddeler: [
-        { baslik: 'Vremena namaza', aciklama: 'GPS koordinate koriste se samo za izračun vremena namaza za mjesto na kojem se nalazite.' },
-        { baslik: 'Smjer kible', aciklama: 'Geografska širina i dužina koriste se kako bi se kompas za kiblu točno usmjerio prema Kabi.' },
-        { baslik: 'Samo na vašem uređaju', aciklama: 'Vaši se podaci obrađuju i pohranjuju samo na vašem uređaju. Ne šalju se na naše poslužitelje i ne dijele se s trećim stranama.' },
-        { baslik: 'Bez oglasa i analitike', aciklama: 'Podaci o lokaciji nikad se ne koriste za oglašavanje, praćenje ni analitiku.' },
-      ],
-      kabulButonMetni: 'Nastavite i otvorite zaslon dopuštenja',
-      reddetButonMetni: 'Ne sada',
-    },
-    kapatIos: "Ovu značajku možete isključiti u aplikaciji ili promijeniti dopuštenje za lokaciju u iPhone Postavke → Namaz Akışı → Lokacija.",
-    yedekIos: "Ako izrađujete sigurnosnu kopiju telefona, nalaze se i u vašoj vlastitoj kopiji.",
-    arkaPlan: {
-      baslik: 'Korištenje lokacije u pozadini',
-      altBaslik: 'Prije uključivanja automatskih ažuriranja na putovanju pogledajte kako će se koristiti podaci o lokaciji u pozadini.',
-      maddeler: [
-        { baslik: 'Automatska ažuriranja na putovanju', aciklama: 'Čak i kad je aplikacija zatvorena, vremena namaza tiho se ažuriraju za vašu lokaciju kad putujete između gradova.' },
-        { baslik: 'Okidanje koje štedi bateriju', aciklama: 'Pokreće se prema profilu osjetljivosti koji odaberete (2 – 10 km / 5 – 30 min); GPS se ne očitava neprekidno.' },
-        { baslik: 'Način za namaz pri ulasku u džamiju', aciklama: 'Ako uključite značajku „U džamiji“, aplikacija prepoznaje da ste u džamiji blizu vremena namaza i uključuje način za namaz na vašem telefonu.' },
-        { baslik: 'Obrada samo na vašem uređaju', aciklama: 'Podaci o lokaciji prikupljeni u pozadini koriste se samo na vašem uređaju; ne šalju se na naše poslužitelje i ne dijele se s trećim stranama.' },
-        { baslik: 'Isključite u bilo kojem trenutku', aciklama: 'Ovu značajku možete isključiti u aplikaciji ili opozvati dopuštenje „Dopusti cijelo vrijeme“ u Androidu: Postavke → Aplikacije → Dopuštenja.' },
-      ],
-      kabulButonMetni: 'Nastavite i otvorite zaslon dopuštenja',
-      reddetButonMetni: 'Odustanite',
-    },
-    camideyim: {
-      baslik: 'Lokacija za „U džamiji“',
-      altBaslik: 'Da bi se način za namaz uključio kad uđete u džamiju, dopuštenje za lokaciju mora biti „Dopusti cijelo vrijeme“. Prije nastavka pogledajte kako se koristi.',
-      maddeler: [
-        { baslik: 'Način za namaz pri ulasku u džamiju', aciklama: 'Čak i kad je aplikacija zatvorena, aplikacija prepoznaje da ste nekoliko minuta ostali u džamiji blizu vremena namaza i uključuje način za namaz na vašem telefonu.' },
-        { baslik: 'Lokacija se ne očitava neprekidno', aciklama: 'Vlastita usluga lokacije na telefonu prati područje oko obližnjih džamija; aplikacija lokaciju očitava jednom, samo kad čekate u džamiji.' },
-        { baslik: 'Obrada samo na vašem uređaju', aciklama: 'U koju džamiju idete ostaje na vašem telefonu; to se ne šalje na naše poslužitelje i ne dijeli s trećim stranama.' },
-        { baslik: 'Isključite u bilo kojem trenutku', aciklama: 'Možete je isključiti u postavkama „U džamiji“ ili opozvati dopuštenje „Dopusti cijelo vrijeme“ u Androidu: Postavke → Aplikacije → Dopuštenja.' },
-      ],
-      kabulButonMetni: 'Nastavite i otvorite zaslon dopuštenja',
-      reddetButonMetni: 'Odustanite',
-    },
   },
 };

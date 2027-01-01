@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Modlitwa {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Odczytywane są tylko godziny rozpoczęcia i zakończenia wydarzeń w kalendarzach oraz to, czy są „całodniowe” lub „zajęty”.',
-      ad: 'Domyślnie nazwa wydarzenia nie jest pokazywana w powiadomieniu; widnieje tam „{etkinlik}”. Możesz włączyć pokazywanie nazwy; wtedy może się ona pojawić także na ekranie blokady oraz w zegarkach, opaskach i podobnych aplikacjach powielających powiadomienia. Nazwa nigdy nie jest używana w odczycie na głos ani na ekranie prawdziwego alarmu.',
-      cihaz: 'Wszystko dzieje się tylko na tym urządzeniu. Informacje z kalendarza nie są zapisywane, nie trafiają do kopii zapasowej i nie są nigdzie wysyłane.',
-      kapatma: 'Alert możesz wyłączyć w dowolnej chwili; dostęp do kalendarza możesz też cofnąć w ustawieniach systemu.',
-    },
-    vazgecin: 'Anuluj',
-    baslik: 'Zezwolić na odczyt kalendarza?',
-    altBaslik: 'Potrzebne do alertów o kolizji z kalendarzem',
-    aciklama:
-      'Aby z wyprzedzeniem ostrzegać, gdy wydarzenie zostawia bardzo mało czasu przed końcem czasu modlitwy, musimy sprawdzać kalendarze na urządzeniu.',
-    izinNotu: 'Po akceptacji system poprosi o dostęp do kalendarza.',
-    vazgec: 'Anuluj',
-    kabulEtiketi: 'Akceptuję, poproś o dostęp do kalendarza',
-    kabul: 'Akceptuję',
-  },
   cakisma: {
     yonGerekce: 'Alert przychodzi przed wydarzeniem; jego pora zależy od godziny wydarzenia.',
     baslik: 'Kolizja z kalendarzem',
@@ -53,9 +36,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Nie udało się odczytać kalendarzy.',
     yakinEtkinlik: 'Wydarzenia w ciągu 7 dni: {n}',
     yakinEtkinlikYok: 'Brak wydarzeń w ciągu 7 dni',
-    izinYokBaslik: 'Nie przyznano dostępu do kalendarza',
-    izinYokTekrar: 'Alerty wymagają dostępu do kalendarza. W oknie zgody możesz wybrać „Zezwól”.',
-    izinYokAyarlar: 'Alerty wymagają dostępu do kalendarza. Możesz go przyznać w ustawieniach aplikacji w Uprawnienia > Kalendarz.',
   },
   bilesen: {
     bildirimiKapatin: 'Zamknij komunikat',
@@ -198,13 +178,6 @@ export const takvim: Sozluk['takvim'] = {
     }),
     silin: 'Usuń wydarzenia',
     bilgi: 'Przy każdym dodawaniu stare wydarzenia tej aplikacji są usuwane i zapisywane od nowa.',
-    rizaBaslik: 'Dostęp do kalendarza',
-    rizaMaddeler: {
-      ekler: 'Dodaje czasy modlitw do wybranego kalendarza.',
-      siler: 'Usuwa tylko dodane przez siebie wydarzenia.',
-      cihaz: 'Wszystko zostaje na urządzeniu.',
-    },
-    simdiDegil: 'Nie teraz',
     eklendi: 'Dodano do kalendarza',
     vakitlerinizTakvimde: 'Czasy modlitw są w kalendarzu.',
     eklenecekYok: 'Brak modlitw do dodania; włącz którąś powyżej.',

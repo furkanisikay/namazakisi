@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Hazırkı məkanınızı alır və namaz vaxtlarını ona görə yeniləyir',
   },
   ayarlar: {
-    izinGerekli: 'İcazə lazımdır',
-    izinGerekliMesaj:
-      'Arxa fonda məkan icazəsi verilmədi. Sistem parametrlərində "Məkan" bölməsinə keçib "Həmişə icazə verin" seçimini aktivləşdirə bilərsiniz.',
-    izinYokIos: "Problem deyil: tətbiqi hər açdığınızda məkanınız yenilənir. Tətbiq bağlı olanda da yenilənsin istəyirsinizsə, Parametrlərdə məkan icazəsini \"Həmişə\" edin.",
-    ayarlaraGit: 'Parametrlərə keçin',
     hataBaslik: 'Xəta baş verdi',
     takipHatasi: 'Məkan izləməsi qurularkən xəta baş verdi. Yenidən cəhd edin.',
     azOnce: 'İndicə yeniləndi',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} rayon göstərilir', other: '{n} rayon göstərilir' }),
     sonucYok: '"{arama}" üçün nəticə tapılmadı',
     ilceVerisiYok: 'Bu vilayət üçün rayon məlumatı tapılmadı',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Məkan məlumatlarının istifadəsi',
-      altBaslik: 'Davam etməzdən əvvəl məkan məlumatınızın necə istifadə olunacağını nəzərdən keçirin.',
-      maddeler: [
-        { baslik: 'Namaz vaxtları', aciklama: 'GPS koordinatları yalnız olduğunuz yerə uyğun namaz vaxtlarını hesablamaq üçün istifadə olunur.' },
-        { baslik: 'Qiblə istiqaməti', aciklama: 'Qiblə kompasını Kəbəyə görə düzgün istiqamətləndirmək üçün enlik və uzunluq məlumatı istifadə olunur.' },
-        { baslik: 'Yalnız cihazda', aciklama: 'Məlumatınız yalnız cihazınızda emal olunur və saxlanılır. Serverlərimizə göndərilmir, üçüncü tərəflərlə paylaşılmır.' },
-        { baslik: 'Reklam və analitika yoxdur', aciklama: 'Məkan məlumatları heç vaxt reklam, izləmə və ya analitika məqsədilə istifadə olunmur.' },
-      ],
-      kabulButonMetni: 'Davam edin və icazə ekranını açın',
-      reddetButonMetni: 'İndi yox',
-    },
-    kapatIos: "Bu funksiyanı tətbiqdən söndürə və ya iPhone Parametrlər → Namaz Akışı → Məkan yolu ilə məkan icazəsini dəyişə bilərsiniz.",
-    yedekIos: "Telefonunuzun ehtiyat nüsxəsini yaratsanız, öz ehtiyat nüsxənizdə də olur.",
-    arkaPlan: {
-      baslik: 'Arxa fonda məkan istifadəsi',
-      altBaslik: 'Səfərdə avtomatik yeniləmə açılmazdan əvvəl arxa fonda məkan məlumatlarının necə istifadə olunacağını nəzərdən keçirin.',
-      maddeler: [
-        { baslik: 'Səfərdə avtomatik yeniləmə', aciklama: 'Tətbiq bağlı olanda belə, şəhərlərarası səfər etdikdə namaz vaxtları məkanınıza görə səssizcə yenilənir.' },
-        { baslik: 'Batareyaya qənaətli işə düşmə', aciklama: 'Seçdiyiniz həssaslıq profilinə görə (2–10 km / 5–30 dəq) işə düşür; GPS daim oxunmur.' },
-        { baslik: 'Məscidə girəndə Namaz rejimi', aciklama: 'Məsciddəyəm funksiyasını açsanız, vaxta yaxın bir məsciddə dayandığınız müəyyən edilir və telefonunuzun Namaz rejimi açılır.' },
-        { baslik: 'Yalnız cihazda emal olunur', aciklama: 'Arxa fonda alınan məkan məlumatları yalnız cihazınızda istifadə olunur; serverlərimizə göndərilmir, üçüncü tərəflərlə paylaşılmır.' },
-        { baslik: 'İstədiyiniz vaxt söndürün', aciklama: 'Bu funksiyanı tətbiqdən söndürə və ya Android Parametrlər → Tətbiqlər → İcazələr yolu ilə "Həmişə" icazəsini geri ala bilərsiniz.' },
-      ],
-      kabulButonMetni: 'Davam edin və icazə ekranını açın',
-      reddetButonMetni: 'Ləğv edin',
-    },
-    camideyim: {
-      baslik: 'Məsciddəyəm üçün məkan',
-      altBaslik: 'Məscidə girəndə Namaz rejiminin açıla bilməsi üçün məkan icazəsi "Həmişə" olmalıdır. Davam etməzdən əvvəl necə istifadə olunduğunu nəzərdən keçirin.',
-      maddeler: [
-        { baslik: 'Məscidə girəndə Namaz rejimi', aciklama: 'Tətbiq bağlı olanda belə, vaxta yaxın bir məsciddə bir neçə dəqiqə qaldığınız müəyyən edilir və telefonunuzun Namaz rejimi açılır.' },
-        { baslik: 'Məkan daim oxunmur', aciklama: 'Yaxınlıqdakı məscidlərin ətrafını telefonun öz məkan xidməti izləyir; tətbiq yalnız bir məsciddə gözlədiyiniz zaman bir dəfə ölçmə aparır.' },
-        { baslik: 'Yalnız cihazda emal olunur', aciklama: 'Hansı məscidə getdiyiniz telefonunuzda qalır; serverlərimizə göndərilmir, üçüncü tərəflərlə paylaşılmır.' },
-        { baslik: 'İstədiyiniz vaxt söndürün', aciklama: 'Məsciddəyəm parametrlərindən söndürə və ya Android Parametrlər → Tətbiqlər → İcazələr yolu ilə "Həmişə" icazəsini geri ala bilərsiniz.' },
-      ],
-      kabulButonMetni: 'Davam edin və icazə ekranını açın',
-      reddetButonMetni: 'Ləğv edin',
-    },
   },
 };

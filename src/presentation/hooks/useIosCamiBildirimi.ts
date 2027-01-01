@@ -12,6 +12,7 @@ import {
     iosCamiHaricindenCikar,
     type IosCamiHarici,
 } from '../../domain/services/IosCamiBildirimServisi';
+import { izinAl } from '../components/izin/izinAl';
 import { KonumTakipServisi } from '../../domain/services/KonumTakipServisi';
 
 export type IosCamiSorunu = 'izin' | 'konum' | null;
@@ -43,9 +44,10 @@ export function useIosCamiBildirimi(): {
     }, [yukle]);
 
     const degistir = useCallback((yeni: boolean) => {
-        setAcik(yeni);
-        setKonumYok(false);
         (async () => {
+            if (yeni && !(await izinAl('cami'))) return;
+            setAcik(yeni);
+            setKonumYok(false);
             await iosCamiBildiriminiYaz(yeni);
             const takip = KonumTakipServisi.getInstance();
             if (!yeni) return takip.camiIzlemesiniKapat();

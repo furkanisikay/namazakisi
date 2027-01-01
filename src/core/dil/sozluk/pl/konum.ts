@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Pobiera bieżącą lokalizację i aktualizuje dla niej czasy modlitw',
   },
   ayarlar: {
-    izinGerekli: 'Potrzebna zgoda',
-    izinGerekliMesaj:
-      'Nie przyznano dostępu do lokalizacji w tle. W ustawieniach systemu przejdź do „Lokalizacja” i wybierz „Zawsze zezwalaj”.',
-    izinYokIos: "Nic się nie stało: lokalizacja odświeża się przy każdym otwarciu aplikacji. Aby aktualizowała się też przy zamkniętej aplikacji, ustaw w Ustawieniach uprawnienie do lokalizacji na „Zawsze”.",
-    ayarlaraGit: 'Przejdź do ustawień',
     hataBaslik: 'Coś poszło nie tak',
     takipHatasi: 'Podczas konfigurowania śledzenia lokalizacji coś poszło nie tak. Spróbuj ponownie.',
     azOnce: 'Zaktualizowano przed chwilą',
@@ -122,46 +117,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Na liście {n} dystrykt', few: 'Na liście {n} dystrykty', many: 'Na liście {n} dystryktów', other: 'Na liście {n} dystryktu' }),
     sonucYok: 'Brak wyników dla „{arama}”',
     ilceVerisiYok: 'Brak danych o dystryktach dla tej prowincji',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Użycie danych lokalizacji',
-      altBaslik: 'Zanim przejdziesz dalej, sprawdź, jak będą używane informacje o lokalizacji.',
-      maddeler: [
-        { baslik: 'Czasy modlitw', aciklama: 'Współrzędne GPS służą tylko do obliczenia czasów modlitw dla miejsca, w którym jesteś.' },
-        { baslik: 'Kierunek kibli', aciklama: 'Szerokość i długość geograficzna służą do prawidłowego ustawienia kompasu kibli w stronę Kaaby.' },
-        { baslik: 'Tylko na urządzeniu', aciklama: 'Dane są przetwarzane i przechowywane tylko na urządzeniu. Nie są wysyłane na nasze serwery ani udostępniane innym.' },
-        { baslik: 'Bez reklam i analityki', aciklama: 'Dane lokalizacji nigdy nie służą do reklam, śledzenia ani analityki.' },
-      ],
-      kabulButonMetni: 'Dalej i otwórz ekran zgody',
-      reddetButonMetni: 'Nie teraz',
-    },
-    kapatIos: "Możesz wyłączyć tę funkcję w aplikacji lub zmienić uprawnienie do lokalizacji w Ustawienia iPhone’a → Namaz Akışı → Lokalizacja.",
-    yedekIos: "Jeśli tworzy się kopię zapasową telefonu, są one także w tej własnej kopii.",
-    arkaPlan: {
-      baslik: 'Użycie lokalizacji w tle',
-      altBaslik: 'Zanim włączysz automatyczne aktualizacje w podróży, sprawdź, jak będą używane dane lokalizacji w tle.',
-      maddeler: [
-        { baslik: 'Automatyczne aktualizacje w podróży', aciklama: 'Nawet przy zamkniętej aplikacji czasy modlitw są po cichu aktualizowane dla Twojej lokalizacji podczas podróży między miastami.' },
-        { baslik: 'Oszczędne wyzwalanie', aciklama: 'Wyzwalane według wybranego profilu czułości (2–10 km / 5–30 min); GPS nie jest odczytywany bez przerwy.' },
-        { baslik: 'Tryb modlitwy po wejściu do meczetu', aciklama: 'Jeśli włączysz funkcję W meczecie, aplikacja wykryje Twoją obecność w meczecie w pobliżu czasu modlitwy i włączy Tryb modlitwy w telefonie.' },
-        { baslik: 'Przetwarzane tylko na urządzeniu', aciklama: 'Dane lokalizacji zebrane w tle są używane tylko na urządzeniu; nie są wysyłane na nasze serwery ani udostępniane innym.' },
-        { baslik: 'Wyłącz w dowolnej chwili', aciklama: 'Możesz wyłączyć tę funkcję w aplikacji lub cofnąć zgodę „Zawsze zezwalaj” w Ustawienia Androida → Aplikacje → Uprawnienia.' },
-      ],
-      kabulButonMetni: 'Dalej i otwórz ekran zgody',
-      reddetButonMetni: 'Anuluj',
-    },
-    camideyim: {
-      baslik: 'Lokalizacja dla funkcji W meczecie',
-      altBaslik: 'Aby Tryb modlitwy włączał się po wejściu do meczetu, dostęp do lokalizacji musi być ustawiony na „Zawsze zezwalaj”. Zanim przejdziesz dalej, sprawdź, jak jest używany.',
-      maddeler: [
-        { baslik: 'Tryb modlitwy po wejściu do meczetu', aciklama: 'Nawet przy zamkniętej aplikacji wykrywa ona kilkuminutowy pobyt w meczecie w pobliżu czasu modlitwy i włącza Tryb modlitwy w telefonie.' },
-        { baslik: 'Lokalizacja nie jest odczytywana bez przerwy', aciklama: 'Usługa lokalizacji telefonu obserwuje okolicę pobliskich meczetów; aplikacja wykonuje jeden odczyt tylko wtedy, gdy czekasz w meczecie.' },
-        { baslik: 'Przetwarzane tylko na urządzeniu', aciklama: 'To, do którego meczetu chodzisz, zostaje na telefonie; nie jest wysyłane na nasze serwery ani udostępniane innym.' },
-        { baslik: 'Wyłącz w dowolnej chwili', aciklama: 'Możesz to wyłączyć w ustawieniach W meczecie lub cofnąć zgodę „Zawsze zezwalaj” w Ustawienia Androida → Aplikacje → Uprawnienia.' },
-      ],
-      kabulButonMetni: 'Dalej i otwórz ekran zgody',
-      reddetButonMetni: 'Anuluj',
-    },
   },
 };

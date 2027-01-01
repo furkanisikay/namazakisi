@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad}の礼拝',
-  riza: {
-    maddeler: {
-      saatler: 'カレンダーの予定については、開始・終了時刻と「終日」「予定あり」かどうかだけを読み取ります。',
-      ad: '初期設定では、通知に予定の名前は表示されず「{etkinlik}」と表示されます。名前を表示することもできます。その場合、ロック画面や、通知を転送するウォッチ、バンドなどのアプリにも表示されることがあります。名前が読み上げや本物のアラームの画面に使われることはありません。',
-      cihaz: 'すべてこのデバイス内でのみ行われます。カレンダーの情報は保存されず、バックアップもされず、どこにも送られません。',
-      kapatma: 'お知らせはいつでもオフにできます。システム設定でカレンダーの許可を取り消すこともできます。',
-    },
-    vazgecin: 'キャンセル',
-    baslik: 'カレンダーの読み取りを許可しますか？',
-    altBaslik: 'カレンダーの重なりのお知らせに必要です',
-    aciklama:
-      '予定のせいで礼拝時間が終わるまでの時間がほとんど残らない場合に前もってお知らせするため、デバイスのカレンダーを確認する必要があります。',
-    izinNotu: '同意すると、システムがカレンダーの許可を求めます。',
-    vazgec: 'キャンセル',
-    kabulEtiketi: '同意して、カレンダーの許可を求める',
-    kabul: '同意する',
-  },
   cakisma: {
     yonGerekce: 'お知らせは予定の前に届きます。タイミングは予定の時刻によって決まります。',
     baslik: 'カレンダーの重なり',
@@ -50,9 +33,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'カレンダーを読み込めませんでした。',
     yakinEtkinlik: '7日間の予定：{n}',
     yakinEtkinlikYok: '7日間の予定なし',
-    izinYokBaslik: 'カレンダーの許可がありません',
-    izinYokTekrar: 'お知らせにはカレンダーの許可が必要です。許可のウィンドウで「許可」を選べます。',
-    izinYokAyarlar: 'お知らせにはカレンダーの許可が必要です。アプリの設定の 権限 > カレンダー で許可できます。',
   },
   bilesen: {
     bildirimiKapatin: 'メッセージを閉じる',
@@ -175,13 +155,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ other: 'カレンダーに追加（{n}日分）' }),
     silin: '予定を削除',
     bilgi: '追加するたびに、このアプリの古い予定は削除されて書き直されます。',
-    rizaBaslik: 'カレンダーへのアクセス',
-    rizaMaddeler: {
-      ekler: '選んだカレンダーに礼拝時間を追加します。',
-      siler: '自分で追加した予定だけを削除します。',
-      cihaz: 'すべてデバイス内にとどまります。',
-    },
-    simdiDegil: '今はしない',
     eklendi: 'カレンダーに追加しました',
     vakitlerinizTakvimde: '礼拝時間がカレンダーに入りました。',
     eklenecekYok: '追加する礼拝がありません。上でオンにしてください。',

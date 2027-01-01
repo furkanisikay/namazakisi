@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Telefonyňyzy dik tutup töweregiňize serediň; Kagba belgisi kybla tarapda görüner. Munuň üçin kamera rugsady gerek; surat ýazgy edilmeýär we telefonyňyzdan çykmaýar.',
     kamerayiAcin: 'Kamerany açyň',
-    izinKapaliBaslik: 'Kamera rugsady öçük',
-    izinKapaliMetin: 'Kamera görnüşi üçin Sazlamalardan kamera rugsadyny berip bilersiňiz. Kompas onsuz hem işleýär.',
-    ayarlariAcin: 'Sazlamalary açyň',
     acilamadiBaslik: 'Kamera açylmady',
     acilamadiMetin: 'Kamera häzir elýeter däl. Kyblany kompas bilen tapyp bilersiňiz.',
     hesaplaniyor: 'Ugur tapylýar…',

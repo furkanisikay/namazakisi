@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Skrini ya mipangilio haikuweza kufunguka; unaweza kuiwasha katika Mipangilio > Arifa > Ufikiaji wa Usinisumbue ya simu yako.',
     modAyariAcilamadi: 'Skrini ya mipangilio haikuweza kufunguka; unaweza kuiwasha katika mipangilio ya Usinisumbue/hali ya simu yako.',
   },
-  rehber: {
-    adimlar: ['Tafuta Namaz Akışı kwenye orodha inayofunguka.', 'Ruhusu ufikiaji wa Usinisumbue.', 'Rudi hapa.'],
-    kapat: 'Funga',
-    baslik: 'Ufikiaji kwa Hali ya Swala',
-    aciklama:
-      'Ili kuwasha na kuzima hali hiyo, tunahitaji ruhusa ya "Ufikiaji wa Usinisumbue" ya simu yako. Bado wewe ndiye unayechagua simu na arifa zinafanya nini katika hali hiyo.',
-    gizlilik: 'Programu haikuombi ruhusa; inafungua tu skrini ya mipangilio ya simu yako. Hakuna ruhusa ya SMS wala ya simu inayohitajika.',
-    erisimAyari: 'Fungua mipangilio ya ufikiaji',
-    vazgecinErisim: 'Ghairi',
-    vazgec: 'Ghairi',
-  },
   ozet: {
     kapali: 'Imezimwa',
     camidesiniz: 'Uko msikitini sasa',

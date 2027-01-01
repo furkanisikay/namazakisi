@@ -99,6 +99,10 @@ fun AnaEkran(
     istekSuruyor: Boolean = false,
     /** Telefon yakında değil: işaret burada bekler, küçük simge bunu söyler. */
     telefonUzakta: Boolean = false,
+    /** Bildirim izni yok ve henüz anlatılmadı: sistem penceresinden önce bu ekran çıkar. */
+    izinSor: Boolean = false,
+    onIzin: () -> Unit = {},
+    onIzinVazgec: () -> Unit = {},
     /** Süren rekât sayımı ya da yarım kalanın sorusu; metinler telefonun dilinde gelir. */
     rekat: RekatGosterimi? = null,
     onRekatDurdur: () -> Unit = {},
@@ -162,6 +166,7 @@ fun AnaEkran(
     val camide = cami?.camide?.takeIf { secim == null && kabul == null && soru == null }
     val katman = when {
         e == null -> Katman.Bilgi
+        izinSor && rekat == null -> Katman.Izin
         reddedildi -> Katman.Red
         kabul != null -> Katman.Kabul(kabul!!)
         rekat != null && secim == null -> Katman.Rekat(rekat)
@@ -240,6 +245,15 @@ fun AnaEkran(
                                 )
                             }
                         }
+                        Katman.Izin -> {
+                            val baslik = stringResource(R.string.izin_baslik)
+                            YaziBlogu(aciklama = baslik) { SahneCumlesi(baslik, boy = 0.1f) }
+                            AltSira {
+                                val devam = stringResource(R.string.izin_devam)
+                                SahneDugmesi(onIzin, devam, etiket = devam, tur = DugmeTuru.ANA, enCokGenislik = yuzde(42f))
+                                SahneDugmesi(onIzinVazgec, stringResource(R.string.kapat), simge = R.drawable.ic_kapat)
+                            }
+                        }
                         is Katman.Rekat -> RekatIcerigi(k.r, onRekatDurdur, onRekatCevap)
                         Katman.Red -> YaziBlogu(aciklama = AnaEkranKarari.vakitDegisti(dil), canli = true) {
                             SahneCumlesi(AnaEkranKarari.vakitDegisti(dil), boy = 0.1f)
@@ -283,6 +297,7 @@ private sealed interface Katman {
         override val anahtar: Any get() = r
     }
     data object Red : Katman { override val anahtar: Any get() = "red" }
+    data object Izin : Katman { override val anahtar: Any get() = "izin" }
     data object Bilgi : Katman { override val anahtar: Any get() = "bilgi" }
 }
 

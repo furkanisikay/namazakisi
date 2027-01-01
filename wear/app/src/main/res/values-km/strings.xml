@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">បានបើកនៅលើទូរសព្ទ</string>
     <string name="telefona_ulasilamadi">មិនអាចភ្ជាប់ទូរសព្ទបានទេ</string>
     <string name="pil_vakte_yetmeyebilir">ថ្មនាឡិកាជិតអស់ហើយ។ សូមយកទូរសព្ទតាមខ្លួន។</string>
+    <string name="izin_baslik">ដឹងភ្លាមពេលចូលម៉ោងសឡាត</string>
+    <string name="izin_devam">បន្ត</string>
 </resources>

@@ -9,16 +9,12 @@
  * kapsamı, tekrar, akış önizlemesi). İstisnalar (gerekçe kartta yazılı): yön sabit, ton yok,
  * anons metni bağlamdan. Zaman şeridi ÇİZİLMEZ: olay tabanlıdır, sabit bir pencere yoktur.
  *
- * Açma akışı: anahtar → `TakvimCakismaRizaModal` (açık rıza) → sistem takvim
- * izni → ayar `aktif + rizaZamani` ile yazılır. İzin verilmezse ayar AÇILMAZ ve
- * kullanıcı sistem ayarlarına yönlendirilir (`BildirimModali`; sistem diyaloğu yeniden
- * açılabiliyorsa "Tekrar deneyin" sunulur). İzin, rıza modalı TAMAMEN kapandıktan
- * sonra istenir (`izniModalKapandiktanSonraIste`): v0.31.0 iç testinde (Samsung)
- * modal kapanırken aynı anda istenen izin verildiği hâlde "verilmedi" görünüyordu.
+ * Açma akışı: anahtar → `izinAl('takvim')` (izin yoksa ortak kart) → ayar `aktif + rizaZamani`
+ * ile yazılır. İzin verilmezse ayar AÇILMAZ.
  * İzin sonradan geri alınırsa kart bunu söyler ve "İzin verin" düğmesi gösterir; servis o
  * sırada hiçbir şey planlamaz (eski plan temizlenir).
  *
- * ÜÇ RIZA AYRIDIR: takvim okuma (`rizaZamani`, modal), sesli anons (`sesliOnayi`,
+ * ÜÇ RIZA AYRIDIR: takvim okuma (`rizaZamani`, izin kartı), sesli anons (`sesliOnayi`,
  * `SesliOnayModal`) ve gerçek alarm (`alarmOnayi`, `AlarmOnayModal`) — sesli/alarm rızası
  * adım yazımıyla BİRLİKTE yazılır. Kapatmak yalnız takvim rızasını siler.
  *
@@ -28,7 +24,7 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, Linking, AppState, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, AppState } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../../core/theme';
@@ -36,7 +32,6 @@ import { useFeedback } from '../../../core/feedback';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { takvimCakismaAyariniGuncelle, takvimCakismaAyarlariniYukle } from '../../store/takvimCakismaSlice';
 import { Anahtar } from '../common/Anahtar';
-import { BildirimModali } from '../common/BildirimModali';
 import { HatirlatmaModulu, ekAdimIslemleri } from '../hatirlatma/HatirlatmaModulu';
 import type { AdimRizasi } from '../hatirlatma/AdimDetayModal';
 import { useGenelRiza } from '../../hooks/useGenelRiza';
@@ -45,7 +40,7 @@ import { usePlatformYetenekleri } from '../../hooks/usePlatformYetenekleri';
 import { useTurkceTtsDestegi } from '../../hooks/useTurkceTtsDestegi';
 import { useBildirimButcesi } from '../../hooks/useBildirimButcesi';
 import { useButceRehberi } from '../../hooks/useButceRehberi';
-import { TakvimCakismaRizaModal } from './TakvimCakismaRizaModal';
+import { izinAl } from '../izin';
 import { TakvimSecimModali } from './TakvimSecimModali';
 import { bicim, metin, sayili } from '../../../core/dil/aktifDil';
 import { useMetin } from '../../hooks/useMetin';
@@ -71,7 +66,6 @@ import { adimYukuArtiyorMu } from '../../../core/hatirlatma/adimDizisi';
 import {
     cakismaTakvimleriniListele,
     takvimIzinDurumunuOku,
-    takvimIzniIste,
     type CakismaTakvimi,
     type TakvimIzinDurumu,
 } from '../../../domain/services/TakvimEtkinlikOkuyucu';
@@ -82,18 +76,8 @@ const SAYILMAYAN_IKONLARI = { tumGun: 'sun', bos: 'question-circle', namaz: 'pra
 /** Arka arkaya değişiklik TEK yazmaya insin (cuma/camiye gitme ile aynı gerekçe). */
 const YAZMA_GECIKMESI_MS = 1200;
 
-/**
- * Rıza modalının kapanış animasyonundan sonra izin isteğine kadar beklenen süre.
- * Android'de RN `Modal.onDismiss` çağrılmaz → süre esastır; iOS'ta `onDismiss`
- * önce gelirse beklemeden istenir, gelmezse bu süre güvenlik ağıdır.
- */
-export const RIZA_KAPANIS_BEKLEMESI_MS = Platform.OS === 'ios' ? 1000 : 400;
-
 /** Yön sabit gerekçesi (plan §3.3) — kartta seçici yerine yazılır. */
 export const takvimCakismaYonGerekcesi = (): string => metin().takvim.cakisma.yonGerekce;
-
-/** İzin reddinde gösterilecek yol: diyalog yeniden açılabiliyorsa tekrar dene, değilse ayarlar. */
-type IzinHatasi = null | 'tekrar' | 'ayarlar';
 
 type AyarNavigasyonu = { navigate: (ekran: string) => void };
 
@@ -126,7 +110,7 @@ function ornekCakisma() {
 export interface TakvimCakismaBolumuProps {
     /**
      * Hatırlatmalar sayfasındaki anahtar "açın" dediğinde (`ac` parametresi): bölüm açılır
-     * açılmaz açma akışı başlar — açıklama (rıza) modalı + sistem izni. Özellik rızasız
+     * açılmaz açma akışı başlar (izin yoksa ortak kart). Özellik rızasız
      * AÇILAMAZ (normalize rızasız "açık"ı kapalı okur), bu yüzden anahtar doğrudan yazamaz.
      */
     acilistaAc?: boolean;
@@ -143,8 +127,6 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
     const ttsDestekli = useTurkceTtsDestegi();
     const genelRiza = useGenelRiza();
 
-    const [rizaAcik, setRizaAcik] = useState(false);
-    const [izinHatasi, setIzinHatasi] = useState<IzinHatasi>(null);
     const [izin, setIzin] = useState<TakvimIzinDurumu>('bilinmiyor');
     // Sayılan takvimler: null = okunuyor, 'hata' = okunamadı.
     const [takvimler, setTakvimler] = useState<CakismaTakvimi[] | null | 'hata'>(null);
@@ -244,88 +226,37 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
         [ayarlar, rehber, yaz]
     );
 
+    /** İzin yoksa önce ortak kart; `aktif` ve rıza kaydı YALNIZ izin varken yazılır. */
+    const ac = useCallback(async () => {
+        if (!(await izinAl('takvim'))) return;
+        izniTazele();
+        yaz({ aktif: true, rizaZamani: new Date().toISOString() }, true);
+    }, [izniTazele, yaz]);
+
     const anaAnahtar = useCallback(
         async (deger: boolean) => {
             await butonTiklandiFeedback();
-            if (deger) {
-                // Açmak HER SEFERİNDE açıklamadan geçer (kapatmak rıza kaydını siler).
-                setRizaAcik(true);
-                return;
-            }
-            yaz({ aktif: false }, true);
+            if (deger) await ac();
+            else yaz({ aktif: false }, true);
         },
-        [butonTiklandiFeedback, yaz]
+        [ac, butonTiklandiFeedback, yaz]
     );
 
-    // Hatırlatmalar sayfasından "aç" isteğiyle gelindiyse açıklamayı bir kez göster.
+    // Hatırlatmalar sayfasında "aç"a dokunulup gelindiyse açma akışı bir kez başlar.
     const acilisIstegiIslendi = useRef(false);
     useEffect(() => {
         if (!acilistaAc || acilisIstegiIslendi.current || ayarlar.aktif) return;
         acilisIstegiIslendi.current = true;
-        setRizaAcik(true);
-    }, [acilistaAc, ayarlar.aktif]);
-
-    /**
-     * İzni ister; verilirse `verilince` çalışır, verilmezse doğru yolu gösterir.
-     * `etkinlestir`: rıza akışında özelliği rıza kaydıyla açar.
-     */
-    const izinAkisi = useCallback(
-        async (etkinlestir: boolean) => {
-            const sonuc = await takvimIzniIste();
-            setIzin(sonuc.verildi ? 'verildi' : 'verilmedi');
-            if (!sonuc.verildi) {
-                setIzinHatasi(sonuc.tekrarSorulabilir ? 'tekrar' : 'ayarlar');
-                return;
-            }
-            if (etkinlestir) {
-                yaz({ aktif: true, rizaZamani: new Date().toISOString() }, true);
-            } else {
-                // Planı izinle yeniden kur (ayar değişmez).
-                dispatch(takvimCakismaAyariniGuncelle({}));
-            }
-        },
-        [dispatch, yaz]
-    );
-
-    // ── Rıza modalı kapandıktan SONRA izin isteği ──
-    /** null = bekleyen istek yok; true = rıza akışı (özelliği aç); false = yalnız izin. */
-    const bekleyenIzinRef = useRef<boolean | null>(null);
-    const kapanisZamanlayiciRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    const bekleyenIzniIste = useCallback(() => {
-        if (kapanisZamanlayiciRef.current) clearTimeout(kapanisZamanlayiciRef.current);
-        kapanisZamanlayiciRef.current = null;
-        const etkinlestir = bekleyenIzinRef.current;
-        bekleyenIzinRef.current = null;
-        if (etkinlestir === null) return;
-        void izinAkisi(etkinlestir);
-    }, [izinAkisi]);
-
-    useEffect(() => {
-        if (rizaAcik || bekleyenIzinRef.current === null) return undefined;
-        // InteractionManager RN 0.87'de kaldırıldı (0.86'da zaten Modal animasyonunu
-        // "etkileşim" saymıyordu) → kapanış süresi kadar düz bekleme.
-        if (kapanisZamanlayiciRef.current) clearTimeout(kapanisZamanlayiciRef.current);
-        kapanisZamanlayiciRef.current = setTimeout(bekleyenIzniIste, RIZA_KAPANIS_BEKLEMESI_MS);
-        return undefined;
-    }, [rizaAcik, bekleyenIzniIste]);
-
-    useEffect(
-        () => () => {
-            if (kapanisZamanlayiciRef.current) clearTimeout(kapanisZamanlayiciRef.current);
-        },
-        []
-    );
-
-    const rizaKabul = useCallback(() => {
-        bekleyenIzinRef.current = true;
-        setRizaAcik(false);
-    }, []);
+        void ac();
+    }, [ac, acilistaAc, ayarlar.aktif]);
 
     const izinVer = useCallback(async () => {
         await butonTiklandiFeedback();
-        await izinAkisi(false);
-    }, [butonTiklandiFeedback, izinAkisi]);
+        if (!(await izinAl('takvim'))) return;
+        izniTazele();
+        // Planı izinle yeniden kur (ayar değişmez).
+        dispatch(takvimCakismaAyariniGuncelle({}));
+    }, [butonTiklandiFeedback, dispatch, izniTazele]);
 
     const baslikAnahtari = useCallback(
         async (deger: boolean) => {
@@ -591,38 +522,6 @@ export const TakvimCakismaBolumu: React.FC<TakvimCakismaBolumuProps> = ({ acilis
                 onKapat={secimKapandi}
                 onTekrarDene={takvimleriOku}
             />
-            <TakvimCakismaRizaModal
-                gorunur={rizaAcik}
-                onKabul={rizaKabul}
-                onVazgec={() => setRizaAcik(false)}
-                onKapandi={bekleyenIzniIste}
-            />
-            <BildirimModali
-                gorunur={izinHatasi !== null}
-                tip="bilgi"
-                baslik={mt.izinYokBaslik}
-                mesaj={
-                    izinHatasi === 'tekrar'
-                        ? mt.izinYokTekrar
-                        : mt.izinYokAyarlar
-                }
-                birincilEtiket={izinHatasi === 'tekrar' ? sozluk.ortak.tekrarDeneyin : sozluk.ortak.ayarlariAcin}
-                birincilIkon={izinHatasi === 'tekrar' ? 'redo' : 'cog'}
-                onBirincil={() => {
-                    const tekrar = izinHatasi === 'tekrar';
-                    setIzinHatasi(null);
-                    if (tekrar) {
-                        // Bilgi modalı kapansın, sonra iste (aynı kapanış tuzağı).
-                        bekleyenIzinRef.current = !ayarlar.aktif;
-                        if (kapanisZamanlayiciRef.current) clearTimeout(kapanisZamanlayiciRef.current);
-                        kapanisZamanlayiciRef.current = setTimeout(bekleyenIzniIste, RIZA_KAPANIS_BEKLEMESI_MS);
-                        return;
-                    }
-                    Linking.openSettings().catch(() => undefined);
-                }}
-                onKapat={() => setIzinHatasi(null)}
-            />
-
             {rehber.ogeler}
         </View>
     );

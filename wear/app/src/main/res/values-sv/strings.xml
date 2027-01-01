@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Öppnades på telefonen</string>
     <string name="telefona_ulasilamadi">Telefonen kan inte nås</string>
     <string name="pil_vakte_yetmeyebilir">Klockans batteri börjar ta slut. Ta med dig telefonen.</string>
+    <string name="izin_baslik">Få veta när bönetiden börjar</string>
+    <string name="izin_devam">Fortsätt</string>
 </resources>

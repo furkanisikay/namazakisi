@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Kwata essimu yo ng’eyimiridde otunule enjuyi zonna; akabonero ka Kaaba kalabika mu luuyi lwa Kibula. Kino kyetaaga olukusa lwa kamera; ekifaananyi tekiterekebwa era tekiva ku ssimu yo.',
     kamerayiAcin: 'Ggulawo kamera',
-    izinKapaliBaslik: 'Olukusa lwa kamera luggaddwa',
-    izinKapaliMetin: 'Osobola okukkiriza kamera mu Ntegeka okulaba ne kamera. Kampasi ekola nga tekyetaaga.',
-    ayarlariAcin: 'Ggulawo Entegeka',
     acilamadiBaslik: 'Kamera tesobodde kugguka',
     acilamadiMetin: 'Kamera tefunika kati. Osobola okuzuula Kibula ne kampasi.',
     hesaplaniyor: 'Oluuyi luzuulibwa…',

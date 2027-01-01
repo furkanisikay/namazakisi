@@ -132,17 +132,6 @@ export const cami: Sozluk['cami'] = {
       'Ekran ya mibongiseli ekoki kofungwama te; bokoki kofungola yango na Mibongiseli > Notifications > Do Not Disturb access ya telefone na bino.',
     modAyariAcilamadi: 'Ekran ya mibongiseli ekoki kofungwama te; bokoki kofungola yango na mibongiseli ya "Do Not Disturb"/ndɛngɛ ya telefone na bino.',
   },
-  rehber: {
-    adimlar: ['Boluka Namaz Akışı na liste oyo efungwami.', 'Bopesa nzela ya "Do Not Disturb".', 'Bozonga awa.'],
-    kapat: 'Bokanga',
-    baslik: 'Nzela mpɔ na Ndɛngɛ ya losambo',
-    aciklama:
-      'Mpɔ na kofungola mpe kokanga ndɛngɛ, tosengeli na ndingisa "Do Not Disturb access" ya telefone na bino. Bino nde bokopona kaka oyo mabenga mpe mayebisi esalaka na ndɛngɛ yango.',
-    gizlilik: 'Aplikasiɔ esɛngaka bino ndingisa te; efungolaka kaka ekran ya mibongiseli ya telefone na bino. Ndingisa ya SMS to ya kobenga esengeli te.',
-    erisimAyari: 'Bofungola mibongiseli ya nzela',
-    vazgecinErisim: 'Botika',
-    vazgec: 'Botika',
-  },
   ozet: {
     kapali: 'Ekangami',
     camidesiniz: 'Bozali na moskeye sikoyo',

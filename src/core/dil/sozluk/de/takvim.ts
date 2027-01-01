@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: '{ad}-Gebet',
-  riza: {
-    maddeler: {
-      saatler: 'Aus Ihren Kalendern werden nur Beginn und Ende der Termine sowie die Angaben „ganztägig“ und „beschäftigt“ gelesen.',
-      ad: 'Standardmäßig steht der Terminname nicht in der Benachrichtigung; dort steht „{etkinlik}“. Sie können den Namen einblenden; dann kann er mit der Benachrichtigung auch auf dem Sperrbildschirm und in Uhren, Fitnessbändern oder ähnlichen Apps erscheinen, die Benachrichtigungen spiegeln. Beim Vorlesen und auf dem Bildschirm des echten Alarms erscheint der Name nie.',
-      cihaz: 'Alles geschieht nur auf diesem Gerät. Ihre Kalenderdaten werden nicht gespeichert, nicht gesichert und nirgendwohin gesendet.',
-      kapatma: 'Sie können den Hinweis jederzeit ausschalten; die Kalenderberechtigung können Sie auch in den Systemeinstellungen widerrufen.',
-    },
-    vazgecin: 'Abbrechen',
-    baslik: 'Darf Ihr Kalender gelesen werden?',
-    altBaslik: 'Nötig für Hinweise auf Kalenderüberschneidungen',
-    aciklama:
-      'Damit wir Sie vorher warnen können, wenn nach einem Termin nur noch sehr wenig Zeit bis zum Ende einer Gebetszeit bleibt, müssen wir in die Kalender auf Ihrem Gerät schauen.',
-    izinNotu: 'Wenn Sie zustimmen, fragt das System Sie nach der Kalenderberechtigung.',
-    vazgec: 'Abbrechen',
-    kabulEtiketi: 'Ich stimme zu, Kalenderberechtigung anfragen',
-    kabul: 'Ich stimme zu',
-  },
   cakisma: {
     yonGerekce: 'Der Hinweis kommt vor Ihrem Termin; der Zeitpunkt richtet sich nach dem Termin.',
     baslik: 'Kalenderüberschneidung',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalender konnten nicht gelesen werden.',
     yakinEtkinlik: 'Termine in 7 Tagen: {n}',
     yakinEtkinlikYok: 'Keine Termine in 7 Tagen',
-    izinYokBaslik: 'Kalenderberechtigung nicht erteilt',
-    izinYokTekrar: 'Damit der Hinweis funktioniert, ist die Kalenderberechtigung nötig. Wählen Sie im Berechtigungsfenster „Zulassen“.',
-    izinYokAyarlar: 'Damit der Hinweis funktioniert, ist die Kalenderberechtigung nötig. Sie können sie in den App-Einstellungen unter Berechtigungen > Kalender erteilen.',
   },
   bilesen: {
     bildirimiKapatin: 'Hinweis schließen',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'In den Kalender eintragen ({n} Tag)', other: 'In den Kalender eintragen ({n} Tage)' }),
     silin: 'Termine löschen',
     bilgi: 'Bei jedem Eintragen werden die alten Termine dieser App gelöscht und neu geschrieben.',
-    rizaBaslik: 'Zugriff auf Ihren Kalender',
-    rizaMaddeler: {
-      ekler: 'Trägt die Gebetszeiten in den gewählten Kalender ein.',
-      siler: 'Löscht nur Termine, die sie selbst eingetragen hat.',
-      cihaz: 'Alles bleibt auf Ihrem Gerät.',
-    },
-    simdiDegil: 'Nicht jetzt',
     eklendi: 'In Ihren Kalender eingetragen',
     vakitlerinizTakvimde: 'Ihre Gebetszeiten stehen in Ihrem Kalender.',
     eklenecekYok: 'Keine Gebetszeit zum Eintragen; schalten Sie oben eine ein.',

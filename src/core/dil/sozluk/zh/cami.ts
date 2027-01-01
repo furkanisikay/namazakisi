@@ -130,16 +130,6 @@ export const cami: Sozluk['cami'] = {
     ayarAcilamadi: '无法打开设置界面；可以在手机的 设置 > 通知 > 勿扰模式访问权限 中开启。',
     modAyariAcilamadi: '无法打开设置界面；可以在手机的勿扰/模式设置中开启。',
   },
-  rehber: {
-    adimlar: ['在打开的列表中找到 Namaz Akışı。', '允许勿扰模式访问权限。', '返回这里。'],
-    kapat: '关闭',
-    baslik: '礼拜模式的访问权限',
-    aciklama: '要开启和关闭该模式，我们需要手机的“勿扰模式访问权限”。来电和通知在该模式下如何处理仍由您选择。',
-    gizlilik: '应用不会向您请求权限；它只会打开手机的设置界面。不需要短信或通话权限。',
-    erisimAyari: '打开访问权限设置',
-    vazgecinErisim: '取消',
-    vazgec: '取消',
-  },
   ozet: {
     kapali: '关闭',
     camidesiniz: '您现在在清真寺',

@@ -158,4 +158,6 @@
     <string name="telefonda_acildi">ফোনে খোলা হয়েছে</string>
     <string name="telefona_ulasilamadi">আপনার ফোনে পৌঁছানো যায়নি</string>
     <string name="pil_vakte_yetmeyebilir">ঘড়ির ব্যাটারি কমে আসছে। ফোনটি সঙ্গে রাখুন।</string>
+    <string name="izin_baslik">নামাজের ওয়াক্ত হলেই জানুন</string>
+    <string name="izin_devam">চালিয়ে যান</string>
 </resources>

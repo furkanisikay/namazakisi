@@ -128,7 +128,6 @@ export const cihaz = {
     eklenmedi: 'Eklenmedi. İsterseniz kodu yenileyip yeniden deneyin.',
     yabanciKod: 'Bu kare kod Namaz Akışı’na ait değil. Diğer cihazda “Bu cihazda kod gösterin”i açın.',
     tvKodu: 'Bu kod bir TV’ye ait. TV’yi Cihazlarım › TV ekleyin sayfasından ekleyin.',
-    kameraIzni: 'Kodu okumak için kamera izni gerekir. Telefon ayarlarından kamerayı açın.',
     kameraYok: 'Kamera bu cihazda açılamadı.',
     agYokIkisi: 'Bu cihaz yerel ağa bağlı görünmüyor. İki cihaz da aynı Wi-Fi’de olmalı.',
     ekleyinDokunun: '{ad} üzerinde “Ekleyin”e dokunun…',
@@ -169,7 +168,6 @@ export const cihaz = {
       eskiTv:
         "TV'deki Namaz Akışı eski. TV'de Google Play'den güncelleyin; o zamana kadar aşağıdaki 7 haneli kodla konumu aktarabilirsiniz.",
       tarayiciYok: "Kamera bu telefonda açılamadı. Aşağıdaki 7 haneli kodu TV'ye girin.",
-      kameraIzniYok: "Kodu okumak için kamera izni gerekir. Telefon ayarlarından kamerayı açın ya da aşağıdaki 7 haneli kodu TV'ye girin.",
     },
     eklendiErisim: '{ad} eklendi',
     giris:

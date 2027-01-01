@@ -19,7 +19,7 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Keyboard, Linking, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { Animated, Keyboard, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import * as Location from 'expo-location';
 import {
@@ -37,7 +37,7 @@ import type { NativeSyntheticEvent } from 'react-native';
 import { useRenkler, useTema } from '../../../core/theme';
 import { kisaBildirimGoster } from '../common/KisaBildirim';
 import { SOLDAN_SAGA } from '../common/yon';
-import { KonumIzniDisclosureModali } from '../KonumIzniDisclosureModali';
+import { izinAl } from '../izin/izinAl';
 import { DurumSatiri } from '../ortak/DurumSatiri';
 import { geriAlBandiGoster } from '../ortak/GeriAlBandi';
 import { EGRI } from '../hareket/sureler';
@@ -135,7 +135,6 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
     const [bekleyenHassas, setBekleyenHassas] = useState<{ id: string; secim: HassasSecimi | undefined } | null>(null);
     const [bina, setBina] = useState(false);
     const [oynat, setOynat] = useState(0);
-    const [riza, setRiza] = useState(false);
     const binaGecisi = useRef(new Animated.Value(0)).current;
     const donusZamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
     const oncekiYakinlik = useRef<number | null>(null);
@@ -278,17 +277,9 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
         [c, ekleme, hassas, secili, donusuDurdur]
     );
 
-    const izniIste = useCallback(async () => {
-        setRiza(false);
-        try {
-            const on = await Location.requestForegroundPermissionsAsync();
-            const arka = on?.status === 'granted' ? await Location.requestBackgroundPermissionsAsync() : null;
-            if (arka?.status !== 'granted') await Linking.openSettings();
-            // İzleme izinle birlikte yeniden kurulur; ekran da güncel durumu okur.
-            else await c.guncelle({ aktif: true });
-        } catch {
-            // Uyarı satırı ekranda kalır, yeniden denenebilir.
-        }
+    const izniAl = useCallback(async () => {
+        // İzleme izinle birlikte yeniden kurulur; ekran da güncel durumu okur.
+        if (await izinAl('cami')) await c.guncelle({ aktif: true });
     }, [c]);
 
     const kaynakBasildi = useCallback((e: NativeSyntheticEvent<{ features: { properties?: unknown }[] }>) => {
@@ -587,7 +578,7 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
                                 testID="hassas-izin"
                                 style={{ marginTop: 10 }}
                                 durum={{ tip: 'uyari', metin: metinler.sessiz.izinArkaPlan, eylem: 'uygulamaAyarlari', eylemEtiketi: izniAcin }}
-                                onEylem={() => setRiza(true)}
+                                onEylem={izniAl}
                             />
                         ) : (
                             <HassasTanitma
@@ -983,7 +974,6 @@ export const CamiHaritasi: React.FC<Props> = ({ c, ilkYerId }) => {
                     {panel()}
                 </ScrollView>
             </View>
-            <KonumIzniDisclosureModali gorunur={riza} tip="camideyim" onKabul={() => void izniIste()} onReddet={() => setRiza(false)} />
         </View>
     );
 };

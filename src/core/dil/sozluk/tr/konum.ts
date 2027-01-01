@@ -21,11 +21,6 @@ export const konum = {
     butonIpucu: 'Şu anki konumunuzu alır ve namaz vakitlerini ona göre günceller',
   },
   ayarlar: {
-    izinGerekli: 'İzin Gerekli',
-    izinGerekliMesaj:
-      'Arka plan konum izni verilemedi. Sistem ayarlarından "Konum" bölümüne gidip "Her zaman izin ver" seçeneğini etkinleştirebilirsiniz.',
-    izinYokIos: "Sorun değil: uygulamayı her açtığınızda konumunuz yenilenir. Uygulama kapalıyken de güncellensin isterseniz Ayarlar'da konum iznini \"Her Zaman\" yapın.",
-    ayarlaraGit: 'Ayarlara Git',
     hataBaslik: 'Bir hata oluştu',
     takipHatasi: 'Konum takibi ayarlanırken bir hata oluştu. Lütfen tekrar deneyin.',
     azOnce: 'Az önce güncellendi',
@@ -105,48 +100,5 @@ export const konum = {
     ilceSayisi: cogul({ one: '{n} ilçe listeleniyor', other: '{n} ilçe listeleniyor' }),
     sonucYok: '"{arama}" için sonuç bulunamadı',
     ilceVerisiYok: 'Bu il için ilçe verisi bulunamadı',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Konum Verisi Kullanımı',
-      altBaslik: 'Devam etmeden önce, konum bilginizin nasıl kullanılacağını lütfen gözden geçirin.',
-      maddeler: [
-        { baslik: 'Namaz Vakitleri', aciklama: 'GPS koordinatları yalnızca bulunduğunuz konuma uygun namaz vakitlerini hesaplamak için kullanılır.' },
-        { baslik: 'Kıble Yönü', aciklama: 'Kıble pusulasını Kâbe’ye göre doğru hizalamak için enlem ve boylam bilgisi kullanılır.' },
-        { baslik: 'Yalnızca Cihazda', aciklama: 'Veriniz yalnızca cihazınızda işlenir ve saklanır. Sunucularımıza gönderilmez, üçüncü taraflarla paylaşılmaz.' },
-        { baslik: 'Reklam ve Analitik Yok', aciklama: 'Konum verisi reklam, izleme veya analitik amacıyla asla kullanılmaz.' },
-      ],
-      kabulButonMetni: 'Devam Et ve İzin Ekranını Aç',
-      reddetButonMetni: 'Şimdi Değil',
-    },
-    /** iPhone'da arka plan izni maddesinin son satırı (Android yolu yerine). */
-    kapatIos: "Bu özelliği uygulama içinden kapatabilir ya da iPhone Ayarlar → Namaz Akışı → Konum yolundan konum iznini değiştirebilirsiniz.",
-    /** iPhone'un kendi yedeği uygulamanın kayıtlarını da içerir; "yalnızca cihazınızda saklanır" cümlesine eklenir. */
-    yedekIos: "Telefonunuzu yedeklerseniz kendi yedeğinizde de bulunur.",
-    arkaPlan: {
-      baslik: 'Arka Plan Konum Kullanımı',
-      altBaslik: 'Seyahatte otomatik güncelleme açılmadan önce, arka plan konum verisinin nasıl kullanılacağını lütfen gözden geçirin.',
-      maddeler: [
-        { baslik: 'Seyahatte Otomatik Güncelleme', aciklama: 'Uygulama kapalıyken bile, şehirler arası seyahat ettiğinizde namaz vakitleri konumunuza göre sessizce güncellenir.' },
-        { baslik: 'Pil Dostu Tetikleme', aciklama: 'Seçtiğiniz hassasiyet profiline göre (2–10 km / 5–30 dk) tetiklenir; sürekli GPS okuması yapılmaz.' },
-        { baslik: 'Camiye Girince Namaz Modu', aciklama: 'Camideyim özelliğini açarsanız, vakit yakınında bir camide durduğunuz anlaşılır ve telefonunuzun Namaz modu açılır.' },
-        { baslik: 'Yalnızca Cihazda İşlenir', aciklama: 'Arka planda alınan konum verisi yalnızca cihazınızda kullanılır; sunucularımıza gönderilmez, üçüncü taraflarla paylaşılmaz.' },
-        { baslik: 'İstediğiniz Zaman Kapatın', aciklama: 'Bu özelliği uygulama içinden kapatabilir veya Android Ayarlar → Uygulamalar → İzinler yolundan "Her zaman" iznini geri alabilirsiniz.' },
-      ],
-      kabulButonMetni: 'Devam Et ve İzin Ekranını Aç',
-      reddetButonMetni: 'Vazgeç',
-    },
-    camideyim: {
-      baslik: 'Camideyim için Konum',
-      altBaslik: 'Camiye girince Namaz modunun açılabilmesi için konum izninin "Her zaman" olması gerekir. Devam etmeden önce nasıl kullanıldığını gözden geçirin.',
-      maddeler: [
-        { baslik: 'Camiye Girince Namaz Modu', aciklama: 'Uygulama kapalıyken bile, vakit yakınında bir camide birkaç dakika kaldığınız anlaşılır ve telefonunuzun Namaz modu açılır.' },
-        { baslik: 'Sürekli Konum Okunmaz', aciklama: 'Yakındaki camilerin çevresini telefonun kendi konum servisi izler; uygulama yalnız bir camide beklediğinizde tek bir ölçüm yapar.' },
-        { baslik: 'Yalnızca Cihazda İşlenir', aciklama: 'Hangi camiye gittiğiniz telefonunuzda kalır; sunucularımıza gönderilmez, üçüncü taraflarla paylaşılmaz.' },
-        { baslik: 'İstediğiniz Zaman Kapatın', aciklama: 'Camideyim ayarlarından kapatabilir ya da Android Ayarlar → Uygulamalar → İzinler yolundan "Her zaman" iznini geri alabilirsiniz.' },
-      ],
-      kabulButonMetni: 'Devam Et ve İzin Ekranını Aç',
-      reddetButonMetni: 'Vazgeç',
-    },
   },
 } as const;

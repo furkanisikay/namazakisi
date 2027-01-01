@@ -199,4 +199,7 @@
     <string name="tesbih_subhanallah">Субханаллаһ</string>
     <string name="tesbih_elhamdulillah">Әлхамдулилләһ</string>
     <string name="tesbih_allahuekber">Аллаһу әкбар</string>
+    <string name="konum_izni_baslik">Уақыттар тұрған жеріңізге сай</string>
+    <string name="izin_cumle">Орналасқан жеріңіз намаз уақыты мен құбыланы табу үшін қолданылады.</string>
+    <string name="izin_devam">Жалғастыру</string>
 </resources>

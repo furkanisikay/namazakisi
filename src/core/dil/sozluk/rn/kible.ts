@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Mufate terefone ihagaze murabe hirya no hino; ikimenyetso ca Kaaba kiboneka mu butumbero. Ibi bikenera uruhusha rwa kamera; ishusho ntiyandikwa kandi ntiva muri terefone yanyu.',
     kamerayiAcin: 'Mufungure kamera',
-    izinKapaliBaslik: 'Uruhusha rwa kamera rwazimijwe',
-    izinKapaliMetin: 'Murashobora kwemerera kamera mu Mahitamwo kugira mubone ubutumbero na kamera. Busole ikora ata rwo.',
-    ayarlariAcin: 'Mwugurure Amahitamwo',
     acilamadiBaslik: 'Kamera ntiyashoboye kwuguruka',
     acilamadiMetin: 'Kamera ntiboneka ubu. Murashobora kubona ubutumbero na busole.',
     hesaplaniyor: 'Ubutumbero buriko buraronderwa…',

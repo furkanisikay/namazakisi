@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Atidaryta telefone</string>
     <string name="telefona_ulasilamadi">Nepavyksta pasiekti telefono</string>
     <string name="pil_vakte_yetmeyebilir">Laikrodžio baterija senka. Pasiimkite telefoną.</string>
+    <string name="izin_baslik">Sužinokite, kada ateina maldos laikas</string>
+    <string name="izin_devam">Tęsti</string>
 </resources>

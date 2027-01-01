@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Rezo de {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Solo se leen las horas de inicio y fin de los eventos de sus calendarios, y las indicaciones «todo el día» y «ocupado».',
-      ad: 'De forma predeterminada, el nombre del evento no aparece en la notificación; se muestra «{etkinlik}». Puede elegir mostrar el nombre; en ese caso, también puede verse en la pantalla de bloqueo y en relojes, pulseras o aplicaciones similares que reproducen las notificaciones. El nombre nunca aparece en la lectura en voz alta ni en la pantalla de la alarma real.',
-      cihaz: 'Todo se hace solo en este dispositivo. La información de su calendario no se guarda, no entra en las copias de seguridad y no se envía a ningún sitio.',
-      kapatma: 'Puede desactivar el aviso cuando quiera; también puede retirar el permiso del calendario en los ajustes del sistema.',
-    },
-    vazgecin: 'Cancelar',
-    baslik: '¿Permitir que se lea su calendario?',
-    altBaslik: 'Necesario para el aviso de conflicto con el calendario',
-    aciklama:
-      'Para avisarle con antelación cuando un evento deja muy poco tiempo antes de que termine una hora de rezo, necesitamos consultar los calendarios de su dispositivo.',
-    izinNotu: 'Si acepta, el sistema le pedirá el permiso del calendario.',
-    vazgec: 'Cancelar',
-    kabulEtiketi: 'Acepto, pedir el permiso del calendario',
-    kabul: 'Acepto',
-  },
   cakisma: {
     yonGerekce: 'El aviso llega antes de su evento; su momento depende de la hora del evento.',
     baslik: 'Conflicto con el calendario',
@@ -52,9 +35,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'No se pudieron leer los calendarios.',
     yakinEtkinlik: 'Eventos en 7 días: {n}',
     yakinEtkinlikYok: 'Sin eventos en 7 días',
-    izinYokBaslik: 'No se concedió el permiso del calendario',
-    izinYokTekrar: 'El aviso necesita el permiso del calendario para funcionar. Puede elegir «Permitir» en la ventana de permisos.',
-    izinYokAyarlar: 'El aviso necesita el permiso del calendario para funcionar. Puede concederlo en los ajustes de la aplicación, en Permisos > Calendario.',
   },
   bilesen: {
     bildirimiKapatin: 'Cerrar el mensaje',
@@ -177,13 +157,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Añadir al calendario ({n} día)', other: 'Añadir al calendario ({n} días)', many: 'Añadir al calendario ({n} de días)' }),
     silin: 'Borrar eventos',
     bilgi: 'Cada vez que se añaden, los eventos anteriores de esta aplicación se borran y se vuelven a escribir.',
-    rizaBaslik: 'Acceso a su calendario',
-    rizaMaddeler: {
-      ekler: 'Añade las horas de rezo al calendario que elija.',
-      siler: 'Solo borra los eventos que ella misma añadió.',
-      cihaz: 'Todo se queda en su dispositivo.',
-    },
-    simdiDegil: 'Ahora no',
     eklendi: 'Añadido a su calendario',
     vakitlerinizTakvimde: 'Sus horas de rezo están en su calendario.',
     eklenecekYok: 'No hay rezos que añadir; active uno arriba.',

@@ -13,6 +13,7 @@ import { Logger } from '../../core/utils/Logger';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { namazDurumunuDegistir } from '../store/namazSlice';
 import { useEkranCanli } from '../components/hareket/dongu';
+import { izinAl } from '../components/izin';
 
 const servis = () => require('../../domain/services/RekatServisi') as typeof import('../../domain/services/RekatServisi');
 const bildirim = () =>
@@ -67,9 +68,9 @@ export function useRekatSayma() {
     }, [koordinatlar, canli]);
 
     const guncelle = useCallback(async (degisim: Partial<RekatAyarlari>) => {
-        setOrtam((o) => o && { ...o, ayarlar: rekatAyarlariniNormalize({ ...o.ayarlar, ...degisim }) });
         // iPhone'da "kendiliğinden" bir hatırlatmadır, bildirim izni ister.
-        if (Platform.OS === 'ios' && (degisim.oto || Object.values(degisim.vakitler ?? {}).some((v) => v.oto))) await bildirim().izinIste();
+        if (Platform.OS === 'ios' && (degisim.oto || Object.values(degisim.vakitler ?? {}).some((v) => v.oto)) && !(await izinAl('bildirim'))) return;
+        setOrtam((o) => o && { ...o, ayarlar: rekatAyarlariniNormalize({ ...o.ayarlar, ...degisim }) });
         await servis().rekatAyariniDegistir(degisim, k.current);
     }, []);
 

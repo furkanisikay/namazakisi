@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Bifata aho muri ubu bikavugurura ibihe by’iswala bihakwiriye',
   },
   ayarlar: {
-    izinGerekli: 'Uruhushya rurakenewe',
-    izinGerekliMesaj:
-      'Uruhushya rw’aho muherereye inyuma ntirwatanzwe. Mu igenamiterere rya sisitemu, mujye kuri «Aho uri» maze mufungure «Kwemera buri gihe».',
-    izinYokIos: "Nta kibazo: aho muri havugururwa buri gihe mufunguye porogaramu. Niba mushaka ko havugururwa na porogaramu ifunze, mugire uruhushya rw'aho muri \"Buri gihe\" muri Igenamiterere.",
-    ayarlaraGit: 'Kujya mu igenamiterere',
     hataBaslik: 'Hari ikitagenze neza',
     takipHatasi: 'Habaye ikibazo mu gushyiraho ikurikiranwa ry’aho muherereye. Mwongere mugerageze.',
     azOnce: 'Byavuguruwe ubu nyine',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Uturere {n} turi ku rutonde', other: 'Uturere {n} turi ku rutonde' }),
     sonucYok: 'Nta bisubizo bya «{arama}»',
     ilceVerisiYok: 'Nta makuru y’uturere tw’iyi ntara',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Ikoreshwa ry’amakuru y’aho muherereye',
-      altBaslik: 'Mbere yo gukomeza, murebe uko amakuru y’aho muherereye azakoreshwa.',
-      maddeler: [
-        { baslik: 'Ibihe by’iswala', aciklama: 'Ibipimo bya GPS bikoreshwa gusa mu kubara ibihe by’iswala by’aho muri.' },
-        { baslik: 'Icyerekezo cya Qibla', aciklama: 'Latitudo na longitudo bikoreshwa mu kwerekeza neza kompasi ya Qibla kuri Al Ka’abat.' },
-        { baslik: 'Ku gikoresho cyanyu gusa', aciklama: 'Amakuru yanyu atunganyirizwa kandi abikwa ku gikoresho cyanyu gusa. Ntoherezwa kuri seriveri zacu kandi ntasangizwa abandi.' },
-        { baslik: 'Nta matangazo cyangwa isesengura', aciklama: 'Amakuru y’aho muherereye ntakoreshwa na rimwe mu matangazo, mu gukurikirana cyangwa mu isesengura.' },
-      ],
-      kabulButonMetni: 'Gukomeza no gufungura urupapuro rw’uruhushya',
-      reddetButonMetni: 'Si ubu',
-    },
-    kapatIos: "Mushobora gufunga ubu buryo muri porogaramu cyangwa mugahindura uruhushya rw’aho uri muri Igenamiterere rya iPhone → Namaz Akışı → Aho uri.",
-    yedekIos: "Nimukora kopi ya telefoni yanyu, aba ari no muri kopi yanyu bwite.",
-    arkaPlan: {
-      baslik: 'Ikoreshwa ry’aho muherereye inyuma',
-      altBaslik: 'Mbere y’uko amavugurura yikora mu rugendo afungurwa, murebe uko amakuru y’aho muherereye inyuma azakoreshwa.',
-      maddeler: [
-        { baslik: 'Amavugurura yikora mu rugendo', aciklama: 'N’igihe porogaramu ifunze, ibihe by’iswala bivugururwa bucece hakurikijwe aho muherereye iyo mugenda hagati y’imijyi.' },
-        { baslik: 'Itangizwa rizigama batiri', aciklama: 'Ritangizwa hakurikijwe ubushishozi muhitamo (2–10 km / iminota 5–30); GPS ntisomwa buri kanya.' },
-        { baslik: 'Uburyo bw’iswala iyo winjiye mu musigiti', aciklama: 'Nimufungura Ndi ku musigiti, porogaramu imenya ko muri ku musigiti hafi y’igihe cy’iswala igafungura Uburyo bw’iswala bwa telefoni yanyu.' },
-        { baslik: 'Bitunganyirizwa ku gikoresho cyanyu gusa', aciklama: 'Amakuru y’aho muherereye akusanyirizwa inyuma akoreshwa ku gikoresho cyanyu gusa; ntoherezwa kuri seriveri zacu kandi ntasangizwa abandi.' },
-        { baslik: 'Kubifunga igihe icyo ari cyo cyose', aciklama: 'Mushobora gufunga ubu buryo muri porogaramu cyangwa mukambura uruhushya rwa «Kwemera buri gihe» muri Igenamiterere rya Android → Porogaramu → Impushya.' },
-      ],
-      kabulButonMetni: 'Gukomeza no gufungura urupapuro rw’uruhushya',
-      reddetButonMetni: 'Kureka',
-    },
-    camideyim: {
-      baslik: 'Aho muherereye kuri Ndi ku musigiti',
-      altBaslik: 'Kugira ngo Uburyo bw’iswala bufunguke iyo mwinjiye mu musigiti, uruhushya rw’aho muherereye rugomba kuba «Kwemera buri gihe». Mbere yo gukomeza, murebe uko rukoreshwa.',
-      maddeler: [
-        { baslik: 'Uburyo bw’iswala iyo winjiye mu musigiti', aciklama: 'N’igihe porogaramu ifunze, porogaramu imenya ko mwamaze iminota mike ku musigiti hafi y’igihe cy’iswala igafungura Uburyo bw’iswala bwa telefoni yanyu.' },
-        { baslik: 'Aho muherereye ntihasomwa buri kanya', aciklama: 'Serivisi y’aho uri ya telefoni yanyu ubwayo ni yo ikurikirana agace kazengurutse imisigiti iri hafi; porogaramu ifata igipimo kimwe gusa iyo mutegereje ku musigiti.' },
-        { baslik: 'Bitunganyirizwa ku gikoresho cyanyu gusa', aciklama: 'Umusigiti mujyamo uguma kuri telefoni yanyu; ntwoherezwa kuri seriveri zacu kandi ntusangizwa abandi.' },
-        { baslik: 'Kubifunga igihe icyo ari cyo cyose', aciklama: 'Mushobora kubifunga mu igenamiterere rya Ndi ku musigiti cyangwa mukambura uruhushya rwa «Kwemera buri gihe» muri Igenamiterere rya Android → Porogaramu → Impushya.' },
-      ],
-      kabulButonMetni: 'Gukomeza no gufungura urupapuro rw’uruhushya',
-      reddetButonMetni: 'Kureka',
-    },
   },
 };

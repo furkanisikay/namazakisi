@@ -17,7 +17,7 @@ jest.mock('../../../core/utils/Logger', () => ({
 
 jest.mock('expo-calendar/legacy', () => ({
     EntityTypes: { EVENT: 'event' },
-    requestCalendarPermissionsAsync: jest.fn(),
+    getCalendarPermissionsAsync: jest.fn(),
     getCalendarsAsync: jest.fn(),
     getEventsAsync: jest.fn(),
     createEventAsync: jest.fn(),
@@ -77,7 +77,7 @@ describe('TakvimServisi', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         // Varsayilan: izin verildi, temizlenecek eski etkinlik yok
-        (mockCalendar.requestCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+        (mockCalendar.getCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
         (mockCalendar.getEventsAsync as jest.Mock).mockResolvedValue([]);
         (mockCalendar.createEventAsync as jest.Mock).mockResolvedValue('evt-id');
         (mockCalendar.deleteEventAsync as jest.Mock).mockResolvedValue(undefined);
@@ -87,7 +87,7 @@ describe('TakvimServisi', () => {
 
     describe('takvimOlaylariOlustur — ön koşullar', () => {
         it('izin reddedilirse hata fırlatır ve etkinlik oluşturmaz', async () => {
-            (mockCalendar.requestCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
+            (mockCalendar.getCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
 
             await expect(
                 servis.takvimOlaylariOlustur(ayarlarOlustur() as any, KOORDINAT)
@@ -269,7 +269,7 @@ describe('TakvimServisi', () => {
         });
 
         it('izin yoksa boş dizi döner', async () => {
-            (mockCalendar.requestCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
+            (mockCalendar.getCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
 
             const sonuc = await servis.cihazTakvimleriniGetir();
 
@@ -495,7 +495,7 @@ describe('TakvimServisi', () => {
         });
 
         it('izin yoksa boş dizi döner ve takvim sorgulamaz', async () => {
-            (mockCalendar.requestCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
+            (mockCalendar.getCalendarPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
 
             const sonuc = await servis.etkinlikleriGetir(['cal-1'], bas, bit);
 

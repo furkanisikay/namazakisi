@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Linking, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { izinAl } from '../../components/izin';
 import { useRenkler } from '../../../core/theme';
 import { aciNormalize, kabeyeMesafeKm, mesafeMetni, yonCumlesi } from '../../../core/kible/acilar';
 import { KAMERA_OPTIGI, kabeyiIzdusur } from '../../../core/kible/kameraProjeksiyonu';
@@ -29,7 +30,7 @@ const KABE_BOYUT = 64;
  * yalnız ekranda gösterilir; kaydedilmez, hiçbir
  * yere gönderilmez.
  *
- * Kamera izni yalnız bu görünümde, kullanıcı "Kamerayı açın"a bastığında istenir; reddedilirse
+ * Kamera izni ortak karttan alınır (sekmeye ya da "Kamerayı açın"a dokununca); verilmezse
  * kamerasız 3B pusulaya dönüş düğmesi sunulur (aynı yön hesabı).
  */
 export const KameraGorunumu: React.FC<{
@@ -45,7 +46,7 @@ export const KameraGorunumu: React.FC<{
   const renkler = useRenkler();
   const metinler = useMetin().kible;
   const m = metinler.kamera;
-  const [izin, izinIste, izinOku] = useCameraPermissions();
+  const [izin, , izinOku] = useCameraPermissions();
   const izinli = izin?.granted === true;
   // Kanca izni yalnız bağlanırken okur: Ayarlar'da verilip dönülen izin burada tazelenir (diyalog açmaz).
   useEffect(() => {
@@ -107,10 +108,6 @@ export const KameraGorunumu: React.FC<{
   const sagOkStili = useAnimatedStyle(() => ({ opacity: okYon.value > 0 ? 1 : 0 }));
   const solOkStili = useAnimatedStyle(() => ({ opacity: okYon.value < 0 ? 1 : 0 }));
 
-  const ayarlariAc = useCallback(() => {
-    void Linking.openSettings().catch(() => undefined);
-  }, []);
-
   // ---- Kamerasız düşüş durumları ----
   const dususKarti = (ikon: string, baslik: string, metin: string, eylem?: { etiket: string; ikon: string; onPress: () => void }) => (
     <View style={styles.dusus}>
@@ -153,19 +150,11 @@ export const KameraGorunumu: React.FC<{
   }
   if (!izin) return <View style={styles.dusus} />;
   if (!izin.granted) {
-    return izin.canAskAgain
-      ? dususKarti(
-          'camera',
-          m.izinBaslik,
-          m.izinMetin,
-          { etiket: m.kamerayiAcin, ikon: 'camera', onPress: () => void izinIste().catch(() => undefined) },
-        )
-      : dususKarti(
-          'camera',
-          m.izinKapaliBaslik,
-          m.izinKapaliMetin,
-          { etiket: m.ayarlariAcin, ikon: 'cog', onPress: ayarlariAc },
-        );
+    return dususKarti('camera', m.izinBaslik, m.izinMetin, {
+      etiket: m.kamerayiAcin,
+      ikon: 'camera',
+      onPress: () => void izinAl('kible').then(() => izinOku()).catch(() => undefined),
+    });
   }
   if (kameraHatasi) {
     return dususKarti('video-slash', m.acilamadiBaslik, m.acilamadiMetin);

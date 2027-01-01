@@ -199,4 +199,7 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="konum_izni_baslik">کاتەکان بەپێی شوێنەکەتان</string>
+    <string name="izin_cumle">شوێنەکەتان بۆ دۆزینەوەی کاتی نوێژ و قیبلە بەکاردێت.</string>
+    <string name="izin_devam">بەردەوام بن</string>
 </resources>

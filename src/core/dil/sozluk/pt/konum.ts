@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Obtém a sua localização atual e atualiza os horários das orações',
   },
   ayarlar: {
-    izinGerekli: 'Autorização necessária',
-    izinGerekliMesaj:
-      'A autorização de localização em segundo plano não foi concedida. Nas definições do sistema, vá a "Localização" e ative "Permitir sempre".',
-    izinYokIos: "Não há problema: a sua localização é atualizada sempre que abre a aplicação. Para que também seja atualizada com a aplicação fechada, defina a autorização de localização como «Sempre» nas Definições.",
-    ayarlaraGit: 'Ir para as definições',
     hataBaslik: 'Ocorreu um erro',
     takipHatasi: 'Ocorreu um erro ao configurar o acompanhamento da localização. Tente novamente.',
     azOnce: 'Atualizado agora mesmo',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} distrito na lista', many: '{n} de distritos na lista', other: '{n} distritos na lista' }),
     sonucYok: 'Sem resultados para "{arama}"',
     ilceVerisiYok: 'Não há dados de distritos para esta província',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Utilização dos dados de localização',
-      altBaslik: 'Antes de continuar, reveja como será usada a informação da sua localização.',
-      maddeler: [
-        { baslik: 'Horários das orações', aciklama: 'As coordenadas GPS são usadas apenas para calcular os horários das orações para onde está.' },
-        { baslik: 'Direção da Quibla', aciklama: 'A latitude e a longitude são usadas para alinhar corretamente a bússola da Quibla com a Caaba.' },
-        { baslik: 'Apenas no dispositivo', aciklama: 'Os seus dados são processados e guardados apenas no dispositivo. Não são enviados para os nossos servidores nem partilhados com terceiros.' },
-        { baslik: 'Sem publicidade nem análises', aciklama: 'Os dados de localização nunca são usados para publicidade, rastreio ou análises.' },
-      ],
-      kabulButonMetni: 'Continuar e abrir o ecrã de autorização',
-      reddetButonMetni: 'Agora não',
-    },
-    kapatIos: "Pode desativar esta funcionalidade na aplicação ou alterar a autorização de localização em Definições do iPhone → Namaz Akışı → Localização.",
-    yedekIos: "Se fizer uma cópia de segurança do telemóvel, também ficam na sua própria cópia.",
-    arkaPlan: {
-      baslik: 'Utilização da localização em segundo plano',
-      altBaslik: 'Antes de ativar a atualização automática em viagem, reveja como serão usados os dados de localização em segundo plano.',
-      maddeler: [
-        { baslik: 'Atualização automática em viagem', aciklama: 'Mesmo com a aplicação fechada, os horários das orações são atualizados discretamente para a sua localização quando viaja entre cidades.' },
-        { baslik: 'Ativação que poupa bateria', aciklama: 'É ativada conforme o perfil de sensibilidade que escolher (2–10 km / 5–30 min); o GPS não é lido continuamente.' },
-        { baslik: 'Modo oração ao entrar numa mesquita', aciklama: 'Se ativar a funcionalidade Na mesquita, a aplicação deteta que está numa mesquita perto da hora da oração e ativa o Modo oração do telemóvel.' },
-        { baslik: 'Processado apenas no dispositivo', aciklama: 'Os dados de localização obtidos em segundo plano são usados apenas no dispositivo; não são enviados para os nossos servidores nem partilhados com terceiros.' },
-        { baslik: 'Desative quando quiser', aciklama: 'Pode desativar esta funcionalidade na aplicação ou retirar a autorização "Permitir sempre" em Definições do Android → Aplicações → Autorizações.' },
-      ],
-      kabulButonMetni: 'Continuar e abrir o ecrã de autorização',
-      reddetButonMetni: 'Cancelar',
-    },
-    camideyim: {
-      baslik: 'Localização para Na mesquita',
-      altBaslik: 'Para o Modo oração ser ativado quando entra numa mesquita, a autorização de localização tem de estar em "Permitir sempre". Antes de continuar, reveja como é usada.',
-      maddeler: [
-        { baslik: 'Modo oração ao entrar numa mesquita', aciklama: 'Mesmo com a aplicação fechada, a aplicação deteta que ficou alguns minutos numa mesquita perto da hora da oração e ativa o Modo oração do telemóvel.' },
-        { baslik: 'A localização não é lida continuamente', aciklama: 'É o próprio serviço de localização do telemóvel que vigia a zona à volta das mesquitas próximas; a aplicação faz uma única leitura só quando está à espera numa mesquita.' },
-        { baslik: 'Processado apenas no dispositivo', aciklama: 'A mesquita a que vai fica no seu telemóvel; não é enviada para os nossos servidores nem partilhada com terceiros.' },
-        { baslik: 'Desative quando quiser', aciklama: 'Pode desativá-la nas definições de Na mesquita ou retirar a autorização "Permitir sempre" em Definições do Android → Aplicações → Autorizações.' },
-      ],
-      kabulButonMetni: 'Continuar e abrir o ecrã de autorização',
-      reddetButonMetni: 'Cancelar',
-    },
   },
 };

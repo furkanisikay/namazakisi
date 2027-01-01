@@ -51,26 +51,10 @@ export class TakvimServisi {
         return TakvimServisi.instance;
     }
 
-    /**
-     * İzni ister. "Verilmedi" yanıtında durum bir kez daha OKUNUR (takvim çakışması
-     * ile aynı ders, v0.31.0 iç testi: verilmiş izin "verilmedi" görünebiliyordu);
-     * ham durum + `canAskAgain` loglanır.
-     */
-    public async izinIste(): Promise<boolean> {
-        let istek: { status?: unknown; canAskAgain?: unknown } | null = null;
+    /** Yalnız OKUR; izni ekran `izinAl('takvim')` ile önceden alır. */
+    public async izinVarMi(): Promise<boolean> {
         try {
-            istek = await Calendar.requestCalendarPermissionsAsync();
-            if (istek.status === 'granted') return true;
-        } catch (hata) {
-            Logger.error('TakvimServisi', 'Takvim izni istenemedi', hata);
-        }
-        try {
-            const okuma = await Calendar.getCalendarPermissionsAsync();
-            Logger.info(
-                'TakvimServisi',
-                `Takvim izni: istek status=${String(istek?.status)} canAskAgain=${String(istek?.canAskAgain)} / okuma status=${String(okuma.status)} canAskAgain=${String(okuma.canAskAgain)}`
-            );
-            return okuma.status === 'granted';
+            return (await Calendar.getCalendarPermissionsAsync()).status === 'granted';
         } catch {
             return false;
         }
@@ -78,7 +62,7 @@ export class TakvimServisi {
 
     public async cihazTakvimleriniGetir(): Promise<Array<{ id: string; title: string; color: string; birincil: boolean }>> {
         try {
-            const izin = await this.izinIste();
+            const izin = await this.izinVarMi();
             if (!izin) return [];
 
             const takvimler = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
@@ -141,7 +125,7 @@ export class TakvimServisi {
         bitisTarih: Date,
         vakitBasliklari?: string[]
     ): Promise<Array<{ id: string; title: string; startDate: Date; takvimId: string }>> {
-        const izin = await this.izinIste();
+        const izin = await this.izinVarMi();
         if (!izin) return [];
 
         const sonuclar: Array<{ id: string; title: string; startDate: Date; takvimId: string }> = [];
@@ -187,7 +171,7 @@ export class TakvimServisi {
         koordinatlar: { lat: number; lng: number },
         oncekiTakvimId: string | null = null
     ): Promise<number> {
-        const izin = await this.izinIste();
+        const izin = await this.izinVarMi();
         if (!izin) {
             throw new Error('Takvim izni reddedildi');
         }

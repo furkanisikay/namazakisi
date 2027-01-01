@@ -133,17 +133,6 @@ export const cami: Sozluk['cami'] = {
       'Không thể mở màn hình cài đặt; bạn có thể bật trong Cài đặt > Thông báo > Quyền truy cập Không làm phiền của điện thoại.',
     modAyariAcilamadi: 'Không thể mở màn hình cài đặt; bạn có thể bật trong cài đặt Không làm phiền/chế độ của điện thoại.',
   },
-  rehber: {
-    adimlar: ['Tìm Namaz Akışı trong danh sách hiện ra.', 'Cho phép truy cập Không làm phiền.', 'Quay lại đây.'],
-    kapat: 'Đóng',
-    baslik: 'Quyền truy cập cho Chế độ Salah',
-    aciklama:
-      'Để bật và tắt chế độ, chúng tôi cần quyền “Truy cập Không làm phiền” của điện thoại. Bạn vẫn tự chọn cách cuộc gọi và thông báo hoạt động trong chế độ này.',
-    gizlilik: 'Ứng dụng không yêu cầu bạn cấp quyền; chỉ mở màn hình cài đặt của điện thoại. Không cần quyền SMS hay cuộc gọi.',
-    erisimAyari: 'Mở cài đặt quyền truy cập',
-    vazgecinErisim: 'Hủy',
-    vazgec: 'Hủy',
-  },
   ozet: {
     kapali: 'Tắt',
     camidesiniz: 'Bạn đang ở Masjid',

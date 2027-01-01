@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Waqtiyada goobta aad joogto</string>
+    <string name="izin_cumle">Goobtaada waxaa loo isticmaalaa helista waqtiyada salaadda iyo qiblada.</string>
+    <string name="izin_devam">Sii wad</string>
 </resources>

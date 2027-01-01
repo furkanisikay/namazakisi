@@ -138,17 +138,6 @@ export const cami: Sozluk['cami'] = {
       'Die Einstellungsseite konnte nicht geöffnet werden; Sie finden sie in den Einstellungen Ihres Telefons unter Benachrichtigungen > Zugriff auf „Bitte nicht stören“.',
     modAyariAcilamadi: 'Die Einstellungsseite konnte nicht geöffnet werden; Sie finden sie in den Einstellungen für „Bitte nicht stören“/Modi Ihres Telefons.',
   },
-  rehber: {
-    adimlar: ['Suchen Sie Namaz Akışı in der geöffneten Liste.', 'Erlauben Sie den Zugriff auf „Bitte nicht stören“.', 'Kehren Sie hierher zurück.'],
-    kapat: 'Schließen',
-    baslik: 'Zugriff für den Gebetsmodus',
-    aciklama:
-      'Damit wir den Modus ein- und ausschalten können, benötigen wir die Berechtigung „Zugriff auf Bitte nicht stören“ Ihres Telefons. Was Anrufe und Benachrichtigungen im Modus tun, legen weiterhin Sie fest.',
-    gizlilik: 'Die App fragt Sie nicht um Erlaubnis; sie öffnet nur die Einstellungsseite Ihres Telefons. Eine SMS- oder Anrufberechtigung ist nicht nötig.',
-    erisimAyari: 'Zugriffseinstellung öffnen',
-    vazgecinErisim: 'Abbrechen',
-    vazgec: 'Abbrechen',
-  },
   ozet: {
     kapali: 'Aus',
     camidesiniz: 'Sie sind gerade in der Moschee',

@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">გაიხსნა ტელეფონზე</string>
     <string name="telefona_ulasilamadi">ტელეფონი მიუწვდომელია</string>
     <string name="pil_vakte_yetmeyebilir">საათის ელემენტი იწურება. თან იქონიეთ ტელეფონი.</string>
+    <string name="izin_baslik">გაიგეთ, როცა ლოცვის დრო დგება</string>
+    <string name="izin_devam">გაგრძელება</string>
 </resources>

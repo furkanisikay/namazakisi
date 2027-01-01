@@ -26,6 +26,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { izinAl } from '../components/izin';
 import { useRenkler } from '../../core/theme';
 import { useFeedback } from '../../core/feedback';
 import { useKutuOnerisi } from '../hooks/useKutuOnerisi';
@@ -37,7 +38,6 @@ import { useCamideyimOzeti } from '../hooks/useCamideyimOzeti';
 import { useNowBarOzeti } from '../hooks/useNowBarOzeti';
 import { PilRehberModal } from '../components/pil/PilRehberi';
 import { SistemDurumuCipi } from './Ayarlar/SistemDurumuCipi';
-import { alarmIzniAyariniAc } from '../../domain/services/SistemDurumuOkuyucu';
 import { useKonumYenile } from '../hooks/useKonumYenile';
 import { useSeferilik } from '../hooks/useSeferilik';
 import { MEZHEP_ADLARI } from '../../core/seferilik/seferilikAyarlari';
@@ -230,14 +230,16 @@ export const AyarlarSayfasi: React.FC = () => {
           : canliEtkinlik;
 
   const saglikEylemi = (sorun: Sorun) => {
-    if (sorun.eylem?.tip === 'sistemAyarlari') {
+    if (sorun.id === 'bildirimIzni') {
+      void izinAl('bildirim');
+    } else if (sorun.eylem?.tip === 'sistemAyarlari') {
       Linking.openSettings();
     } else if (sorun.eylem?.tip === 'sayfa') {
       menuyeGit(sorun.eylem.sayfa as AyarlarEkranAdi);
     } else if (sorun.eylem?.tip === 'pilAyarlari') {
       pilRehberi.rehberiAc();
     } else if (sorun.eylem?.tip === 'alarmIzni') {
-      void alarmIzniAyariniAc();
+      void izinAl('alarm');
     }
   };
 

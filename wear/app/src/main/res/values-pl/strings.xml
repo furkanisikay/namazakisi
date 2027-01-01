@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Otwarto na telefonie</string>
     <string name="telefona_ulasilamadi">Telefon jest nieosiągalny</string>
     <string name="pil_vakte_yetmeyebilir">Bateria zegarka się wyczerpuje. Proszę zabrać telefon ze sobą.</string>
+    <string name="izin_baslik">Wiedzcie, kiedy nadchodzi czas modlitwy</string>
+    <string name="izin_devam">Dalej</string>
 </resources>

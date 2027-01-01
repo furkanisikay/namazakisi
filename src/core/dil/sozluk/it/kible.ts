@@ -49,9 +49,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Tenendo il telefono in verticale e guardandosi intorno, il simbolo della Kaaba compare in direzione della qibla. Per questo serve l’autorizzazione alla fotocamera; l’immagine non viene registrata e non lascia il telefono.',
     kamerayiAcin: 'Aprire la fotocamera',
-    izinKapaliBaslik: 'Autorizzazione alla fotocamera disattivata',
-    izinKapaliMetin: 'Per la vista con fotocamera può attivare l’autorizzazione nelle Impostazioni. La bussola funziona anche senza.',
-    ayarlariAcin: 'Aprire le impostazioni',
     acilamadiBaslik: 'Impossibile aprire la fotocamera',
     acilamadiMetin: 'La fotocamera non è disponibile in questo momento. Può trovare la direzione della qibla con la bussola.',
     hesaplaniyor: 'Calcolo della direzione…',

@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Trzymaj telefon pionowo i rozejrzyj się; znak Kaaby pojawi się w kierunku kibli. Potrzebny jest dostęp do aparatu; obraz nie jest nagrywany i nie opuszcza telefonu.',
     kamerayiAcin: 'Włącz aparat',
-    izinKapaliBaslik: 'Dostęp do aparatu jest wyłączony',
-    izinKapaliMetin: 'Dostęp do aparatu dla widoku z aparatu możesz włączyć w Ustawieniach. Kompas działa bez niego.',
-    ayarlariAcin: 'Otwórz Ustawienia',
     acilamadiBaslik: 'Nie udało się otworzyć aparatu',
     acilamadiMetin: 'Aparat jest teraz niedostępny. Kiblę możesz znaleźć kompasem.',
     hesaplaniyor: 'Wyznaczanie kierunku…',

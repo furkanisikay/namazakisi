@@ -196,4 +196,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Manga waktu sa lugar nu</string>
+    <string name="izin_cumle">Na gamiten su lokasyun nu para matun su manga waktu nu sambayang endu su Qiblat.</string>
+    <string name="izin_devam">Ituluy</string>
 </resources>

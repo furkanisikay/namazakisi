@@ -144,17 +144,6 @@ export const cami: Sozluk['cami'] = {
       'Urupapuro rw’amahitamwo ntirwashoboye kwuguruka; murashobora kurufungura mu Mahitamwo ya terefone yanyu > Notifications > Do Not Disturb access.',
     modAyariAcilamadi: 'Urupapuro rw’amahitamwo ntirwashoboye kwuguruka; murashobora kurufungura mu mahitamwo ya ”Ntimunsamare”/uburyo ya terefone yanyu.',
   },
-  rehber: {
-    adimlar: ['Murondere Namaz Akışı mu rutonde rwuguruka.', 'Mwemere uruhusha rwa ”Ntimunsamare”.', 'Musubire ngaha.'],
-    kapat: 'Mwugare',
-    baslik: 'Uruhusha rw’Uburyo bw’isengesho',
-    aciklama:
-      'Kugira dufungure tukazimya ubwo buryo, dukeneye uruhusha rwa ”Do Not Disturb access” rwa terefone yanyu. Ni mwebwe mugumya guhitamwo ico amahamagara n’amamenyesha bikora muri ubwo buryo.',
-    gizlilik: 'Porogarama ntibasaba uruhusha; yugurura gusa urupapuro rw’amahitamwo rwa terefone yanyu. Nta ruhusha rwa SMS canke rw’amahamagara rukenewe.',
-    erisimAyari: 'Mwugurure amahitamwo y’uruhusha',
-    vazgecinErisim: 'Mureke',
-    vazgec: 'Mureke',
-  },
   ozet: {
     kapali: 'Vyazimijwe',
     camidesiniz: 'Ubu muri ku musigiti',

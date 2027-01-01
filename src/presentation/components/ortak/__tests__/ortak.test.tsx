@@ -28,7 +28,6 @@ jest.mock('../../common/KisaBildirim', () => ({ kisaBildirimGoster: (...a: unkno
 const mockEylem = jest.fn(async (..._a: unknown[]) => true);
 jest.mock('../../../../domain/services/DurumEylemleri', () => ({ durumEylemiUygula: (...a: unknown[]) => mockEylem(...a) }));
 
-import { useDonanimGeriTusu } from '../../../hooks/useDonanimGeriTusu';
 import {
     AnahtarSatiri,
     BolumBasligi,
@@ -38,7 +37,6 @@ import {
     IkonCipi,
     KaydedildiIsareti,
     NotSatiri,
-    RizaModali,
     SecenekListesi,
     Yukleniyor,
 } from '..';
@@ -137,42 +135,19 @@ describe('DurumSatiri — üç hâl', () => {
     it('düzeltilebilir → sebep + tek düğme; düğme eylemi uygular ve tazeler', async () => {
         const onSonra = jest.fn();
         const { getByText, getByLabelText } = render(
-            <DurumSatiri durum={{ tip: 'uyari', metin: 'Tam saatinde alarm izni kapalı.', eylem: 'tamAlarm' }} onSonra={onSonra} />,
+            <DurumSatiri durum={{ tip: 'uyari', metin: 'Pil kısıtı açık.', eylem: 'pil', eylemEtiketi: 'Açın' }} onSonra={onSonra} />,
         );
-        expect(getByText('Tam saatinde alarm izni kapalı.')).toBeTruthy();
+        expect(getByText('Pil kısıtı açık.')).toBeTruthy();
         await act(async () => {
             fireEvent.press(getByLabelText('Açın'));
         });
-        expect(mockEylem).toHaveBeenCalledWith('tamAlarm');
+        expect(mockEylem).toHaveBeenCalledWith('pil');
         expect(onSonra).toHaveBeenCalled();
     });
     it('bu cihazda yok → soluk, dokununca açıklama', () => {
         const { getByLabelText } = render(<DurumSatiri durum={{ yok: true, metin: 'Canlı sayaç yok', aciklama: 'Android 16 ile gelir' }} />);
         fireEvent.press(getByLabelText('Canlı sayaç yok. Android 16 ile gelir'));
         expect(mockKisa).toHaveBeenCalledWith('Android 16 ile gelir', true);
-    });
-});
-
-describe('RizaModali', () => {
-    it('geri tuşu = vazgeç; onay ayrı', () => {
-        const onOnayla = jest.fn();
-        const onVazgec = jest.fn();
-        const { getByLabelText } = render(
-            <RizaModali
-                gorunur
-                ikon="volume-up"
-                baslik="Sesli okuma açılsın mı?"
-                maddeler={[{ ikon: 'bell', metin: 'Bildirim de gelir' }]}
-                onaylaEtiketi="Sesli okumayı açın"
-                onOnayla={onOnayla}
-                onVazgec={onVazgec}
-            />,
-        );
-        expect((useDonanimGeriTusu as jest.Mock).mock.calls.at(-1)).toEqual([true, onVazgec]);
-        fireEvent.press(getByLabelText('Sesli okumayı açın'));
-        expect(onOnayla).toHaveBeenCalled();
-        fireEvent.press(getByLabelText('Vazgeç'));
-        expect(onVazgec).toHaveBeenCalled();
     });
 });
 

@@ -137,17 +137,6 @@ export const cami: Sozluk['cami'] = {
       'Massossiyya fooca fakime wee; sinni telefoonih Settings > Notifications > Do Not Disturb access addal fakaanam duddan.',
     modAyariAcilamadi: 'Massossiyya fooca fakime wee; sinni telefoonih Do Not Disturb/caala massossiyyal fakaanam duddan.',
   },
-  rehber: {
-    adimlar: ['Fakimta listal Namaz Akışı geya.', 'Do Not Disturb culo acuwa.', 'Ahal gaca.'],
-    kapat: 'Alifa',
-    baslik: 'Salat caalah culo',
-    aciklama:
-      'Caala fakaanaah alifaanamkeh, sinni telefoonih "Do Not Disturb access" idni faxxa. Caala addal telefoon seeco kee warsa ma abtaanam hanna isin doorittaanam.',
-    gizlilik: 'App idni sin ma essera; sinni telefoonih massossiyya fooca sa fakta. SMS hinnay seeco idni ma faxximta.',
-    erisimAyari: 'Culo massossiyya faka',
-    vazgecinErisim: 'Caba',
-    vazgec: 'Caba',
-  },
   ozet: {
     kapali: 'Alifime',
     camidesiniz: 'Asaaku masgidil tanin',

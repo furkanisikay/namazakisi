@@ -134,6 +134,8 @@ function dizgeler(dizin: string): Map<string, Dizge> {
       if (/translatable="false"/.test(m[3])) continue;
       const imza = [...new Set([...m[4].matchAll(/%(\d+\$)?[sd]/g)].map((x) => x[0]))].sort().join(',');
       const nicelikler = [...m[4].matchAll(/quantity="(\w+)"/g)].map((x) => x[1]);
+      // Yinelenen ad yalnız Gradle'da patlar (kaynak birleştirme), Map onu sessizce ezerdi.
+      if (sonuc.has(`${m[1]}:${m[2]}`)) throw new Error(`${dizin}: ${m[2]} iki kez yazılmış`);
       sonuc.set(`${m[1]}:${m[2]}`, { imza, icerik: m[4], nicelikler });
     }
   }

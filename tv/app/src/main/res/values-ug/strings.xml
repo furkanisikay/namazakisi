@@ -199,4 +199,7 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="konum_izni_baslik">ۋاقىتلار سىز تۇرغان جايغا ماس</string>
+    <string name="izin_cumle">ئورنىڭىز ناماز ۋاقتى ۋە قىبلىنى تېپىش ئۈچۈن ئىشلىتىلىدۇ.</string>
+    <string name="izin_devam">داۋاملاشتۇرۇڭ</string>
 </resources>

@@ -7,24 +7,6 @@ import { cogul } from '../../tipler';
 export const takvim = {
   /** Cihaz takvimine yazılan etkinliğin başlığı (temizlik her dildeki başlığı tanır). */
   etkinlikBasligi: '{ad} Namazı',
-  /** Takvim çakışması rıza modalı (`takvimCakisma/TakvimCakismaRizaModal`). */
-  riza: {
-    maddeler: {
-      saatler: 'Takvimlerinizdeki etkinliklerin yalnızca başlangıç ve bitiş saatleri, "tüm gün" ve "meşgul" bilgisi okunur.',
-      ad: 'Etkinlik adı varsayılan olarak bildirimde yer almaz; "{etkinlik}" yazar. Adı göstermeyi siz açabilirsiniz; açarsanız ad, bildirimle birlikte kilit ekranında ve bildirimleri aynalayan saat, bileklik ya da benzeri uygulamalarda da görünebilir. Sesli okumada ve gerçek alarm ekranında ad hiçbir zaman yer almaz.',
-      cihaz: 'İşlem yalnızca bu cihazda yapılır. Takvim bilgileriniz saklanmaz, yedeğe girmez ve hiçbir yere gönderilmez.',
-      kapatma: 'Uyarıyı istediğiniz an kapatabilirsiniz; takvim iznini sistem ayarlarından da geri alabilirsiniz.',
-    },
-    vazgecin: 'Vazgeçin',
-    baslik: 'Takviminiz okunsun mu?',
-    altBaslik: 'Takvim çakışması uyarısı için gerekli',
-    aciklama:
-      'Bir etkinlik, bittiğinde vaktin çıkmasına çok az süre bırakıyorsa sizi önceden uyarabilmemiz için cihazınızdaki takvimlere bakmamız gerekiyor.',
-    izinNotu: 'Kabul ettiğinizde sistem sizden takvim iznini isteyecek.',
-    vazgec: 'Vazgeç',
-    kabulEtiketi: 'Kabul ediyorum, takvim iznini isteyin',
-    kabul: 'Kabul ediyorum',
-  },
   /** Takvim çakışması bölümü (`takvimCakisma/TakvimCakismaBolumu`). */
   cakisma: {
     yonGerekce: 'Uyarı etkinliğinizden önce gelir; yön, etkinliğin saatine bağlıdır.',
@@ -57,9 +39,6 @@ export const takvim = {
     takvimListeHata: 'Takvimler okunamadı.',
     yakinEtkinlik: '7 günde {n} etkinlik',
     yakinEtkinlikYok: '7 günde etkinlik yok',
-    izinYokBaslik: 'Takvim izni verilmedi',
-    izinYokTekrar: 'Uyarının çalışması için takvim izni gerekiyor. İzin penceresinde "İzin ver"i seçebilirsiniz.',
-    izinYokAyarlar: 'Uyarının çalışması için takvim izni gerekiyor. İzni uygulama ayarlarından, İzinler > Takvim bölümünden verebilirsiniz.',
   },
   /** Takvim ayarları ortak parçaları (`screens/TakvimAyarlari/bilesenler`). */
   bilesen: {
@@ -185,13 +164,6 @@ export const takvim = {
     ekleyin: cogul({ one: 'Takvime ekleyin ({n} gün)', other: 'Takvime ekleyin ({n} gün)' }),
     silin: 'Etkinlikleri silin',
     bilgi: 'Her eklemede bu uygulamanın eski etkinlikleri silinip yeniden yazılır.',
-    rizaBaslik: 'Takviminize erişim',
-    rizaMaddeler: {
-      ekler: 'Seçtiğiniz takvime namaz vakitlerini ekler.',
-      siler: 'Yalnız kendi eklediği etkinlikleri siler.',
-      cihaz: 'Her şey cihazınızda kalır.',
-    },
-    simdiDegil: 'Şimdi değil',
     eklendi: 'Takviminize eklendi',
     vakitlerinizTakvimde: 'Namaz vakitleriniz takviminizde.',
     eklenecekYok: 'Eklenecek vakit yok; yukarıdan bir vakit açın.',

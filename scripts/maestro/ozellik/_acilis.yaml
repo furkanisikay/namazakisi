@@ -5,8 +5,21 @@
 # sozlukte (src/core/dil/sozluk/{tr,en}) AYNI anahtardan alinir. Kararli testID varsa `id:`.
 appId: com.furkanisikay.namazakisi
 ---
-- launchApp:
-    stopApp: true
+# Maestro her acilista BUTUN izinleri verir; `env: IZINSIZ` yazan akis izinsiz baslar (39-izin-*).
+- runFlow:
+    when:
+      true: ${typeof IZINSIZ === 'undefined'}
+    commands:
+      - launchApp:
+          stopApp: true
+- runFlow:
+    when:
+      true: ${typeof IZINSIZ !== 'undefined'}
+    commands:
+      - launchApp:
+          stopApp: true
+          permissions:
+            all: unset
 # Yedek: hide_error_dialogs tutmazsa sistem ANR penceresini "Wait" ile kapat
 # (pencere acikken uygulama erisilebilirlik agacinda gorunmez).
 - runFlow:

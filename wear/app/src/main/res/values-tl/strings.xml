@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Nabuksan sa telepono</string>
     <string name="telefona_ulasilamadi">Hindi maabot ang telepono</string>
     <string name="pil_vakte_yetmeyebilir">Paubos na ang baterya ng relo. Dalhin ang inyong telepono.</string>
+    <string name="izin_baslik">Malaman kapag pumasok ang oras ng dasal</string>
+    <string name="izin_devam">Magpatuloy</string>
 </resources>

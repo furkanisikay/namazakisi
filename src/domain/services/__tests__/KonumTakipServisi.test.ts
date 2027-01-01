@@ -118,35 +118,17 @@ describe('KonumTakipServisi', () => {
     });
 
     describe('baslat', () => {
-        it('on plan izni reddedilirse false donmeli', async () => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({
-                status: 'denied',
-            });
+        it('NÖBETÇİ: izin yoksa false doner ve sistem penceresini ASLA acmaz (istek izinAl ile, aciklamadan sonra)', async () => {
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' });
 
-            const sonuc = await servis.baslat();
-
-            expect(sonuc).toBe(false);
+            expect(await servis.baslat()).toBe(false);
+            expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
             expect(Location.requestBackgroundPermissionsAsync).not.toHaveBeenCalled();
             expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
         });
 
-        it('arka plan izni reddedilirse false donmeli', async () => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({
-                status: 'granted',
-            });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({
-                status: 'denied',
-            });
-
-            const sonuc = await servis.baslat();
-
-            expect(sonuc).toBe(false);
-            expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
-        });
-
         it('tum izinler varsa bolgeyi TAZE konum merkezli ve profil yaricapiyla kurmali', async () => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
             (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
             (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(
                 konumNesnesiUret(39.9208, 32.8541),
@@ -174,8 +156,7 @@ describe('KonumTakipServisi', () => {
             ['baska sehirde: konum yazilir ve yayilir', 39.9208, 32.8541, true],
             ['ayni sehirde: yalniz nabiz yazilir', 41.0085, 28.979, false],
         ])('bolge taze noktaya kurulunca konum da islenir (%s)', async (_ad, lat, lng, yayilir) => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
             (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
             (yerBilgisiniBul as jest.Mock).mockResolvedValue({ gpsAdres: null });
             (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) =>
@@ -191,8 +172,7 @@ describe('KonumTakipServisi', () => {
         it('KALICI BILDIRIM: eski foreground service li gorev kayitliysa DURDURULMALI (surum gecisi)', async () => {
             // Yukseltme yapan kullanicida eski gorev diskte kayitli kalir ve kalici
             // bildirimi ekranda tutar. baslat() onu acikca durdurmali.
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
             (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(true);
 
             await servis.baslat();
@@ -201,8 +181,7 @@ describe('KonumTakipServisi', () => {
         });
 
         it('taze konum alinamazsa KAYITLI koordinata dusup bolgeyi yine kurmali', async () => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
             (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
             (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('GPS kapali'));
             (AsyncStorage.getItem as jest.Mock).mockImplementation((key: string) => {
@@ -225,8 +204,7 @@ describe('KonumTakipServisi', () => {
         });
 
         it('ne taze konum ne kayitli koordinat varsa false donmeli (bolge kurulamaz)', async () => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
             (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
             (Location.getCurrentPositionAsync as jest.Mock).mockRejectedValue(new Error('GPS kapali'));
             (AsyncStorage.getItem as jest.Mock).mockResolvedValue(null);
@@ -238,8 +216,7 @@ describe('KonumTakipServisi', () => {
         });
 
         it('basarili baslatmada ayarlari kaydetmeli', async () => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
             (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
 
             await servis.baslat();
@@ -251,8 +228,7 @@ describe('KonumTakipServisi', () => {
         });
 
         it('bolge kurulumu patlarsa false donmeli (cokmemeli)', async () => {
-            (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
-            (Location.requestBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
+            (Location.getBackgroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
             (TaskManager.isTaskRegisteredAsync as jest.Mock).mockResolvedValue(false);
             (Location.startGeofencingAsync as jest.Mock).mockRejectedValue(new Error('geofence reddedildi'));
 

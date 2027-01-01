@@ -158,4 +158,6 @@
     <string name="telefonda_acildi">Телефонда ашылды</string>
     <string name="telefona_ulasilamadi">Телефонға қосылу мүмкін емес</string>
     <string name="pil_vakte_yetmeyebilir">Сағаттың батареясы азайып барады. Телефоныңызды өзіңізбен алыңыз.</string>
+    <string name="izin_baslik">Намаз уақыты кіргенде біліп отырыңыз</string>
+    <string name="izin_devam">Жалғастыру</string>
 </resources>

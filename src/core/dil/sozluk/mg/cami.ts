@@ -136,17 +136,6 @@ export const cami: Sozluk['cami'] = {
       "Tsy nety nisokatra ny efijery fikirana; azonao alefa ao amin'ny Fikirana > Fampandrenesana > fidirana amin'ny « Aza manelingelina » ao amin'ny findainao izy.",
     modAyariAcilamadi: "Tsy nety nisokatra ny efijery fikirana; azonao alefa ao amin'ny fikirana « Aza manelingelina »/fomba ao amin'ny findainao izy.",
   },
-  rehber: {
-    adimlar: ["Tadiavo ny Namaz Akışı ao amin'ny lisitra misokatra.", "Omeo ny fidirana amin'ny « Aza manelingelina ».", 'Miverena eto.'],
-    kapat: 'Hidio',
-    baslik: "Fidirana ho an'ny Fomba soalat",
-    aciklama:
-      "Mba handefasana sy hamonoana ilay fomba, ilaina ny alalana « fidirana amin'ny Aza manelingelina » ao amin'ny findainao. Mbola ianao no mifidy izay ataon'ny antso sy ny fampandrenesana ao amin'ilay fomba.",
-    gizlilik: "Tsy mangataka alalana aminao ny fampiharana; manokatra ny efijery fikirana ao amin'ny findainao fotsiny izy. Tsy ilaina ny alalana SMS na antso.",
-    erisimAyari: 'Sokafy ny fikirana fidirana',
-    vazgecinErisim: 'Foano',
-    vazgec: 'Foano',
-  },
   ozet: {
     kapali: 'Tsy mandeha',
     camidesiniz: "Ao amin'ny moske ianao izao",

@@ -1,15 +1,16 @@
 package com.furkanisikay.namazakisi.saat.ui
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.wear.ambient.AmbientLifecycleObserver
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -61,6 +62,9 @@ import java.time.LocalDate
 class AnaAktivite : ComponentActivity() {
     /** Bildirim izni (Wear OS 4+'ta kurulumda kapalı gelir) — yoksa ekranda kibar uyarı. */
     private var bildirimIzni by mutableStateOf(true)
+    /** Açıklama ekranına cevap verildi mi; verildiyse bir daha kendiliğinden çıkmaz. */
+    private val izinTercihi by lazy { getSharedPreferences("izin", MODE_PRIVATE) }
+    private var izinAnlatildi by mutableStateOf(true)
     private var onPlanda by mutableStateOf(false)
     private var ambient by mutableStateOf<AmbientDurumu?>(null)
     private var simdi by mutableLongStateOf(System.currentTimeMillis())
@@ -99,6 +103,37 @@ class AnaAktivite : ComponentActivity() {
         }
     }
 
+    /** Sistem penceresini açar; yalnız açıklamadan sonra çağrılır. Sonuç `onResume`'da okunur. */
+    private fun izinIste() {
+        izniAnlat()
+        // ActivityResult API'si kullanılmadı: bağımlılık ağacındaki eski fragment sürümü lint hatası verir.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), IZIN_ISTEGI)
+        } else {
+            ayarlariAc()
+        }
+    }
+
+    private fun izniAnlat() {
+        izinTercihi.edit().putBoolean(ANLATILDI, true).apply()
+        izinAnlatildi = true
+    }
+
+    /** Gün ekranındaki uyarıya dokunuldu: pencere hâlâ açılabiliyorsa o, açılamıyorsa uygulamanın ayar sayfası. */
+    private fun izniDuzelt() {
+        val sorulabilir = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.POST_NOTIFICATIONS)
+        if (sorulabilir) izinIste() else ayarlariAc()
+    }
+
+    private fun ayarlariAc() {
+        try {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        } catch (_: ActivityNotFoundException) {
+            // Saatte bu sayfa yok: uyarı metni yolu zaten söylüyor.
+        }
+    }
+
     private fun izniYenile() {
         bildirimIzni = MuhafizBildirimci.bildirimIzniVar(this)
         // İzin değişince köprü dışlaması da değişir (izin yoksa telefonun bildirimi kalmalı).
@@ -132,13 +167,7 @@ class AnaAktivite : ComponentActivity() {
         // Süreç yeniden başladıysa bekleyen soru depodan gelir.
         SaatRekat.durumDegisti(this)
         lifecycle.addObserver(AmbientLifecycleObserver(this, ambientGeriCagrisi))
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
-            // Sonuç `onResume`'da okunur (izin penceresi aktiviteyi duraklatır). ActivityResult
-            // API'si kullanılmadı: bağımlılık ağacındaki eski fragment sürümü lint hatası verir.
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), IZIN_ISTEGI)
-        }
+        izinAnlatildi = izinTercihi.getBoolean(ANLATILDI, false)
         setContent {
             var surum by remember { mutableIntStateOf(0) }
             val kapsam = rememberCoroutineScope()
@@ -287,6 +316,9 @@ class AnaAktivite : ComponentActivity() {
                     onCamiCevap = camiCevap,
                     istekSuruyor = istekSuruyor,
                     telefonUzakta = telefonUzakta,
+                    izinSor = !bildirimIzni && !izinAnlatildi,
+                    onIzin = ::izinIste,
+                    onIzinVazgec = ::izniAnlat,
                     rekat = rekat,
                     onRekatDurdur = { RekatServisi.etkin?.durdur() },
                     onRekatCevap = { kildi ->
@@ -301,6 +333,7 @@ class AnaAktivite : ComponentActivity() {
                     bekleyen = bekleyen,
                     guncellemeGerekli = guncellemeGerekli,
                     bildirimIzni = bildirimIzni,
+                    onIzin = ::izniDuzelt,
                     simdi = simdi,
                     bugun = bugun,
                     jest = jest,
@@ -362,6 +395,7 @@ class AnaAktivite : ComponentActivity() {
 
     companion object {
         private const val IZIN_ISTEGI = 280
+        private const val ANLATILDI = "anlatildi"
         private const val SANIYE_MS = 1_000L
         private const val DONDURULMUS_ARALIK_MS = 30_000L
 

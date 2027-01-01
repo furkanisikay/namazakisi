@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Merr vendndodhjen tuaj aktuale dhe përditëson kohët e namazit sipas saj',
   },
   ayarlar: {
-    izinGerekli: 'Nevojitet leje',
-    izinGerekliMesaj:
-      'Leja e vendndodhjes në sfond nuk u dha. Te cilësimet e sistemit, shkoni te "Vendndodhja" dhe aktivizoni "Lejo gjithmonë".',
-    izinYokIos: "Nuk ka problem: vendndodhja rifreskohet sa herë që hapni aplikacionin. Që të përditësohet edhe kur aplikacioni është i mbyllur, te Cilësimet vendosni lejen e vendndodhjes \"Gjithmonë\".",
-    ayarlaraGit: 'Shkoni te cilësimet',
     hataBaslik: 'Ndodhi një gabim',
     takipHatasi: 'Ndodhi një gabim gjatë konfigurimit të ndjekjes së vendndodhjes. Provoni sërish.',
     azOnce: 'U përditësua sapo',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} rreth në listë', other: '{n} rrethe në listë' }),
     sonucYok: 'Asnjë rezultat për "{arama}"',
     ilceVerisiYok: 'Nuk ka të dhëna për rrethet e kësaj province',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Përdorimi i të dhënave të vendndodhjes',
-      altBaslik: 'Para se të vazhdoni, shikoni si do të përdoret informacioni i vendndodhjes suaj.',
-      maddeler: [
-        { baslik: 'Kohët e namazit', aciklama: 'Koordinatat GPS përdoren vetëm për të llogaritur kohët e namazit për vendin ku ndodheni.' },
-        { baslik: 'Drejtimi i kibles', aciklama: 'Gjerësia dhe gjatësia gjeografike përdoren për ta drejtuar saktë busullën e kibles nga Qabeja.' },
-        { baslik: 'Vetëm në pajisje', aciklama: 'Të dhënat tuaja përpunohen dhe ruhen vetëm në pajisjen tuaj. Nuk dërgohen në serverët tanë dhe nuk ndahen me palë të treta.' },
-        { baslik: 'Pa reklama dhe analitikë', aciklama: 'Të dhënat e vendndodhjes nuk përdoren kurrë për reklama, gjurmim ose analitikë.' },
-      ],
-      kabulButonMetni: 'Vazhdoni dhe hapni ekranin e lejes',
-      reddetButonMetni: 'Jo tani',
-    },
-    kapatIos: "Mund ta çaktivizoni këtë veçori në aplikacion ose ta ndryshoni lejen e vendndodhjes te Cilësimet e iPhone → Namaz Akışı → Vendndodhja.",
-    yedekIos: "Nëse bëni kopje rezervë të telefonit, ato gjenden edhe në kopjen tuaj.",
-    arkaPlan: {
-      baslik: 'Përdorimi i vendndodhjes në sfond',
-      altBaslik: 'Para se të aktivizohet përditësimi automatik gjatë udhëtimit, shikoni si do të përdoren të dhënat e vendndodhjes në sfond.',
-      maddeler: [
-        { baslik: 'Përditësim automatik gjatë udhëtimit', aciklama: 'Edhe kur aplikacioni është i mbyllur, kur udhëtoni ndërmjet qyteteve kohët e namazit përditësohen në heshtje sipas vendndodhjes suaj.' },
-        { baslik: 'Aktivizim që kursen baterinë', aciklama: 'Aktivizohet sipas profilit të ndjeshmërisë që zgjidhni (2–10 km / 5–30 min); GPS-i nuk lexohet vazhdimisht.' },
-        { baslik: 'Modaliteti i namazit kur hyni në xhami', aciklama: 'Nëse aktivizoni veçorinë "Në xhami", aplikacioni kupton që jeni në një xhami afër kohës së namazit dhe aktivizon Modalitetin e namazit në telefon.' },
-        { baslik: 'Përpunohet vetëm në pajisje', aciklama: 'Të dhënat e vendndodhjes të marra në sfond përdoren vetëm në pajisjen tuaj; nuk dërgohen në serverët tanë dhe nuk ndahen me palë të treta.' },
-        { baslik: 'Çaktivizojeni kurdo', aciklama: 'Mund ta çaktivizoni këtë veçori në aplikacion ose ta tërhiqni lejen "Lejo gjithmonë" te Cilësimet e Android → Aplikacionet → Lejet.' },
-      ],
-      kabulButonMetni: 'Vazhdoni dhe hapni ekranin e lejes',
-      reddetButonMetni: 'Anuloni',
-    },
-    camideyim: {
-      baslik: 'Vendndodhja për "Në xhami"',
-      altBaslik: 'Që Modaliteti i namazit të aktivizohet kur hyni në xhami, leja e vendndodhjes duhet të jetë "Lejo gjithmonë". Para se të vazhdoni, shikoni si përdoret.',
-      maddeler: [
-        { baslik: 'Modaliteti i namazit kur hyni në xhami', aciklama: 'Edhe kur aplikacioni është i mbyllur, ai kupton që keni qëndruar disa minuta në një xhami afër kohës së namazit dhe aktivizon Modalitetin e namazit në telefon.' },
-        { baslik: 'Vendndodhja nuk lexohet vazhdimisht', aciklama: 'Zonën rreth xhamive afër e ndjek shërbimi i vendndodhjes i vetë telefonit; aplikacioni bën një matje të vetme vetëm kur pritni në një xhami.' },
-        { baslik: 'Përpunohet vetëm në pajisje', aciklama: 'Në cilën xhami shkoni mbetet në telefonin tuaj; nuk dërgohet në serverët tanë dhe nuk ndahet me palë të treta.' },
-        { baslik: 'Çaktivizojeni kurdo', aciklama: 'Mund ta çaktivizoni te cilësimet e "Në xhami" ose ta tërhiqni lejen "Lejo gjithmonë" te Cilësimet e Android → Aplikacionet → Lejet.' },
-      ],
-      kabulButonMetni: 'Vazhdoni dhe hapni ekranin e lejes',
-      reddetButonMetni: 'Anuloni',
-    },
   },
 };

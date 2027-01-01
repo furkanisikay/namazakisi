@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Nimêja {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Tenê demên destpêk û dawiya bûyerên di salnameyên we de, û ka ew “hemû roj” an “mijûl” in, têne xwendin.',
-      ad: 'Bi awayê standard navê bûyerê di agahdariyê de nayê nîşandan; tê gotin “{etkinlik}”. Hûn dikarin hilbijêrin ku nav nîşan bidin; heke wisa bikin, dibe ku li ser dîmena kilîtê û di sepanên saet, zend an yên mîna wan ên ku agahdariyan nîşan didin de jî xuya bibe. Nav qet di bi deng xwendinê de an li ser dîmena alarma rastîn de nayê bikaranîn.',
-      cihaz: 'Her tişt tenê li ser vê cîhazê dibe. Agahiyên salnameya we nayên tomarkirin, nayên paşekeftkirin û ji tu deran re nayên şandin.',
-      kapatma: 'Hûn dikarin hişyariyê her dem bigirin; hûn dikarin destûra salnameyê di mîhengên pergalê de jî paşde bistînin.',
-    },
-    vazgecin: 'Betal bikin',
-    baslik: 'Destûr bidin ku salnameya we bê xwendin?',
-    altBaslik: 'Ji bo hişyariyên li hev ketina salnameyê pêwîst e',
-    aciklama:
-      'Ji bo ku em we ji berê ve hişyar bikin gava bûyerek berî qedandina dema nimêjê demeke pir kêm dihêle, divê em li salnameyên li ser cîhaza we binêrin.',
-    izinNotu: 'Gava hûn qebûl bikin, pergal dê destûra salnameyê ji we bixwaze.',
-    vazgec: 'Betal bikin',
-    kabulEtiketi: 'Ez qebûl dikim, destûra salnameyê bixwazin',
-    kabul: 'Ez qebûl dikim',
-  },
   cakisma: {
     yonGerekce: 'Hişyarî berî bûyera we tê; dema wê bi dema bûyerê ve girêdayî ye.',
     baslik: 'Li hev ketina salnameyê',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Salname nehatin xwendin.',
     yakinEtkinlik: 'Bûyer di 7 rojan de: {n}',
     yakinEtkinlikYok: 'Di 7 rojan de bûyer tune',
-    izinYokBaslik: 'Destûra salnameyê nehate dayîn',
-    izinYokTekrar: 'Ji bo ku hişyarî bixebitin destûra salnameyê pêwîst e. Hûn dikarin di pencereya destûrê de “Destûr bidin” hilbijêrin.',
-    izinYokAyarlar: 'Ji bo ku hişyarî bixebitin destûra salnameyê pêwîst e. Hûn dikarin wê di mîhengên sepanê de li bin Destûr > Salname bidin.',
   },
   bilesen: {
     bildirimiKapatin: 'Peyamê bigirin',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Li salnameyê zêde bikin ({n} roj)', other: 'Li salnameyê zêde bikin ({n} roj)' }),
     silin: 'Bûyeran jê bibin',
     bilgi: 'Her carê ku hûn zêde dikin, bûyerên kevn ên vê sepanê têne jêbirin û ji nû ve têne nivîsîn.',
-    rizaBaslik: 'Gihîştina salnameya we',
-    rizaMaddeler: {
-      ekler: 'Demên nimêjê li salnameya ku hûn hilbijêrin zêde dike.',
-      siler: 'Tenê bûyerên ku wê zêde kirine jê dibe.',
-      cihaz: 'Her tişt li ser cîhaza we dimîne.',
-    },
-    simdiDegil: 'Ne niha',
     eklendi: 'Li salnameya we hate zêdekirin',
     vakitlerinizTakvimde: 'Demên nimêja we di salnameya we de ne.',
     eklenecekYok: 'Nimêjên zêdekirinê tune; yekê li jor vekin.',

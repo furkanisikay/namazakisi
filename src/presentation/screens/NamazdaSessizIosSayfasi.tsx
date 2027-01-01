@@ -152,7 +152,11 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                             </Text>
                             <TouchableOpacity
                                 testID="cami-bildirimi-izin-ac"
-                                onPress={() => Linking.openSettings().catch(() => kisaBildirimGoster(m.ayarlarAcilamadi))}
+                                onPress={() =>
+                                    camiBildirimi.sorun === 'izin'
+                                        ? camiBildirimi.degistir(true)
+                                        : Linking.openSettings().catch(() => kisaBildirimGoster(m.ayarlarAcilamadi))
+                                }
                                 accessibilityRole="button"
                                 className="rounded-xl px-4 ml-3 items-center justify-center"
                                 style={{ minHeight: 44, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}

@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">तुमच्या फोनवर उघडले</string>
     <string name="telefona_ulasilamadi">तुमच्या फोनशी संपर्क होऊ शकत नाही</string>
     <string name="pil_vakte_yetmeyebilir">घड्याळाची बॅटरी कमी होत आहे. फोन सोबत ठेवा.</string>
+    <string name="izin_baslik">नमाजची वेळ होताच कळेल</string>
+    <string name="izin_devam">पुढे सुरू ठेवा</string>
 </resources>

@@ -23,11 +23,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Ironka ikibanza murimwo ubu ikavugurura ibihe vy’isengesho',
   },
   ayarlar: {
-    izinGerekli: 'Uruhusha rurakenewe',
-    izinGerekliMesaj:
-      'Uruhusha rw’ikibanza inyuma ntirwatanzwe. Mu mahitamwo ya sisitemu, muje kuri ”Location” mufungure ”Allow all the time”.',
-    izinYokIos: "Nta kibazo: ikibanza murimwo gisubirwamwo igihe cose mwuguruye porogarama. Nimba mushaka ko gisubirwamwo naho porogarama yugaye, mugire uruhusha rw'ikibanza \"Always\" muri Settings.",
-    ayarlaraGit: 'Muje mu mahitamwo',
     hataBaslik: 'Hari ikitagenze neza',
     takipHatasi: 'Hari ikitagenze neza mu gushiraho ugukurikirana ikibanza. Mwongere mugerageze.',
     azOnce: 'Cavuguruwe ubu nyene',
@@ -107,46 +102,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: 'Akarere {n} kari ku rutonde', other: 'Uturere {n} turi ku rutonde' }),
     sonucYok: 'Nta nyishu kuri ”{arama}”',
     ilceVerisiYok: 'Nta makuru y’uturere y’iyi ntara',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Ikoreshwa ry’amakuru y’ikibanza',
-      altBaslik: 'Imbere yo kubandanya, murabe uko amakuru y’ikibanza canyu azokoreshwa.',
-      maddeler: [
-        { baslik: 'Ibihe vy’isengesho', aciklama: 'Ibipimo vya GPS bikoreshwa gusa mu guharura ibihe vy’isengesho vy’aho muri.' },
-        { baslik: 'Ubutumbero', aciklama: 'Ibipimo vy’ikibanza bikoreshwa mu kwerekeza neza busole y’ubutumbero kuri Kaaba.' },
-        { baslik: 'Ku gikoresho canyu gusa', aciklama: 'Amakuru yanyu atunganywa kandi abikwa ku gikoresho canyu gusa. Ntarungikwa ku mashini zacu canke ngo asangizwe abandi.' },
-        { baslik: 'Nta kwamamaza canke isesengura', aciklama: 'Amakuru y’ikibanza ntakoreshwa na rimwe mu kwamamaza, mu gukurikirana canke mu isesengura.' },
-      ],
-      kabulButonMetni: 'Mubandanye mwugurure urupapuro rw’uruhusha',
-      reddetButonMetni: 'Si ubu',
-    },
-    kapatIos: "Murashobora kuzimya iki gikorwa muri porogarama canke mugahindura uruhusha rw’ikibanza muri iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "Mugize ingoboka ya telefone yanyu, aba ari no mu ngoboka yanyu bwite.",
-    arkaPlan: {
-      baslik: 'Ikoreshwa ry’ikibanza inyuma',
-      altBaslik: 'Imbere y’uko amavugurura yikora mu rugendo afungurwa, murabe uko amakuru y’ikibanza akoreshwa inyuma azokoreshwa.',
-      maddeler: [
-        { baslik: 'Amavugurura yikora mu rugendo', aciklama: 'Naho porogarama yaba yugaye, ibihe vy’isengesho bivugururwa buhoro ku kibanza canyu iyo mugenda hagati y’ibisagara.' },
-        { baslik: 'Itanguza rikingira bateri', aciklama: 'Ritangura hakurikijwe urugero rw’ubutomvu muhitamwo (km 2–10 / iminota 5–30); GPS ntisomwa ubudahagarara.' },
-        { baslik: 'Uburyo bw’isengesho iyo mwinjiye mu musigiti', aciklama: 'Nimwafungura ”Ndi ku musigiti”, porogarama imenya ko muri ku musigiti hafi y’igihe c’isengesho igafungura Uburyo bw’isengesho bwa terefone yanyu.' },
-        { baslik: 'Bitunganywa ku gikoresho canyu gusa', aciklama: 'Amakuru y’ikibanza akusanywa inyuma akoreshwa gusa ku gikoresho canyu; ntarungikwa ku mashini zacu canke ngo asangizwe abandi.' },
-        { baslik: 'Muvyazimye igihe cose', aciklama: 'Murashobora kuzimya iki gikorwa muri porogarama canke mugakuraho uruhusha ”Allow all the time” muri Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Mubandanye mwugurure urupapuro rw’uruhusha',
-      reddetButonMetni: 'Mureke',
-    },
-    camideyim: {
-      baslik: 'Ikibanza ca ”Ndi ku musigiti”',
-      altBaslik: 'Kugira Uburyo bw’isengesho bufunguke iyo mwinjiye mu musigiti, uruhusha rw’ikibanza rutegerezwa kuba kuri ”Allow all the time”. Imbere yo kubandanya, murabe uko rukoreshwa.',
-      maddeler: [
-        { baslik: 'Uburyo bw’isengesho iyo mwinjiye mu musigiti', aciklama: 'Naho porogarama yaba yugaye, imenya ko mumaze iminota mike ku musigiti hafi y’igihe c’isengesho igafungura Uburyo bw’isengesho bwa terefone yanyu.' },
-        { baslik: 'Ikibanza ntigisomwa ubudahagarara', aciklama: 'Igikorwa c’ikibanza ca terefone yanyu nyene ni co kiraba akarere kari hafi y’imisigiti; porogarama isoma ikibanza rimwe gusa iyo murindiriye ku musigiti.' },
-        { baslik: 'Bitunganywa ku gikoresho canyu gusa', aciklama: 'Amakuru y’umusigiti mujamwo aguma kuri terefone yanyu; ntarungikwa ku mashini zacu canke ngo asangizwe abandi.' },
-        { baslik: 'Muvyazimye igihe cose', aciklama: 'Murashobora kubizimya mu mahitamwo ya ”Ndi ku musigiti” canke mugakuraho uruhusha ”Allow all the time” muri Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Mubandanye mwugurure urupapuro rw’uruhusha',
-      reddetButonMetni: 'Mureke',
-    },
   },
 };

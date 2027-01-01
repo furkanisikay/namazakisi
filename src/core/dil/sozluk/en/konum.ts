@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Gets your current location and updates prayer times for it',
   },
   ayarlar: {
-    izinGerekli: 'Permission needed',
-    izinGerekliMesaj:
-      'Background location permission wasn\'t granted. In system settings, go to "Location" and turn on "Allow all the time".',
-    izinYokIos: "That's fine: your location is refreshed every time you open the app. To have it updated while the app is closed too, set the location permission to \"Always\" in Settings.",
-    ayarlaraGit: 'Go to settings',
     hataBaslik: 'Something went wrong',
     takipHatasi: 'Something went wrong while setting up location tracking. Try again.',
     azOnce: 'Updated just now',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ one: '{n} district listed', other: '{n} districts listed' }),
     sonucYok: 'No results for "{arama}"',
     ilceVerisiYok: 'No district data for this province',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Location data use',
-      altBaslik: 'Before you continue, review how your location information will be used.',
-      maddeler: [
-        { baslik: 'Prayer times', aciklama: 'GPS coordinates are used only to calculate the prayer times for where you are.' },
-        { baslik: 'Qibla direction', aciklama: 'Latitude and longitude are used to align the Qibla compass correctly toward the Kaaba.' },
-        { baslik: 'On your device only', aciklama: 'Your data is processed and stored only on your device. It is not sent to our servers or shared with third parties.' },
-        { baslik: 'No ads or analytics', aciklama: 'Location data is never used for advertising, tracking or analytics.' },
-      ],
-      kabulButonMetni: 'Continue and open the permission screen',
-      reddetButonMetni: 'Not now',
-    },
-    kapatIos: "You can turn this feature off in the app or change the location permission in iPhone Settings → Namaz Akışı → Location.",
-    yedekIos: "If you back up your phone, it is also kept in your own backup.",
-    arkaPlan: {
-      baslik: 'Background location use',
-      altBaslik: 'Before automatic updates while traveling are turned on, review how background location data will be used.',
-      maddeler: [
-        { baslik: 'Automatic updates while traveling', aciklama: 'Even when the app is closed, prayer times are quietly updated for your location when you travel between cities.' },
-        { baslik: 'Battery-friendly triggering', aciklama: 'Triggered according to the sensitivity profile you choose (2–10 km / 5–30 min); GPS is not read continuously.' },
-        { baslik: 'Prayer mode when entering a mosque', aciklama: 'If you turn on the At the mosque feature, the app detects that you are at a mosque near prayer time and turns on your phone’s Prayer mode.' },
-        { baslik: 'Processed on your device only', aciklama: 'Location data collected in the background is used only on your device; it is not sent to our servers or shared with third parties.' },
-        { baslik: 'Turn it off anytime', aciklama: 'You can turn this feature off in the app or revoke the "Allow all the time" permission in Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Continue and open the permission screen',
-      reddetButonMetni: 'Cancel',
-    },
-    camideyim: {
-      baslik: 'Location for At the mosque',
-      altBaslik: 'For Prayer mode to turn on when you enter a mosque, location permission must be set to "Allow all the time". Before you continue, review how it is used.',
-      maddeler: [
-        { baslik: 'Prayer mode when entering a mosque', aciklama: 'Even when the app is closed, the app detects that you have stayed a few minutes at a mosque near prayer time and turns on your phone’s Prayer mode.' },
-        { baslik: 'Location is not read continuously', aciklama: "Your phone's own location service watches the area around nearby mosques; the app takes a single reading only when you are waiting at a mosque." },
-        { baslik: 'Processed on your device only', aciklama: 'Which mosque you go to stays on your phone; it is not sent to our servers or shared with third parties.' },
-        { baslik: 'Turn it off anytime', aciklama: 'You can turn it off in the At the mosque settings or revoke the "Allow all the time" permission in Android Settings → Apps → Permissions.' },
-      ],
-      kabulButonMetni: 'Continue and open the permission screen',
-      reddetButonMetni: 'Cancel',
-    },
   },
 };

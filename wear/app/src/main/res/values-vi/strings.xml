@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Đã mở trên điện thoại</string>
     <string name="telefona_ulasilamadi">Không thể kết nối với điện thoại</string>
     <string name="pil_vakte_yetmeyebilir">Pin đồng hồ sắp hết. Hãy mang theo điện thoại.</string>
+    <string name="izin_baslik">Biết ngay khi vào giờ Salah</string>
+    <string name="izin_devam">Tiếp tục</string>
 </resources>

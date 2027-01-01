@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Wala madugang. Mahimo ninyong i-refresh ang code ug sulayi pag-usab.',
     yabanciKod: 'Kining QR code dili iya sa Namaz Akışı. Sa laing device, ablihi ang “Ipakita ang code niining device”.',
     tvKodu: 'Iya sa TV kining code. Idugang ang TV gikan sa Akong mga device › Idugang ang TV.',
-    kameraIzni: 'Kinahanglan ang pagtugot sa kamera aron ma-scan ang code. I-on ang kamera sa mga setting sa inyong telepono.',
     kameraYok: 'Dili maablihan ang kamera niining device.',
     agYokIkisi: 'Morag wala kining device sa lokal nga network. Kinahanglan anaa sa samang Wi-Fi ang duha ka device.',
     ekleyinDokunun: 'I-tap ang “Idugang” sa {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Dili updated ang Namaz Akışı sa TV. I-update kini gikan sa Google Play sa TV; hangtod niana mabalhin ninyo ang inyong lokasyon gamit ang 7-digit nga code sa ubos.',
       tarayiciYok: 'Dili maablihan ang kamera niining telepono. Isulod ang 7-digit nga code sa ubos sa TV.',
-      kameraIzniYok: 'Kinahanglan ang pagtugot sa kamera aron ma-scan ang code. I-on ang kamera sa mga setting sa inyong telepono o isulod ang 7-digit nga code sa ubos sa TV.',
     },
     eklendiErisim: 'Gidugang ang {ad}',
     giris:

@@ -1,15 +1,14 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { Linking } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useKurulumOnarimi } from '../useKurulumOnarimi';
 
 const mockIzin = jest.fn();
 const mockTamAlarm = jest.fn();
-const mockEylem = jest.fn();
+const mockIzinAl = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../components/izin/izinAl', () => ({ izinAl: (...a: unknown[]) => mockIzinAl(...a), modalKapansin: async () => undefined, izinHostuBagla: () => () => undefined }));
 
 jest.mock('../../../domain/services/BildirimIzinOkuyucu', () => ({ izinDurumunuOku: () => mockIzin() }));
 jest.mock('../../../domain/services/SistemDurumuOkuyucu', () => ({ tamAlarmDurumunuOku: () => mockTamAlarm() }));
-jest.mock('../../../domain/services/DurumEylemleri', () => ({ durumEylemiUygula: (e: string) => mockEylem(e), ANDROID_BILDIRIM_IZNI_API: 33 }));
 jest.mock('../../store/hooks', () => ({
     useAppSelector: (sec: (s: unknown) => unknown) => sec({ muhafiz: { aktif: true }, vakitBildirim: { ayarlar: {} } }),
 }));
@@ -20,7 +19,6 @@ describe('useKurulumOnarimi', () => {
         (AsyncStorage.clear as () => Promise<void>)();
         mockIzin.mockResolvedValue('verildi');
         mockTamAlarm.mockResolvedValue('verildi');
-        mockEylem.mockResolvedValue(true);
     });
 
     it('sorun yokken bant yok', async () => {
@@ -29,16 +27,16 @@ describe('useKurulumOnarimi', () => {
         expect(result.current.sorun).toBeNull();
     });
 
-    it('kapalı bildirim iznini söyler; yeniden istek reddedilirse uygulama ayarlarını açar', async () => {
+    it('kapalı bildirim iznini söyler; düğme ortak kartı açar, verilince bant kalkar', async () => {
         mockIzin.mockResolvedValue('reddedildi');
-        const ayar = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
         const { result } = renderHook(() => useKurulumOnarimi());
         await waitFor(() => expect(result.current.sorun).toBe('bildirimIzni'));
+        mockIzin.mockResolvedValue('verildi');
         await act(async () => {
             result.current.onar();
         });
-        await waitFor(() => expect(ayar).toHaveBeenCalled());
-        expect(mockEylem).toHaveBeenCalledWith('bildirimIzni');
+        expect(mockIzinAl).toHaveBeenCalledWith('bildirim');
+        await waitFor(() => expect(result.current.sorun).toBeNull());
     });
 
     it('"Şimdi değil" 7 gün diske yazılır: yeniden açılışta da susar, sıradaki sorun görünür', async () => {

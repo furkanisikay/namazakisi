@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Swala ya {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Nyakati za kuanza na kuisha za matukio katika kalenda zako tu, na kama ni ya "siku nzima" au "na shughuli", ndizo zinazosomwa.',
-      ad: 'Kwa chaguo-msingi jina la tukio halionyeshwi kwenye arifa; inasema "{etkinlik}". Unaweza kuchagua kuonyesha jina; ukifanya hivyo, linaweza pia kuonekana kwenye skrini iliyofungwa na kwenye saa, bangili au programu kama hizo zinazoakisi arifa. Jina halitumiki kamwe katika kusoma kwa sauti wala kwenye skrini ya kengele halisi.',
-      cihaz: 'Kila kitu kinafanyika kwenye kifaa hiki tu. Taarifa za kalenda yako hazihifadhiwi, hazinakiliwi na hazitumwi popote.',
-      kapatma: 'Unaweza kuzima tahadhari wakati wowote; unaweza pia kuondoa ruhusa ya kalenda katika mipangilio ya mfumo.',
-    },
-    vazgecin: 'Ghairi',
-    baslik: 'Kuruhusu kusoma kalenda yako?',
-    altBaslik: 'Inahitajika kwa tahadhari za mgongano wa kalenda',
-    aciklama:
-      'Ili kukuonya mapema tukio linapoacha muda mdogo sana kabla wakati wa Swala haujaisha, tunahitaji kuangalia kalenda zilizo kwenye kifaa chako.',
-    izinNotu: 'Ukikubali, mfumo utakuomba ruhusa ya kalenda.',
-    vazgec: 'Ghairi',
-    kabulEtiketi: 'Nakubali, omba ruhusa ya kalenda',
-    kabul: 'Nakubali',
-  },
   cakisma: {
     yonGerekce: 'Tahadhari inafika kabla ya tukio lako; wakati wake unategemea wakati wa tukio.',
     baslik: 'Mgongano wa kalenda',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalenda hazikusomeka.',
     yakinEtkinlik: 'Matukio ndani ya siku 7: {n}',
     yakinEtkinlikYok: 'Hakuna matukio ndani ya siku 7',
-    izinYokBaslik: 'Ruhusa ya kalenda haikutolewa',
-    izinYokTekrar: 'Tahadhari zinahitaji ruhusa ya kalenda ili zifanye kazi. Unaweza kuchagua "Ruhusu" kwenye dirisha la ruhusa.',
-    izinYokAyarlar: 'Tahadhari zinahitaji ruhusa ya kalenda ili zifanye kazi. Unaweza kuitoa katika mipangilio ya programu chini ya Ruhusa > Kalenda.',
   },
   bilesen: {
     bildirimiKapatin: 'Ondoa ujumbe',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Ongeza kwenye kalenda (siku {n})', other: 'Ongeza kwenye kalenda (siku {n})' }),
     silin: 'Futa matukio',
     bilgi: 'Kila unapoongeza, matukio ya zamani ya programu hii yanafutwa na kuandikwa upya.',
-    rizaBaslik: 'Ufikiaji wa kalenda yako',
-    rizaMaddeler: {
-      ekler: 'Huongeza nyakati za Swala kwenye kalenda unayochagua.',
-      siler: 'Hufuta matukio iliyoongeza tu.',
-      cihaz: 'Kila kitu kinabaki kwenye kifaa chako.',
-    },
-    simdiDegil: 'Si sasa',
     eklendi: 'Imeongezwa kwenye kalenda yako',
     vakitlerinizTakvimde: 'Nyakati zako za Swala ziko kwenye kalenda yako.',
     eklenecekYok: 'Hakuna Swala za kuongeza; washa moja hapo juu.',

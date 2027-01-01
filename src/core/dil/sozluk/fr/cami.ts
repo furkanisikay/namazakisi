@@ -146,17 +146,6 @@ export const cami: Sozluk['cami'] = {
       'Impossible d’ouvrir l’écran des réglages ; vous pouvez l’ouvrir depuis Paramètres > Notifications > Accès à « Ne pas déranger » sur votre téléphone.',
     modAyariAcilamadi: 'Impossible d’ouvrir l’écran des réglages ; vous pouvez l’ouvrir depuis les réglages « Ne pas déranger »/modes de votre téléphone.',
   },
-  rehber: {
-    adimlar: ['Trouvez Namaz Akışı dans la liste qui s’ouvre.', 'Autorisez l’accès à « Ne pas déranger ».', 'Revenez ici.'],
-    kapat: 'Fermer',
-    baslik: 'Accès pour le mode prière',
-    aciklama:
-      'Pour activer et désactiver le mode, nous avons besoin de l’autorisation « Accès à Ne pas déranger » de votre téléphone. C’est toujours vous qui choisissez ce que font les appels et les notifications pendant le mode.',
-    gizlilik: 'L’application ne vous demande aucune autorisation ; elle ouvre seulement l’écran de réglages de votre téléphone. Aucune autorisation SMS ou appel n’est nécessaire.',
-    erisimAyari: 'Ouvrir le réglage d’accès',
-    vazgecinErisim: 'Annuler',
-    vazgec: 'Annuler',
-  },
   ozet: {
     kapali: 'Désactivé',
     camidesiniz: 'Vous êtes à la mosquée',

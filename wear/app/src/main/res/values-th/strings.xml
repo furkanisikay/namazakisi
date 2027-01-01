@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">เปิดบนโทรศัพท์แล้ว</string>
     <string name="telefona_ulasilamadi">เชื่อมต่อโทรศัพท์ไม่ได้</string>
     <string name="pil_vakte_yetmeyebilir">แบตเตอรี่นาฬิกาใกล้หมด โปรดพกโทรศัพท์ไว้กับตัว</string>
+    <string name="izin_baslik">รู้ทันทีเมื่อเข้าเวลาละหมาด</string>
+    <string name="izin_devam">ดำเนินการต่อ</string>
 </resources>

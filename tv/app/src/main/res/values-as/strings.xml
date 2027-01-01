@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">ছুবহানাল্লাহ</string>
     <string name="tesbih_elhamdulillah">আলহামদুলিল্লাহ</string>
     <string name="tesbih_allahuekber">আল্লাহু আকবৰ</string>
+    <string name="konum_izni_baslik">আপুনি থকা ঠাইৰ সময়</string>
+    <string name="izin_cumle">নামাজৰ সময় আৰু কিবলা জানিবলৈ আপোনাৰ অৱস্থান ব্যৱহাৰ কৰা হয়।</string>
+    <string name="izin_devam">অব্যাহত ৰাখক</string>
 </resources>

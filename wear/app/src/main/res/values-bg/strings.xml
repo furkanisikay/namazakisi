@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Отворено на телефона</string>
     <string name="telefona_ulasilamadi">Телефонът ви е недостъпен</string>
     <string name="pil_vakte_yetmeyebilir">Батерията на часовника е на изчерпване. Вземете телефона със себе си.</string>
+    <string name="izin_baslik">Научавайте кога настъпва намазът</string>
+    <string name="izin_devam">Продължете</string>
 </resources>

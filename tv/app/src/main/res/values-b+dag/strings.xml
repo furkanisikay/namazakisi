@@ -195,4 +195,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Saha shɛŋa din nyɛ yi luɣili</string>
+    <string name="izin_cumle">Bɛ zaŋdi yi luɣili n-baŋdi jiŋli saha mini Alichibla.</string>
+    <string name="izin_devam">Chaŋmi ya tooni</string>
 </resources>

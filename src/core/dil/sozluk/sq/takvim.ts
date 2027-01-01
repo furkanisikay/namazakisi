@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Namazi: {ad}',
-  riza: {
-    maddeler: {
-      saatler: 'Nga ngjarjet në kalendarët tuaj lexohen vetëm ora e fillimit dhe e mbarimit, si dhe nëse janë "gjithë ditën" ose "i zënë".',
-      ad: 'Si parazgjedhje, emri i ngjarjes nuk shfaqet në njoftim; shkruhet "{etkinlik}". Mund të zgjidhni ta shfaqni emrin; nëse e bëni, ai mund të duket edhe në ekranin e kyçjes dhe në orë, byzylykë ose aplikacione të ngjashme që pasqyrojnë njoftimet. Në leximin me zë dhe në ekranin e alarmit të vërtetë emri nuk përdoret kurrë.',
-      cihaz: 'Gjithçka bëhet vetëm në këtë pajisje. Informacioni i kalendarit tuaj nuk ruhet, nuk hyn në kopjen rezervë dhe nuk dërgohet askund.',
-      kapatma: 'Sinjalizimin mund ta çaktivizoni kurdo; lejen e kalendarit mund ta tërhiqni edhe te cilësimet e sistemit.',
-    },
-    vazgecin: 'Anuloni',
-    baslik: 'Të lexohet kalendari juaj?',
-    altBaslik: 'Nevojitet për sinjalizimin e përplasjes me kalendarin',
-    aciklama:
-      'Që t’ju paralajmërojmë kur një ngjarje, në mbarim, lë shumë pak kohë para se të dalë vakti, duhet të shikojmë kalendarët në pajisjen tuaj.',
-    izinNotu: 'Kur pranoni, sistemi do t’ju kërkojë lejen e kalendarit.',
-    vazgec: 'Anuloni',
-    kabulEtiketi: 'Pranoj, kërkoni lejen e kalendarit',
-    kabul: 'Pranoj',
-  },
   cakisma: {
     yonGerekce: 'Sinjalizimi vjen para ngjarjes suaj; koha e tij varet nga ora e ngjarjes.',
     baslik: 'Përplasja me kalendarin',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kalendarët nuk u lexuan.',
     yakinEtkinlik: 'Ngjarje në 7 ditë: {n}',
     yakinEtkinlikYok: 'Asnjë ngjarje në 7 ditë',
-    izinYokBaslik: 'Leja e kalendarit nuk u dha',
-    izinYokTekrar: 'Që sinjalizimi të punojë nevojitet leja e kalendarit. Në dritaren e lejes mund të zgjidhni "Lejo".',
-    izinYokAyarlar: 'Që sinjalizimi të punojë nevojitet leja e kalendarit. Mund ta jepni te cilësimet e aplikacionit, te Lejet > Kalendari.',
   },
   bilesen: {
     bildirimiKapatin: 'Mbyllni mesazhin',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Shtojini në kalendar ({n} ditë)', other: 'Shtojini në kalendar ({n} ditë)' }),
     silin: 'Fshini ngjarjet',
     bilgi: 'Sa herë që shtoni, ngjarjet e vjetra të këtij aplikacioni fshihen dhe shkruhen sërish.',
-    rizaBaslik: 'Qasja në kalendarin tuaj',
-    rizaMaddeler: {
-      ekler: 'Shton kohët e namazit në kalendarin që zgjidhni.',
-      siler: 'Fshin vetëm ngjarjet që ka shtuar vetë.',
-      cihaz: 'Gjithçka mbetet në pajisjen tuaj.',
-    },
-    simdiDegil: 'Jo tani',
     eklendi: 'U shtua në kalendarin tuaj',
     vakitlerinizTakvimde: 'Kohët tuaja të namazit janë në kalendar.',
     eklenecekYok: 'Nuk ka vakte për të shtuar; aktivizoni një më lart.',

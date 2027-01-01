@@ -39,15 +39,17 @@ final class SaatHatirlatici: NSObject, UNUserNotificationCenterDelegate, @unchec
         ])
     }
 
-    /// Ilk acilista izin sorulur (saatte bildirim izni telefondan ayridir).
+    /// Izin hic sorulmadi mi (saatte bildirim izni telefondan ayridir)? Oyleyse once aciklama cizilir.
+    func izinSorulacakMi() async -> Bool {
+        // Simulator kare cekimi: aciklama ekrani kareyi ortmesin (cihazda acilisEkrani daima nil).
+        if SaatSimulatorTohumu.acilisEkrani != nil { return false }
+        return await merkez.notificationSettings().authorizationStatus == .notDetermined
+    }
+
+    /// Sistem penceresini acar; yalniz aciklamadaki "Devam" cagirir.
     func izinIste() {
-        // Simulator kare cekimi: izin penceresi ekrani ortmesin (cihazda acilisEkrani daima nil).
-        if SaatSimulatorTohumu.acilisEkrani != nil { return }
-        merkez.getNotificationSettings { ayar in
-            guard ayar.authorizationStatus == .notDetermined else { return }
-            self.merkez.requestAuthorization(options: [.alert, .sound]) { verildi, _ in
-                if verildi { self.tazele() }
-            }
+        merkez.requestAuthorization(options: [.alert, .sound]) { verildi, _ in
+            if verildi { self.tazele() }
         }
     }
 

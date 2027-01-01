@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Nije dodano. Ako želite, osvježite kod i pokušajte ponovo.',
     yabanciKod: 'Ovaj QR kod ne pripada aplikaciji Namaz Akışı. Na drugom uređaju otvorite „Prikažite kod na ovom uređaju”.',
     tvKodu: 'Ovaj kod pripada TV-u. TV dodajte na stranici Moji uređaji › Dodajte TV.',
-    kameraIzni: 'Za skeniranje koda potrebna je dozvola za kameru. Uključite kameru u postavkama telefona.',
     kameraYok: 'Kamera se na ovom uređaju nije mogla otvoriti.',
     agYokIkisi: 'Čini se da ovaj uređaj nije povezan na lokalnu mrežu. Oba uređaja moraju biti na istoj Wi-Fi mreži.',
     ekleyinDokunun: 'Na uređaju {ad} dodirnite „Dodajte”…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı na TV-u je zastario. Ažurirajte ga na TV-u preko Google Playa; do tada lokaciju možete prenijeti 7-cifrenim kodom ispod.',
       tarayiciYok: 'Kamera se na ovom telefonu nije mogla otvoriti. Unesite 7-cifreni kod ispod na TV-u.',
-      kameraIzniYok: 'Za skeniranje koda potrebna je dozvola za kameru. Uključite kameru u postavkama telefona ili unesite 7-cifreni kod ispod na TV-u.',
     },
     eklendiErisim: '{ad} je dodan',
     giris:

@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">已在手机上打开</string>
     <string name="telefona_ulasilamadi">无法连接您的手机</string>
     <string name="pil_vakte_yetmeyebilir">手表电量不足。请随身携带手机。</string>
+    <string name="izin_baslik">礼拜时间到了就知道</string>
+    <string name="izin_devam">继续</string>
 </resources>

@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklenmedi: 'Ba a ƙara ba. Kuna iya sabunta lambar ku sake gwadawa.',
     yabanciKod: 'Wannan lambar QR ba ta Namaz Akışı ba ce. A ɗayan naʼura, ku buɗe “Nuna lamba a wannan naʼura”.',
     tvKodu: 'Wannan lamba ta talabijin ce. Ku ƙara talabijin daga Naʼurorina › Ƙara talabijin.',
-    kameraIzni: 'Ana buƙatar izinin kyamara don karanta lambar. Ku kunna kyamara a saitunan wayarku.',
     kameraYok: 'Kyamara ba ta buɗe a wannan naʼura ba.',
     agYokIkisi: 'Da alama wannan naʼura ba ta kan hanyar sadarwa ta gida. Dole ne naʼurori biyu su kasance a Wi-Fi ɗaya.',
     ekleyinDokunun: 'Ku taɓa “Ƙara” a {ad}…',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       eskiTv:
         'Namaz Akışı da ke talabijin ba ta sabunta ba. Ku sabunta ta daga Google Play a talabijin; kafin nan kuna iya tura wurinku da lambar lambobi 7 da ke ƙasa.',
       tarayiciYok: 'Kyamara ba ta buɗe a wannan waya ba. Ku shigar da lambar lambobi 7 da ke ƙasa a talabijin.',
-      kameraIzniYok: 'Ana buƙatar izinin kyamara don karanta lambar. Ku kunna kyamara a saitunan wayarku ko ku shigar da lambar lambobi 7 da ke ƙasa a talabijin.',
     },
     eklendiErisim: 'An ƙara {ad}',
     giris:

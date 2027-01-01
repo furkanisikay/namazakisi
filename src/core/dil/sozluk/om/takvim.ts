@@ -3,23 +3,6 @@ import type { Sozluk } from '../tr';
 
 export const takvim: Sozluk['takvim'] = {
   etkinlikBasligi: 'Salaata {ad}',
-  riza: {
-    maddeler: {
-      saatler: "Yeroo jalqabaafi xumuraa taateewwan kaalaandara keessanii, akkasumas \"guyyaa guutuu\" ykn \"qabamaa\" ta'uu isaanii qofatu dubbifama.",
-      ad: "Akka durtiitti maqaan taatee beeksisa keessatti hin mul'atu; \"{etkinlik}\" jedha. Maqaa agarsiisuu filachuu dandeessu; yoo filattan, fuula cufaa irratti, sa'aatii, kaardii harkaa ykn appiiwwan beeksisa calaqqisan keessattis mul'achuu danda'a. Maqaan gonkumaa sagaleen dubbisuu ykn fuula alaarmii dhugaa irratti hin fayyadu.",
-      cihaz: "Wanti hundi meeshaa kana irratti qofa ta'a. Odeeffannoon kaalaandara keessanii hin kuufamu, garagalchi eegumsaa hin qophaa'u, eessayyuu hin ergamu.",
-      kapatma: "Akeekkachiisa yeroo kamiyyuu cufuu dandeessu; eeyyama kaalaandaraas qindaa'ina sirnaa keessatti deebisuu dandeessu.",
-    },
-    vazgecin: 'Dhiisaa',
-    baslik: 'Kaalaandara keessan dubbisuu hayyamtuu?',
-    altBaslik: 'Akeekkachiisa wal qabachuu kaalaandaraaf barbaachisa',
-    aciklama:
-      "Yeroo taateen tokko osoo yeroon salaataa hin xumuramin yeroo baay'ee xiqqaa dhiisu dursinee isin akeekkachiisuuf, kaalaandarota meeshaa keessan irra jiran ilaaluu qabna.",
-    izinNotu: 'Yeroo fudhattan, sirni eeyyama kaalaandaraa isin gaafata.',
-    vazgec: 'Dhiisaa',
-    kabulEtiketi: 'Nan fudhadha, eeyyama kaalaandaraa gaafadhu',
-    kabul: 'Nan fudhadha',
-  },
   cakisma: {
     yonGerekce: "Akeekkachiisni taatee keessan dura dhufa; yeroon isaa yeroo taatee irratti hundaa'a.",
     baslik: 'Wal qabachuu kaalaandaraa',
@@ -51,9 +34,6 @@ export const takvim: Sozluk['takvim'] = {
     takvimListeHata: 'Kaaleendaroonni dubbifamuu hin dandeenye.',
     yakinEtkinlik: 'Taateewwan guyyaa 7 keessatti: {n}',
     yakinEtkinlikYok: 'Guyyaa 7 keessatti taateen hin jiru',
-    izinYokBaslik: 'Eeyyamni kaalaandaraa hin kennamne',
-    izinYokTekrar: 'Akeekkachiisni hojjechuuf eeyyama kaalaandaraa barbaada. Foddaa eeyyamaa keessatti "Hayyami" filachuu dandeessu.',
-    izinYokAyarlar: "Akeekkachiisni hojjechuuf eeyyama kaalaandaraa barbaada. Qindaa'ina appichaa keessatti Eeyyama > Kaalaandara jalatti kennuu dandeessu.",
   },
   bilesen: {
     bildirimiKapatin: 'Ergaa cufaa',
@@ -176,13 +156,6 @@ export const takvim: Sozluk['takvim'] = {
     ekleyin: cogul({ one: 'Kaalaandaratti dabalaa (guyyaa {n})', other: 'Kaalaandaratti dabalaa (guyyaa {n})' }),
     silin: 'Taateewwan haqaa',
     bilgi: "Yeroo dabaltan hundaa, taateewwan duraanii appii kanaa haqamanii irra deebi'anii barreeffamu.",
-    rizaBaslik: 'Kaalaandara keessan argachuu',
-    rizaMaddeler: {
-      ekler: 'Yeroo salaataa kaalaandara isin filattanitti dabala.',
-      siler: 'Taateewwan inni dabale qofa haqa.',
-      cihaz: 'Wanti hundi meeshaa keessan irra hafa.',
-    },
-    simdiDegil: 'Amma miti',
     eklendi: 'Kaalaandara keessanitti dabalameera',
     vakitlerinizTakvimde: 'Yeroon salaataa keessanii kaalaandara keessan keessa jira.',
     eklenecekYok: 'Salaanni dabalamu hin jiru; gubbaatti tokko banaa.',

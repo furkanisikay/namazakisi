@@ -50,9 +50,6 @@ export const kible: Sozluk['kible'] = {
     izinMetin:
       'Držite telefon uspravno i pogledajte oko sebe; oznaka Kabe pojavljuje se u smjeru kible. Za to je potrebno dopuštenje za kameru; slika se ne snima i nikad ne napušta vaš telefon.',
     kamerayiAcin: 'Uključite kameru',
-    izinKapaliBaslik: 'Dopuštenje za kameru je isključeno',
-    izinKapaliMetin: 'Za prikaz kamerom pristup kameri možete dopustiti u Postavkama. Kompas radi i bez toga.',
-    ayarlariAcin: 'Otvorite Postavke',
     acilamadiBaslik: 'Kamera se nije mogla otvoriti',
     acilamadiMetin: 'Kamera trenutačno nije dostupna. Kiblu možete pronaći kompasom.',
     hesaplaniyor: 'Određivanje smjera…',

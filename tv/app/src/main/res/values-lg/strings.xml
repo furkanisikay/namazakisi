@@ -198,4 +198,7 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="konum_izni_baslik">Ebiseera by’ekifo w’oli</string>
+    <string name="izin_cumle">Ekifo kyo kikozesebwa okuzuula ebiseera by’esswala ne Kibula.</string>
+    <string name="izin_devam">Genda mu maaso</string>
 </resources>

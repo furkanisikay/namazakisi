@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">スマートフォンで開きました</string>
     <string name="telefona_ulasilamadi">スマートフォンに接続できません</string>
     <string name="pil_vakte_yetmeyebilir">ウォッチの電池が残りわずかです。スマートフォンをお持ちください。</string>
+    <string name="izin_baslik">礼拝の時刻をお知らせします</string>
+    <string name="izin_devam">続行</string>
 </resources>

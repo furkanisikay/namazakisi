@@ -199,4 +199,7 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="konum_izni_baslik">اوقات بر پایهٔ جای شما</string>
+    <string name="izin_cumle">موقعیت شما برای یافتن اوقات نماز و قبله به کار می‌رود.</string>
+    <string name="izin_devam">ادامه</string>
 </resources>

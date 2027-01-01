@@ -1,9 +1,8 @@
 /**
  * Bildirim izin durumunu SALT OKUR — izin İSTEMEZ.
  *
- * `BildirimServisi.izinIste()` izin yoksa `requestPermissionsAsync` ile DİYALOG
- * AÇAR; Ayarlar sayfası bu okumayı kullanırsa ekrana her girişte izin penceresi
- * fırlar. Bu yüzden ayrı, yan etkisiz bir okuma yolu gerekir.
+ * İzin yalnız `izinAl('bildirim')` ile, açıklama kartından sonra istenir; ekranların durum
+ * okuması pencere açmamalıdır.
  *
  * AYRI DOSYADA olmasının nedeni: `BildirimServisi` `ArkaplanMuhafizServisi`'ni
  * import eder, o da `modules/expo-countdown-notification/src` NATİF köprüsünü
@@ -16,7 +15,7 @@
 
 import * as Notifications from 'expo-notifications';
 
-export type BildirimIzinDurumu = 'verildi' | 'reddedildi' | 'belirsiz';
+export type BildirimIzinDurumu = 'verildi' | 'reddedildi' | 'sorulmadi' | 'belirsiz';
 
 /**
  * Bildirim izin durumunu okur. Hata fırlatmaz — belirsiz durumda `'belirsiz'`
@@ -27,7 +26,7 @@ export const izinDurumunuOku = async (): Promise<BildirimIzinDurumu> => {
     const { status } = await Notifications.getPermissionsAsync();
     if (status === 'granted') return 'verildi';
     if (status === 'denied') return 'reddedildi';
-    return 'belirsiz';
+    return status === 'undetermined' ? 'sorulmadi' : 'belirsiz';
   } catch {
     return 'belirsiz';
   }

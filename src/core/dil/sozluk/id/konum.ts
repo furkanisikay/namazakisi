@@ -22,11 +22,6 @@ export const konum: Sozluk['konum'] = {
     butonIpucu: 'Mengambil lokasi Anda saat ini dan memperbarui waktu salat sesuai lokasi tersebut',
   },
   ayarlar: {
-    izinGerekli: 'Izin diperlukan',
-    izinGerekliMesaj:
-      'Izin lokasi latar belakang tidak diberikan. Di pengaturan sistem, buka bagian "Lokasi" lalu aktifkan "Izinkan sepanjang waktu".',
-    izinYokIos: "Tidak apa-apa: lokasi Anda diperbarui setiap kali aplikasi dibuka. Agar juga diperbarui saat aplikasi tertutup, ubah izin lokasi menjadi \"Selalu\" di Pengaturan.",
-    ayarlaraGit: 'Buka pengaturan',
     hataBaslik: 'Terjadi kesalahan',
     takipHatasi: 'Terjadi kesalahan saat mengatur pelacakan lokasi. Coba lagi.',
     azOnce: 'Baru saja diperbarui',
@@ -106,46 +101,5 @@ export const konum: Sozluk['konum'] = {
     ilceSayisi: cogul({ other: '{n} kabupaten ditampilkan' }),
     sonucYok: 'Tidak ada hasil untuk "{arama}"',
     ilceVerisiYok: 'Data kabupaten untuk provinsi ini tidak ditemukan',
-  },
-  izin: {
-    onPlan: {
-      baslik: 'Penggunaan data lokasi',
-      altBaslik: 'Sebelum melanjutkan, tinjau bagaimana informasi lokasi Anda akan digunakan.',
-      maddeler: [
-        { baslik: 'Waktu salat', aciklama: 'Koordinat GPS hanya digunakan untuk menghitung waktu salat yang sesuai dengan lokasi Anda.' },
-        { baslik: 'Arah kiblat', aciklama: 'Lintang dan bujur digunakan untuk menyelaraskan kompas kiblat dengan tepat ke arah Ka’bah.' },
-        { baslik: 'Hanya di perangkat', aciklama: 'Data Anda hanya diproses dan disimpan di perangkat Anda. Tidak dikirim ke server kami dan tidak dibagikan kepada pihak ketiga.' },
-        { baslik: 'Tanpa iklan dan analitik', aciklama: 'Data lokasi tidak pernah digunakan untuk iklan, pelacakan, atau analitik.' },
-      ],
-      kabulButonMetni: 'Lanjutkan dan buka layar izin',
-      reddetButonMetni: 'Nanti saja',
-    },
-    kapatIos: "Anda dapat menonaktifkan fitur ini di dalam aplikasi atau mengubah izin lokasi melalui Pengaturan iPhone → Namaz Akışı → Lokasi.",
-    yedekIos: "Jika Anda mencadangkan ponsel, data ini juga ada di cadangan Anda sendiri.",
-    arkaPlan: {
-      baslik: 'Penggunaan lokasi latar belakang',
-      altBaslik: 'Sebelum pembaruan otomatis saat bepergian diaktifkan, tinjau bagaimana data lokasi latar belakang akan digunakan.',
-      maddeler: [
-        { baslik: 'Pembaruan otomatis saat bepergian', aciklama: 'Bahkan saat aplikasi tertutup, waktu salat diperbarui diam-diam sesuai lokasi Anda saat Anda bepergian antarkota.' },
-        { baslik: 'Pemicu hemat baterai', aciklama: 'Dipicu sesuai profil sensitivitas yang Anda pilih (2–10 km / 5–30 mnt); GPS tidak dibaca terus-menerus.' },
-        { baslik: 'Mode salat saat masuk masjid', aciklama: 'Jika Anda mengaktifkan fitur Di masjid, aplikasi mengenali bahwa Anda berada di masjid menjelang waktu salat dan mengaktifkan Mode salat di ponsel Anda.' },
-        { baslik: 'Hanya diproses di perangkat', aciklama: 'Data lokasi yang diambil di latar belakang hanya digunakan di perangkat Anda; tidak dikirim ke server kami dan tidak dibagikan kepada pihak ketiga.' },
-        { baslik: 'Nonaktifkan kapan saja', aciklama: 'Anda dapat menonaktifkan fitur ini di dalam aplikasi atau mencabut izin "Izinkan sepanjang waktu" melalui Setelan Android → Aplikasi → Izin.' },
-      ],
-      kabulButonMetni: 'Lanjutkan dan buka layar izin',
-      reddetButonMetni: 'Batal',
-    },
-    camideyim: {
-      baslik: 'Lokasi untuk Di masjid',
-      altBaslik: 'Agar Mode salat aktif saat Anda masuk masjid, izin lokasi harus "Izinkan sepanjang waktu". Sebelum melanjutkan, tinjau cara penggunaannya.',
-      maddeler: [
-        { baslik: 'Mode salat saat masuk masjid', aciklama: 'Bahkan saat aplikasi tertutup, aplikasi mengenali bahwa Anda berada beberapa menit di masjid menjelang waktu salat dan mengaktifkan Mode salat di ponsel Anda.' },
-        { baslik: 'Lokasi tidak dibaca terus-menerus', aciklama: 'Layanan lokasi ponsel sendiri yang memantau area sekitar masjid terdekat; aplikasi hanya melakukan satu pengukuran saat Anda menunggu di masjid.' },
-        { baslik: 'Hanya diproses di perangkat', aciklama: 'Masjid yang Anda kunjungi tetap di ponsel Anda; tidak dikirim ke server kami dan tidak dibagikan kepada pihak ketiga.' },
-        { baslik: 'Nonaktifkan kapan saja', aciklama: 'Anda dapat menonaktifkannya di pengaturan Di masjid atau mencabut izin "Izinkan sepanjang waktu" melalui Setelan Android → Aplikasi → Izin.' },
-      ],
-      kabulButonMetni: 'Lanjutkan dan buka layar izin',
-      reddetButonMetni: 'Batal',
-    },
   },
 };

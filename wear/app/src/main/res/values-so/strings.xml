@@ -157,4 +157,6 @@
     <string name="telefonda_acildi">Waxaa laga furay taleefankaaga</string>
     <string name="telefona_ulasilamadi">Taleefankaaga lama gaari karo</string>
     <string name="pil_vakte_yetmeyebilir">Batariga saacaddu wuu sii dhammaanayaa. Taleefankaaga qaado.</string>
+    <string name="izin_baslik">Ogow marka waqtiga salaaddu galo</string>
+    <string name="izin_devam">Sii wad</string>
 </resources>
