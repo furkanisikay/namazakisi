@@ -5,6 +5,14 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.103.0] - 2027-01-01
+
+### Eklendi
+- [acilis] açılışta seccade serilir, ilk kurulum iki soruya iner (#469)
+
+### Düzeltildi
+- [ios] kapalı uygulamada camiye giriş bildirimi süreye yetişsin (#494)
+
 ## [0.102.0] - 2027-01-01
 
 ### Eklendi
