@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.furkanisikay.namazakisi.watchfacepush.kadran-release-4:/drawable-nodpi_onizleme.png.flat",
+        "source": "com.furkanisikay.namazakisi.watchfacepush.kadran-main-5:/drawable-nodpi/onizleme.png"
+    },
+    {
+        "merged": "com.furkanisikay.namazakisi.watchfacepush.kadran-release-4:/xml_watch_face_info.xml.flat",
+        "source": "com.furkanisikay.namazakisi.watchfacepush.kadran-main-5:/xml/watch_face_info.xml"
+    },
+    {
+        "merged": "com.furkanisikay.namazakisi.watchfacepush.kadran-release-4:/raw_watchface.xml.flat",
+        "source": "com.furkanisikay.namazakisi.watchfacepush.kadran-main-5:/raw/watchface.xml"
+    }
+]

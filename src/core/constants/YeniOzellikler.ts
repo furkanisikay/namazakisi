@@ -780,14 +780,15 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'wear-kadran-yuzeyleri',
         oncekiIdler: ['wear-tesbihat', 'saat-is-bolumu'],
         platformlar: ['android'],
-        surum: '0.100.0',
-        tarih: '2026-12-31',
+        surum: '0.105.0',
+        tarih: '2027-01-01',
         baslik: 'Wear OS saatinizde Namaz Akışı',
         aciklama:
             'Galaxy Watch gibi Wear OS saatiniz vaktin gökyüzünü gösterir; bir dokunuşla "Kıldım" der, yanlışsa hemen geri alırsınız. Kıblede seccade yönü gösterir, tesbihatı bilekten sayarsınız.',
         detayAciklama:
-            `Ana ekranda gökyüzü vakte göre değişir, kenardaki halka günün beş vaktini gösterir: kıldıklarınız parlak, kalanlar soluktur. Tacı ya da çerçeveyi çevirerek günün öteki vakitlerine bakabilirsiniz. "Bugün" ve "Sıradaki vakit" kutucukları aynı görünümdedir; "Kıldım" kutucukta da tek dokunuştur ve birkaç saniye geri alınabilir. Kıblede seccade Kâbe'ye döner, kaç derece döneceğinizi yazar; tam yönde ekran yeşile döner. Kadranınıza kalan süre, sıradaki namaz, bugün kılınanlar, kerahat ve tesbihat yuvalarını ekleyebilirsiniz. Uyandırmanın ve sesli okumanın nerede duyulacağını Ayarlar > Akıllı saat'ten seçersiniz. Telefonunuz uzakta şarjdaysa hatırlatmayı saatiniz üstlenir, telefon boş odada bir kez çalıp susar; saatiniz şarjdaysa telefonunuz beklemeden hatırlatır.`,
+            `Ana ekranda gökyüzü vakte göre değişir, kenardaki halka günün beş vaktini gösterir: kıldıklarınız parlak, kalanlar soluktur. Tacı ya da çerçeveyi çevirerek günün öteki vakitlerine bakabilirsiniz. "Bugün" ve "Sıradaki vakit" kutucukları aynı görünümdedir; "Kıldım" kutucukta da tek dokunuştur ve birkaç saniye geri alınabilir. Kıblede seccade Kâbe'ye döner, kaç derece döneceğinizi yazar; tam yönde ekran yeşile döner. Kadranınıza kalan süre, sıradaki namaz, bugün kılınanlar, kerahat ve tesbihat yuvalarını ekleyebilirsiniz. Destekleyen saatlerde "Namaz Akışı" kadranı hazır gelir: saatinizde kadrana uzun basıp seçmeniz yeter. Uyandırmanın ve sesli okumanın nerede duyulacağını Ayarlar > Akıllı saat'ten seçersiniz. Telefonunuz uzakta şarjdaysa hatırlatmayı saatiniz üstlenir, telefon boş odada bir kez çalıp susar; saatiniz şarjdaysa telefonunuz beklemeden hatırlatır.`,
         detaylar: [
+            'Destekleyen saatlerde hazır "Namaz Akışı" kadranı: kadrana uzun basıp seçin',
             'Tek dokunuşla "Kıldım", hemen ardından "Geri al"',
             'Vaktin gökyüzü ve günün halkası; kutucuklar da aynı görünümde',
             'Kıblede dönülecek yön ve derece, tam yönde yeşil ekran ve titreşim',

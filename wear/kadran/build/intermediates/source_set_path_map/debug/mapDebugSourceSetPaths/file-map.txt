@@ -1,0 +1,8 @@
+com.furkanisikay.namazakisi.watchfacepush.kadran-pngs-0 /workspace/namazakisi/wear/kadran/build/generated/res/pngs/debug
+com.furkanisikay.namazakisi.watchfacepush.kadran-resValues-1 /workspace/namazakisi/wear/kadran/build/generated/res/resValues/debug
+com.furkanisikay.namazakisi.watchfacepush.kadran-updated_navigation_xml-2 /workspace/namazakisi/wear/kadran/build/generated/updated_navigation_xml/debug
+com.furkanisikay.namazakisi.watchfacepush.kadran-packageDebugResources-3 /workspace/namazakisi/wear/kadran/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.furkanisikay.namazakisi.watchfacepush.kadran-packageDebugResources-4 /workspace/namazakisi/wear/kadran/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.furkanisikay.namazakisi.watchfacepush.kadran-debug-5 /workspace/namazakisi/wear/kadran/build/intermediates/merged_res/debug/mergeDebugResources
+com.furkanisikay.namazakisi.watchfacepush.kadran-debug-6 /workspace/namazakisi/wear/kadran/src/debug/res
+com.furkanisikay.namazakisi.watchfacepush.kadran-main-7 /workspace/namazakisi/wear/kadran/src/main/res

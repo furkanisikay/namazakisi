@@ -1,0 +1,47 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:3:1-12:12
+INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:3:1-12:12
+INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:3:1-12:12
+INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:3:1-12:12
+	package
+		INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:3:11-69
+uses-feature#android.hardware.type.watch
+ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:4:5-64
+	android:name
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:4:19-61
+application
+ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:6:5-11:19
+INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:6:5-11:19
+	android:extractNativeLibs
+		INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml
+	android:label
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:8:9-43
+	android:hasCode
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:7:9-32
+meta-data#com.google.android.wearable.standalone
+ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:9:9-97
+	android:value
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:9:74-94
+	android:name
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:9:20-73
+property#com.google.wear.watchface.format.version
+ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:10:9-95
+	android:value
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:10:75-92
+	android:name
+		ADDED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:10:19-74
+uses-sdk
+INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml
+INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml

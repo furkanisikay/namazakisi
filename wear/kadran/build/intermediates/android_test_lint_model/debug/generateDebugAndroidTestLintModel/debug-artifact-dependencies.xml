@@ -1,0 +1,8 @@
+<dependencies>
+  <compile
+      roots=":@@:kadran::debug">
+    <dependency
+        name=":@@:kadran::debug"
+        simpleName="artifacts::kadran"/>
+  </compile>
+</dependencies>

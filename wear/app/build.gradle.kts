@@ -1,4 +1,6 @@
 import groovy.json.JsonSlurper
+import java.io.ByteArrayOutputStream
+import javax.inject.Inject
 
 plugins {
     alias(libs.plugins.android.application)
@@ -92,7 +94,57 @@ kotlin {
     }
 }
 
+/**
+ * Hazir kadran: `:kadran` paketini Google'in dogrulayicisindan gecirir, pakete
+ * `assets/default_watchface.apk` + `@string/default_wf_token` olarak koyar. Belirtec APK'nin
+ * ozetine bagli → ikisi AYNI gorevde uretilir. Dogrulama duserse derleme de duser.
+ */
+abstract class KadranTask @Inject constructor(private val calistirici: ExecOperations) : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val apk: RegularFileProperty
+    @get:Classpath
+    abstract val dogrulayici: ConfigurableFileCollection
+    @get:Input
+    abstract val uygulama: Property<String>
+    @get:OutputDirectory
+    abstract val varliklar: DirectoryProperty
+    @get:OutputDirectory
+    abstract val kaynaklar: DirectoryProperty
+
+    @TaskAction
+    fun uret() {
+        val cikti = ByteArrayOutputStream()
+        calistirici.javaexec {
+            classpath = dogrulayici
+            mainClass.set("com.google.android.wearable.watchface.validator.cli.DwfValidation")
+            args("--apk_path=${apk.get().asFile}", "--package_name=${uygulama.get()}")
+            standardOutput = cikti
+            isIgnoreExitValue = true
+        }
+        val belirtec = Regex("generated token: (\\S+)").find(cikti.toString())?.groupValues?.get(1)
+            ?: throw GradleException("Kadran dogrulanamadi:\n$cikti")
+        apk.get().asFile.copyTo(varliklar.get().file("default_watchface.apk").asFile, overwrite = true)
+        kaynaklar.get().file("values/kadran.xml").asFile.apply { parentFile.mkdirs() }.writeText(
+            """<resources><string name="default_wf_token" translatable="false">$belirtec</string></resources>""",
+        )
+    }
+}
+
+val kadranDogrulayici: Configuration by configurations.creating
+
+androidComponents.onVariants { varyant ->
+    val gorev = tasks.register<KadranTask>("kadran${varyant.name.replaceFirstChar(Char::uppercase)}") {
+        dependsOn(":kadran:assembleRelease")
+        apk.set(rootProject.file("kadran/build/outputs/apk/release/kadran-release.apk"))
+        dogrulayici.from(kadranDogrulayici)
+        uygulama.set("com.furkanisikay.namazakisi")
+    }
+    varyant.sources.assets?.addGeneratedSourceDirectory(gorev, KadranTask::varliklar)
+    varyant.sources.res?.addGeneratedSourceDirectory(gorev, KadranTask::kaynaklar)
+}
+
 dependencies {
+    kadranDogrulayici(libs.kadran.dogrulayici)
     implementation(libs.wear.compose.material3)
     implementation(libs.wear.compose.foundation)
     implementation(libs.activity.compose)

@@ -1,0 +1,38 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<!-- Dogrulayici yalniz su etiketlere izin verir: uses-feature, uses-sdk, application, property, meta-data. -->
+3<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+4    package="com.furkanisikay.namazakisi.watchfacepush.kadran"
+5    android:versionCode="1"
+6    android:versionName="1.0" >
+7
+8    <uses-sdk
+9        android:minSdkVersion="33"
+10        android:targetSdkVersion="36" />
+11
+12    <uses-feature android:name="android.hardware.type.watch" />
+12-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:4:5-64
+12-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:4:19-61
+13
+14    <application
+14-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:6:5-11:19
+15        android:extractNativeLibs="false"
+16        android:hasCode="false"
+16-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:7:9-32
+17        android:label="@string/kadran_adi" >
+17-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:8:9-43
+18        <meta-data
+18-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:9:9-97
+19            android:name="com.google.android.wearable.standalone"
+19-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:9:20-73
+20            android:value="true" />
+20-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:9:74-94
+21
+22        <property
+22-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:10:9-95
+23            android:name="com.google.wear.watchface.format.version"
+23-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:10:19-74
+24            android:value="1" />
+24-->/workspace/namazakisi/wear/kadran/src/main/AndroidManifest.xml:10:75-92
+25    </application>
+26
+27</manifest>
