@@ -6,5 +6,14 @@
     <application android:usesCleartextTraffic="true" tools:targetApi="28" tools:ignore="GoogleAppIndexingWarning" tools:replace="android:usesCleartextTraffic">
         <!-- Bildirim kartı ekran görüntüleri (adb yayını); yalnız debug derlemesinde vardır. -->
         <receiver android:name=".onizleme.KartOnizlemeAlici" android:exported="true" tools:ignore="ExportedReceiver" />
+        <!-- Sanal araç denemesi: şablonları aracın kendi çizicisi çizer (scripts/arac-sanal.sh). -->
+        <activity
+            android:name="androidx.car.app.activity.CarAppActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            tools:ignore="MissingClass">
+            <meta-data android:name="distractionOptimized" android:value="true"/>
+        </activity>
     </application>
 </manifest>
