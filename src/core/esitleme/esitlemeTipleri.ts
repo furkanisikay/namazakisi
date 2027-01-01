@@ -19,6 +19,7 @@ export type SaglayiciKimligi = 'googleDrive' | 'icloud';
  * - `parolaYanlis`: uzaktaki veri bu parolayla açılmıyor (başka cihazda değiştirilmiş).
  * - `bozukVeri`: uzaktaki kayıt okunamıyor → ÜZERİNE YAZILMAZ.
  * - `surumYeni`: uzaktaki kayıt daha yeni bir uygulama sürümünden → ÜZERİNE YAZILMAZ.
+ * - `surumEski`: (iPhone) uzaktaki kayıt artık açılamayan eski şifrelemeyle → ÜZERİNE YAZILMAZ.
  * - `boyutAsimi`: sağlayıcının boyut sınırı aşıldı.
  * - `bilinmiyor`: beklenmeyen durum.
  */
@@ -30,6 +31,7 @@ export type EsitlemeHataKodu =
   | 'parolaYanlis'
   | 'bozukVeri'
   | 'surumYeni'
+  | 'surumEski'
   | 'boyutAsimi'
   | 'bilinmiyor';
 
@@ -99,6 +101,8 @@ export interface EsitlemeDurumu {
   sonEtiket: string | null;
   /** Son başarılı eşitlemede uzakta duran içeriğin özeti. */
   sonOzet: string | null;
+  /** Son başarılı turda uzakta duran zarfın sürümü; büyürse içerik aynı olsa da yeniden yazılır. */
+  sonZarfSurumu: number;
   /** Son BAŞARILI eşitleme (ISO). */
   sonEsitleme: string | null;
   /** Son denemenin hatası (başarıda `null`). */
@@ -114,6 +118,7 @@ export const VARSAYILAN_ESITLEME_DURUMU: EsitlemeDurumu = {
   saglayici: null,
   sonEtiket: null,
   sonOzet: null,
+  sonZarfSurumu: 1,
   sonEsitleme: null,
   sonHata: null,
   sonDeneme: null,
@@ -134,6 +139,7 @@ export function esitlemeDurumunuNormalizeEt(deger: unknown): EsitlemeDurumu {
     saglayici,
     sonEtiket: metinVeyaNull(d.sonEtiket),
     sonOzet: metinVeyaNull(d.sonOzet),
+    sonZarfSurumu: typeof d.sonZarfSurumu === 'number' ? d.sonZarfSurumu : 1,
     sonEsitleme: metinVeyaNull(d.sonEsitleme),
     sonHata: typeof d.sonHata === 'string' ? (d.sonHata as EsitlemeHataKodu) : null,
     sonDeneme: metinVeyaNull(d.sonDeneme),

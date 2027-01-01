@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Bezirk suchen...',
     ilSayisi: cogul({ one: '{n} Provinz aufgelistet', other: '{n} Provinzen aufgelistet' }),
     ilceSayisi: cogul({ one: '{n} Bezirk aufgelistet', other: '{n} Bezirke aufgelistet' }),
-    ilcelerYukleniyor: 'Bezirke werden geladen...',
     sonucYok: 'Keine Ergebnisse für „{arama}“',
     ilceVerisiYok: 'Für diese Provinz liegen keine Bezirksdaten vor',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Nicht jetzt',
     },
     kapatIos: "Sie können diese Funktion in der App ausschalten oder die Standortberechtigung unter iPhone-Einstellungen → Namaz Akışı → Standort ändern.",
+    yedekIos: "Wenn Sie Ihr Telefon sichern, sind sie auch in Ihrer eigenen Sicherung enthalten.",
     arkaPlan: {
       baslik: 'Standort im Hintergrund',
       altBaslik: 'Bevor die automatische Aktualisierung auf Reisen eingeschaltet wird, sehen Sie sich an, wie die Standortdaten im Hintergrund verwendet werden.',

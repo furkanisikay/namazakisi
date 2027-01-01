@@ -1,4 +1,5 @@
 <resources>
+  <color name="splashscreen_background">#121212</color>
   <!-- Material You öncesi (API < 31) "duvar kağıdı renkleri" zemini gece koyu palete düşer. -->
   <color name="widget_my_zemin">@color/widget_koyu_zemin</color>
   <color name="widget_my_metin">@color/widget_koyu_metin</color>

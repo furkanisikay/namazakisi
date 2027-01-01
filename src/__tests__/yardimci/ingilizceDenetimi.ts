@@ -7,10 +7,11 @@
  * `bicim`/`sayili` store'u değil onu okur), çizimden sonra `turkceKalanlar(ekran.toJSON())`.
  */
 import { aktifDiliKur, aktifDilSifirla } from '../../core/dil/aktifDil';
+import { HAREKET_KAYDI } from '../../core/constants/UygulamaSabitleri';
 
 const TR = /[çğıöşüÇĞİÖŞÜ]/;
-/** Her dilde aynı kalan adlar: uygulamanın markası, ülkenin resmî İngilizce adı (BM, 2022). */
-const IZINLI = new Set(['Namaz Akışı', 'Türkiye']);
+/** Her dilde aynı kalan adlar: uygulamanın markası, ülkenin resmî İngilizce adı (BM, 2022), hareket kaydının sahibi. */
+const IZINLI = new Set(['Namaz Akışı', 'Türkiye', HAREKET_KAYDI.AD]);
 
 export function ingilizceyeGec(): () => void {
   aktifDiliKur('en');

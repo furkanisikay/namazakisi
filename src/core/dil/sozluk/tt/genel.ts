@@ -168,7 +168,6 @@ export const genel: Sozluk['genel'] = {
     kapat: 'Ябу',
     iptal: 'Баш тарту',
     yukleniyor: 'Йөкләнә',
-    yukleniyorUc: 'Йөкләнә...',
     azaltAciklamali: '{ad}: киметү',
     artirAciklamali: '{ad}: арттыру',
     basiliTut: 'Басып тотып, тиз үзгәртә аласыз',

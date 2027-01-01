@@ -78,6 +78,12 @@ function parcaGonder(islem, tampon) {
         process.exit(1);
     }
 
+    // Yalniz bir cihaz uretildiyse oburlerinin klasoru olmaz ya da yarimdir (eksik.txt): magazadakiler yerinde kalir.
+    if (!yalnizDurum && (!fs.existsSync(klasor) || fs.existsSync(path.join(klasor, 'eksik.txt')))) {
+        console.log('::warning::' + klasor + ' yok ya da eksik, ' + TIP + ' seti degismedi.');
+        return;
+    }
+
     // Magazaya dokunmadan ONCE okunur: --degistir eskileri siler, yuklenecek kare yoksa set bos kalirdi.
     const dosyalar = yalnizDurum
         ? []

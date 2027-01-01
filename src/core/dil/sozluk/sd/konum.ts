@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'ضلعا ڳوليو...',
     ilSayisi: cogul({ one: '{n} صوبو ڏيکاريل', other: '{n} صوبا ڏيکاريل' }),
     ilceSayisi: cogul({ one: '{n} ضلعو ڏيکاريل', other: '{n} ضلعا ڏيکاريل' }),
-    ilcelerYukleniyor: 'ضلعا لوڊ ٿي رهيا آهن...',
     sonucYok: '“{arama}” لاءِ ڪو نتيجو ناهي',
     ilceVerisiYok: 'هن صوبي لاءِ ضلعن جي ڊيٽا ناهي',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'هاڻي نه',
     },
     kapatIos: "هي خاصيت ايپ ۾ بند ڪري سگهو ٿا يا iPhone سيٽنگون → Namaz Akışı → جڳهه ۾ جڳهه جي اجازت بدلائي سگهو ٿا.",
+    yedekIos: "جيڪڏهن اوهان فون جو بيڪ اپ وٺو ته اها اوهان جي پنهنجي بيڪ اپ ۾ به هوندي آهي.",
     arkaPlan: {
       baslik: 'پس منظر ۾ جڳهه جو استعمال',
       altBaslik: 'سفر دوران پاڻمرادو اپڊيٽ چالو ڪرڻ کان اڳ ڏسو ته پس منظر ۾ جڳهه جي ڊيٽا ڪيئن استعمال ٿيندي.',

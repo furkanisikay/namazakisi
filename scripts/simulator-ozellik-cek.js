@@ -17,7 +17,7 @@
  * (beklenen liste bu dosyadaki `cek('…')` cagrilarindan cikarilir — kare adini
  * degisken/sablonla YAZMA, ozet onu goremez).
  */
-const { execFileSync } = require('child_process');
+const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -220,6 +220,49 @@ async function sahurdaAc(dk) {
         await merkezdeAc(/öyle uyu/i);
         cek('36-sabah-kapali');
         s.idb('ui', 'button', 'HOME');
+    });
+    await bolum('rekat', async () => {
+        // Simulatorde algilayici yok: uygulama kayitli aksam namazini oynatir (`RekatTelefon.swift`, 148 sn).
+        const yer = imsagaKalanYer(-5, 'maghrib');
+        process.env.TZ = yer.dilim;
+        process.env.SIMCTL_CHILD_TZ = yer.dilim;
+        process.env.SIMCTL_CHILD_NAMAZ_REKAT_ORNEKLER = path.join(__dirname, '../android/ortak-test/resources/rekat-ornekleri.json');
+        const sayfa = async () => {
+            await ayarlaraGit();
+            await kaydirarakDokun(new RegExp(`^${m('Rekât sayma')}\\.`, 'i'), 'rekat satiri', 'rekat', { bekle: 3000 });
+        };
+        const say = async () => dokun(await agac('rekat-say'), new RegExp(`^${m('Rekât say')}$`, 'i'), 'rekat say', { bekle: 1500 });
+        await temizAcilis('rekat', ['--boylam', String(yer.lng)]);
+        await sayfa();
+        cek('39-rekat-sayfa');
+        await dokun(await agac('rekat-ayrinti'), new RegExp(`^${m('Ayrıntılı ayarlar')}`, 'i'), 'ayrinti', { bekle: 2500 });
+        cek('39-rekat-ayrinti');
+        await dokun(await agac('rekat-vakit'), new RegExp(`^${m('İkindi')}\\.`, 'i'), 'ikindi', { bekle: 2500 });
+        cek('39-rekat-vakit');
+        await temizAcilis('rekat', ['--boylam', String(yer.lng)]);
+        await sayfa();
+        await say();
+        cek('39-rekat-cebe');
+        await bekle(32000);
+        cek('39-rekat-2');
+        await bekle(10000);
+        // Yarida uygulamadan cikilir: durur, bildirir, donunce sorar.
+        s.idb('ui', 'button', 'HOME');
+        await bekle(1500);
+        cek('39-rekat-durdu');
+        await bekle(3000);
+        s.simctl('launch', UDID || 'booted', BUNDLE);
+        await bekle(9000); // durdu seridi kapansin
+        cek('39-rekat-soru');
+        await dokun(await agac('rekat-kapat'), new RegExp(`^${m('Kapat')}$`, 'i'), 'soruyu kapat', { bekle: 1500 });
+        await say();
+        await bekle(62000);
+        cek('39-rekat-3');
+        await bekle(100000);
+        cek('39-rekat-tamam');
+        await dokun(await agac('rekat-ana'), SEKME('Bugün'), 'bugun sekmesi', { bekle: 3000 });
+        cek('39-rekat-ana');
+        delete process.env.SIMCTL_CHILD_NAMAZ_REKAT_ORNEKLER;
     });
     await bolum('koc onerileri', async () => {
         // Uygulama Istanbul diliminde kalir (`Etc/GMT` dilimi cihazda etkisiz kaldi); oneri gunu tutsun diye
@@ -610,6 +653,78 @@ async function sahurdaAc(dk) {
         // iPhone'da da Camilerim haritasi: kendi yer ekleme, favori, "Cami degil".
         const satir = await getir(/^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim-satiri', { ust: 0.2, alt: 0.8 });
         if (satir && (await dokun(satir.ogeler, /^camilerim$|Camilerim, yakındaki camilerin haritası/i, 'camilerim', { bekle: 8000 }))) cek('23c-camilerim-harita');
+    });
+
+    await bolum('konum', async () => {
+        const konumaGit = async (etiket) => {
+            await temizAcilis('ozellik');
+            if (!(await ayarlaraGit())) return false;
+            if (!(await kaydirarakDokun(new RegExp(`^${m('Namaz vakitleri')}\\.`, 'i'), 'namaz vakitleri satiri', etiket, { bekle: 3000 }))) return false;
+            return kaydirarakDokun(new RegExp(`^${m('Konum')}\\.`, 'i'), 'konum satiri', etiket, { bekle: 3000 });
+        };
+        const OTO = new RegExp(`^${m('Otomatik konum seç')}`, 'i');
+        // Izin varken: ilce adi telefonun icindeki sinir verisinden gelir (simulator Istanbul Fatih'te).
+        if (await konumaGit('konum')) {
+            await dokun(await agac('konum-yontem'), OTO, 'otomatik konum', { bekle: 12000 });
+            cek('28-konum-otomatik');
+        }
+        // Izin yokken: sistem sorusundan onceki aciklama.
+        s.simctl('privacy', UDID || 'booted', 'reset', 'location', BUNDLE);
+        if (!(await konumaGit('konum-izin'))) return;
+        await dokun(await agac('konum-izin-yontem'), OTO, 'otomatik konum (izinsiz)', { bekle: 3000 });
+        cek('29-konum-izni');
+    });
+
+    // Uygulama KAPALIYKEN camiye giris: bolge olayi uygulamayi arka planda uyandirmali, 3 dk sonra
+    // "Camidesiniz" gelmeli; bildirimden "Kıldım" uygulamayi acmadan islenmeli. Kayit videoyla saklanir.
+    await bolum('cami ani', async () => {
+        const MESCIT = '40.9900,28.9900'; // denizde: gercek camilerin bolgelerinden uzak
+        s.simctl('privacy', UDID || 'booted', 'grant', 'location-always', BUNDLE);
+        s.simctl('location', UDID || 'booted', 'set', '40.9950,28.9750');
+        const video = spawn('xcrun', ['simctl', 'io', UDID || 'booted', 'recordVideo', '--codec=h264', '--force', path.join(cikis, 'cami-ani.mp4')], { stdio: 'ignore' });
+        try {
+            await temizAcilis('cami', ['--kendi-yer', MESCIT]);
+            if (!(await ayarlaraGit())) return;
+            if (!(await kaydirarakDokun(new RegExp(`^${m('Namazda sessiz')}\\.`, 'i'), 'namazda sessiz satiri', 'cami-ani', { bekle: 4000 }))) return;
+            // Tohumda anahtar kapali: kullanici gibi acilir, bolgeler o an kurulur. idb tap UISwitch'i cevirmez.
+            const anahtar = bul(await agac('cami-ani-anahtar'), /cami-bildirimi-anahtar/);
+            if (anahtar) await s.anahtariSurukle(anahtar);
+            const sonra = bul(await agac('cami-ani-anahtar-sonra'), /cami-bildirimi-anahtar/);
+            console.log(`  cami anahtari degeri: ${sonra ? sonra.AXValue : 'bulunamadi'}`);
+            await bekle(8000);
+            cek('90-cami-ani-anahtar');
+            // Kurulumdan sonraki ilk dakikanin olaylari bilerek sayilmaz.
+            await bekle(75000);
+            s.simctl('terminate', UDID || 'booted', BUNDLE);
+            s.idb('ui', 'button', 'HOME');
+            await bekle(3000);
+            s.simctl('location', UDID || 'booted', 'set', MESCIT);
+            // Giris bildirimi sessizdir (bant yok) ve 3 dk kalinca duser: yalniz Bildirim Merkezi'nde gorunur.
+            await bekle(4 * 60000);
+            s.idb('ui', 'swipe', '100', '2', '100', '800', '--duration', '0.6');
+            await bekle(2500);
+            const yer = yaziBul(/Camidesiniz/i);
+            cek('91-cami-ani-giris');
+            if (!yer) return console.error('  UYARI: Bildirim Merkezinde Camidesiniz yok');
+            s.idb('ui', 'tap', ...yer, '--duration', '1.5');
+            await bekle(6000);
+            cek('92-cami-ani-dugmeler');
+            const kildim = yaziBul(new RegExp(`^${m('Kıldım')}$`, 'i'));
+            if (!kildim) return;
+            s.idb('ui', 'tap', ...kildim);
+            await bildirimiBekle(/kabul etsin/i, 20000, 'kildim onayi', '93-cami-ani-kildim-onayi');
+            await bekle(4000);
+            cek('94-cami-ani-sonrasi');
+        } finally {
+            video.kill('SIGINT');
+            await bekle(3000);
+            const kap = s.simctl('get_app_container', UDID || 'booted', BUNDLE, 'data').trim();
+            const tani = path.join(cikis, 'tani-cami');
+            fs.cpSync(path.join(kap, 'Library/Application Support', BUNDLE), path.join(tani, 'depo'), { recursive: true });
+            fs.writeFileSync(path.join(tani, 'sistem.log'), execFileSync('xcrun', ['simctl', 'spawn', UDID || 'booted', 'log', 'show', '--last', '15m', '--style', 'compact', '--predicate',
+                `eventMessage CONTAINS "${BUNDLE}" OR process == "locationd" OR subsystem == "com.apple.locationd.Core"`], { maxBuffer: 1 << 28 }));
+            s.simctl('location', UDID || 'booted', 'set', '41.0082,28.9784');
+        }
     });
 
     await bolum('oruc', async () => {

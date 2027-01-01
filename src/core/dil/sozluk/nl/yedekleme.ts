@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Uw back-up wordt ontsleuteld en gecontroleerd, even geduld',
     okunamadi: 'Bestand kon niet worden gelezen',
     okunamadiAlt: 'Dit bestand is geen back-up van Namaz Akışı of het is beschadigd. Controleer of u het juiste back-upbestand hebt gekozen.',
+    eskiSurum: 'Deze back-up is gemaakt met een oudere versie van de app. Werk de app bij op uw oude telefoon en maak opnieuw een back-up.',
     dosyaBicimi: 'Back-upbestanden heten "namaz-yedek-…json" en worden alleen door deze app gemaakt.',
     mevcutGun: cogul({
       one: 'Op uw apparaat staan nu gebedsgegevens van {n} dag.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Uw synchronisatiewachtwoord lijkt op een ander apparaat te zijn gewijzigd. Voer het nieuwe wachtwoord in om door te gaan.',
       bozukVeri: 'Het synchronisatiebestand in de cloud kon niet worden gelezen. Om uw gegevens te beschermen, is het niet overschreven.',
       surumYeni: 'Het bestand in de cloud is gemaakt met een nieuwere versie van de app. Werk de app bij.',
+      surumEski: 'Het bestand in de cloud is gemaakt met een oudere versie van de app. Werk de app bij op uw andere apparaat en open hem één keer.',
       boyutAsimi: 'Uw cloudopslag is vol of het bestand overschrijdt de limiet van de dienst.',
       bilinmiyor: 'Er is een onverwacht probleem opgetreden bij het synchroniseren. Probeer het later opnieuw.',
     },

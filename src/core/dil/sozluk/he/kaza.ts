@@ -23,7 +23,6 @@ export const kaza: Sozluk['kaza'] = {
     borcYok: 'לא נותר לכם חוב בהשלמת {kaza}.',
     kaydedilemedi: 'לא ניתן היה לשמור את ההשלמה. אפשר לסמן אותה ביומן ההשלמות.',
   },
-  yukleniyor: 'בטעינה...',
   gunAy: '{gun} ב{ay}',
   sonGun: cogul({ one: 'היום האחרון', two: 'היומיים האחרונים', other: '{n} הימים האחרונים' }),
   kalanKazaOk: 'השלמות שנותרו {eski} ← {yeni}',

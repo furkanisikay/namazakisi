@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Auziți {vakit} cu voce tare',
     satir: '{gun} la {saat}, cu {sure} înainte să se încheie timpul.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Să-ți amintesc mai rar?',
+    bildirimGovde: 'O singură dată pentru fiecare rugăciune.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Te anunț mai devreme pentru {vakit}?',
     bildirimGovde: 'E mai ușor de prins între treburi.',

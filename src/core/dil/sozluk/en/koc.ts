@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Hear {vakit} out loud',
     satir: '{gun} at {saat}, {sure} before the time ends.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Shall I remind you less?',
+    bildirimGovde: 'Just once for each prayer.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Shall I tell you about {vakit} earlier?',
     bildirimGovde: "It's easier to fit between work.",

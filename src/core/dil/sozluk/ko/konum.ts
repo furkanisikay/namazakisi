@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: '구 검색...',
     ilSayisi: cogul({ other: '주 {n}개' }),
     ilceSayisi: cogul({ other: '구 {n}개' }),
-    ilcelerYukleniyor: '구를 불러오는 중...',
     sonucYok: '"{arama}"에 대한 결과가 없습니다',
     ilceVerisiYok: '이 주의 구 데이터가 없습니다',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: '나중에',
     },
     kapatIos: "앱에서 이 기능을 끄거나 iPhone 설정 → Namaz Akışı → 위치에서 위치 권한을 변경할 수 있습니다.",
+    yedekIos: "휴대폰을 백업하면 본인의 백업에도 포함됩니다.",
     arkaPlan: {
       baslik: '백그라운드 위치 사용',
       altBaslik: '여행 중 자동 업데이트를 켜기 전에 백그라운드 위치 데이터가 어떻게 사용되는지 확인하세요.',

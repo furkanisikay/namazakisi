@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Ihre Sicherung wird entschlüsselt und überprüft, einen Moment',
     okunamadi: 'Datei konnte nicht gelesen werden',
     okunamadiAlt: 'Diese Datei ist keine Sicherung von Namaz Akışı oder sie ist beschädigt. Prüfen Sie, ob Sie die richtige Sicherungsdatei gewählt haben.',
+    eskiSurum: 'Diese Sicherung wurde mit einer älteren App-Version erstellt. Aktualisieren Sie die App auf Ihrem alten Telefon und sichern Sie erneut.',
     dosyaBicimi: 'Sicherungsdateien haben das Format „namaz-yedek-…json“ und werden nur von dieser App erstellt.',
     mevcutGun: cogul({
       one: 'Auf Ihrem Gerät gibt es derzeit Gebetseinträge für {n} Tag.',
@@ -107,6 +108,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Ihr Synchronisierungspasswort wurde offenbar auf einem anderen Gerät geändert. Geben Sie das neue Passwort ein, um fortzufahren.',
       bozukVeri: 'Der Synchronisierungseintrag in der Cloud konnte nicht gelesen werden. Zum Schutz Ihrer Daten wurde er nicht überschrieben.',
       surumYeni: 'Der Eintrag in der Cloud wurde mit einer neueren App-Version erstellt. Aktualisieren Sie die App.',
+      surumEski: 'Der Eintrag in der Cloud wurde mit einer älteren App-Version erstellt. Aktualisieren Sie die App auf Ihrem anderen Gerät und öffnen Sie sie einmal.',
       boyutAsimi: 'Ihr Cloud-Speicher ist voll oder der Eintrag überschreitet das Limit des Dienstes.',
       bilinmiyor: 'Beim Synchronisieren ist ein unerwartetes Problem aufgetreten. Versuchen Sie es später erneut.',
     },

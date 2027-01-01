@@ -20,6 +20,8 @@
  *   - `cami`   : ozellik + iPhone cami bildirimi acik, bir yer "Cami degil" isaretli.
  *   - `bildirim`: kildim + vakit girdikten 5 dk sonra HER DAKIKA hatirlatma (gunun her saatinde
  *                gercek bildirim gelsin).
+ *   - `rekat`  : bugun aksam kilinmamis, son 14 gunun izi aksami girisinden 45 dk sonra kilmis gosterir;
+ *                kendiliginden sayma ACIK (`# hazirlik: rekat-ani` saati aksama alir).
  *   - `koc*`   : son 30 gunun kaydi ve izleri bir onerinin sebebini tasir; cihaz saati onumuzdeki
  *                pazar 08.30'a alinir (`# hazirlik: koc-ani`), `boylam` verilirse bugundur.
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
@@ -52,7 +54,7 @@ const BUTUN_ROZETLER = JSON.stringify(
 /** Kocun onerileri (`koc<oneri>`): her biri kendi sebebinin gecmisini tasir. */
 const KOC_VARYANTLARI = ['kocsabah', 'kocsesli', 'kocerken', 'kockildim', 'kockusluk', 'kockutu', 'kocgun', 'kocyatsi', 'kocbayram', 'kocyoklama'];
 
-const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim', 'ikindi', 'cami'];
+const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim', 'ikindi', 'cami', 'rekat'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -247,7 +249,7 @@ function yogunMuhafizMatrisi() {
 
 /**
  * AsyncStorage anahtar -> ham string deger.
- * @param {{ varyant?: string, tema?: string }} [secenek]
+ * @param {{ varyant?: string, tema?: string, boylam?: number, kendiYer?: string }} [secenek]
  */
 /** Istanbul tohumunda su anki farz vaktinin kayit adi ('Sabah'…'Yatsı'); gunes vaktinde null. */
 function suankiVakitAdi(simdi = new Date()) {
@@ -356,7 +358,7 @@ function kocTohumu(depo, varyant, boylam) {
     depo['@namaz_akisi/guncelleme_durumu'] = JSON.stringify({ ...JSON.parse(depo['@namaz_akisi/guncelleme_durumu']), sonKontrolZamani: kontrol.setHours(22, 0) });
 }
 
-function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {}) {
+function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam, kendiYer } = {}) {
     if (!VARYANTLAR.includes(varyant)) throw new Error(`Bilinmeyen tohum varyanti: ${varyant}`);
     if (!TEMALAR.includes(tema)) throw new Error(`Bilinmeyen tema: ${tema}`);
     const yogun = varyant === 'butce';
@@ -427,7 +429,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         });
     }
 
-    if (varyant === 'kildim' || varyant === 'bildirim' || varyant === 'ikindi') {
+    if (varyant === 'kildim' || varyant === 'bildirim' || varyant === 'ikindi' || (varyant === 'cami' && kendiYer)) {
         // Samimiyet karesi: o anki vakit KILINMAMIS olsun ki akis "Kıldım"a basip duayi
         // ("Allah kabul etsin") ve gerekiyorsa gun tamam kartini cekebilsin.
         // `ikindi`: cihaz saati sonradan ikindiye alinir (dunya kutusu).
@@ -548,6 +550,24 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
         }
     }
 
+    if (varyant === 'rekat') {
+        depo[`namaz_gun_${gun(0)}`] = JSON.stringify({ Sabah: true, 'Öğle': true, 'İkindi': true });
+        const izler = {};
+        for (let i = 1; i <= 14; i++) {
+            const g = new Date();
+            g.setDate(g.getDate() - i);
+            const v = new PrayerTimes(new Coordinates(41.0082, boylam ?? 28.9784), g, CalculationMethod.Turkey());
+            const iz = (t, dk) => ({ an: t.getTime() + dk * 6e4, kaynak: 'uygulama' });
+            // Isaret namazdan 10 dk sonra sayilir (`aliskanlik.ts`).
+            izler[gun(i)] = { Sabah: iz(v.fajr, 40), 'Öğle': iz(v.dhuhr, 40), 'Akşam': iz(v.maghrib, 55) };
+        }
+        depo['@namaz_akisi/kildim_izi'] = JSON.stringify(izler);
+        depo['@namaz_akisi/rekat_ayarlari'] = JSON.stringify({ oto: true, cihaz: 'telefon', sunnet: true, yanilinca: false, guc: 'orta', sor: false, cuma: true, seferi: true, vakitler: { ikindi: { yanilinca: true } } });
+        depo.muhafiz_ayarlari = JSON.stringify({ ...JSON.parse(depo.muhafiz_ayarlari), aktif: false });
+        depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+        depo.rozet_verileri = BUTUN_ROZETLER;
+    }
+
     if (varyant === 'sade') {
         depo.sade_gorunum_ayarlari = JSON.stringify({ aktif: true });
     }
@@ -563,6 +583,7 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
             saglayici: 'googleDrive',
             sonEtiket: '1',
             sonOzet: 'tohum',
+            sonZarfSurumu: 1,
             sonEsitleme: iso,
             sonHata: null,
             sonDeneme: iso,
@@ -592,7 +613,17 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam } = {})
     if (varyant === 'cami') {
         // iPhone camiye giris/cikis bildirimi ACIK + bir yer "Cami degil" isaretli (kartin geri alma satiri).
         depo['@namaz_akisi/ios_cami_bildirimi'] = JSON.stringify({ aktif: true });
-        depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify({ 'osm:n1': { durum: 'haric', ad: 'Sitenin mescidi' } });
+        const yerler = { 'osm:n1': { durum: 'haric', ad: 'Sitenin mescidi' } };
+        // `kendiYer` ("enlem,boylam"): uygulama kapaliyken camiye giris denemesinin hedefi.
+        if (kendiYer) {
+            const [lat, lng] = kendiYer.split(',').map(Number);
+            yerler['kullanici:deneme'] = { durum: 'normal', ad: 'Deneme mescidi', lat, lng, kendi: true };
+            // Deneme gunlugu tani klasorune duser (bolge kuruldu mu, olay geldi mi).
+            depo['@namazakisi:debug_enabled'] = 'true';
+            // Anahtar KAPALI baslar: deneme onu kullanici gibi acar, bolgeler o an kurulur.
+            depo['@namaz_akisi/ios_cami_bildirimi'] = JSON.stringify({ aktif: false });
+        }
+        depo['@namaz_akisi/ios_cami_yerleri'] = JSON.stringify(yerler);
     }
 
     if (varyant === 'bildirim') {

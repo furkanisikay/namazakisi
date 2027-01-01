@@ -136,6 +136,11 @@ yarinin_imsagi() {
   TZ=Europe/Istanbul node -e 'const a=require("adhan");const t=new Date(Date.now()+864e5);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),t,a.CalculationMethod.Turkey()).fajr;const d=new Date(v.getTime()-process.argv[1]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' -- "$1"
 }
 
+# Tohumun bugununden $1 gun sonraki aksamin girisinden $2 dk sonra (AAGGssddYYYY, Istanbul).
+aksam_ani() {
+  TZ=Europe/Istanbul node -e 'const a=require("adhan");const[y,m,g]=process.argv[1].split("-").map(Number);const v=new a.PrayerTimes(new a.Coordinates(41.0082,28.9784),new Date(y,m-1,g+ +process.argv[2]),a.CalculationMethod.Turkey()).maghrib;const d=new Date(v.getTime()+process.argv[3]*6e4);const p=n=>String(n).padStart(2,"0");console.log(p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+d.getFullYear())' -- "$(date +%F)" "$1" "$2"
+}
+
 # Cihaz saatini kurar (AAGGssddYYYY, Istanbul). google_apis imaji `adb root` verir; adbd yeniden
 # basladigi icin Metro'nun `reverse` kapisi yeniden kurulur.
 saat_kur() {
@@ -262,6 +267,23 @@ kapali_acik() {
   kare "$1-acik.png"
 }
 
+# Soguk acilisi kaydeder ve sistemin olctugu acilis suresini yazar.
+simgeden_ac() {
+  sleep 2
+  adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$PAKET/.MainActivity" | tr '\n' ' ' || true
+}
+
+acilis_kaydi() {
+  adb shell am force-stop "$PAKET"
+  adb shell input keyevent KEYCODE_HOME
+  sleep 4
+  adb shell screenrecord --time-limit 15 --bit-rate 8000000 /sdcard/acilis.mp4 &
+  local kayit=$!
+  simgeden_ac
+  wait "$kayit" || true
+  adb pull /sdcard/acilis.mp4 "$1" || true
+}
+
 # Akis oncesi cihaz hazirligi (`# hazirlik:` satiri). Sensor degerleri
 # scripts/kible-emulator-pozu.js'ten — cekirdek fonksiyonlarimizla tutarli poz.
 hazirlik_uygula() {
@@ -365,6 +387,11 @@ hazirlik_uygula() {
       saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
     sahur-ani|sehir-ani) ;;
+    rekat-ani)
+      adb emu sensor set proximity 1 || true
+      saat_kur "$(aksam_ani 0 3)"
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 1; done
+      ;;
     mescit-ani)
       # Hafta ici ogle vakti: tanitilan yerde durum hemen acilir.
       saat_kur 010613252027
@@ -385,6 +412,14 @@ hazirlik_uygula() {
       ;;
     # Ikindi suruyor, aksam doguda: kutunun asil ani. Is hazirlik_bitir'de.
     dunya-kutu) saat_kur "$(TZ=Europe/Istanbul date +%m%d)1640$(TZ=Europe/Istanbul date +%Y)" ;;
+    ilk-acilis)
+      # Kurulumda tema secimi yoktur, telefonunki gecerlidir.
+      adb shell cmd uimode night "$([ "${tema:-}" = koyu ] && echo yes || echo no)" >/dev/null || true
+      # Tertemiz kurulum: veri + izinler silinir, JS dev mode tercihi yeniden yazilir.
+      adb shell pm clear "$PAKET" >/dev/null || true
+      adb shell run-as "$PAKET" mkdir -p shared_prefs
+      adb shell run-as "$PAKET" cp /data/local/tmp/tercihler.xml "shared_prefs/${PAKET}_preferences.xml"
+      ;;
     kapanma)
       # Gercek kapanma: uygulama acikken coker; sonraki acilista soru karti cikar.
       adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
@@ -400,6 +435,72 @@ hazirlik_uygula() {
 # Akis sonrasi: hazirligin actigi seyleri geri al (animasyon olcegi, ekran kaydi).
 hazirlik_bitir() {
   case "$1" in
+    ilk-acilis)
+      # Acilisin gercek hali yayin derlemesinde gorulur (debug JS'i Metro'dan bekler, zamanlama yaniltir).
+      # Bu dal bir kez derlenir; yalniz x86_64 (yayimdaki APK arm tasir, emulatorde acilmaz).
+      local yayin=/tmp/dal-yayin.apk k="$CIKIS/${PROFIL}-$2" a olcek
+      if [ ! -f "$yayin" ]; then
+        (cd android && timeout 45m ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q \
+          "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" -Dkotlin.daemon.jvmargs=-Xmx2g) || { echo "UYARI: yayin derlemesi olmadi"; return 0; }
+        cp "$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)" "$yayin"
+      fi
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 1; done
+      adb uninstall "$PAKET" >/dev/null || true
+      adb install "$yayin"
+      # Buyuk yaziyla ve normal yaziyla kurulum bastan sona kaydedilir, sonra siradan acilislar.
+      for olcek in 2.0 1.0; do
+        adb shell settings put system font_scale "$olcek"
+        adb shell pm clear "$PAKET" >/dev/null || true
+        adb shell screenrecord --time-limit 120 --bit-rate 8000000 /sdcard/kurulum.mp4 &
+        a=$!
+        simgeden_ac
+        maestro test -e ACIK=1 scripts/maestro/ozellik/99-kurulum.yaml || echo "UYARI: yayin derlemesinde kurulum bitmedi ($olcek)"
+        sleep 3; adb shell pkill -INT screenrecord || true; wait "$a" || true
+        adb pull /sdcard/kurulum.mp4 "$k/99-kurulum-yazi-$olcek.mp4" || true
+      done
+      acilis_kaydi "$k/99-acilis-sonraki.mp4"
+      acilis_kaydi "$k/99-acilis-sonraki-2.mp4"
+      # Her vaktin seccadesi ayri renktedir (yarin: gun icinde geri gidilmez).
+      for a in imsak:0700 ogle:1315 ikindi:1540 aksam:1800 yatsi:2000; do
+        saat_kur "$(TZ=Europe/Istanbul date -d tomorrow +%m%d)${a#*:}$(TZ=Europe/Istanbul date -d tomorrow +%Y)"
+        acilis_kaydi "$k/99-vakit-${a%%:*}.mp4"
+      done
+      saati_geri_al
+      # Konumla kurulum: izin once reddedilir, sonra verilir; seccade elle serilir, telefon donerken kiblede kalir.
+      adb shell pm clear "$PAKET" >/dev/null || true
+      adb emu sensor set acceleration 0:0:9.81 || true
+      # Uygulamanin istedigi ag konumu emulatorde gelmez: sahte saglayici Ankara'yi verir.
+      adb shell appops set com.android.shell android:mock_location allow || true
+      for a in gps network; do
+        adb shell su 2000 cmd location providers add-test-provider "$a" || true
+        adb shell su 2000 cmd location providers set-test-provider-enabled "$a" true || true
+      done
+      ( while :; do for s in gps network; do adb shell su 2000 cmd location providers set-test-provider-location "$s" --location 39.92,32.85 --accuracy 20 >/dev/null 2>&1 || true; done; sleep 1; done ) &
+      local konum=$!
+      adb shell screenrecord --time-limit 170 --bit-rate 8000000 /sdcard/kurulum.mp4 &
+      a=$!
+      simgeden_ac
+      maestro test -e ADIM=1 scripts/maestro/kurulum-konum.yaml || echo "UYARI: konumla kurulum bitmedi (1)"
+      for olcek in $(seq 0 12 180) $(seq 168 -12 120); do
+        adb emu sensor set magnetic-field "$(node -p "const h=$olcek*Math.PI/180;[-26*Math.sin(h),26*Math.cos(h),-39].map(s=>s.toFixed(2)).join(':')")" || true
+      done
+      sleep 2
+      adb exec-out screencap -p > "$k/99-kurulum-4b-kible-donunce.png" || true
+      maestro test -e ADIM=2 scripts/maestro/kurulum-konum.yaml || echo "UYARI: konumla kurulum bitmedi (2)"
+      adb exec-out screencap -p > "$k/99-kurulum-5-simdi-degil.png" || true
+      kill "$konum" || true
+      adb shell pkill -INT screenrecord || true; wait "$a" || true
+      adb pull /sdcard/kurulum.mp4 "$k/99-kurulum-konumla.mp4" || true
+      for a in gps network; do adb shell su 2000 cmd location providers remove-test-provider "$a" || true; done
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 0; done
+      # Debug surumu geri kur ki sonraki tema/akis yeniden tohumlanabilsin.
+      adb uninstall "$PAKET" >/dev/null || true
+      adb install -r "$APK"
+      adb shell run-as "$PAKET" mkdir -p shared_prefs databases
+      adb shell run-as "$PAKET" cp /data/local/tmp/tercihler.xml "shared_prefs/${PAKET}_preferences.xml"
+      adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null
+      sleep 30
+      ;;
     masaustu)
       adb emu sensor set hinge-angle0 90 || adb emu posture 2 || true
       sleep 6
@@ -466,6 +567,74 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
+    rekat-ani)
+      # Uygulamanin kendi ekrani onde, sayma "cebe" bekliyor. 1) Iki rekatta cepten cikar: yarim, sorulur.
+      local r="$CIKIS/${PROFIL}-$2/39-rekat"
+      node scripts/rekat-emulator-besle.js cep-3-2 "$r-yarim" --son 45 --cep || echo "UYARI: rekat kaydi oynatilamadi"
+      kare "$r-yarim-sayfa.png"
+      adb shell cmd statusbar expand-notifications || true
+      sleep 4
+      kare "$r-yarim-soru.png"
+      adb shell cmd statusbar collapse || true
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      sleep 2
+      dugum_dokun '/(text|content-desc)="(Kapat|Close)"/'
+      sleep 2
+      # Sahnenin ornegi: titresim secildikce bir kez oynar.
+      adb shell screenrecord --time-limit 14 --bit-rate 6000000 /sdcard/rekat-ornek.mp4 &
+      local ornek=$!
+      sleep 1
+      dugum_dokun '/(text|content-desc)="(Yalnız fazla rekâtta|Only for an extra rakat)"/'
+      sleep 5
+      dugum_dokun '/(text|content-desc)="(Her rekâtta|In every rakat)"/'
+      wait "$ornek" 2>/dev/null || true
+      adb pull /sdcard/rekat-ornek.mp4 "$CIKIS/rekat-ornek-$2.mp4" >/dev/null 2>&1 || echo "UYARI: ornek videosu alinamadi"
+      # 2) Aksamin farzi ve sunneti bastan sona, ekran kaydiyla.
+      dugum_dokun '/(text|content-desc)="(Rekât say|Count rakats)"/'
+      adb shell screenrecord --time-limit 170 --bit-rate 3000000 /sdcard/rekat.mp4 &
+      local kayit=$!
+      node scripts/rekat-emulator-besle.js cep-3-2 "$r-tam" --cep || echo "UYARI: rekat kaydi oynatilamadi"
+      sleep 4
+      adb shell pkill -INT screenrecord || true
+      wait "$kayit" 2>/dev/null || true
+      adb pull /sdcard/rekat.mp4 "$CIKIS/rekat-$2.mp4" >/dev/null 2>&1 || echo "UYARI: rekat videosu alinamadi"
+      kare "$r-tam-sayfa.png"
+      adb shell cmd statusbar expand-notifications || true
+      sleep 4
+      kare "$r-tam-bildirim.png"
+      adb shell cmd statusbar collapse || true
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      # Dar telefon (320 dp); ekran bundan sonra kapatildigi icin gezinme kaybi onemsiz.
+      adb shell wm density 540 || true
+      sleep 5
+      kare "$r-dar.png"
+      adb shell wm density reset || true
+      # 3) Ertesi aksam: uygulama kapali, alisilan saat gelir; kisi hicbir seye dokunmaz.
+      adb shell input keyevent KEYCODE_HOME || true
+      sleep 3
+      adb shell am kill "$PAKET" || true
+      echo "rekat: kapali surec=[$(adb shell pidof "$PAKET" | tr -d '\r' || true)]"
+      saat_kur "$(aksam_ani 1 34)"
+      sleep 20
+      adb shell service call notification 1 >/dev/null 2>&1 || true
+      adb shell dumpsys activity services "$PAKET" | grep -iE "Rekat|isForeground" | head -6 || true
+      adb shell cmd statusbar expand-notifications || true
+      sleep 3
+      kare "$r-oto-bekliyor.png"
+      node scripts/rekat-emulator-besle.js cep-3-2 "$r-oto" --cep || echo "UYARI: rekat kaydi oynatilamadi"
+      kare "$r-oto-bitti.png"
+      adb shell cmd statusbar collapse || true
+      # Kanit: titresim gecmisi ve isaretlenen kayitlar.
+      adb shell dumpsys vibrator_manager | grep -iE "namazakisi" | tail -60 > "$r-titresim.txt" || true
+      sleep 20
+      for ek in "" -wal -shm; do adb exec-out run-as "$PAKET" cat "databases/RKStorage$ek" > "/tmp/rekat.db$ek" 2>/dev/null || true; done
+      python3 -c 'import sqlite3
+for s in sqlite3.connect("/tmp/rekat.db").execute("select key,substr(value,-700) from catalystLocalStorage where key like \"namaz_gun_%\" and key in (select key from catalystLocalStorage where key like \"namaz_gun_%\" order by key desc limit 2) or key=\"@namaz_akisi/kildim_izi\""): print(*s)' > "$r-kayit.txt" 2>&1 || true
+      cat "$r-kayit.txt" "$r-titresim.txt"
+      adb logcat -d 2>/dev/null | grep -E " Rekat *:|FATAL|ForegroundService" | tail -20 || true
+      for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global "$a" 0; done
+      saati_geri_al
+      ;;
     dunya-kutu)
       [ "$2" = koyu ] || bash scripts/android-dunya-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: dunya kutulari cekilemedi"
       saati_geri_al

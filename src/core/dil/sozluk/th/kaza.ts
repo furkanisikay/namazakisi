@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'บันทึกละหมาดชดใช้ไม่สำเร็จ คุณทำเครื่องหมายได้ในสมุดละหมาดชดใช้',
   },
 
-  yukleniyor: 'กำลังโหลด...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ other: '{n} วันล่าสุด' }),
   kalanKazaOk: 'ละหมาดชดใช้ที่เหลือ {eski} → {yeni}',

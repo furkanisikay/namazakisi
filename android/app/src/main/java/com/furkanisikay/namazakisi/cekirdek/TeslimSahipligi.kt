@@ -31,6 +31,16 @@ object TeslimSahipligi {
     fun yatisKimligiMi(kimlik: String): Boolean =
         YATIS_DESENI.matches(kimlik) || kimlik.startsWith(MUHASEBE_ONEKI)
 
+    private val VAKIT_ONEKI = Regex("""^muhafiz_\d{4}-\d{2}-\d{2}_vakit_[a-z]+""")
+
+    /**
+     * Bildirim merkezindeki gösterim grubu (JS ikizi `gosterimGrubu`): aynı gruptan yenisi gelince
+     * eskisi kalkar. Yatış kendi grubundadır; grubu olmayan kimlik `null`.
+     */
+    fun gosterimGrubu(kimlik: String): String? =
+        if (yatisKimligiMi(kimlik)) "yatis:" + kimlik.replace(Regex("""_\d+$"""), "")
+        else VAKIT_ONEKI.find(kimlik)?.value
+
     /** Bu kimlik bu sahipliğe mi ait? Bilinmeyen sahip HİÇBİR şeyle eşleşmez (toplu silme kazası olmasın). */
     fun eslesir(sahip: String, kimlik: String): Boolean = when (sahip) {
         MUHAFIZ_PLAN -> MuhafizPlanKimligi.planKimligiMi(kimlik) || MuhafizPlanKimligi.eskiErtelemeKimligiMi(kimlik)

@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'قضا محفوظ نہیں ہو سکی۔ قضا ریکارڈ سے نشان لگایا جا سکتا ہے۔',
   },
 
-  yukleniyor: 'لوڈ ہو رہا ہے...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'آخری {n} دن', other: 'آخری {n} دن' }),
   kalanKazaOk: 'باقی قضا {eski} → {yeni}',

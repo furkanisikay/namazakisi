@@ -10,6 +10,7 @@ const PENCERELI: ReadonlySet<string> = new Set<KocPenceresiOnerisi['id']>([
   'bayramSonrasi',
   'sabahAlarmi',
   'gunKisaliyor',
+  'hafifDuzey',
   'sesliOkuma',
   'erkenHatirlatma',
   'erkenYatsi',

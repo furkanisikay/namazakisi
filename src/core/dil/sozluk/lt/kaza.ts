@@ -26,7 +26,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Nepavyko įrašyti praleistos maldos. Ją galite pažymėti praleistų maldų žurnale.',
   },
 
-  yukleniyor: 'Įkeliama...',
   gunAy: '{ay} {gun} d.',
   sonGun: cogul({ one: 'Paskutinė {n} diena', few: 'Paskutinės {n} dienos', many: 'Paskutinės {n} dienos', other: 'Paskutinės {n} dienų' }),
   kalanKazaOk: 'Liko praleistų maldų {eski} → {yeni}',

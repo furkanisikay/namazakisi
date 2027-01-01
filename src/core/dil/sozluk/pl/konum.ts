@@ -120,7 +120,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Szukaj dystryktów...',
     ilSayisi: cogul({ one: 'Na liście {n} prowincja', few: 'Na liście {n} prowincje', many: 'Na liście {n} prowincji', other: 'Na liście {n} prowincji' }),
     ilceSayisi: cogul({ one: 'Na liście {n} dystrykt', few: 'Na liście {n} dystrykty', many: 'Na liście {n} dystryktów', other: 'Na liście {n} dystryktu' }),
-    ilcelerYukleniyor: 'Wczytywanie dystryktów...',
     sonucYok: 'Brak wyników dla „{arama}”',
     ilceVerisiYok: 'Brak danych o dystryktach dla tej prowincji',
   },
@@ -138,6 +137,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Nie teraz',
     },
     kapatIos: "Możesz wyłączyć tę funkcję w aplikacji lub zmienić uprawnienie do lokalizacji w Ustawienia iPhone’a → Namaz Akışı → Lokalizacja.",
+    yedekIos: "Jeśli tworzy się kopię zapasową telefonu, są one także w tej własnej kopii.",
     arkaPlan: {
       baslik: 'Użycie lokalizacji w tle',
       altBaslik: 'Zanim włączysz automatyczne aktualizacje w podróży, sprawdź, jak będą używane dane lokalizacji w tle.',

@@ -80,6 +80,41 @@ export interface YeniOzellik {
 export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'detayAciklama' | 'ctaEtiketi' | 'detaylar'>;
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
+    // Rekât sayma: öbür dillerde duyuru sayfanın kendi sözlüğünden kurulur.
+    {
+        id: 'rekat-sayma',
+        platformlar: ['android', 'ios'],
+        surum: '0.105.0',
+        tarih: '2027-01-01',
+        baslik: 'Kaçıncı rekâttasınız, telefonunuz titreşimle söylesin',
+        aciklama: 'Telefon cebinizdeyken her rekâtta o rekâtın sayısı kadar titrer. Namaz bitince kapanır, vaktiniz kılındı olarak işaretlenir.',
+        detayAciklama: 'Hareketleriniz kaydedilmez, telefonunuzdan çıkmaz. Sayaç yanılabilir; eksik ya da fazla saydığını düşünürse işaretlemeden size sorar.',
+        ikon: 'pray',
+        hedefSayfa: 'RekatAyarlari',
+        ctaEtiketi: 'Rekât saymayı açın',
+        sozlukten: (s) => ({ baslik: s.rekat.baslik, aciklama: s.rekat.ozet, detayAciklama: s.rekat.gizlilik, ctaEtiketi: s.rekat.say }),
+        kartGoster: true,
+        detaylar: [
+            'Dilerseniz yalnız fazla rekâtta titresin; diğer rekâtlarda sessiz kalır',
+            'Alıştığınız namaz saatini öğrenir: vakti gelince saymaya hazır olur ya da size hatırlatır',
+            'Her vakit ayrı ayarlanır: hangi sünnetler sayılsın, ne zaman titresin, kendiliğinden başlasın mı',
+            'Bildirim panelindeki kısayollardan tek dokunuşla başlatabilirsiniz',
+        ],
+    },
+    {
+        id: 'seccadeli-acilis',
+        platformlar: ['android', 'ios'],
+        surum: '0.103.0',
+        tarih: '2027-01-01',
+        baslik: 'Uygulamaya seccadeden girilir',
+        aciklama: 'Her açılışta vaktin renginde bir seccade serilir, mihrabında kalan süre yazar ve içeri girersiniz.',
+        detaylar: [
+            'Beş vaktin beş ayrı seccadesi vardır',
+            'Günü tamamlama hatırlatması gece sessizliğinde ses çıkarmaz',
+            'Hatırlatmalar geldiği hâlde birkaç gün hiç işaretlemezseniz daha az hatırlatmayı önerir',
+        ],
+        ikon: 'mosque',
+    },
     {
         id: 'hassas-algilama',
         platformlar: ['android'],

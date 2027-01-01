@@ -22,7 +22,6 @@ export const kaza = {
   },
 
   // ---------- Ortak (Kaza Defteri ekranları) ----------
-  yukleniyor: 'Yükleniyor...',
   /** "14 Ekim" — gün + ay adı. */
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: 'Son {n} gün', other: 'Son {n} gün' }),

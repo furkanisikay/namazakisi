@@ -27,7 +27,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'تعذّر حفظ القضاء. يمكن وضع العلامة من سجل القضاء.',
   },
 
-  yukleniyor: 'جارٍ التحميل...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ zero: 'آخر {n} يوم', one: 'آخر يوم', two: 'آخر يومين', few: 'آخر {n} أيام', many: 'آخر {n} يومًا', other: 'آخر {n} يوم' }),
   kalanKazaOk: 'القضاء المتبقي {eski} ← {yeni}',

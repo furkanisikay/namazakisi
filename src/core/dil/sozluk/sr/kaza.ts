@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Пропуштени намаз није сачуван. Можете га означити у евиденцији наклањавања.',
   },
 
-  yukleniyor: 'Учитавање...',
   gunAy: '{gun}. {ay}',
   sonGun: cogul({ one: 'Последњи {n} дан', few: 'Последња {n} дана', other: 'Последњих {n} дана' }),
   kalanKazaOk: 'Преосталих пропуштених намаза {eski} → {yeni}',

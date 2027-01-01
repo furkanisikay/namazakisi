@@ -52,8 +52,7 @@ import { useKonumYenile } from '../hooks/useKonumYenile';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { useMetin } from '../hooks/useMetin';
 import { bicim, metin, sayili } from '../../core/dil/aktifDil';
-import { yerAdi } from '../../core/konum/yerAdi';
-import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
+import { yerBilgisiniBul } from '../../data/local/yerBilgisi';
 import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
 /**
@@ -309,18 +308,7 @@ const KonumAyarlariIcerik: React.FC = () => {
             );
             if (gecersizMi()) return;
             const koordinatlar = { lat: coords.latitude, lng: coords.longitude };
-            let gpsAdres: GpsAdres | null = null;
-            let ulkeKodu: string | undefined;
-
-            try {
-                const adres = (await Location.reverseGeocodeAsync(adresSorguKoordinati(koordinatlar.lat, koordinatlar.lng)))?.[0];
-                if (adres) {
-                    gpsAdres = { semt: '', ...yerAdi(adres) };
-                    if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;
-                }
-            } catch (geoError) {
-                Logger.warn('KonumAyarlariSayfasi', 'Reverse geocoding basarisiz', geoError);
-            }
+            const { gpsAdres, ulkeKodu } = await yerBilgisiniBul(koordinatlar.lat, koordinatlar.lng);
             if (gecersizMi()) return;
 
             konumuKaydet({
@@ -523,7 +511,7 @@ const KonumAyarlariIcerik: React.FC = () => {
                     accessibilityLabel={konumAyarlari.konumModu === 'oto' ? m.otoSecili : m.otoSec}
                 >
                     <View
-                        className="w-5.5 h-5.5 rounded-full border-2 items-center justify-center mr-3"
+                        className="w-6 h-6 rounded-full border-2 items-center justify-center mr-3"
                         style={{ borderColor: konumAyarlari.konumModu === 'oto' ? renkler.birincil : renkler.sinir }}
                     >
                         {konumAyarlari.konumModu === 'oto' && (
@@ -557,7 +545,7 @@ const KonumAyarlariIcerik: React.FC = () => {
                     accessibilityLabel={konumAyarlari.konumModu === 'manuel' ? m.manuelSecili : m.manuelSec}
                 >
                     <View
-                        className="w-5.5 h-5.5 rounded-full border-2 items-center justify-center mr-3"
+                        className="w-6 h-6 rounded-full border-2 items-center justify-center mr-3"
                         style={{ borderColor: konumAyarlari.konumModu === 'manuel' ? renkler.birincil : renkler.sinir }}
                     >
                         {konumAyarlari.konumModu === 'manuel' && (

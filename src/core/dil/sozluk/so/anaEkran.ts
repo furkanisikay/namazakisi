@@ -35,7 +35,6 @@ export const anaEkran: Sozluk['anaEkran'] = {
   sayfa: {
     gecmisGun: 'Waxaad eegaysaa maalin hore',
     vakit: 'Salaadda',
-    yukleniyor: 'Waa la soo rarayaa...',
     tekrarDene: 'Isku day mar kale',
     sadeyeDon: 'Ku noqo muuqaalka fudud',
   },

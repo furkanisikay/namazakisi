@@ -24,7 +24,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'No se pudo guardar el qada. Puede marcarlo en el Registro de qada.',
   },
 
-  yukleniyor: 'Cargando...',
   gunAy: '{gun} de {ay}',
   sonGun: cogul({ one: 'Último {n} día', other: 'Últimos {n} días', many: 'Últimos {n} de días' }),
   kalanKazaOk: 'Rezos pendientes {eski} → {yeni}',

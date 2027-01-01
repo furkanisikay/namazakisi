@@ -5,6 +5,9 @@
  * iCloud) durur ve yalnız onun bildiği bir paroladan türetilen anahtarla şifrelenir
  * (uçtan uca). Geliştirici ve bulut sağlayıcısı içeriği okuyamaz.
  *
+ * iPhone'da KDF Apple'ın PBKDF2'sidir (`core/sifre/paroladanAnahtar.ios.ts`; gerekçe
+ * `docs/ajan/veri-guvenligi.md`). Aşağısı Android içindir.
+ *
  * KDF = scrypt (`@noble/hashes`, MIT, saf JS). Neden scrypt: bellek-zor olduğu için
  * GPU/ASIC ile toplu parola denemesini PBKDF2'den çok daha pahalı kılar; Argon2id
  * saf JS'te daha yavaş ve Hermes'te (JIT yok) pratik değildir.
@@ -23,12 +26,22 @@
  * süren / belleği tüketen bir türetmeyi tetikleyebilirdi.
  */
 
-import { scryptAsync } from '@noble/hashes/scrypt';
 import { bicim, metin } from '../dil/aktifDil';
 import naclUtil from 'tweetnacl-util';
+import { KDF_ADI, paroladanAnahtar } from '../sifre/paroladanAnahtar';
 
-/** Zarfta taşınan KDF parametreleri. */
-export interface KdfParametreleri {
+/** Zarfta taşınan KDF parametreleri: Android (Drive) scrypt, iPhone (iCloud) PBKDF2. */
+export type KdfParametreleri = ScryptParametreleri | Pbkdf2Parametreleri;
+
+interface Pbkdf2Parametreleri {
+  ad: 'pbkdf2';
+  /** HMAC-SHA256 tur sayısı. */
+  tur: number;
+  /** Rastgele tuz (base64). */
+  tuz: string;
+}
+
+interface ScryptParametreleri {
   ad: 'scrypt';
   /** CPU/bellek maliyeti — 2'nin kuvveti. */
   N: number;
@@ -43,8 +56,8 @@ export interface KdfParametreleri {
 /** Yeni kurulumlarda kullanılan maliyet (gerekçe dosya başında). */
 export const KDF_VARSAYILAN_MALIYET = { N: 2 ** 14, r: 8, p: 1 } as const;
 
-/** Türetilen anahtar uzunluğu (secretbox anahtarı = 32 bayt). */
-export const ANAHTAR_UZUNLUGU = 32;
+/** PBKDF2-HMAC-SHA256 tur sayısı (OWASP Password Storage önerisi; Apple'ın yerel kodu koşar). */
+export const PBKDF2_TUR = 600_000;
 
 /** Tuz uzunluğu (bayt). */
 export const TUZ_UZUNLUGU = 16;
@@ -57,6 +70,8 @@ const N_EN_AZ = 2 ** 10;
 const N_EN_COK = 2 ** 17;
 const R_EN_COK = 16;
 const P_EN_COK = 4;
+const TUR_EN_AZ = 100_000;
+const TUR_EN_COK = 2_000_000;
 const TUZ_EN_AZ = 16;
 const TUZ_EN_COK = 64;
 
@@ -71,31 +86,40 @@ const tuzuCoz = (tuz: string): Uint8Array | null => {
   }
 };
 
+const tuzGecerliMi = (deger: unknown): boolean => {
+  const tuz = typeof deger === 'string' ? tuzuCoz(deger) : null;
+  return !!tuz && tuz.length >= TUZ_EN_AZ && tuz.length <= TUZ_EN_COK;
+};
+
 /** Uzaktan gelen KDF parametreleri kabul edilebilir mi? (biçim + DoS sınırları) */
 export function kdfGecerliMi(deger: unknown): deger is KdfParametreleri {
   if (!deger || typeof deger !== 'object') return false;
-  const k = deger as Partial<KdfParametreleri>;
-  if (k.ad !== 'scrypt') return false;
+  const k = deger as Partial<Omit<ScryptParametreleri, 'ad'> & Omit<Pbkdf2Parametreleri, 'ad'>> & { ad?: unknown };
+  // Öbür platformun türetmesi burada çalıştırılamaz.
+  if (k.ad !== KDF_ADI) return false;
+  if (k.ad === 'pbkdf2') {
+    if (typeof k.tur !== 'number' || !Number.isInteger(k.tur) || k.tur < TUR_EN_AZ || k.tur > TUR_EN_COK) return false;
+    return tuzGecerliMi(k.tuz);
+  }
   if (typeof k.N !== 'number' || !ikininKuvvetiMi(k.N) || k.N < N_EN_AZ || k.N > N_EN_COK) return false;
   if (typeof k.r !== 'number' || !Number.isInteger(k.r) || k.r < 1 || k.r > R_EN_COK) return false;
   if (typeof k.p !== 'number' || !Number.isInteger(k.p) || k.p < 1 || k.p > P_EN_COK) return false;
-  if (typeof k.tuz !== 'string') return false;
-  const tuz = tuzuCoz(k.tuz);
-  return !!tuz && tuz.length >= TUZ_EN_AZ && tuz.length <= TUZ_EN_COK;
+  return tuzGecerliMi(k.tuz);
 }
 
 /** Yeni bir kurulum için rastgele tuzlu parametre üretir. */
 export function yeniKdfParametreleri(rastgele: (uzunluk: number) => Uint8Array): KdfParametreleri {
-  return {
-    ad: 'scrypt',
-    ...KDF_VARSAYILAN_MALIYET,
-    tuz: naclUtil.encodeBase64(rastgele(TUZ_UZUNLUGU)),
-  };
+  const tuz = naclUtil.encodeBase64(rastgele(TUZ_UZUNLUGU));
+  return KDF_ADI === 'pbkdf2'
+    ? { ad: 'pbkdf2', tur: PBKDF2_TUR, tuz }
+    : { ad: 'scrypt', ...KDF_VARSAYILAN_MALIYET, tuz };
 }
 
 /** İki parametre kümesi AYNI anahtarı mı üretir? (önbellek eşleşmesi) */
 export function kdfAyniMi(a: KdfParametreleri, b: KdfParametreleri): boolean {
-  return a.ad === b.ad && a.N === b.N && a.r === b.r && a.p === b.p && a.tuz === b.tuz;
+  if (a.tuz !== b.tuz) return false;
+  if (a.ad === 'pbkdf2') return b.ad === 'pbkdf2' && a.tur === b.tur;
+  return b.ad === 'scrypt' && a.N === b.N && a.r === b.r && a.p === b.p;
 }
 
 /**
@@ -121,8 +145,8 @@ export function parolaSorunu(parola: string): string | null {
 }
 
 /**
- * Paroladan 32 baytlık secretbox anahtarı türetir. `scryptAsync` arayı JS
- * döngüsüne bırakır → türetme sürerken arayüz donmaz (döndürme göstergesi döner).
+ * Paroladan 32 baytlık anahtar türetir; türetme sürerken arayüz donmaz (scrypt arayı JS
+ * döngüsüne bırakır, PBKDF2 yerel iş parçacığında koşar).
  * @throws Parametreler geçersizse.
  */
 export async function anahtarTuret(parola: string, kdf: KdfParametreleri): Promise<Uint8Array> {
@@ -130,10 +154,5 @@ export async function anahtarTuret(parola: string, kdf: KdfParametreleri): Promi
     throw new Error('Geçersiz anahtar türetme parametreleri');
   }
   const tuz = tuzuCoz(kdf.tuz) as Uint8Array;
-  return scryptAsync(naclUtil.decodeUTF8(parolayiNormalizeEt(parola)), tuz, {
-    N: kdf.N,
-    r: kdf.r,
-    p: kdf.p,
-    dkLen: ANAHTAR_UZUNLUGU,
-  });
+  return paroladanAnahtar(naclUtil.decodeUTF8(parolayiNormalizeEt(parola)), tuz, kdf);
 }

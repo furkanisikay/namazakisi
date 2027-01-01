@@ -25,7 +25,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Impossible d’enregistrer le rattrapage. Vous pouvez le marquer depuis le carnet de rattrapage.',
   },
 
-  yukleniyor: 'Chargement...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: '{n} dernier jour', many: '{n} de derniers jours', other: '{n} derniers jours' }),
   kalanKazaOk: 'Rattrapages restants {eski} → {yeni}',

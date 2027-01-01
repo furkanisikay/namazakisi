@@ -15,6 +15,10 @@ export const koc = {
     baslik: '{vakit} xongoloh oobbiya',
     satir: '{gun} {saat}, wakti gaba kalamak {sure} naharal.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Inki kassisiyya?',
+    bildirimGovde: 'Kassisiyya caddo: Dago',
+  },
   erkenHatirlatma: {
     bildirimBaslik: '{vakit} naharal koo warsoo?',
     bildirimGovde: 'Taamâ fanat culsam sahlinta.',

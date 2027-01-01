@@ -47,6 +47,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
     inceleniyorAlt: 'Kopia jest odczytywana i weryfikowana, poczekaj chwilę',
     okunamadi: 'Nie udało się odczytać pliku',
     okunamadiAlt: 'Ten plik nie jest kopią Namaz Akışı albo jest uszkodzony. Sprawdź, czy wybrano właściwy plik kopii.',
+    eskiSurum: 'Tę kopię utworzyła starsza wersja aplikacji. Zaktualizuj aplikację na starym telefonie i ponownie utwórz kopię.',
     dosyaBicimi: 'Pliki kopii mają nazwy „namaz-yedek-…json” i tworzy je tylko ta aplikacja.',
     mevcutGun: cogul({
       one: 'Na urządzeniu są obecnie zapisy modlitw z {n} dnia.',
@@ -114,6 +115,7 @@ export const yedekleme: Sozluk['yedekleme'] = {
       parola: 'Hasło synchronizacji zostało chyba zmienione na innym urządzeniu. Wpisz nowe hasło, aby kontynuować.',
       bozukVeri: 'Nie udało się odczytać zapisu synchronizacji w chmurze. Aby chronić dane, nie został nadpisany.',
       surumYeni: 'Zapis w chmurze utworzyła nowsza wersja aplikacji. Zaktualizuj aplikację.',
+      surumEski: 'Zapis w chmurze utworzyła starsza wersja aplikacji. Zaktualizuj aplikację na drugim urządzeniu i otwórz ją raz.',
       boyutAsimi: 'Miejsce w chmurze jest zapełnione albo zapis przekracza limit usługi.',
       bilinmiyor: 'Podczas synchronizacji wystąpił nieoczekiwany problem. Spróbuj ponownie później.',
     },

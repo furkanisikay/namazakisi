@@ -34,18 +34,18 @@ describe('cihaz ağı kanalı (AES-256-GCM)', () => {
         ['kanal', anahtar, f.kanal],
         ['eşleştirme isteği', sir, f.esleIstek],
         ['eşleştirme yanıtı', sir, f.esleYanit],
-    ] as const)('%s: şifreleme bağımsız uygulamayla bayt bayt aynı, çözme geri verir', (_ad, k, v) => {
-        expect(sifrele(k, base64Coz(v.iv), v.aad, v.duz)).toBe(v.ct);
-        expect(coz(k, v.iv, v.aad, v.ct)).toBe(v.duz);
+    ] as const)('%s: şifreleme bağımsız uygulamayla bayt bayt aynı, çözme geri verir', async (_ad, k, v) => {
+        expect(await sifrele(k, base64Coz(v.iv), v.aad, v.duz)).toBe(v.ct);
+        expect(await coz(k, v.iv, v.aad, v.ct)).toBe(v.duz);
     });
 
-    it.each(f.redler)('$neden → reddedilir (fırlatmaz)', (v) => {
-        expect(coz(anahtar, v.iv, v.aad, v.ct)).toBeNull();
+    it.each(f.redler)('$neden → reddedilir (fırlatmaz)', async (v) => {
+        expect(await coz(anahtar, v.iv, v.aad, v.ct)).toBeNull();
     });
 
-    it('yanlış anahtar ve bozuk base64 reddedilir', () => {
-        expect(coz(sir, f.kanal.iv, f.kanal.aad, f.kanal.ct)).toBeNull();
-        expect(coz(anahtar, '!!!', f.kanal.aad, f.kanal.ct)).toBeNull();
+    it('yanlış anahtar ve bozuk base64 reddedilir', async () => {
+        expect(await coz(sir, f.kanal.iv, f.kanal.aad, f.kanal.ct)).toBeNull();
+        expect(await coz(anahtar, '!!!', f.kanal.aad, f.kanal.ct)).toBeNull();
     });
 });
 
@@ -89,8 +89,8 @@ describe('eşleştirme QR v2', () => {
         expect(eslesmeQrCoz(qr.replace('Salon%20TV', 'A%07B'))!.aliciAdi).toBe('AB');
     });
 
-    it('fikstürdeki eşleştirme yanıtı çözülür', () => {
-        const duz = coz(base64UrlCoz(f.sir), f.esleYanit.iv, f.esleYanit.aad, f.esleYanit.ct);
+    it('fikstürdeki eşleştirme yanıtı çözülür', async () => {
+        const duz = await coz(base64UrlCoz(f.sir), f.esleYanit.iv, f.esleYanit.aad, f.esleYanit.ct);
         expect(eslesmeYanitiniCoz(duz)).toEqual({ durum: 'onay', uye: f.uye, anahtar: f.anahtar, aliciAdi: 'Salon TV' });
         expect(eslesmeYanitiniCoz('{"durum":"bekliyor"}')).toEqual({ durum: 'bekliyor' });
         expect(eslesmeYanitiniCoz('bozuk')).toBeNull();

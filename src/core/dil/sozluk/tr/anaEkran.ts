@@ -35,7 +35,6 @@ export const anaEkran = {
   sayfa: {
     gecmisGun: 'Geçmiş gün görüntüleniyor',
     vakit: 'Vakit',
-    yukleniyor: 'Yükleniyor...',
     tekrarDene: 'Tekrar Dene',
     sadeyeDon: 'Sade görünüme dönün',
   },

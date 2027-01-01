@@ -15,6 +15,10 @@ export const koc = {
     baslik: 'Tie {vakit} dennen',
     satir: '{gun} {saat}, {sure} ansa na bere no asa.',
   },
+  hafifDuzey: {
+    bildirimBaslik: 'Menkae wo kakra?',
+    bildirimGovde: 'Mpaebɔ biara, pɛnkoro.',
+  },
   erkenHatirlatma: {
     bildirimBaslik: 'Menka {vakit} ntɛm nkyerɛ wo?',
     bildirimGovde: 'Ɛyɛ mmerɛw sɛ wode bɛhyɛ adwuma ntam.',

@@ -281,7 +281,7 @@ export class CihazEsServisi {
         const dene = async (adres: string, port: number) => {
             const n = await CihazAgiDeposu.sonrakiN(e.aliciKimlik);
             if (n == null) return { kod: 403, govde: '', n: 0 };
-            const zarf = zarfla(base64Coz(e.anahtar), rastgeleBaytlar(12), e.aliciKimlik, e.uye, n, duz);
+            const zarf = await zarfla(base64Coz(e.anahtar), rastgeleBaytlar(12), e.aliciKimlik, e.uye, n, duz);
             const y = await yereleGonder(adres, port, '/esitle', JSON.stringify(zarf));
             return { ...y, n };
         };
@@ -305,7 +305,7 @@ export class CihazEsServisi {
         }
         if (y.kod !== 200) throw new Error(`kod ${y.kod}`);
         const z = JSON.parse(y.govde) as Partial<KanalZarfi>;
-        const yanit = yukCoz(coz(base64Coz(e.anahtar), z.iv ?? '', yanitAad(e.uye, e.aliciKimlik, y.n), z.ct ?? ''));
+        const yanit = yukCoz(await coz(base64Coz(e.anahtar), z.iv ?? '', yanitAad(e.uye, e.aliciKimlik, y.n), z.ct ?? ''));
         if (!yanit) throw new Error('yanıt çözülemedi');
         await this.gelenleriIsle(yanit);
         await CihazAgiDeposu.guncelle(e.aliciKimlik, {
@@ -386,7 +386,7 @@ export class CihazEsServisi {
         const e = await CihazAgiDeposu.bul(z.u);
         if (!e || e.tur === 'tv' || z.n <= (e.sonGelenN ?? 0)) return { kod: 403, govde: '' };
         const anahtar = base64Coz(e.anahtar);
-        const yuk = yukCoz(coz(anahtar, z.iv ?? '', kanalAad(e.uye, e.aliciKimlik, z.n), z.ct ?? ''));
+        const yuk = yukCoz(await coz(anahtar, z.iv ?? '', kanalAad(e.uye, e.aliciKimlik, z.n), z.ct ?? ''));
         if (!yuk) return { kod: 403, govde: '' };
         // Kimliği doğrulanmış istek: eşin GÜNCEL adresi/portu kaydedilir (eş yeniden başladıysa bize
         // yine ulaşabilsin diye; sahte mDNS bunu yapamaz — anahtar gerekir).
@@ -404,7 +404,7 @@ export class CihazEsServisi {
         await CihazAgiDeposu.guncelle(e.aliciKimlik, { karsiBilinen: yuk.bilinen });
         const duz = yukuYaz({ v: 2, olaylar: gonderilecekler(g, yuk.bilinen), bilinen: g.bilinen, taban: gunlukTabani(g) });
         const iv = rastgeleBaytlar(12);
-        return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(anahtar, iv, yanitAad(e.aliciKimlik, e.uye, z.n), duz) }) };
+        return { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: await sifrele(anahtar, iv, yanitAad(e.aliciKimlik, e.uye, z.n), duz) }) };
     }
 
     // ---------------- Eşleştirme (QR'ı gösteren taraf) ----------------
@@ -438,7 +438,7 @@ export class CihazEsServisi {
         if (!o) return { kod: 403, govde: '' };
         const z = govdeyiAyristir<{ iv: string; ct: string }>(govde);
         const kimlik = await cihazKimligi();
-        const duz = coz(o.sir, z.iv ?? '', esleIstekAad(kimlik), z.ct ?? '');
+        const duz = await coz(o.sir, z.iv ?? '', esleIstekAad(kimlik), z.ct ?? '');
         if (!duz) return { kod: 403, govde: '' };
         const p = JSON.parse(duz) as Partial<{ cihaz: string; ist: string; kimlik: string; adres: string; port: number; tur: string }>;
         if (typeof p.ist !== 'string' || !/^[0-9a-f]{16}$/.test(p.ist) || typeof p.kimlik !== 'string' || !/^[0-9a-f]{16}$/.test(p.kimlik)) {
@@ -501,7 +501,7 @@ export class CihazEsServisi {
                 ? { durum: 'onay', u: o.bekleyen.kimlik, k: o.anahtar, tvAdi: telefonAdi() }
                 : { durum: o.karar };
         const iv = rastgeleBaytlar(12);
-        const yanit = { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: sifrele(o.sir, iv, esleYanitAad(kimlik, o.bekleyen.ist), JSON.stringify(icerik)) }) };
+        const yanit = { kod: 200, govde: JSON.stringify({ iv: base64Yaz(iv), ct: await sifrele(o.sir, iv, esleYanitAad(kimlik, o.bekleyen.ist), JSON.stringify(icerik)) }) };
         if (o.karar !== 'bekliyor') {
             // Teslim edildi: oturum kapanır, sır bir daha kullanılamaz.
             this.oturum = null;
@@ -517,7 +517,7 @@ export class CihazEsServisi {
             try {
                 const n = await CihazAgiDeposu.sonrakiN(e.aliciKimlik);
                 if (n != null) {
-                    const zarf = zarfla(base64Coz(e.anahtar), rastgeleBaytlar(12), e.aliciKimlik, e.uye, n, yukuYaz({ v: 2, sil: true }));
+                    const zarf = await zarfla(base64Coz(e.anahtar), rastgeleBaytlar(12), e.aliciKimlik, e.uye, n, yukuYaz({ v: 2, sil: true }));
                     await yereleGonder(e.adres, e.port, '/esitle', JSON.stringify(zarf));
                 }
             } catch {

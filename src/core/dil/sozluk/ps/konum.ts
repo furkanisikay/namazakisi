@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'ولسوالي ولټوئ...',
     ilSayisi: cogul({ one: '{n} ولایت ښودل کېږي', other: '{n} ولایتونه ښودل کېږي' }),
     ilceSayisi: cogul({ one: '{n} ولسوالي ښودل کېږي', other: '{n} ولسوالۍ ښودل کېږي' }),
-    ilcelerYukleniyor: 'ولسوالۍ راوړل کېږي...',
     sonucYok: 'د "{arama}" لپاره پایله ونه موندل شوه',
     ilceVerisiYok: 'د دې ولایت لپاره د ولسوالیو معلومات ونه موندل شول',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'اوس نه',
     },
     kapatIos: "دا ځانګړنه د اپ دننه بندولای شئ، یا د iPhone ترتیبات → Namaz Akışı → ځای له لارې د ځای اجازه بدلولای شئ.",
+    yedekIos: "که د خپل ټلیفون بیک اپ واخلئ، ستاسو په خپل بیک اپ کې هم وي.",
     arkaPlan: {
       baslik: 'په شالید کې د موقعیت کارول',
       altBaslik: 'په سفر کې د اتومات تازه کولو له فعالولو مخکې، وګورئ چې په شالید کې د موقعیت معلومات به څنګه کارول کېږي.',

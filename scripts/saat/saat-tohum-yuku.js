@@ -16,8 +16,9 @@
  * Nobetci: src/core/wear/__tests__/saatTohumYuku.test.ts — `wearYukuGecerliMi`
  * ve `gunVakitleriniHesapla` ile birebir.
  *
- * Kullanim: node scripts/saat/saat-tohum-yuku.js <cikis-xml> [HH:MM] [--kilindi]
+ * Kullanim: node scripts/saat/saat-tohum-yuku.js <cikis-xml> [HH:MM | aksam] [--kilindi]
  *   HH:MM = bugunun o saati (Istanbul); --kilindi = su anki vakit de kilinmis.
+ *   aksam = bugunun aksami 5 dk once girmis gibi; o an son satira (epoch sn) yazilir.
  */
 'use strict';
 
@@ -91,6 +92,7 @@ function tohumYuku(simdiMs = Date.now(), simdikiKilindi = false) {
         kerahatDk: { suruk: 20, istiva: 5, gurub: 20 },
         gunler,
         muhafiz: [],
+        rekat: REKAT_PLANI,
         // Sessiz uyandirma ekrani (`UyandirmaAktivite`) karesi icin TEK kayit. Ani ve son
         // ani DUNDE: zincir onu hic calmaz (pencere gecmis); ekran kaydi kimlikle bulup
         // cizer. Metin uygulamanin gercek muhafiz bicimi (basligiOlustur +
@@ -109,6 +111,39 @@ function tohumYuku(simdiMs = Date.now(), simdikiKilindi = false) {
         ],
     };
 }
+
+/** Rekat sayma plani (`rekatPlaniOlustur`, Turkce; kendiliginden baslama kapali). */
+const REKAT_PLANI = {
+    cihaz: 'saat',
+    guc: 'orta',
+    sor: false,
+    pencereler: [],
+    v: {
+        imsak: { b: [-2, 2] },
+        ogle: { b: [-4, 4, -2], c: [-4, 2, -4] },
+        ikindi: { b: [-4, 4] },
+        aksam: { b: [3, -2] },
+        yatsi: { b: [-4, 4, -2, -3] },
+    },
+    m: {
+        baslik: 'Rekât sayma',
+        say: 'Rekât say',
+        cebe: 'Telefonu cebinize koyup namaza durun',
+        bekliyor: 'Namaza durmanız bekleniyor',
+        tekbir: 'Namaza durmanız bekleniyor',
+        kilitlendi: 'Ekranı kilitlemeyin, cebinizde kendiliğinden kararır. Uygulamadan çıkınca sayma durur',
+        sor: 'Eksik ya da fazla sayılmış olabilir. Namazınız tamamsa “Kıldım”a dokunun',
+        sorTamam: 'Namazınız bittiyse “Kıldım”a dokunun',
+        rekat: '{n}. rekât',
+        farz: 'Farz',
+        sunnet: 'Sünnet',
+        vitir: 'Vitir',
+        soru: '{vakit}: {n} rekât',
+        durdur: 'Durdur',
+        kildim: 'Kıldım',
+    },
+    vakit: { imsak: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' },
+};
 
 /** Kare hattinin `UyandirmaAktivite`'yi actigi kimlik (scripts/saat-kare-hatti.sh). */
 const UYANDIRMA_KARE_KIMLIGI = 'magaza_karesi_uyandirma';
@@ -134,7 +169,7 @@ function tercihXml(yuk) {
     ].join('\n');
 }
 
-module.exports = { tohumYuku, tercihXml, istanbulGunu, KOORDINAT, UYANDIRMA_KARE_KIMLIGI };
+module.exports = { tohumYuku, tercihXml, istanbulGunu, KOORDINAT, UYANDIRMA_KARE_KIMLIGI, REKAT_PLANI };
 
 if (require.main === module) {
     const cikis = process.argv[2];
@@ -143,8 +178,9 @@ if (require.main === module) {
         process.exit(1);
     }
     const saat = process.argv.slice(3).find((a) => /^\d\d:\d\d$/.test(a));
+    const aksam = process.argv[3] === 'aksam' ? gunVakitleri(istanbulGunu(Date.now())).aksam + 5 * 60_000 : 0;
     // Istanbul yil boyu UTC+3.
-    const an = saat ? Date.parse(`${istanbulGunu(Date.now())}T${saat}:00+03:00`) : Date.now();
+    const an = aksam || (saat ? Date.parse(`${istanbulGunu(Date.now())}T${saat}:00+03:00`) : Date.now());
     const yuk = tohumYuku(an, process.argv.includes('--kilindi'));
     fs.writeFileSync(cikis, tercihXml(yuk), 'utf8');
     const [dun, bugun] = yuk.gunler;
@@ -152,4 +188,5 @@ if (require.main === module) {
         `tohum yuku: ${yuk.gunler.length} gun, dun=${dun.tarih} [${dun.kilinan.join(',')}], ` +
             `bugun=${bugun.tarih} [${bugun.kilinan.join(',')}]`
     );
+    if (aksam) console.log(Math.floor(aksam / 1000));
 }

@@ -50,8 +50,7 @@ import {
     TakipHassasiyeti,
     TakipProfilKonfigurasyonu,
 } from '../../core/constants/UygulamaSabitleri';
-import { yerAdi } from '../../core/konum/yerAdi';
-import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
+import { yerBilgisiniBul } from '../../data/local/yerBilgisi';
 
 /**
  * ESKİ arka plan konum görevi adı.
@@ -368,23 +367,11 @@ export async function yeniKonumuUygula(
         }
     }
 
-    // Reverse geocoding ile adres al
-    let gpsAdres: { semt: string; ilce: string; il: string } | null = null;
-    // Ülke ters kodlamadan TAZE yazılır; bilinmiyorsa SİLİNİR (eski ülke kalırsa bölge
+    // Ülke her seferinde TAZE yazılır; bilinmiyorsa SİLİNİR (eski ülke kalırsa bölge
     // takvimi önerisi yeni ülkede hiç çıkmaz; yokluğunda koordinattan bulunur).
-    let ulkeKodu: string | undefined;
-    try {
-        const adresler = await Location.reverseGeocodeAsync(adresSorguKoordinati(yeniLat, yeniLng));
-        if (adresler && adresler.length > 0) {
-            const adres = adresler[0];
-            gpsAdres = { semt: '', ...yerAdi(adres) };
-            if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;
-        }
-    } catch (geoError) {
-        Logger.warn('KonumTakip', 'Reverse geocoding hatasi:', geoError);
-    }
+    const { gpsAdres, ulkeKodu } = await yerBilgisiniBul(yeniLat, yeniLng);
 
-    // Adres sorgusu saniyeler sürebilir: yazım, kaydın O ANKİ hâline yapılır.
+    // Yer adı aranırken kayıt değişmiş olabilir: yazım, kaydın O ANKİ hâline yapılır.
     const yazildi = await otoKonumKaydiniYamala({
         koordinatlar: { lat: yeniLat, lng: yeniLng },
         gpsAdres: gpsAdres,

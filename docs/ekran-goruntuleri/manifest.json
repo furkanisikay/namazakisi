@@ -5,7 +5,7 @@
       "surum": "0.73.0"
     },
     "googlePlay": {
-      "uretim": "0.73.0",
+      "uretim": "0.104.0",
       "wear": "uretim",
       "tv": null
     }
@@ -939,31 +939,31 @@
       "ogeler": [
         {
           "dosya": "01-simdi.webp",
-          "kimlik": "240:3c14aaca12bb6eb20d7ac16a6c4c2bae70922f980cd5a51dd938e7c4f8316611"
+          "kimlik": "240:18929b15842859a2258407c2d6b561ae4dc333e454f78d48c2b4c290cd4d0376"
         },
         {
           "dosya": "02-bugun.webp",
-          "kimlik": "240:b9e6907176709ec8839fca6bce089e77347e62bfe19a470eb7bca9ca32da6ff4"
+          "kimlik": "240:7a007d43dbea788e16ac36e8fde3bdca5ec49447f33db53ce3dca7b86ba86a8a"
         },
         {
           "dosya": "03-kilindi.webp",
-          "kimlik": "240:71193e7a1da65bc54e47eed0855c991720052f730b9063b3b9cfca971df20f94"
+          "kimlik": "240:bdfbc078723fb8f3c26c91f00458c55005c855012bbc5ac476507ca6119b0b5e"
         },
         {
           "dosya": "04-kible.webp",
-          "kimlik": "240:2166b0e39617e96a20e2555eef1df3c465d5b369138c728e9132bb7cc62c7e50"
+          "kimlik": "240:5381c7098990b7bd07ac6eea26226ab46eb8f2dbbe92eb24ef550adc6cdabd02"
         },
         {
           "dosya": "05-tesbihat.webp",
-          "kimlik": "240:636269ca2f874a269a1304ba5a0c6879ce9776853a94dd52e5b501269b580d9d"
+          "kimlik": "240:0e895b29064962d3f9ba0af8a7c46d3c1d94d7b1c8cad3d842b3cafa778cb225"
         },
         {
           "dosya": "06-uyandirma.webp",
-          "kimlik": "240:36c7621dfd2de9a111f4f68527c657a5912c59ec0508a921f8587294dedc174a"
+          "kimlik": "240:053fe5a04960e845cc1747cb3d4f31b099908b8defd80600f0f3c4693c4eea30"
         },
         {
           "dosya": "07-kildim-onayi.webp",
-          "kimlik": "240:e6589c6d2aa973964f36826cd548f21125a10cc3854174d4665a341d41d8cb92"
+          "kimlik": "240:1c17d82987cdaf01eaae0ecab1ff3bf783880d5d44bfacacb188d314866845f4"
         }
       ]
     },

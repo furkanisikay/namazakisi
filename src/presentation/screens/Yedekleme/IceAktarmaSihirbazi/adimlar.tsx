@@ -14,10 +14,10 @@ import {
   Text,
   TouchableOpacity,
   ScrollView,
-  ActivityIndicator,
   Animated,
 } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { Yukleniyor } from '../../../components/ortak/BosDurum';
 import { YonluIkon } from '../../../components/common/YonluIkon';
 import { styles } from './stiller';
 import { useRenkler } from '../../../../core/theme';
@@ -134,7 +134,7 @@ export const CozumleniyorAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =
   const m = useMetin().yedekleme.sihirbaz;
   return (
     <View style={styles.merkezliIcerik}>
-      <ActivityIndicator size="large" color={renkler.birincil} style={{ marginBottom: 20 }} />
+      <Yukleniyor />
       <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.inceleniyor}</Text>
       <Text style={[styles.adimAltBaslik, { color: renkler.metinIkincil }]}>{m.inceleniyorAlt}</Text>
     </View>
@@ -143,7 +143,7 @@ export const CozumleniyorAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =
 
 // ─── Hata ekranı (çözme hatası) ──────────────────────────────────────────────
 
-export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) => {
+export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler; eskiSurum?: boolean }> = ({ renkler, eskiSurum }) => {
   const m = useMetin().yedekleme.sihirbaz;
   return (
   <View style={styles.merkezliIcerik}>
@@ -152,14 +152,16 @@ export const CozmeHatasiAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =>
     </View>
     <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.okunamadi}</Text>
     <Text style={[styles.adimAltBaslik, { color: renkler.metinIkincil }]}>
-      {m.okunamadiAlt}
+      {eskiSurum ? m.eskiSurum : m.okunamadiAlt}
     </Text>
-    <View style={[styles.hataKutu, { backgroundColor: `${renkler.bilgi}12`, borderColor: `${renkler.bilgi}40` }]}>
-      <FontAwesome5 name="info-circle" size={14} color={renkler.bilgi} />
-      <Text style={[styles.hataKutuMetin, { color: renkler.metinIkincil }]}>
-        {m.dosyaBicimi}
-      </Text>
-    </View>
+    {!eskiSurum && (
+      <View style={[styles.hataKutu, { backgroundColor: `${renkler.bilgi}12`, borderColor: `${renkler.bilgi}40` }]}>
+        <FontAwesome5 name="info-circle" size={14} color={renkler.bilgi} />
+        <Text style={[styles.hataKutuMetin, { color: renkler.metinIkincil }]}>
+          {m.dosyaBicimi}
+        </Text>
+      </View>
+    )}
   </View>
   );
 };
@@ -405,7 +407,7 @@ export const UygulaniyorAdimi: React.FC<{ renkler: Renkler }> = ({ renkler }) =>
   const m = useMetin().yedekleme.sihirbaz;
   return (
     <View style={styles.merkezliIcerik}>
-      <ActivityIndicator size="large" color={renkler.birincil} style={{ marginBottom: 20 }} />
+      <Yukleniyor />
       <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.aktariliyor}</Text>
       <Text style={[styles.yukleniyorMetin, { color: renkler.metinIkincil }]}>{m.aktariliyorAlt}</Text>
     </View>

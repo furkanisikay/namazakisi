@@ -20,7 +20,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Qadaa lama kaydin karin. Waxaad ku calaamadeyn kartaa Buugga qadaa.',
   },
 
-  yukleniyor: 'Waa la soo rarayaa...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ one: '{n} maalintii ugu dambeysay', other: '{n}-da maalmood ee ugu dambeeyay' }),
   kalanKazaOk: 'Qadaa haray {eski} → {yeni}',

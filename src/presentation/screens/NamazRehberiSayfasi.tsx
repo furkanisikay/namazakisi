@@ -7,10 +7,11 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Linking, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, type DomWebViewRef } from '@expo/dom-webview';
 import { useKeepAwake } from 'expo-keep-awake';
+import { Yukleniyor } from '../components/ortak/BosDurum';
 import { useRenkler, useTema } from '../../core/theme';
 import { Logger } from '../../core/utils/Logger';
 import { gezinmeTuruSec } from '../../core/utils/ekranSinifi';
@@ -18,7 +19,7 @@ import { aktifDil } from '../../core/dil/aktifDil';
 import { sesliOkumaSesiYok } from '../../core/dil/sesliOkuma';
 import { sagdanSolaMi } from '../../core/dil/yon';
 import { useRakamCevir } from '../components/metin/useRakamCevir';
-import { DEPOLAMA_ANAHTARLARI } from '../../core/constants/UygulamaSabitleri';
+import { DEPOLAMA_ANAHTARLARI, HAREKET_KAYDI } from '../../core/constants/UygulamaSabitleri';
 import type { RehberHedefi, RehberMesaji, RehberTercihi, RehberYeri } from '../../core/rehber/namazRehberi';
 import { Depolama } from '../../data/local/Depolama';
 import { DUA_SESLERI } from '../../data/local/rehberDuaSesleri';
@@ -34,8 +35,6 @@ import { useDonanimGeriTusu } from '../hooks/useDonanimGeriTusu';
 import { useMetin } from '../hooks/useMetin';
 import { useRehberTv } from '../hooks/useRehberTv';
 
-/** Hareket kaydının atfı (CC BY 4.0). Adres sayfadan alınmaz, sabittir. */
-const KAYNAK_ADRESI = 'https://doi.org/10.48623/APERTA.252060';
 /** Sayfa bu sürede "açıldı" demezse hata gösterilir. */
 const ACILIS_SINIRI_MS = 12000;
 /** Bu süre içinde geri dönen (ya da sistemin sayfasını kapattığı) kişi kaldığı adımdan sürdürür. */
@@ -242,7 +241,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       case 'bilgi':
         return setBilgiAcik(mesaj.acik);
       case 'kaynak':
-        return void Linking.openURL(KAYNAK_ADRESI).catch((e) => Logger.warn('NamazRehberi', 'Kaynak açılamadı', e));
+        return void Linking.openURL(HAREKET_KAYDI.ADRES).catch((e) => Logger.warn('NamazRehberi', 'Kaynak açılamadı', e));
     }
   };
 
@@ -268,7 +267,7 @@ export const NamazRehberiSayfasi: React.FC<Ozellikler> = ({ route, navigation })
       ) : null}
       {durum === 'yukleniyor' ? (
         <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]} pointerEvents="none">
-          <ActivityIndicator size="large" color={renkler.birincil} />
+          <Yukleniyor />
         </View>
       ) : null}
       {durum === 'hata' ? (

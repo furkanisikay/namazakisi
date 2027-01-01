@@ -103,7 +103,6 @@ export const konum = {
     ilceAra: 'İlçe ara...',
     ilSayisi: cogul({ one: '{n} il listeleniyor', other: '{n} il listeleniyor' }),
     ilceSayisi: cogul({ one: '{n} ilçe listeleniyor', other: '{n} ilçe listeleniyor' }),
-    ilcelerYukleniyor: 'İlçeler yükleniyor...',
     sonucYok: '"{arama}" için sonuç bulunamadı',
     ilceVerisiYok: 'Bu il için ilçe verisi bulunamadı',
   },
@@ -122,6 +121,8 @@ export const konum = {
     },
     /** iPhone'da arka plan izni maddesinin son satırı (Android yolu yerine). */
     kapatIos: "Bu özelliği uygulama içinden kapatabilir ya da iPhone Ayarlar → Namaz Akışı → Konum yolundan konum iznini değiştirebilirsiniz.",
+    /** iPhone'un kendi yedeği uygulamanın kayıtlarını da içerir; "yalnızca cihazınızda saklanır" cümlesine eklenir. */
+    yedekIos: "Telefonunuzu yedeklerseniz kendi yedeğinizde de bulunur.",
     arkaPlan: {
       baslik: 'Arka Plan Konum Kullanımı',
       altBaslik: 'Seyahatte otomatik güncelleme açılmadan önce, arka plan konum verisinin nasıl kullanılacağını lütfen gözden geçirin.',

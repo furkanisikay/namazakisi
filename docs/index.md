@@ -13,7 +13,7 @@ Gizlilik odaklı, tamamen çevrimdışı ibadet asistanı.
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.102.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.105.0** · Mağazada: Google Play: **0.104.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## Ekran görüntüleri
@@ -79,18 +79,20 @@ Kaynak koddaki sürüm: **0.102.0** · Mağazada: Google Play: **0.73.0** · App
 ## Özellikler
 
 <!-- OTOMATIK:BASLA yenilikler -->
+- **Kaçıncı rekâttasınız, telefonunuz titreşimle söylesin** — Telefon cebinizdeyken her rekâtta o rekâtın sayısı kadar titrer. Namaz bitince kapanır, vaktiniz kılındı olarak işaretlenir. <sub>Android · iOS · 0.105.0</sub>
+- **Uygulamaya seccadeden girilir** — Her açılışta vaktin renginde bir seccade serilir, mihrabında kalan süre yazar ve içeri girersiniz. <sub>Android · iOS · 0.103.0</sub>
 - **Alt kattaki mescidi telefonunuz tanır** — Aynı binada mescide indiğinizi ofisinizden ayırt eder. Haritada yerinizi ekleyin, içindeyken bir kez dokunun. <sub>Android · 0.102.0</sub>
 - **Camiden çıkınca "Kıldınız mı?" diye sorar** — Vakit yakınında bir camide birkaç dakika kalınca sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz. <sub>iOS · 0.96.0</sub>
 - **Bize yazın** — İsteğinizi ya da yaşadığınız sorunu tek sayfadan iletin. Neyin gideceğini görür, istemediğinizi çıkarırsınız. <sub>Android · iOS · 0.102.0</sub>
 - **Cuma hutbesi telefonunuzda** — Diyanet’in haftalık hutbesi gelir, internetsiz okunur. Öne çıkan sözlerini kart kart görürsünüz. <sub>Android · iOS · 0.96.0</sub>
 - **Hutbede telefona dalarsanız sessizce hatırlatır** — Cuma günü camideyken telefon birkaç dakika elinizde kalırsa ekranda tek bir uyarı görürsünüz. Ses ve titreşim yoktur. <sub>Android · 0.96.0</sub>
 - **Vakit kaçınca size göre bir yol önerir** — İşaretlerinize bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.94.0</sub>
-- **Vakit dünyayı dolaşıp size geliyor** — Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin dünyada nereye ulaştığını ve size ne kadar kaldığını görürsünüz. <sub>Android · iOS · 0.93.0</sub>
-- **Yolda, sahurda ve kıblede yanınızda** — Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler. <sub>Android · iOS · 0.88.0</sub>
 
 <details>
-<summary>Diğer 53 özellik</summary>
+<summary>Diğer 55 özellik</summary>
 
+- **Vakit dünyayı dolaşıp size geliyor** — Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin dünyada nereye ulaştığını ve size ne kadar kaldığını görürsünüz. <sub>Android · iOS · 0.93.0</sub>
+- **Yolda, sahurda ve kıblede yanınızda** — Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler. <sub>Android · iOS · 0.88.0</sub>
 - **İşaretlemeyi unuttuğunuz vakit serinizi bozmaz** — Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler. <sub>Android · iOS · 0.82.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Her bildirimde vaktin adı ve kalan süre büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız. <sub>Android · 0.84.0</sub>

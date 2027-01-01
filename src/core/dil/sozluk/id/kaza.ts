@@ -21,7 +21,6 @@ export const kaza: Sozluk['kaza'] = {
     kaydedilemedi: 'Qada tidak dapat dicatat. Anda dapat menandainya dari Catatan Qada.',
   },
 
-  yukleniyor: 'Memuat...',
   gunAy: '{gun} {ay}',
   sonGun: cogul({ other: '{n} hari terakhir' }),
   kalanKazaOk: 'Sisa qada {eski} → {yeni}',
