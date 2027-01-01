@@ -254,7 +254,7 @@ export const AcilisKatmani: React.FC = () => {
             fadeDuration={0}
             accessibilityElementsHidden
             importantForAccessibility="no"
-            style={{ position: 'absolute', top: (height - LOGO) / 2, left: (width - LOGO) / 2, width: LOGO, height: LOGO, opacity: logo }}
+            style={{ position: 'absolute', top: (height - LOGO) / 2, left: (width - LOGO) / 2, width: LOGO, height: LOGO, borderRadius: Platform.OS === 'android' ? LOGO / 2 : 0, opacity: logo }}
         />
     );
     if (!sahne) return <View style={[StyleSheet.absoluteFill, stil.ust, { backgroundColor: renkler.arkaplan }]}>{logoResmi}</View>;

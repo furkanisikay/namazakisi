@@ -24,7 +24,7 @@ const SECCADE_ORANI = 0.623;
 const KABE = 46;
 /** Kâbe ile seccadenin kıble ucu arasındaki boşluk. */
 const KABE_ARALIGI = 6;
-const YAZI_PAYI = 34;
+const YAZI_PAYI = 44;
 
 /** Sahne alanına sığan seccade boyu; her açıya döndüğünde Kâbe ile birlikte alanda kalır. */
 export function seccadeBoyu(alan: number, genislik: number): number {
@@ -228,6 +228,7 @@ export const SeccadeSahnesi = React.forwardRef<SeccadeSahnesiKolu, SeccadeSahnes
                     </Animated.View>
                     <Text
                         testID="kible-aciklamasi"
+                        maxFontSizeMultiplier={1.3}
                         style={{ position: 'absolute', left: 24, right: 24, bottom: 4, textAlign: 'center', fontSize: 13, color: renkler.metinIkincil }}
                     >
                         {canli ? metin.kible.baslik : metin.kurulum.seccade.kible}
