@@ -15,16 +15,15 @@ data class Ayet(val ref: String, val sure: Int, val ar: String, val meal: String
  */
 object GununAyeti {
     private const val ADIM = 73
-    private val VERI = Regex("export const veri = '([^']+)'")
 
     /** Telefonda gösterilen yazıya çevrilen meal (Kiril → Latin) TV'de çevrilemez; Arapçası gösterilir. */
     private val CEVRILEN = setOf("uz")
 
     /** @param paket "temel" ya da dil kodu → paket dosyasının metni; dosya yoksa `null`. */
     fun sec(namazGunu: LocalDate, dil: String, paket: (String) -> String?): Ayet? {
-        val temel = JSONObject(ac(paket("temel") ?: return null))
+        val temel = JSONObject(paketAc(paket("temel") ?: return null))
         val kunye = temel.getJSONObject("kaynaklar").getJSONObject("mealler").optJSONObject(dil)
-        val meal = if (kunye == null) null else paket(dil)?.let { JSONObject(ac(it)) }
+        val meal = if (kunye == null) null else paket(dil)?.let { JSONObject(paketAc(it)) }
         val kayitlar = temel.getJSONArray("kayitlar")
         val havuz = (0 until kayitlar.length()).map(kayitlar::getJSONObject).filter { meal == null || meal.has(it.getString("ref")) }
         if (havuz.isEmpty()) return null
@@ -40,9 +39,12 @@ object GununAyeti {
     }
 
     private fun ebob(a: Int, b: Int): Int = if (b == 0) a else ebob(b, a % b)
+}
 
-    private fun ac(kaynak: String): String {
-        val ham = Base64.getDecoder().decode(VERI.find(kaynak)!!.groupValues[1])
-        return InflaterInputStream(ham.inputStream()).use { it.readBytes().toString(Charsets.UTF_8) }
-    }
+private val VERI = Regex("export const veri = '([^']+)'")
+
+/** Telefonun sıkıştırılmış paketi (`scripts/dil/paketle.js`) → JSON metni. */
+fun paketAc(kaynak: String): String {
+    val ham = Base64.getDecoder().decode(VERI.find(kaynak)!!.groupValues[1])
+    return InflaterInputStream(ham.inputStream()).use { it.readBytes().toString(Charsets.UTF_8) }
 }

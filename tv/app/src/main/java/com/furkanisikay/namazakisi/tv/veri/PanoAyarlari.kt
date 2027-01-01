@@ -42,6 +42,11 @@ class PanoAyarlari(context: Context) {
         get() = _rehberKadin
         set(v) { _rehberKadin = v; p.edit().putBoolean("rehber_kadin", v).apply() }
 
+    /** Rehber sayfasının sakladığı tercihler (sûreler, ses, tesbihat…). */
+    var rehberTercihi: JSONObject
+        get() = JSONObject(p.getString("rehber_tercihi", null) ?: "{}")
+        set(v) = p.edit().putString("rehber_tercihi", v.toString()).apply()
+
     private var _sahur by mutableStateOf(p.getBoolean("sahur", false))
     /** Ramazan gecesi imsaka [SAHUR_ONCESI_MS] kala ekran açılır. */
     var sahur: Boolean

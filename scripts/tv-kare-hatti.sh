@@ -76,6 +76,12 @@ ac() {
   adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$1" >/dev/null
   sleep 4
 }
+# Bir ekrani dogrudan acar (deneme derlemesine ozel `ekran` = PanoActivity.Ekran adi): menu sirasina bagli degil.
+ekran() { # ekran <AD> [an] [bekleme]
+  tohumla
+  adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "${2:-$IKINDI}" --es ekran "$1" >/dev/null
+  sleep "${3:-4}"
+}
 IKINDI=2026-12-29T16:12:00
 
 # --- Ilk acilis: sehir onerisi (saat diliminden) -> baska sehir -> arama -> onay -> izin sorusu ---
@@ -143,16 +149,15 @@ else
   adb shell am start -W -n "$PAKET/$SINIF.ui.PanoActivity" --es an "$IKINDI" --ez kose true >/dev/null
   kare 32-kose-icerigi 4 || true
 fi
-menu 2
-kare 33-rehber 0 || true
-tus KEYCODE_DPAD_CENTER 8
+# Hareketli rehber (WebView). Emulator ekran karti yazilimdir: kare suresi loga yazilir, hiz olcusu sayilmaz.
+adb logcat -c || true
+adb shell dumpsys webviewupdate | grep -i "current webview" || true
+ekran REHBER "$IKINDI" 1
+kare 33a-rehber-aciliyor 0 || true
+kare 33-rehber 24 || true
+tus KEYCODE_DPAD_CENTER 12
 kare 34-rehber-oynuyor 0 || true
-tus KEYCODE_DPAD_CENTER
-tus KEYCODE_DPAD_UP
-# Yukari, resme en yakin dugmeye gider: soldan saga dilde "Erkek/Kadin", sagdan solada "Bastan sona".
-[ "$ILERI" = KEYCODE_DPAD_LEFT ] && tus "$ILERI"
-tus KEYCODE_DPAD_CENTER 2
-kare 34b-rehber-kadin 0 || true
+adb logcat -d -s Rehber:I chromium:I AndroidRuntime:E | tail -40 || true
 menu 1
 kare 37-izleme-bir-saat 0 || true
 tus "$ILERI"

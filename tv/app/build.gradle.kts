@@ -104,8 +104,8 @@ android {
 }
 
 /**
- * Telefonla paylasilan kaynaklar KOPYALANMAZ, derlemede alinir: gunun ayeti paketleri, dunya
- * dosemesi ve dunyayi cizen saf cekirdek. Bu dosyalar degisince tv-build.yml de calismali (paths).
+ * Telefonla paylasilan kaynaklar KOPYALANMAZ, derlemede alinir: gunun ayeti paketleri, sozlukler,
+ * 3B namaz rehberi, dunya dosemesi ve dunyayi cizen saf cekirdek. Bu dosyalar degisince tv-build.yml de calismali (paths).
  */
 val telefonKoku = rootProject.file("..")
 val paylasilan = layout.buildDirectory.dir("generated/paylasilan")
@@ -115,6 +115,16 @@ val paylasilanAsset = tasks.register<Sync>("paylasilanAsset") {
         exclude("index.ts")
         into("ayet")
     }
+    // Telefonun sozlukleri: televizyonun paylasilan ekranlari ayni ceviriyi okur (`TelefonSozlugu`).
+    from(telefonKoku.resolve("src/core/dil/paket")) {
+        include("*.ts")
+        exclude("index.ts", "dillerArasi.ts")
+        into("dil")
+    }
+    // Telefonun 3B namaz rehberi, ustune kumanda katmani (`tv/rehber`).
+    from(telefonKoku.resolve("assets/rehber")) { into("rehber") }
+    from(rootProject.file("rehber")) { into("rehber") }
+    from(file("src/main/res/font/inter_display.otf")) { into("rehber") }
     from(telefonKoku.resolve("android/app/src/main/res/raw/dunya_karolari.bin"))
     from(telefonKoku.resolve("assets/konum")) { include("dunya.bin") }
     into(paylasilan.map { it.dir("assets") })

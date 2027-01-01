@@ -209,4 +209,10 @@
     <string name="sahur_deneyin">Şimdi deneyin</string>
     <string name="sahur_kapatin">Televizyonu şimdi kapatın</string>
     <string name="sahur_kapatin_alt">Bir dakika sonra kendiliğinden açılması gerekir.</string>
+    <!-- Hareketli namaz rehberi; kalan yazılar telefonun sözlüğünden gelir -->
+    <string name="rehber_not">Öğrenmek içindir. Ekrandaki imama uyarak namaz kılınmaz.</string>
+    <string name="rehber_sorular">Sorulara bakın</string>
+    <string name="rehber_rekat_secin">Rekâtı seçin</string>
+    <string name="rehber_sayin">Sayın</string>
+    <string name="rehber_sayilir">Kumandada OK tuşuna her basışta bir tane sayılır.</string>
 </resources>

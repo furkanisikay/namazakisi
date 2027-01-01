@@ -38,6 +38,7 @@ import com.furkanisikay.namazakisi.tv.cekirdek.Il
 import com.furkanisikay.namazakisi.tv.cekirdek.OzelGunler
 import com.furkanisikay.namazakisi.tv.cekirdek.PanoDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.PanoHesabi
+import com.furkanisikay.namazakisi.tv.cekirdek.RehberHedefi
 import com.furkanisikay.namazakisi.tv.cekirdek.Sehir
 import com.furkanisikay.namazakisi.tv.cekirdek.SehirArama
 import com.furkanisikay.namazakisi.tv.cekirdek.TvHesap
@@ -73,6 +74,9 @@ class PanoActivity : ComponentActivity() {
     private var acilista by mutableStateOf(false)
     private var donus by mutableIntStateOf(0)
     private var sonTusMs by mutableLongStateOf(0L)
+
+    /** Yalnız deneme derlemesi: ekran görüntüsü hattının açtığı ekranın [Ekran] adı. */
+    private var denemeEkrani: String? = null
 
     /** Telefondan ya da saatten gelen iş; her istek ayrı nesnedir ki aynısı yeniden de işlesin. */
     private class Istek(val komut: TvKomut)
@@ -138,6 +142,7 @@ class PanoActivity : ComponentActivity() {
         // Deneme derlemesinde ekran görüntüsü hattı istediği anı çekebilsin (emülatörün saati değişmez).
         if (deneme) i.getStringExtra("an")?.let {
             kosede = i.getBooleanExtra("kose", false)
+            denemeEkrani = i.getStringExtra("ekran")
             Saat.kayma = java.time.LocalDateTime.parse(it).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() - System.currentTimeMillis()
         }
     }
@@ -194,12 +199,18 @@ class PanoActivity : ComponentActivity() {
     @Composable
     private fun Uygulama(depo: KonumDeposu, sunucu: TvSunucusu, ayar: PanoAyarlari, ozel: OzelGunler) {
         var konum by remember { mutableStateOf<Il?>(depo.seciliIl()) }
-        var ekran by remember { mutableStateOf(if (konum == null) Ekran.ILK else Ekran.ANA) }
+        var ekran by remember { mutableStateOf(if (konum == null) Ekran.ILK else denemeEkrani?.let(Ekran::valueOf) ?: Ekran.ANA) }
         var birlikteVakti by remember { mutableStateOf(Vakit.OGLE) }
         var birlikteBitisMs by remember { mutableLongStateOf(0L) }
         var birlikteGun by remember { mutableStateOf("") }
         var istenenDk by remember { mutableStateOf<Int?>(null) }
         var uzaktanDurus by remember { mutableStateOf<Int?>(null) }
+        var rehberHedefi by remember { mutableStateOf<RehberHedefi?>(null) }
+        val rehberAc: (RehberHedefi?) -> Unit = {
+            uzaktanDurus = null
+            rehberHedefi = it
+            ekran = Ekran.REHBER
+        }
         val birlikteAc: (PanoDurumu, Int?) -> Unit = { d, dk ->
             birlikteVakti = d.aktif
             birlikteBitisMs = d.siradakiMs
@@ -215,6 +226,7 @@ class PanoActivity : ComponentActivity() {
                 is TvKomut.Rehber -> {
                     k.kadin?.let { ayar.rehberKadin = it }
                     uzaktanDurus = k.durus
+                    rehberHedefi = null
                     kendiliginden = false
                     ekran = Ekran.REHBER
                 }
@@ -335,7 +347,7 @@ class PanoActivity : ComponentActivity() {
                         onKilindi = { ayar.birlikteYaz(birlikteGun, birlikteVakti.kod, Saat.simdi()) },
                     ) { ekran = Ekran.ANA }
                 }
-                ekran == Ekran.REHBER -> RehberEkrani(ayar, uzaktanDurus) { ekran = Ekran.ANA }
+                ekran == Ekran.REHBER -> RehberEkrani(g, rehberHedefi, uzaktanDurus) { ekran = Ekran.ANA }
                 ekran == Ekran.GORUNUM -> GorunumEkrani(g) { ekran = Ekran.ANA }
                 ekran == Ekran.TELEFONLAR -> KoyuSahne {
                     TvAyarlarEkrani(
@@ -365,7 +377,7 @@ class PanoActivity : ComponentActivity() {
                                 birlikte = { birlikteAc(it, null) },
                                 // Deneme derlemesinde hep görünür: emülatörün penceresi yok, düğme karede yine görülsün.
                                 kose = if (deneme || packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) ::koseyeAl else null,
-                                rehber = { uzaktanDurus = null; ekran = Ekran.REHBER },
+                                rehber = { rehberAc(null) },
                                 izle = { ekran = Ekran.IZLE },
                                 kible = { ekran = Ekran.KIBLE },
                                 imsakiye = { ekran = Ekran.IMSAKIYE },

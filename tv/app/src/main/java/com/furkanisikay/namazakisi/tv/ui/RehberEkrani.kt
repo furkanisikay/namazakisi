@@ -1,176 +1,239 @@
 package com.furkanisikay.namazakisi.tv.ui
 
+import android.annotation.SuppressLint
+import android.graphics.Color as AndroidRenk
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.view.View
+import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.absolutePadding
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.nativeKeyCode
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Border
-import androidx.tv.material3.ClickableSurfaceDefaults
-import androidx.tv.material3.Surface
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.furkanisikay.namazakisi.tv.R
+import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
+import com.furkanisikay.namazakisi.tv.cekirdek.Rehber
+import com.furkanisikay.namazakisi.tv.cekirdek.RehberHedefi
+import com.furkanisikay.namazakisi.tv.cekirdek.rakamlariYerellestir
 import com.furkanisikay.namazakisi.tv.veri.PanoAyarlari
-import kotlinx.coroutines.Dispatchers
+import com.furkanisikay.namazakisi.tv.veri.RehberSesi
+import com.furkanisikay.namazakisi.tv.veri.Sozluk
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.ByteArrayInputStream
 
-/** Duruş: adı, ne yapılacağı ve telefonun 3B rehberinden çekilmiş resmi (erkek, kadın). */
-private class Durus(val ad: Int, val yapErkek: Int, val erkek: Int, val kadin: Int, val yapKadin: Int = yapErkek)
+/** Sayfa bu sürede açılmazsa resimli rehbere geçilir. */
+private const val ACILIS_SINIRI_MS = 25_000L
+private const val SAYFA = "file:///android_asset/rehber/sayfa.html"
+private val ZEMIN = Color(0xFF0B1B20)
 
-private val DURUSLAR = listOf(
-    Durus(R.string.rehber_ad_niyet, R.string.rehber_yap_niyet, R.drawable.rehber_erkek_niyet, R.drawable.rehber_kadin_niyet),
-    Durus(R.string.rehber_ad_tekbir, R.string.rehber_yap_tekbir_erkek, R.drawable.rehber_erkek_tekbir, R.drawable.rehber_kadin_tekbir, R.string.rehber_yap_tekbir_kadin),
-    Durus(R.string.rehber_ad_kiyam, R.string.rehber_yap_kiyam_erkek, R.drawable.rehber_erkek_kiyam, R.drawable.rehber_kadin_kiyam, R.string.rehber_yap_kiyam_kadin),
-    Durus(R.string.rehber_ad_ruku, R.string.rehber_yap_ruku_erkek, R.drawable.rehber_erkek_ruku, R.drawable.rehber_kadin_ruku, R.string.rehber_yap_ruku_kadin),
-    Durus(R.string.rehber_ad_kavme, R.string.rehber_yap_kavme, R.drawable.rehber_erkek_kavme, R.drawable.rehber_kadin_kavme),
-    Durus(R.string.rehber_ad_secde, R.string.rehber_yap_secde, R.drawable.rehber_erkek_secde, R.drawable.rehber_kadin_secde),
-    Durus(R.string.rehber_ad_celse, R.string.rehber_yap_celse, R.drawable.rehber_erkek_celse, R.drawable.rehber_kadin_celse),
-    Durus(R.string.rehber_ad_kade, R.string.rehber_yap_kade, R.drawable.rehber_erkek_kade, R.drawable.rehber_kadin_kade),
+private val TUSLAR = mapOf(
+    Key.DirectionLeft to "sol", Key.DirectionRight to "sag", Key.DirectionUp to "ust", Key.DirectionDown to "alt",
+    Key.DirectionCenter to "tamam", Key.Enter to "tamam", Key.NumPadEnter to "tamam", Key.MediaPlayPause to "tamam",
 )
-private const val DURUS_MS = 2600L
-private val KOYU = Color(0xFF1E1913)
 
 /**
- * Namaz duruşları. Alttaki resimler gezdikçe büyük resim değişir; "Baştan sona" sırayla oynatır.
- * Yön her dilde soldan sağa: figürün sağı ve solu değişmesin diye resim aynalanmaz.
+ * Hareketli ve sesli namaz rehberi: telefonun 3B sayfası, üstünde kumanda katmanı (`tv/rehber/tv.js`).
+ * Tuşları burası alır ve sayfaya söyler; ses, saklama ve ekranı açık tutmak da buradadır. Köprü
+ * sözleşmesi telefonunkiyle aynıdır (docs/ajan/namaz-rehberi.md). Sayfa açılamazsa [RehberResimleri].
  */
 @Composable
-fun RehberEkrani(ayar: PanoAyarlari, uzaktan: Int?, onGeri: () -> Unit) {
-    BackHandler(onBack = onGeri)
-    var sira by remember { mutableIntStateOf(uzaktan ?: 0) }
-    var oynuyor by remember { mutableStateOf(false) }
-    var seritte by remember { mutableStateOf(false) }
-    val odaklar = remember { DURUSLAR.map { FocusRequester() } }
-    IlkOdak(remember { odaklar[sira] })
-    // Telefon ilerledikçe büyük resim onu izler; kumandayla da gezilebilir.
-    LaunchedEffect(uzaktan) {
-        if (uzaktan == null) return@LaunchedEffect
-        oynuyor = false
-        sira = uzaktan
-        odaklar[uzaktan].dene()
+fun RehberEkrani(g: PanoGirdisi, hedef: RehberHedefi?, uzaktan: Int?, onGeri: () -> Unit) {
+    var bozuk by remember { mutableStateOf(false) }
+    if (bozuk) return RehberResimleri(g.ayar, uzaktan, onGeri)
+
+    val baglam = LocalContext.current
+    val dil = stringResource(R.string.dil_kodu)
+    val sifir = LocalRakamSifiri.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val tv = mapOf(
+        "not" to stringResource(R.string.rehber_not), "sorular" to stringResource(R.string.rehber_sorular),
+        "rekatSec" to stringResource(R.string.rehber_rekat_secin), "bastan" to stringResource(R.string.rehber_oynat),
+        "say" to stringResource(R.string.rehber_sayin), "sayilir" to stringResource(R.string.rehber_sayilir),
+    )
+    val an = panoAni(g)
+    val ayarMetni = remember {
+        Rehber.ayar(
+            dil, rtl, Sozluk.al(baglam, dil), sifir, an.durum, g.ayar.rehberKadin, g::bayramMi,
+            { gun, vakit -> g.turkiye && g.ozel.tesrikSirasi(gun, vakit) != null },
+            { rakamlariYerellestir(Bicim.saat(it, an.bolge), sifir) },
+            g.ayar.rehberTercihi, tv, baglam.assets.list("rehber/ses")!!.toList(),
+        ).toString()
     }
-    LaunchedEffect(oynuyor) {
-        while (oynuyor) {
-            delay(DURUS_MS)
-            if (sira < DURUSLAR.lastIndex) {
-                sira++
-                if (seritte) odaklar[sira].dene()
-            } else {
-                oynuyor = false
-            }
-        }
+    var acik by remember { mutableStateOf(false) }
+    val ses = remember { RehberSesi(baglam, dil) }
+    val sayfa = remember {
+        RehberSayfasi(baglam, ayarMetni, g.ayar, ses, onAcildi = { acik = true }, onBozuk = { bozuk = true }, onCik = onGeri)
     }
-    val durus = DURUSLAR[sira]
-    val kadin = ayar.rehberKadin
-    val yaziYonu = LocalLayoutDirection.current
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Box(Modifier.fillMaxSize().background(Color(0xFFEDE6DA))) {
-            Crossfade(if (kadin) durus.kadin else durus.erkek, animationSpec = tween(if (hareketAzaltilmis()) 0 else 700), label = "durus") { id ->
-                resim(id)?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+    DisposableEffect(Unit) { onDispose { ses.kapat(); sayfa.kapat() } }
+    LaunchedEffect(Unit) {
+        delay(ACILIS_SINIRI_MS)
+        if (!acik) bozuk = true
+    }
+    LaunchedEffect(acik, hedef) { if (acik && hedef != null) sayfa.cagir("ac(${JSONObject.quote(hedef.id)},${hedef.bolum},${hedef.tur?.let(JSONObject::quote)})") }
+    LaunchedEffect(acik, uzaktan) { if (acik && uzaktan != null) sayfa.cagir("durus('${Rehber.DURUSLAR[uzaktan]}')") }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { ses.sus(); sayfa.gorunur(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { sayfa.gorunur(true) }
+
+    val odak = remember { FocusRequester() }
+    IlkOdak(odak)
+    BackHandler { if (acik) sayfa.tus("geri", false) else onGeri() }
+    Box(
+        Modifier.fillMaxSize().background(ZEMIN)
+            .onPreviewKeyEvent { e ->
+                val t = TUSLAR[e.key] ?: return@onPreviewKeyEvent false
+                if (acik && e.type == KeyEventType.KeyDown) sayfa.tus(t, e.nativeKeyEvent.repeatCount > 0)
+                true
             }
-            // Resim aynalanmaz ama yazı kendi dilinin yönünde akar (nokta yanlış uca düşmesin).
-            CompositionLocalProvider(LocalLayoutDirection provides yaziYonu) {
-                Column(Modifier.absolutePadding(left = 56.dp, top = 40.dp).widthIn(max = 310.dp)) {
-                    SahneYazisi(stringResource(durus.ad), 48.sp, renk = KOYU, satir = 2, enKucuk = .5f)
-                    Spacer(Modifier.height(8.dp))
-                    SahneYazisi(
-                        stringResource(if (kadin) durus.yapKadin else durus.yapErkek), 25.sp, Modifier.weight(1f, fill = false),
-                        satir = 6, renk = KOYU, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .6f,
-                    )
-                    Spacer(Modifier.height(20.dp))
-                    // Aşağı = o anki duruşun resmi.
-                    Row(
-                        Modifier.focusProperties { down = odaklar[sira] },
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        SahneDugmesi(
-                            stringResource(if (oynuyor) R.string.rehber_durdur else R.string.rehber_oynat),
-                            if (oynuyor) R.drawable.ic_durdur else R.drawable.ic_oynat,
-                            {
-                                if (!oynuyor && sira == DURUSLAR.lastIndex) sira = 0
-                                oynuyor = !oynuyor
-                            },
-                        )
-                        SahneDugmesi(stringResource(if (kadin) R.string.rehber_kadin else R.string.rehber_erkek), R.drawable.ic_birlikte, { ayar.rehberKadin = !kadin })
-                    }
-                    Spacer(Modifier.height(112.dp))
-                }
-            }
-            Row(
-                Modifier.align(Alignment.BottomCenter).onFocusChanged { seritte = it.hasFocus }.fillMaxWidth().padding(start = 48.dp, end = 48.dp, bottom = 27.dp),
-                horizontalArrangement = Arrangement.spacedBy(9.dp),
-            ) {
-                DURUSLAR.forEachIndexed { i, d ->
-                    val ad = stringResource(d.ad)
-                    val sekil = RoundedCornerShape(8.dp)
-                    val cerceve = Border(BorderStroke(3.dp, Color.White), shape = sekil)
-                    Surface(
-                        onClick = { oynuyor = !oynuyor },
-                        shape = ClickableSurfaceDefaults.shape(sekil),
-                        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = Color.Transparent),
-                        border = ClickableSurfaceDefaults.border(border = if (i == sira) cerceve else Border.None, focusedBorder = cerceve),
-                        scale = ClickableSurfaceDefaults.scale(scale = if (i == sira) 1.06f else 1f, focusedScale = 1.1f),
-                        modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(16 / 9.6f)
-                            .focusRequester(odaklar[i])
-                            // Odak elle gezdirilince duruş onu izler; oynatırken odak duruşu izler.
-                            .onFocusChanged { if (it.isFocused && !oynuyor) sira = i }
-                            .semantics { contentDescription = ad },
-                    ) {
-                        resim(if (kadin) d.kadin else d.erkek, 4)?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-                    }
-                }
+            .focusRequester(odak).focusable(),
+    ) {
+        AndroidView({ sayfa.web }, Modifier.fillMaxSize())
+        // Sahne kurulurken aynı odanın hazır resmi durur; kara ekran görünmez.
+        AnimatedVisibility(!acik, exit = fadeOut(tween(if (hareketAzaltilmis()) 0 else 600))) {
+            Box(Modifier.fillMaxSize().background(Color(0xFFEDE6DA))) {
+                resim(if (g.ayar.rehberKadin) R.drawable.rehber_kadin_kiyam else R.drawable.rehber_erkek_kiyam)
+                    ?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                Box(Modifier.fillMaxSize().yaziPerdesi(1f, rtl))
+                SahneYazisi(
+                    Sozluk.al(baglam, dil).al("rehber.sayfa.hazirlaniyor"), 44.sp,
+                    Modifier.align(Alignment.CenterStart).padding(horizontal = 48.dp).widthIn(max = 420.dp).belir(700), satir = 3,
+                )
             }
         }
     }
 }
 
-/** Resmi arka planda açar; hazır olana dek null. */
-@Composable
-fun resim(id: Int, ornek: Int = 1): ImageBitmap? {
-    val kaynaklar = LocalContext.current.resources
-    val r by produceState<ImageBitmap?>(null, id) { value = withContext(Dispatchers.IO) { resimAc(kaynaklar, id, ornek) } }
-    return r
+/** Sayfanın kendisi ve köprüsü. Bütün çağrılar ana iş parçacığındadır. */
+private class RehberSayfasi(
+    context: android.content.Context, private val ayarMetni: String, private val ayar: PanoAyarlari, private val ses: RehberSesi,
+    private val onAcildi: () -> Unit, private val onBozuk: () -> Unit, private val onCik: () -> Unit,
+) {
+    private val isleyici = Handler(Looper.getMainLooper())
+    private val varliklar = context.assets
+    private var kapali = false
+
+    @SuppressLint("SetJavaScriptEnabled")
+    val web = WebView(context).apply {
+        setBackgroundColor(AndroidRenk.TRANSPARENT)
+        isFocusable = false
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+        settings.apply {
+            javaScriptEnabled = true
+            allowFileAccess = true // API 30+ varsayılanı kapalıdır; asset adresleri bundan bağımsız açılır
+            blockNetworkLoads = true
+            mediaPlaybackRequiresUserGesture = false
+            textZoom = 100
+        }
+        addJavascriptInterface(Kopru(), "ReactNativeWebView")
+        webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+
+            // Sayfa yalnız uygulamanın içindeki dosyaları okur.
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                val yol = request.url.toString()
+                return if (yol.startsWith("file:///android_asset/rehber/") || yol.startsWith("data:") || yol.startsWith("blob:")) null
+                else WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+            }
+
+            override fun onPageFinished(view: WebView, url: String) {
+                val stil = JSONObject.quote(metin("tv.css"))
+                view.evaluateJavascript("{const s=document.createElement('style');s.textContent=$stil;document.head.append(s)}", null)
+                view.evaluateJavascript(metin("tv.js"), null)
+            }
+
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                if (!kapali) onBozuk()
+                return true
+            }
+        }
+        loadUrl(SAYFA)
+    }
+
+    fun tus(t: String, tekrar: Boolean) = web.evaluateJavascript("window.tvRehber?.tus('$t',$tekrar)", null)
+    fun cagir(ifade: String) = web.evaluateJavascript("window.tvRehber?.$ifade", null)
+    fun gorunur(acik: Boolean) {
+        if (acik) web.onResume()
+        web.evaluateJavascript("window.rehber?.gorunur($acik)", null)
+        if (!acik) web.onPause()
+    }
+
+    fun kapat() {
+        kapali = true
+        isleyici.removeCallbacksAndMessages(null)
+        web.destroy()
+    }
+
+    private fun metin(ad: String) = varliklar.open("rehber/$ad").bufferedReader().use { it.readText() }
+
+    private fun bitti(no: Int): (String) -> Unit = { if (!kapali) web.evaluateJavascript("window.rehber?.sozBitti($no,'$it')", null) }
+
+    private inner class Kopru {
+        @JavascriptInterface
+        fun injectedObjectJson() = ayarMetni
+
+        @JavascriptInterface
+        fun postMessage(metin: String) {
+            isleyici.post { if (!kapali) mesaj(JSONObject(metin)) }
+        }
+    }
+
+    private fun mesaj(m: JSONObject) {
+        when (m.getString("tur")) {
+            "tv" -> if (m.getString("olay") == "cik") onCik() else onAcildi()
+            "hazir" -> Log.i("Rehber", "Sahne açıldı: ${m.getJSONArray("sureler")} ms")
+            "yavas" -> Log.i("Rehber", "Kare süresi ${m.opt("ms")} ms")
+            "sakla" -> if (m.getString("anahtar") == "cins") ayar.rehberKadin = m.getString("deger") == "kadin"
+            else ayar.rehberTercihi = ayar.rehberTercihi.put(m.getString("anahtar"), m.get("deger"))
+            "soyle" -> ses.soyle(m.getString("metin"), m.optBoolean("yavas"), bitti(m.getInt("no")))
+            "cal" -> {
+                val no = m.getInt("no")
+                ses.cal(m.getString("ses"), basladi = { if (!kapali) web.evaluateJavascript("window.rehber?.sozBasladi($no)", null) }, bitti = bitti(no))
+            }
+            "sus" -> ses.sus()
+            "hazirla" -> ses.hazirla(m.getJSONArray("ayetler").let { a: JSONArray -> (0 until a.length()).map(a::getString) })
+            "oyna" -> web.keepScreenOn = m.getBoolean("acik")
+        }
+    }
 }

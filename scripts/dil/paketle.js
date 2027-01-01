@@ -3,7 +3,7 @@
 /**
  * İçerik paketleyici: sözlükler ve günün ayeti havuzu dil başına sıkıştırılmış pakete çevrilir.
  * - `src/core/dil/sozluk/<kod>/` → `src/core/dil/paket/<kod>.ts`; diller arası dizin
- *   (`dillerArasi.ts`) ve tembel yükleyici haritası (`index.ts`). Türkçe paketlenmez (doğrudan yüklenir).
+ *   (`dillerArasi.ts`) ve tembel yükleyici haritası (`index.ts`). Türkçenin paketi yalnız televizyon içindir.
  * - `src/core/data/gununAyetiHavuzu.ts` ve `anAyetleri.ts` → `src/core/data/ayetPaketi/` (çekirdek + dil başına meal).
  *
  * Neden: 78 sözlük ve 71 meal düz JS olarak Hermes paketinde ~30 MB yer kaplıyor ve açılışta
@@ -64,6 +64,8 @@ for (const kod of kodlar) {
   toplam += veri.length;
   if (yaz(`${kod}.ts`, `${UST(`src/core/dil/sozluk/${kod}/`)}export const veri = '${veri}';\n`)) degisen++;
 }
+// Türkçe telefonda doğrudan yüklenir; paketi televizyon okur (`tv/.../TelefonSozlugu.kt`), `index.ts`'e girmez.
+if (yaz('tr.ts', `${UST('src/core/dil/sozluk/tr/')}export const veri = '${paketle(hamSozluk('tr'))}';\n`)) degisen++;
 const dizin = paketle(dillerArasiDizinKur(hamSozluk));
 toplam += dizin.length;
 if (yaz('dillerArasi.ts', `${UST('src/core/dil/dillerArasiDizin.ts')}export const veri = '${dizin}';\n`)) degisen++;
@@ -83,7 +85,7 @@ ${satirlar.join('\n')}
 export const dillerArasiPaketi = (): string => require('./dillerArasi').veri;
 `;
 if (yaz('index.ts', index)) degisen++;
-degisen += artiklariSil(CIKTI, new Set([...kodlar.map((k) => `${k}.ts`), 'dillerArasi.ts', 'index.ts']));
+degisen += artiklariSil(CIKTI, new Set([...kodlar.map((k) => `${k}.ts`), 'tr.ts', 'dillerArasi.ts', 'index.ts']));
 
 // Günün ayeti havuzu: çekirdek (referans + Arapça + künyeler) ve dil başına meal haritası (ref → meal).
 // Kaynak üretilmiş `gununAyetiHavuzu.ts` (`scripts/icerik/gunun-ayeti-uret.js`); uygulama onu içe AKTARMAZ.

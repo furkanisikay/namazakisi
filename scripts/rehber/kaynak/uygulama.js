@@ -69,7 +69,7 @@ async function baslat() {
   const sureler = [], olc = () => sureler.push(Math.round(performance.now()));
   try {
     if (!('DecompressionStream' in window)) throw Error('eski');
-    isler ||= new Isaretler($('isaret')); sahne ||= new Sahne($('tuval'), {});
+    isler ||= new Isaretler($('isaret')); sahne ||= new Sahne($('tuval'), { tv: ayar.tv });
     const ayetler = ayetleriAc(ayar.veri.ayetler); if (!sahne.odaM) await sahne.oda(await oku('oda', ayar.veri.oda));
     olc(); ilerle(.35); const i = await getir(H.cins); await ayetler; $('meal').textContent = mealKunye() || ''; olc(); ilerle(.75);
     await yaziHazir; await figur(H.cins, i); const y = ayar.yer; if (y) { H.namaz = y.namaz; S.imam = y.imam; S.yetisme = y.yetisme; } kur(H.namaz, y?.sira || 0, y?.no, y?.tur); boyut(); await sahne.derle(); olc(); ilerle(1); H.hazir = true; sahne.s.background?.set?.('#a98a6e'); $('perde').className = 'kalk'; setTimeout(() => $('perde').hidden = true, 500); kamera(true); devam(); konu(ayar.konu); ayar.konu = null;
@@ -409,6 +409,7 @@ function boyut() { // panelin bindiği ve düğmelerin durduğu pay için sahne 
 }
 let son = 0, sure = 0, sayac = 0, sira = 0, ara = 0, nefesli = 0, uyku = 0, kipirdadi = 0;
 const GOZ = 4300; // göz kırpma aralığı (sahne.js > ciz)
+const EN_AZ = ayar.tv ? .5 : 1; // televizyonun yongası telefondan zayıf, ekranı uzaktadır
 const dur = () => { cancelAnimationFrame(sira); clearTimeout(ara); clearTimeout(uyku); sira = uyku = 0; };
 const devam = () => { if (!sira && H.hazir && !H.gizli && !H.bekle) { son = performance.now(); sure = sayac = 0; sira = requestAnimationFrame(dongu); } };
 // figür dururken aynı kare yeniden çizilmez: dokunuş, adım ve boyut değişimi uyandırır, arada yalnız göz kırpar
@@ -425,7 +426,7 @@ function dongu(z) {
   if (!H.oyna && !H.akis && document.querySelector('dialog[open]:not(#gorunum)')) return; // pencerenin arkasında duran sahne çizilmez (ayarlar dışında: işaretler anında görünür)
   kare(dt, z / 1000);
   // yavaş cihazda çözünürlük, geciktiği kadar düşer (ilk kareler derleme payı taşıdığı için sayılmaz)
-  if (++sayac > 3) sure += Math.min(.25, fark); if (sayac >= 45 || sure > 1.5) { const ort = sure / (sayac - 3); if (ort > .034 && H.oran > 1) { H.oran = Math.max(1, H.oran * kis(Math.sqrt(.033 / ort), .5, .8)); boyut(); } else if (ort > .045 && C.saf) { C.az = Math.min(3, C.az + 1); seyrelt(); } sure = sayac = 0; }
+  if (++sayac > 3) sure += Math.min(.25, fark); if (sayac >= 45 || sure > 1.5) { const ort = sure / (sayac - 3); if (ort > .034 && H.oran > EN_AZ) { H.oran = Math.max(EN_AZ, H.oran * kis(Math.sqrt(.033 / ort), .5, .8)); boyut(); } else if (ort > .045 && C.saf && C.az < 3) { C.az++; seyrelt(); } else if (ayar.tv && ort > .09) gonder({ tur: 'yavas', ms: Math.round(ort * 1000) }); sure = sayac = 0; }
 }
 function kare(dt, z) {
   if (F.tut || F.hedef !== null) H.ani_ = true; zaman(dt); saydir(dt); cektir(dt); dudak(dt); const a = H.a[H.no], t = H.t;

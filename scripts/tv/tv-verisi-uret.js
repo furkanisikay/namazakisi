@@ -12,7 +12,7 @@
  *     `hesapParametreleriOlustur` çıktısı + TV'ye giden özet (`tvHesapOzeti`). TS kaynağı
  *     `sucrase/register` ile doğrudan okunur (kopya mantık yok).
  *
- *  4. `tv/app/src/main/assets/tv-tablo.json` ← Ramazan aralıkları, bayramın ilk günleri, Türkçe
+ *  4. `tv/app/src/main/assets/tv-tablo.json` ← Ramazan aralıkları, bayramın ilk günleri, dinî günler, Türkçe
  *     sûre adları; `tv/app/src/test/resources/tv-ayet-fiksturu.json` ← günün ayeti ve bayram
  *     namazı örnekleri.
  *
@@ -172,7 +172,7 @@ function tabloVeAyet() {
   const { SURE_ADLARI_TR } = require('../../src/core/data/sureAdlari.ts');
   const { gununAyetiKaydi, ayetMealiOku } = require('../../src/core/icerik/gununAyeti.ts');
   const bayramlar = OZEL_GUNLER.map((g) => g.tarih).filter(bayramNamaziGunuMu);
-  const tablo = { ramazanlar: RAMAZAN_ARALIKLARI.map((r) => [r.baslangic, r.bitis]), bayramlar, sureler: SURE_ADLARI_TR };
+  const tablo = { ramazanlar: RAMAZAN_ARALIKLARI.map((r) => [r.baslangic, r.bitis]), bayramlar, gunler: Object.fromEntries(OZEL_GUNLER.map((g) => [g.tarih, g.tur])), sureler: SURE_ADLARI_TR };
   fs.writeFileSync(path.join(KOK, 'tv/app/src/main/assets/tv-tablo.json'), JSON.stringify(tablo, null, 1) + '\n');
 
   const ayetler = [];
