@@ -19,3 +19,9 @@ export async function konumTakibiniEsitle(store: KonumStore): Promise<void> {
   // Takip taze konumu diske işler → ekran da yeni konumu görsün.
   if (await KonumTakipServisi.getInstance().yenidenBaslat()) await store.dispatch(konumAyarlariniYukle());
 }
+
+/** Her öne gelişte (ucuz): arka planda yazılan yeni şehir, ağır tazeleme beklemeden ekrana gelir. */
+export async function arkaPlanKonumunuAl(store: KonumStore): Promise<void> {
+  const kayit = await KonumTakipServisi.getInstance().sonKonumBilgisiniGetir();
+  if (kayit && kayit.sonGpsGuncellemesi !== store.getState().konum.sonGpsGuncellemesi) await store.dispatch(konumAyarlariniYukle());
+}

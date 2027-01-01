@@ -63,7 +63,7 @@ import { muhafizMatrisiniCoz } from './src/core/muhafiz/motorAdaptoru';
 import { iftarSayacAyarlariniYukle } from './src/presentation/store/iftarSayacSlice';
 import { sahurSayacAyarlariniYukle } from './src/presentation/store/sahurSayacSlice';
 import { konumAyarlariniYukle } from './src/presentation/store/konumSlice';
-import { konumTakibiniEsitle } from './src/presentation/store/konumTakipEsitleme';
+import { arkaPlanKonumunuAl, konumTakibiniEsitle } from './src/presentation/store/konumTakipEsitleme';
 import { namazlariYukle } from './src/presentation/store/namazSlice';
 import { onPlandaKonumuTazele } from './src/domain/services/KonumYenilemeServisi';
 import { guncellemeKontrolEt, indirmeTamamlandiIsaretle } from './src/presentation/store/guncellemeSlice';
@@ -531,6 +531,8 @@ const AppIcerik: React.FC = () => {
         // Uygulama dili telefon ayarlarından değiştirilmiş olabilir (Android'de uygulama yeniden başlamaz).
         sistemDiliniEsitle();
         CamideyimServisi.getInstance().bekleyenKildimleriIsle().catch(() => {});
+        // DEBOUNCE'SUZ: şehir arka planda değiştiyse 5 dk içinde dönen kişi eski şehrin adını görmesin.
+        arkaPlanKonumunuAl(store).catch(() => {});
         // Eşleşik TV'ler: önceki gönderim TV kapalıyken düştüyse (özet yalnız başarıda yazılır)
         // şimdi tamamlanır; değişiklik yoksa hiçbir şey gönderilmez (ucuz).
         TvSenkronServisi.getInstance().gonder().catch(() => {});

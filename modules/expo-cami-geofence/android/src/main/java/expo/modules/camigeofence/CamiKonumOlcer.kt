@@ -5,9 +5,13 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
+import android.location.LocationManager
+import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
@@ -52,6 +56,10 @@ object CamiKonumOlcer {
             tek(null)
             return
         }
+        if (!GoogleKonum.varMi(ctx)) {
+            sistemdenOlc(ctx, amac, tek)
+            return
+        }
         val iptal = CancellationTokenSource()
         // Güvenlik ağı: Play Services cevap vermezse pencere yine kapanır.
         Handler(Looper.getMainLooper()).postDelayed({
@@ -76,6 +84,43 @@ object CamiKonumOlcer {
                 .addOnCanceledListener { tek(null) }
         } catch (_: Exception) {
             tek(null)
+        }
+    }
+
+    /** Google'sız telefon: ağ ve GPS birlikte sorulur; yeterince doğru ilk sonuç, yoksa süre dolunca en doğrusu. */
+    @SuppressLint("MissingPermission")
+    private fun sistemdenOlc(ctx: Context, amac: OlcumAmaci, tek: (Location?) -> Unit) {
+        val ana = Handler(Looper.getMainLooper())
+        ana.post {
+            try {
+                val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                val yollar = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER).filter { it in lm.getProviders(true) }
+                val onbellek = if (amac != OlcumAmaci.YENILEME) null else yollar.mapNotNull { lm.getLastKnownLocation(it) }
+                    .filter { SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos < CamiSabitleri.YENILEME_KONUM_AZAMI_YAS_MS * 1_000_000 }
+                    .minByOrNull { it.accuracy }
+                val yeter = if (amac == OlcumAmaci.KARAR) CamiSabitleri.AZAMI_DOGRULUK_M else CamiSabitleri.YENILEME_AZAMI_DOGRULUK_M
+                if (onbellek != null && onbellek.accuracy <= yeter || yollar.isEmpty()) {
+                    tek(onbellek)
+                    return@post
+                }
+                val iptal = CancellationSignal()
+                var enIyi: Location? = null
+                var kalan = yollar.size
+                val bitir = {
+                    iptal.cancel()
+                    tek(enIyi)
+                }
+                ana.postDelayed(bitir, CamiSabitleri.OLCUM_ZAMAN_ASIMI_MS)
+                for (yol in yollar) {
+                    LocationManagerCompat.getCurrentLocation(lm, yol, iptal, ContextCompat.getMainExecutor(ctx)) { k: Location? ->
+                        kalan--
+                        if (k != null && k.accuracy < (enIyi?.accuracy ?: Float.MAX_VALUE)) enIyi = k
+                        if (kalan == 0 || (enIyi?.accuracy ?: Float.MAX_VALUE) <= yeter) bitir()
+                    }
+                }
+            } catch (_: Exception) {
+                tek(null)
+            }
         }
     }
 }
