@@ -18,6 +18,9 @@ export interface VakitRekatAyari {
 export interface RekatAyarlari {
     /** Kişinin alıştığı saatte kendiliğinden izleme (iPhone'da hatırlatma). */
     oto: boolean;
+    /** `oto` açıkken neyle başlasın: alıştığı saat ve/veya camide olduğunu Camideyim'in anlaması (yalnız Android). */
+    alisilan: boolean;
+    cami: boolean;
     /** Kendiliğinden izlemeyi hangi cihaz yapsın; elle başlatma ikisinde de vardır. */
     cihaz: 'telefon' | 'saat';
     /** Kişi farzla birlikte sünnetleri de cebinde telefonla kılıyor. */
@@ -36,6 +39,8 @@ export interface RekatAyarlari {
 
 export const VARSAYILAN_REKAT_AYARLARI: RekatAyarlari = {
     oto: false,
+    alisilan: true,
+    cami: false,
     cihaz: 'telefon',
     sunnet: false,
     yanilinca: false,
@@ -63,9 +68,11 @@ const nesne = (h: unknown): Record<string, unknown> => (h && typeof h === 'objec
 export function rekatAyarlariniNormalize(ham: unknown): RekatAyarlari {
     const o = nesne(ham);
     const v = VARSAYILAN_REKAT_AYARLARI;
-    const b = (a: 'oto' | 'sunnet' | 'yanilinca' | 'sor' | 'cuma' | 'seferi') => (typeof o[a] === 'boolean' ? (o[a] as boolean) : v[a]);
+    const b = (a: 'oto' | 'alisilan' | 'cami' | 'sunnet' | 'yanilinca' | 'sor' | 'cuma' | 'seferi') => (typeof o[a] === 'boolean' ? (o[a] as boolean) : v[a]);
     const a: RekatAyarlari = {
         oto: b('oto'),
+        alisilan: b('alisilan'),
+        cami: b('cami'),
         cihaz: o.cihaz === 'saat' ? 'saat' : 'telefon',
         sunnet: b('sunnet'),
         yanilinca: b('yanilinca'),
@@ -94,6 +101,8 @@ export function rekatAyarlariniNormalize(ham: unknown): RekatAyarlari {
 export interface EtkinVakitAyari {
     yanilinca: boolean;
     oto: boolean;
+    /** Camideyken kendiliğinden başlar. */
+    camide: boolean;
     /** Elle seçilmişse; yoksa öğrenilen saat, o da yoksa `VARSAYILAN_OTO_DK`. */
     dk: number | undefined;
     sayilir: (ad: EkNamaz | 'farz') => boolean;
@@ -104,7 +113,8 @@ export function etkinVakitAyari(a: RekatAyarlari, vakit: RekatVakti, ogrenildi: 
     const s = a.vakitler[vakit] ?? {};
     return {
         yanilinca: s.yanilinca ?? a.yanilinca,
-        oto: s.oto ?? (a.oto && ogrenildi),
+        oto: s.oto ?? (a.oto && a.alisilan && ogrenildi),
+        camide: a.oto && a.cami && s.oto !== false,
         dk: s.dk ?? (ogrenildi ? undefined : VARSAYILAN_OTO_DK),
         sayilir: (ad) => ad === 'farz' || (s.ek?.[ad] ?? a.sunnet),
     };

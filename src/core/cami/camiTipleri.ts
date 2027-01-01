@@ -150,6 +150,8 @@ export interface YerKaydi {
     kendi?: boolean;
     /** Varsa hassas algılama açık. */
     hassas?: HassasSecimi;
+    /** Burada rekât sayılsın mı; yoksa rekât saymanın "Camide" seçimi geçerlidir. */
+    rekat?: boolean;
 }
 
 /** Vakit kapısı penceresi (ms). */

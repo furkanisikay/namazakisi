@@ -31,6 +31,21 @@ export const rekat = {
   haric: '{vakitler} hariç',
   yalniz: 'Yalnız {vakitler}',
   alisilan: 'Alıştığınız saatte',
+  camide: 'Camide',
+  /** “Camide” seçiminin altında: haritada eklenen mescit de sayılır. */
+  camideYer: 'Eklediğiniz yerde de',
+  camideyimAnlar: 'Camide olduğunuzu Camideyim anlar',
+  camideyimAcinca: 'Açınca telefonunuz camiyi tanır, siz namaza durunca sayma başlar.',
+  camideyimiAcin: 'Camideyim’i açın',
+  /** Camilerim'de tek yerin anahtarı. */
+  burada: 'Burada rekât sayılsın',
+  buradaNasil: 'Siz namaza durunca başlar',
+  /** “Camidesiniz” bildirimindeki cümle ve düğme. */
+  camiBekler: 'Namaza durunca rekâtlar sayılır.',
+  camiKapat: 'Saymayı kapat',
+  /** Camiden çıkınca; `{rekat}` = “4 rekât”. */
+  camiFarz: '{vakit} farzı: {rekat}',
+  camiEksik: '{rekat} sayıldı, eksik olabilir',
   ayrinti: 'Ayrıntılı ayarlar',
   ayrintiOzet: 'Vakitler, titreşim gücü',
   /** Vaktin ilk ekrandan ayrılmış seçimi var; "Ayrı: İkindi". */

@@ -67,6 +67,7 @@ function yerNormalize(ham: unknown): YerKaydi | null {
     }
     if (ham.kendi === true) y.kendi = true;
     if (nesneMi(ham.hassas)) y.hassas = { wifi: ham.hassas.wifi !== false, kat: ham.hassas.kat !== false };
+    if (typeof ham.rekat === 'boolean') y.rekat = ham.rekat;
     return y;
 }
 
@@ -111,7 +112,7 @@ export function yerDurumunuAyarla(
     for (const anahtar of Object.keys(birlesik) as (keyof YerKaydi)[]) {
         if (birlesik[anahtar] === undefined) delete birlesik[anahtar];
     }
-    if (birlesik.durum === 'normal' && !birlesik.kendi && birlesik.alanM == null && birlesik.olcek == null && !birlesik.hassas) {
+    if (birlesik.durum === 'normal' && !birlesik.kendi && birlesik.alanM == null && birlesik.olcek == null && !birlesik.hassas && birlesik.rekat === undefined) {
         delete yeni[id];
     } else {
         yeni[id] = birlesik;

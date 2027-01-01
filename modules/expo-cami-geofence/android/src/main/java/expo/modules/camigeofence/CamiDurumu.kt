@@ -53,6 +53,7 @@ object CamiDurumu {
         PlanliAlarm.kur(ctx, c.bitisMs, ustSureIntent(ctx))
         CamiGunluk.ekle(ctx, "camide", mapOf("yer" to yer.ad, "vakit" to karar.vakit, "mod" to modSonucu))
         CamiBildirimleri.camidesiniz(ctx, c, ayarlar.sessiz)
+        CamiRekati.kanca?.girildi(ctx, c)
         CamiOtomasyonYayini.yay(ctx, c)
         HutbeTelefonu.kur(ctx)
         HassasDepo.benzerlikleriYaz(ctx, emptyList())
@@ -73,11 +74,15 @@ object CamiDurumu {
         CamiOtomasyonYayini.yay(ctx, null)
         CamiGunluk.ekle(ctx, sebep, mapOf("yer" to c.ad, "dk" to ((System.currentTimeMillis() - c.girisMs) / 60_000)))
         // "Cami değil" yanlış algılamadır → soru sorulmaz. Zaten kılındı işaretli vakit de sorulmaz.
-        if (sebep != "haric" && sebep != "yanlis" && ayarlar.kildimSor && c.vakit != null && c.tarih != null &&
-            !CamiKarar.kilindiMi(CamiDepo.kilinanlarHam(ctx), c.tarih, c.vakit)
-        ) {
-            CamiBildirimleri.kildinizMi(ctx, c.vakit, c.tarih, c.cuma)
+        val gecerli = sebep != "haric" && sebep != "yanlis"
+        val sor = {
+            if (gecerli && ayarlar.kildimSor && c.vakit != null && c.tarih != null &&
+                !CamiKarar.kilindiMi(CamiDepo.kilinanlarHam(ctx), c.tarih, c.vakit)
+            ) {
+                CamiBildirimleri.kildinizMi(ctx, c.vakit, c.tarih, c.cuma)
+            }
         }
+        CamiRekati.kanca?.cikildi(ctx, c, gecerli, sor) ?: sor()
         HassasIzleyici.kur(ctx)
         CamiOlaylari.yay("cikis")
     }

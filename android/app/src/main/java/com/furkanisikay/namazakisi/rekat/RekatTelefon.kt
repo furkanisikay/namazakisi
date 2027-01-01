@@ -24,6 +24,7 @@ import com.furkanisikay.namazakisi.cekirdek.VakitKodlari
 import com.furkanisikay.namazakisi.dildeBaglam
 import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
 import com.furkanisikay.namazakisi.kildim.KildimOnayBildirimi
+import com.furkanisikay.namazakisi.ortak.rekat.CamiOturumu
 import com.furkanisikay.namazakisi.ortak.rekat.RekatAlarmi
 import com.furkanisikay.namazakisi.ortak.rekat.RekatAlici
 import com.furkanisikay.namazakisi.ortak.rekat.RekatDeposu
@@ -60,12 +61,19 @@ object RekatTelefon : RekatUygulamasi {
             VakitKodlari.widgetKodu(vakit) in WidgetVeriDeposu.kilinanlar(c)[tarih].orEmpty()
 
     override fun kildim(c: Context, tarih: String, vakit: String, baslangicMs: Long) {
-        if (!KildimKuyrugu.ekle(c, tarih, vakit, KildimKuyruguKurallari.KAYNAK_REKAT_TELEFON, baslangic = baslangicMs)) return
+        if (isaretle(c, tarih, vakit, baslangicMs)) KildimOnayBildirimi.goster(c, BildirimKildimKurallari.Vakit(tarih, vakit))
+    }
+
+    fun isaretle(c: Context, tarih: String, vakit: String, baslangicMs: Long): Boolean {
+        if (!KildimKuyrugu.ekle(c, tarih, vakit, KildimKuyruguKurallari.KAYNAK_REKAT_TELEFON, baslangic = baslangicMs)) return false
         kabul = Triple(System.currentTimeMillis(), tarih, vakit)
         WidgetGuncelleyici.tumunuGuncelle(c)
-        KildimOnayBildirimi.goster(c, BildirimKildimKurallari.Vakit(tarih, vakit))
         KildimKuyrugu.jsUyandir(c)
+        return true
     }
+
+    override fun cami(c: Context): CamiOturumu? = RekatCamide.oturum(c)
+    override fun camiBildirimi(c: Context) = RekatCamide.bildirim(c)
 
     /** Kişi soruyu cevapladı ya da işareti geri aldı. */
     fun sonucuKaldir(c: Context) {
@@ -120,7 +128,11 @@ object RekatTelefon : RekatUygulamasi {
 
 class RekatTelefonServisi : RekatServisi(RekatTelefon)
 
-class RekatTelefonAlicisi : RekatAlici(RekatTelefon)
+class RekatTelefonAlicisi : RekatAlici(RekatTelefon) {
+    override fun onReceive(c: Context, i: Intent) {
+        if (i.action == RekatCamide.GERI_AL) RekatCamide.geriAl(c, i) else super.onReceive(c, i)
+    }
+}
 
 /** Hızlı ayarlar kutusu: tek dokunuşla saymaya başlar, ikinci dokunuş durdurur. */
 class RekatKutusuServisi : TileService() {
@@ -171,6 +183,8 @@ class RekatModulu(private val rc: ReactApplicationContext) : ReactContextBaseJav
         RekatDeposu.planYaz(rc, json)
         RekatServisi.etkin?.planDegisti()
         RekatAlarmi.kur(rc, RekatTelefon)
+        // Seçim camideyken açıldıysa hemen beklemeye başlar.
+        RekatCamide.baslat(rc)
         p.resolve(null)
     }
 

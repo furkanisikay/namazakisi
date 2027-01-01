@@ -140,6 +140,19 @@ class RekatSayaciTest {
     }
 
     @Test
+    fun `camide gec kalan izleme suren namazda susar, sonraki namazi sayar`() {
+        val k = kayit("cep-3-2")
+        val o = RekatOturumu(listOf(NamazBolumu(3, true)), k.yer, otomatik = true, baslamisOlabilir = true)
+        assertTrue(oturumKos(k, o).isEmpty())
+        assertTrue(bekle(k, o, 200).isEmpty())
+        assertTrue(oturumKos(k, o).last().farzTamam)
+        // Telefon izlemeden sonra cebe konduysa kişi henüz durmamıştı: o namaz sayılır.
+        val c = RekatOturumu(listOf(NamazBolumu(3, true)), k.yer, otomatik = true, baslamisOlabilir = true, yakinlikVar = true)
+        c.yakinlik(false); c.gecti(20.0); c.yakinlik(true)
+        assertTrue(oturumKos(k, c).last().farzTamam)
+    }
+
+    @Test
     fun `izlemede tek rekat gorulup birakilirsa soru sorulmaz, elle baslatilirsa sorulur`() {
         val k = kayit("cep-3-2")
         for ((oto, son) in listOf(true to OturumSonu.BOS, false to OturumSonu.YARIM)) {

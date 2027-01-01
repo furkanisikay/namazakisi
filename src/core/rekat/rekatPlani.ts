@@ -43,6 +43,10 @@ export interface RekatVakitPlani {
     c?: number[];
     /** Yalnız fazla rekâtta titrer. */
     y?: true;
+    /** Kişi bu vakitte kendiliğinden başlamayı kapattı. */
+    k?: true;
+    /** Yolcu imama uyunca farzı tam kılar. */
+    i?: number;
 }
 
 export interface RekatPlani {
@@ -52,6 +56,8 @@ export interface RekatPlani {
     sor: boolean;
     /** Kendiliğinden başlama; hiçbiri yoksa kapalıdır. */
     pencereler: RekatPenceresi[];
+    /** Camideyken kendiliğinden başlar; eklenen yerin kendi seçimi bundan önce gelir. */
+    cami?: true;
     v: Record<RekatVakti, RekatVakitPlani>;
     /** Yerel rakamın sıfırı; Batı rakamında yazılmaz. */
     sifir?: string;
@@ -117,11 +123,18 @@ function vakitPlani(a: RekatAyarlari, vakit: RekatVakti, seferi: boolean): Rekat
         VAKIT_NAMAZLARI[vakit]
             .filter(([ad]) => (seferi ? ad === 'farz' : e.sayilir(ad)))
             .map(([ad, n]) => (ad === 'farz' ? ((cuma || seferi) && n === 4 ? 2 : n) : -(cuma ? 4 : n)));
-    return { b: sirala(false), ...(vakit === 'ogle' && a.cuma && { c: sirala(true) }), ...(e.yanilinca && { y: true as const }) };
+    const tam = VAKIT_NAMAZLARI[vakit].find(([ad]) => ad === 'farz')![1];
+    return {
+        b: sirala(false),
+        ...(vakit === 'ogle' && a.cuma && { c: sirala(true) }),
+        ...(e.yanilinca && { y: true as const }),
+        ...(a.vakitler[vakit]?.oto === false && { k: true as const }),
+        ...(seferi && tam === 4 && { i: tam }),
+    };
 }
 
 export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
-    const { rekat: r, vakit, rehber, kaza } = metin();
+    const { rekat: r, vakit, rehber, kaza, genel } = metin();
     const { sayfa } = rehber;
     const kildim = vakit.eylem.kildim;
     const sifir = rakamlariCevir('0', aktifRakamSistemi());
@@ -132,6 +145,7 @@ export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
         guc,
         sor,
         pencereler: rekatPencereleri(g),
+        ...(g.ayarlar.oto && g.ayarlar.cami && { cami: true as const }),
         v: Object.fromEntries(REKAT_VAKITLERI.map(([v]) => [v, vakitPlani(g.ayarlar, v, seferi)])) as RekatPlani['v'],
         ...(sifir === '0' ? {} : { sifir }),
         // Adlar Kotlin ve Swift'le sözleşmedir; `{n}` ve `{vakit}` native'de dolar.
@@ -151,6 +165,12 @@ export function rekatPlaniOlustur(g: RekatPlanGirdisi): RekatPlani {
             soru: `{vakit}: ${sayfa.rekatSayi}`,
             durdur: r.durdur,
             kildim,
+            camiBekler: r.camiBekler,
+            camiKapat: r.camiKapat,
+            camiEksik: bicim(r.camiEksik, { rekat: sayfa.rekatSayi }),
+            camiFarz: bicim(r.camiFarz, { rekat: sayfa.rekatSayi }),
+            camiCuma: `${sayfa.namaz.cuma}: ${bicim(sayfa.rekatSayi, { n: 2 })}`,
+            geriAl: genel.ortak.geriAl,
         },
         vakit: {
             imsak: vakit.adlar.imsak,

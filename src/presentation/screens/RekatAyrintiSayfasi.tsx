@@ -47,7 +47,8 @@ export const RekatAyrintiSayfasi: React.FC = () => {
                                 .filter(([ad]) => e.sayilir(ad))
                                 .map(([ad, n]) => `${namazAdi(v, ad, s)} ${n}`)
                                 .join(ayirici),
-                            !e.oto ? m.siz : an ? bicim(ios ? m.hatirlatir : m.kendi, { saat: an }) : null,
+                            !e.oto ? null : an ? bicim(ios ? m.hatirlatir : m.kendi, { saat: an }) : null,
+                            e.camide ? m.camide : e.oto ? null : m.siz,
                             e.yanilinca !== ayarlar.yanilinca ? (e.yanilinca ? m.fazla : m.her) : null,
                         ].filter((x): x is string => !!x);
                         const ayri = !!vakitFarki(ayarlar, v);
