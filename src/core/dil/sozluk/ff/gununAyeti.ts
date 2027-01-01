@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Huɓɓinee',
   },
   ios: {
-    adim1:
-      'E jaaɓngal Shortcuts, tafee shortcut hesɗo. Ɓeydee gollal "Verse of the day image" adii, refti gollal teeltowal foto natal yaynirde (yiylee "Wallpaper").',
+    eylemAdi: 'Natal aaya ñalawma',
+    adim1: 'Suɓee saa’i caggal subaka (misal 07:30)',
+    adim2: 'Ɓeydee gollal "Natal aaya ñalawma" adii, refti gollal teeltowal foto natal yaynirde (yiylee "Wallpaper")',
+    adim3: 'Show Preview: Ñifaa',
     kisayollariAcin: 'Udditee Shortcuts',
-    adim2: 'E Shortcuts, e tabbere Automation, tafee automation Time of Day hesere, suɓee saa’i caggal subaka (misal 07:30).',
-    adim3: 'Suɓee Run Immediately, jokkon shortcut mo on ɓeydi oo.',
     gorseliKaydedin: 'Mooftee natal hannde',
   },
 };

@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Yoomi ya',
   },
   ios: {
-    adim1:
-      'Shortcuts app ni, nammi ya shortcut palli. Pahimi ya “Verse of the day image” tuma tooni, ka naan pahi tuma shɛli din zaliri yaɣili foto (vihimi ya “Wallpaper”).',
+    eylemAdi: 'Dabsili aaya foto',
+    adim1: 'Piri saha Subaahi nyaaŋa (kamani 07:30)',
+    adim2: 'Pahimi ya “Dabsili aaya foto” tuma tooni, ka naan pahi tuma shɛli din zaliri yaɣili foto (vihimi ya “Wallpaper”)',
+    adim3: 'Show Preview: Kpariya',
     kisayollariAcin: 'Yoomi ya Shortcuts',
-    adim2: 'Shortcuts ni, Automation polo, nammi ya Time of Day automation palli ka piri saha Subaahi nyaaŋa (kamani 07:30).',
-    adim3: 'Piimi ya Run Immediately ka tuɣi shortcut shɛli yi ni pahi maa.',
     gorseliKaydedin: 'Zalimi ya zuŋɔ foto',
   },
 };

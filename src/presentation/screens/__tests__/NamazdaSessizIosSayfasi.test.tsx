@@ -70,14 +70,14 @@ describe('NamazdaSessizIosSayfasi', () => {
         expect(ekran.getByTestId('bugun-pencereleri')).toBeTruthy();
     });
 
-    it('caminin satırı Haritalar’ı adıyla açar; Kısayollar düğmesi Kısayollar’ı açar', async () => {
+    it('caminin satırı Haritalar’ı adıyla açar; Kestirmeler düğmesi yeni otomasyon listesini açar', async () => {
         const ac = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
         const ekran = render(<NamazdaSessizIosSayfasi />);
         await waitFor(() => expect(ekran.getByTestId('cami-osm:w1')).toBeTruthy());
         fireEvent.press(ekran.getByTestId('cami-osm:w1'));
         expect(ac).toHaveBeenCalledWith('maps://?q=Sultan%20Ahmet%20Camii&ll=41.0054,28.9768');
         fireEvent.press(ekran.getByTestId('kisayollari-ac'));
-        expect(ac).toHaveBeenCalledWith('shortcuts://');
+        expect(ac).toHaveBeenCalledWith('shortcuts://create-automation');
         ac.mockRestore();
     });
 

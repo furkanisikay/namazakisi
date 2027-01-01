@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Alefaso',
   },
   ios: {
-    adim1:
-      "Ao amin'ny fampiharana Shortcuts, mamorona shortcut vaovao. Ampio aloha ny asa mamoaka ny sarin'ny andininy anio avy amin'ny Namaz Akışı, avy eo ny asa mametraka ny sary ambadika (tadiavo « Wallpaper »).",
+    eylemAdi: 'Sarin\'ny andininy anio',
+    adim1: 'Fidio ny ora aorian\'ny Fajr (ohatra 07:30)',
+    adim2: 'Ampio araka ny filaharany ireto asa roa ireto',
+    adim3: 'Tsindrio ny zana-tsipìka eo amin\'ny asan\'ny sary ambadika, vonoy ity safidy ity ary tehirizo',
     kisayollariAcin: 'Sokafy ny Shortcuts',
-    adim2: "Ao amin'ny Shortcuts, eo amin'ny takelaka Automation, mamorona automation vaovao « Time of Day » ary fidio ora aorian'ny Fajr (ohatra 07:30).",
-    adim3: 'Fidio « Run Immediately » ary ampifandraiso ny shortcut nampidirinao.',
     gorseliKaydedin: "Tehirizo ny sarin'androany",
   },
 };

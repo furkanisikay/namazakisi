@@ -334,7 +334,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. ನಕ್ಷೆಗಳಲ್ಲಿ ನೋಡಿ.',
     baskaYer: 'ಮನೆ, ಕಚೇರಿ ಅಥವಾ ಬೇರೆ ಸ್ಥಳಕ್ಕಾಗಿ ಇದೇ ಮಾರ್ಗದಿಂದ ಸ್ಥಳ ಸೇರಿಸಬಹುದು.',
     adim3: 'ನಮಾಝ್ ಸಮಯಗಳಲ್ಲಿ ಆನ್ ಆಗಲಿ',
-    yolOtomasyon: ['ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು', 'ಆಟೋಮೇಷನ್', '+', 'ಆ್ಯಪ್', 'Namaz Akışı', 'ತೆರೆದಾಗ'],
+    yolOtomasyon: ['ಶಾರ್ಟ್‌ಕಟ್ಸ್‌', 'ಆಟೋಮೇಷನ್', '+', 'ಆ್ಯಪ್', 'Namaz Akışı', 'ತೆರೆದಾಗ'],
     eylemSessizlik: 'ನಮಾಝ್ ನಿಶ್ಶಬ್ದತೆ',
     eylemSessizlikAyrinti: 'ಸಮಯ ಆರಂಭವಾದ ನಂತರದ {dk} ನಿಮಿಷ',
     eylemEger: 'ಒಂದು ವೇಳೆ',

@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'I-on',
   },
   ios: {
-    adim1:
-      'Sa Shortcuts app, paghimo og bag-ong shortcut. Idugang una ang aksyon nga "Verse of the day image", dayon ang aksyon nga mo-set sa wallpaper nga litrato (pangitaa ang "Wallpaper").',
+    eylemAdi: 'Hulagway sa bersikulo sa adlaw',
+    adim1: 'Pagpili og oras human sa Fajr (pananglitan 07:30)',
+    adim2: 'Idugang kining duha ka aksyon sa han-ay',
+    adim3: 'I-tap ang arrow sa aksyon sa wallpaper, i-off kini nga kapilian ug i-save',
     kisayollariAcin: 'Ablihi ang Shortcuts',
-    adim2: 'Sa Shortcuts, sa tab nga Automation, paghimo og bag-ong Time of Day nga automation ug pagpili og oras human sa Fajr (pananglitan 07:30).',
-    adim3: 'Pilia ang Run Immediately ug ikonektar ang shortcut nga inyong gidugang.',
     gorseliKaydedin: 'I-save ang hulagway karon',
   },
 };

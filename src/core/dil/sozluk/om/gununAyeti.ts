@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Banaa',
   },
   ios: {
-    adim1:
-      "Appii Shortcuts keessatti shortcut haaraa uumaa. Dura gocha \"Suuraa aayata guyyaa\" dabalaa, achiis gocha suuraa duubaa kaa'u (“Wallpaper” barbaadaa).",
+    eylemAdi: 'Suuraa aayata guyyaa',
+    adim1: 'Yeroo Subhii booda jiru filadhaa (fakkeenyaaf 07:30)',
+    adim2: 'Gochoota lamaan kana tartiibaan dabalaa',
+    adim3: 'Gocha suuraa duubaa keessatti xiyya tuqaa, filannoo kana cufaatii olkaa\'aa',
     kisayollariAcin: 'Shortcuts banaa',
-    adim2: 'Shortcuts keessatti, kutaa Automation irratti automation Time of Day haaraa uumaatii yeroo Subhii booda jiru filadhaa (fakkeenyaaf 07:30).',
-    adim3: 'Run Immediately filadhaatii shortcut dabaltan walqabsiisaa.',
     gorseliKaydedin: "Suuraa har'aa olkaa'aa",
   },
 };

@@ -158,11 +158,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Açyň',
   },
   ios: {
-    adim1:
-      'Gysga ýollar programmasynda täze gysga ýol dörediň. Ilki "Günüň aýatynyň suraty" hereketini, soňra diwar kagyzynyň suratyny goýýan hereketi goşuň ("Wallpaper" gözläň).',
+    eylemAdi: 'Günüň aýatynyň suraty',
+    adim1: 'Ertir namazyndan soňky bir wagty saýlaň (meselem, 07:30)',
+    adim2: 'Bu iki hereketi tertip bilen goşuň',
+    adim3: 'Diwar kagyzy hereketindäki oka basyň, bu opsiýany öçüriň we ýatda saklaň',
     kisayollariAcin: 'Gysga ýollary açyň',
-    adim2: 'Gysga ýollarda Awtomatlaşdyrma bölüminde täze "Günüň wagty" awtomatlaşdyrmasyny dörediň we ertir namazyndan soňky bir wagty saýlaň (meselem, 07:30).',
-    adim3: '"Derrew işlet" saýlaň we goşan gysga ýoluňyzy birikdiriň.',
     gorseliKaydedin: 'Şu günki suraty ýatda saklaň',
   },
 };

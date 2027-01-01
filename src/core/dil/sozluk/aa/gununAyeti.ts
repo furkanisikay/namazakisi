@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Faka',
   },
   ios: {
-    adim1:
-      'Shortcuts app addal qusba shortcut abaanam. Naharat "Verse of the day image" taama ossaay, lakat fooca suura hayisa taama ossa ("Wallpaper" gurrusa).',
+    eylemAdi: 'Ayroh aayat suura',
+    adim1: 'Subci lakal saaqat doorita (tamsiil 07:30)',
+    adim2: 'Naharat "Ayroh aayat suura" taama ossaay, lakat fooca suura hayisa taama ossa ("Wallpaper" gurrusa)',
+    adim3: 'Show Preview: Alifime',
     kisayollariAcin: 'Shortcuts faka',
-    adim2: 'Shortcuts addal, Automation addal qusba Time of Day automation abaay Subci lakal saaqat doorita (tamsiil 07:30).',
-    adim3: 'Run Immediately doorittaay ossiteen shortcut ittal xaga.',
     gorseliKaydedin: 'Asaakuh suura dacrisa',
   },
 };

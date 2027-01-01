@@ -422,7 +422,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         ],
     },
     // Günün ayeti (#380 widget, #381 duvar kâğıdı). Duvar kâğıdı platforma göre farklı
-    // olduğundan iki öğe: Android'de uygulama değiştirir, iPhone'da Kısayollar rehberi.
+    // olduğundan iki öğe: Android'de uygulama değiştirir, iPhone'da Kestirmeler rehberi.
     {
         id: 'gunun-ayeti-android',
         platformlar: ['android'],
@@ -466,7 +466,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Ayetin yanında ya da yerine kısa, kaynaklı bir bilgi de gösterebilirsiniz: ayet, bilgi, ikisi birden ya da sırayla. "Bunu biliyor muydunuz?" satırı ana sayfada da durur.',
             'Ana ekranınıza üç ayrı widget ekleyebilirsiniz: yalnız ayet, yalnız "Bunu biliyor muydunuz?" ya da ikisi bir arada.',
             'Meal hiçbir boyutta kesilmez; sığmadığı gün widget okumak için dokunmanızı ister.',
-            'Kısayollar uygulamasıyla günün ayetini her sabah duvar kâğıdınız yapabilirsiniz; adımlar uygulamada anlatılır. Duvar kâğıdının görünümünü siz seçersiniz: vakte göre değişen gökyüzü, kendi fotoğrafınız, yazı tipi ve süs.',
+            'Kestirmeler uygulamasıyla günün ayetini her sabah duvar kâğıdınız yapabilirsiniz; adımlar uygulamada anlatılır. Duvar kâğıdının görünümünü siz seçersiniz: vakte göre değişen gökyüzü, kendi fotoğrafınız, yazı tipi ve süs.',
             'Kilit ekranınızdaki saatin yerini ölçüp ayetin ve süslerin saatin altında kalmamasını sağlayabilirsiniz.',
             'Ayeti metin ya da görsel olarak paylaşabilirsiniz. Görselin arka planını siz seçersiniz: sahneler, gökyüzü renkleri ya da kendi fotoğrafınız. Instagram, WhatsApp ve Facebook hikâyelerine tam oturur.',
         ],
@@ -632,7 +632,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         kartGoster: true,
         yetenek: 'sesDosyasi',
     },
-    // iPhone "Namazda sessiz" — Odak + Kısayollar rehberi (Android'de Camideyim + Namaz modu var).
+    // iPhone "Namazda sessiz" — Odak + Kestirmeler rehberi (Android'de Camideyim + Namaz modu var).
     {
         id: 'ios-namazda-sessiz-odak',
         platformlar: ['ios'],
@@ -642,12 +642,12 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama:
             'Namaz odağını bir kez kurun: camiye ya da kendi belirlediğiniz bir yere varınca iPhone sessize geçer, ayrılınca eski hâline döner.',
         detayAciklama:
-            'iPhone sessize almayı yalnız Odak ile yapar; uygulama bunu kendisi açamaz. Ayarlar > Namazda sessiz sayfası üç kısa adımda yol gösterir: Namaz odağını oluşturun, yakınınızdaki caminin adıyla konum ekleyin, isterseniz Kısayollar ile vakit girdikten sonraki dakikalarda da açılsın. Namaz odağı açıkken hatırlatmalarımız ses çıkarmadan ve ekranı yakmadan gelir.',
+            'iPhone sessize almayı yalnız Odak ile yapar; uygulama bunu kendisi açamaz. Ayarlar > Namazda sessiz sayfası üç kısa adımda yol gösterir: Namaz odağını oluşturun, yakınınızdaki caminin adıyla konum ekleyin, isterseniz Kestirmeler ile vakit girdikten sonraki dakikalarda da açılsın. Namaz odağı açıkken hatırlatmalarımız ses çıkarmadan ve ekranı yakmadan gelir.',
         detaylar: [
             'Camiye varınca açılan, çıkınca kapanan Namaz odağı',
             'Yakınınızdaki camiler listede, adına dokunup Haritalar’da görün',
             'Ev, iş ya da başka bir yer için de aynı yol',
-            'Kısayollar ile vakit girdikten sonraki dakikalarda sessiz',
+            'Kestirmeler ile vakit girdikten sonraki dakikalarda sessiz',
             'Odak açıkken hatırlatmalar sessiz gelir, hiçbiri kaybolmaz',
         ],
         ikon: 'volume-mute',
@@ -1022,24 +1022,24 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
             'Aynı vakit için günde en fazla bir kez sorulur',
         ],
     },
-    // Siri, Kısayollar ve Odak filtresi (#279) — yalnız iPhone; kart kapalı.
+    // Siri, Kestirmeler ve Odak filtresi (#279) — yalnız iPhone; kart kapalı.
     {
         id: 'ios-siri-kisayollar-odak',
         platformlar: ['ios'],
         surum: '0.57.0',
         tarih: '2026-10-20',
-        baslik: "iPhone'da Siri, Kısayollar ve Odak",
+        baslik: "iPhone'da Siri, Kestirmeler ve Odak",
         aciklama:
             "Siri'ye sıradaki namazı sorabilir, kıldığınız vakti sesinizle işaretleyebilir ve \"Namaz\" Odağınızda hatırlatmaları sessize alabilirsiniz.",
         detayAciklama:
-            "Kurulum gerekmez: \"Namaz Akışı sıradaki namaz ne zaman\", \"Namaz Akışı şu anki vakti kıldım\" ya da \"Namaz Akışı kıbleyi aç\" demeniz yeterli. Aynı eylemler Kısayollar uygulamasında, Spotlight aramasında ve Eylem düğmesinde de görünür. Kıldım işaretlemesi siz onayladıktan sonra yapılır ve uygulamayı açtığınızda takviminize işlenir. Ayarlar > Odak bölümünden kendi Odağınıza Namaz Akışı filtresini ekleyip \"Hatırlatmaları sessiz ver\"i açarsanız, o Odak açıkken namaz hatırlatmaları ekranı yakmadan ve ses çıkarmadan gelir.",
+            "Kurulum gerekmez: \"Namaz Akışı sıradaki namaz ne zaman\", \"Namaz Akışı şu anki vakti kıldım\" ya da \"Namaz Akışı kıbleyi aç\" demeniz yeterli. Aynı eylemler Kestirmeler uygulamasında, Spotlight aramasında ve Eylem düğmesinde de görünür. Kıldım işaretlemesi siz onayladıktan sonra yapılır ve uygulamayı açtığınızda takviminize işlenir. Ayarlar > Odak bölümünden kendi Odağınıza Namaz Akışı filtresini ekleyip \"Hatırlatmaları sessiz ver\"i açarsanız, o Odak açıkken namaz hatırlatmaları ekranı yakmadan ve ses çıkarmadan gelir.",
         ikon: 'microphone',
         kartGoster: false,
         detaylar: [
             'Siri sıradaki namazı ve giriş saatini söyler',
             '"Şu anki vakti kıldım" onayınızla işaretler',
             'Odak filtresi açıkken hatırlatmalar en fazla 3 saat sessiz gelir',
-            'Kısayollar için yeni eylemler: sıradaki vaktin adı, sıradaki vakte kalan dakika, şu anki vakit kılındı mı',
+            'Kestirmeler için yeni eylemler: sıradaki vaktin adı, sıradaki vakte kalan dakika, şu anki vakit kılındı mı',
             'Bu eylemlerle "Eğer" bloğu kurup kendi otomasyonunuzu yazabilirsiniz',
         ],
     },

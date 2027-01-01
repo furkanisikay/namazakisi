@@ -156,11 +156,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Włącz',
   },
   ios: {
-    adim1:
-      'W aplikacji Skróty utwórz nowy skrót. Najpierw dodaj czynność „Obraz wersetu dnia”, a potem czynność ustawiającą zdjęcie tapety (wyszukaj „Tapeta”).',
+    eylemAdi: 'Obraz wersetu dnia',
+    adim1: 'Wybierz godzinę po Fadżr (np. 07:30)',
+    adim2: 'Dodaj te dwie czynności po kolei',
+    adim3: 'Stuknij strzałkę w czynności tapety, wyłącz tę opcję i zapisz',
     kisayollariAcin: 'Otwórz Skróty',
-    adim2: 'W Skrótach, na karcie Automatyzacja, utwórz nową automatyzację Pora dnia i wybierz godzinę po Fadżr (np. 07:30).',
-    adim3: 'Wybierz Uruchom natychmiast i podłącz dodany skrót.',
     gorseliKaydedin: 'Zapisz dzisiejszy obraz',
   },
 };

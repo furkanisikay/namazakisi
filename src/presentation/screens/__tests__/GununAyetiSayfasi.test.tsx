@@ -10,6 +10,8 @@ import { GununAyetiSayfasi } from '../GununAyetiSayfasi';
 import { ayetPaylasimMetni } from '../../components/gununAyeti/ekran/PaylasPaneli';
 import * as gununAyeti from '../../../core/icerik/gununAyeti';
 import { VARSAYILAN_DUVAR_AYARI } from '../../../core/icerik/gununAyetiYuku';
+import { kestirmeAdlari } from '../../../core/siri/kestirmeAdlari';
+import { cihazYerelAyari } from '../../../domain/services/DilServisi';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 import { aktifDiliKur, aktifDilSifirla, sozluk } from '../../../core/dil/aktifDil';
 import { DILLER } from '../../../core/dil/diller';
@@ -438,14 +440,16 @@ describe('GununAyetiSayfasi', () => {
             expect(mockSetOptions).toHaveBeenLastCalledWith({ statusBarStyle: 'dark' });
         });
 
-        it('kurulum Kısayollar\'ı açar ve önizler; Android köprüsüne dokunmaz', async () => {
+        it('kurulum yeni otomasyon listesini açar, önizlemeyi kapattırır ve görünümü gösterir; Android köprüsüne dokunmaz', async () => {
             const baglanti = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
             const e = await ac();
             expect(e.queryByTestId('gunun-ayeti-duvar-anahtar')).toBeNull();
             fireEvent.press(e.getByTestId('gunun-ayeti-kur'));
             expect(e.getByText(/Bazı âlimler/)).toBeTruthy();
             fireEvent.press(e.getByTestId('gunun-ayeti-kisayollar'));
-            expect(baglanti).toHaveBeenCalledWith('shortcuts://');
+            expect(baglanti).toHaveBeenCalledWith('shortcuts://create-automation');
+            // Önizleme açık kalırsa otomasyon onay bekler; rehber kapatmayı söylemek zorundadır.
+            expect(e.getByTestId('gunun-ayeti-yol-toggle-off').props.accessibilityLabel).toBe(kestirmeAdlari(cihazYerelAyari()).onizleme);
             fireEvent.press(e.getByTestId('gunun-ayeti-nasil-duracak'));
             expect(e.getByTestId('gunun-ayeti-onizleme')).toBeTruthy();
             // Kişi istediği için açıldı: kendiliğinden kapanmaz, kapatma düğmesi görünür.

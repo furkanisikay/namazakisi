@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Bofungola',
   },
   ios: {
-    adim1:
-      'Na aplikasiɔ Shortcuts, bosala shortcut ya sika. Bobakisa liboso mosala "Elilingi ya molɔngɔ ya mokɔlɔ", nsima mosala oyo etiaka foto ya ekran (boluka "Wallpaper").',
+    eylemAdi: 'Elilingi ya molɔngɔ ya mokɔlɔ',
+    adim1: 'Bopona ngonga nsima ya Fajr (ndakisa 07:30)',
+    adim2: 'Bobakisa misala oyo mibale na molɔngɔ',
+    adim3: 'Bofina likonga na mosala ya wallpaper, bokanga option oyo mpe bobomba',
     kisayollariAcin: 'Bofungola Shortcuts',
-    adim2: 'Na Shortcuts, na litɛndɛ Automation, bosala automation ya sika ya Time of Day mpe bopona ngonga nsima ya Fajr (ndakisa 07:30).',
-    adim3: 'Bopona Run Immediately mpe bokangisa shortcut oyo bobakisaki.',
     gorseliKaydedin: 'Bobomba elilingi ya lɛlɔ',
   },
 };

@@ -153,10 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Turn on',
   },
   ios: {
-    adim1: 'In Shortcuts, add the "Verse of the day image" action and, below it, the action that sets the wallpaper (search for "Wallpaper")',
+    eylemAdi: 'Verse of the day image',
+    adim1: 'Choose a time after Fajr (for example 07:30)',
+    adim2: 'Add these two actions in order',
+    adim3: 'Tap the arrow in the wallpaper action, turn off this option, then save',
     kisayollariAcin: 'Open Shortcuts',
-    adim2: 'Set the automation to a time after Fajr',
-    adim3: 'Choose "Run Immediately"; the rest happens by itself',
     gorseliKaydedin: "Save today's image",
   },
 };

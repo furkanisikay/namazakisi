@@ -39,7 +39,7 @@ export const gununAyeti = {
   siklik: {
     gunluk: 'Günde bir',
     iosNot:
-      'Widget kendiliğinden değişir. Duvar kâğıdı da gün içinde değişsin isterseniz Kısayollar\'a istediğiniz saatlerde ek otomasyonlar ekleyebilirsiniz.',
+      'Widget kendiliğinden değişir. Duvar kâğıdı da gün içinde değişsin isterseniz Kestirmeler\'e istediğiniz saatlerde ek otomasyonlar ekleyebilirsiniz.',
   },
   /** Ayetin yanında bilgi (`core/icerik/gununBilgisi.ts`): seçim adları, soru kalıbı, widget ve ana sayfa. */
   bilgi: {
@@ -91,7 +91,7 @@ export const gununAyeti = {
     okunurluk: 'Okunurluk',
     okunurlukAciklama: 'Yazı rengi ve karartma fotoğrafa göre ayarlanır.',
     fotoKaydedilemedi: 'Fotoğraf kaydedilemedi. Başka bir fotoğraf deneyin.',
-    fotoAktarilamadi: 'Fotoğraf Kısayollar görseline aktarılamadı. Uygulamayı güncelledikten sonra fotoğrafı yeniden seçin.',
+    fotoAktarilamadi: 'Fotoğraf Kestirmeler görseline aktarılamadı. Uygulamayı güncelledikten sonra fotoğrafı yeniden seçin.',
     yaziTipleri: { klasik: 'Klasik', zarif: 'Zarif', sade: 'Sade' },
     boyut: 'Boyut',
     hiza: 'Hizalama',
@@ -116,7 +116,7 @@ export const gununAyeti = {
       olcumBaslik: 'Saatin yerini ölçün',
       olcumAciklama: 'Saatin yeri kilit ekranınızın görüntüsünden bulunur. Görüntü saklanmaz.',
       adimAndroid: 'Duvar kâğıdını açın ve "Uygulayın" ile uygulayın.',
-      adimIos: 'Duvar kâğıdının ayarlanması için kısayolu bir kez çalıştırın.',
+      adimIos: 'Duvar kâğıdının ayarlanması için kestirmeyi bir kez çalıştırın.',
       adimGoruntu: 'Bildirimleri temizleyin, telefonu kilitleyin ve kilit ekranının ekran görüntüsünü alın.',
       adimSecin: 'Uygulamaya dönün ve bu görüntüyü seçin.',
       goruntuSecin: 'Görüntüyü seçin',
@@ -126,7 +126,7 @@ export const gununAyeti = {
           'Bu görüntü son uygulanan duvar kâğıdıyla eşleşmedi. Duvar kâğıdını uyguladıktan sonra alınmış bir kilit ekranı görüntüsü seçin.',
         bulunamadi: 'Görüntüde saat bulunamadı; kenarları elle ayarlayabilirsiniz.',
         referansYokAndroid: 'Önce ayarlardan duvar kâğıdını açıp uygulayın; ölçüm son uygulanan görselle yapılır.',
-        referansYokIos: 'Önce Kısayollar ile duvar kâğıdını bir kez uygulayın.',
+        referansYokIos: 'Önce Kestirmeler ile duvar kâğıdını bir kez uygulayın.',
         okunamadi: 'Görüntü okunamadı. Kilit ekranının tam ekran görüntüsünü seçin.',
       },
     },
@@ -139,7 +139,7 @@ export const gununAyeti = {
     kilitte: 'Kilit ekranında da dursun',
     herGunImsakta: 'Her gün imsakta yenilenir',
     yenilenir: 'Kendiliğinden yenilenir',
-    birKezKurulur: 'Kısayollar ile bir kez kurulur',
+    birKezKurulur: 'Kestirmeler ile bir kez kurulur',
     digerleri: 'Widget ve diğerleri',
     siklikBaslik: 'Ne gelsin, ne zaman gelsin',
     saatBasi: 'Saat başı',
@@ -172,12 +172,14 @@ export const gununAyeti = {
       'Her gün imsakta kilit ekranınıza günün ayeti gelir. Şu anki duvar kâğıdınızı uygulama saklayamaz: kapatırsanız onu galeriden kendiniz seçersiniz.',
     acin: 'Açın',
   },
-  /** iPhone: uygulama duvar kâğıdını kendisi değiştiremez, Kısayollar otomasyonu değiştirir. */
+  /** iPhone: uygulama duvar kâğıdını kendisi değiştiremez, Kestirmeler otomasyonu değiştirir. */
   ios: {
-    adim1: 'Kısayollar\'da "Günün ayeti görseli" eylemini, altına da duvar kâğıdını ayarlayan eylemi ekleyin ("Duvar kâğıdı" diye aratın)',
-    adim2: 'Otomasyonu imsaktan sonraki bir saate kurun',
-    adim3: '"Hemen Çalıştır" seçin, gerisi kendiliğinden olur',
-    kisayollariAcin: "Kısayollar'ı açın",
+    /** Uygulamanın Kestirmeler'deki işlem adı (lproj ile aynı; nöbetçi `kestirmeAdlari.test.ts`). */
+    eylemAdi: 'Günün ayeti görseli',
+    adim1: 'İmsaktan sonraki bir saati seçin (örneğin 07:30)',
+    adim2: 'Bu iki işlemi sırayla ekleyin',
+    adim3: 'Duvar kâğıdı işlemindeki oka dokunun, bu seçeneği kapatıp onaylayın',
+    kisayollariAcin: "Kestirmeler'i açın",
     gorseliKaydedin: 'Bugünün görselini kaydedin',
   },
 } as const;

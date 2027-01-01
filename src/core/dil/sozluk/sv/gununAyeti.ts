@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Slå på',
   },
   ios: {
-    adim1:
-      'Skapa en ny genväg i appen Genvägar. Lägg först till åtgärden ”Bild för dagens vers”, sedan åtgärden som ställer in bakgrundsbilden (sök efter ”Bakgrundsbild”).',
+    eylemAdi: 'Bild för dagens vers',
+    adim1: 'Välj en tid efter Fajr (till exempel 07:30)',
+    adim2: 'Lägg till de här två åtgärderna i ordning',
+    adim3: 'Tryck på pilen i åtgärden för bakgrundsbilden, stäng av det här alternativet och spara',
     kisayollariAcin: 'Öppna Genvägar',
-    adim2: 'I Genvägar, på fliken Automation, skapa en ny automation för Tid på dagen och välj en tid efter Fajr (till exempel 07:30).',
-    adim3: 'Välj Kör direkt och koppla genvägen du lade till.',
     gorseliKaydedin: 'Spara dagens bild',
   },
 };

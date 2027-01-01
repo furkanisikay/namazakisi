@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Aktivizojeni',
   },
   ios: {
-    adim1:
-      'Në aplikacionin Shortcuts krijoni një shkurtore të re. Shtoni fillimisht veprimin "Figura e ajetit të ditës", pastaj veprimin që vendos foton e sfondit (kërkoni "Wallpaper").',
+    eylemAdi: 'Figura e ajetit të ditës',
+    adim1: 'Zgjidhni një orë pas sabahut (për shembull 07:30)',
+    adim2: 'Shtoni këto dy veprime me radhë',
+    adim3: 'Prekni shigjetën te veprimi i sfondit, fikeni këtë opsion dhe ruajeni',
     kisayollariAcin: 'Hapni Shortcuts',
-    adim2: 'Te Shortcuts, në skedën Automation, krijoni një automatizim të ri Time of Day dhe zgjidhni një orë pas sabahut (për shembull 07:30).',
-    adim3: 'Zgjidhni Run Immediately dhe lidhni shkurtoren që shtuat.',
     gorseliKaydedin: 'Ruani figurën e sotme',
   },
 };

@@ -18,7 +18,7 @@
 
 // NamazOtomasyonIntentleri.swift
 "Sıradaki vaktin adı" = "Sıradaki vaktin adı";
-"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz.";
+"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Sıradaki namaz vaktinin adını verir. Kestirmeler'de koşul olarak kullanabilirsiniz.";
 "Sıradaki vakte kalan dakika" = "Sıradaki vakte kalan dakika";
 "Sıradaki namaz vaktinin girmesine kaç dakika kaldığını verir. Bilgi yoksa -1 döner." = "Sıradaki namaz vaktinin girmesine kaç dakika kaldığını verir. Bilgi yoksa -1 döner.";
 "Şu anki vakit kılındı mı?" = "Şu anki vakit kılındı mı?";
@@ -26,7 +26,7 @@
 
 // NamazSessizlikIntentleri.swift
 "Namaz sessizliği" = "Namaz sessizliği";
-"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır.";
+"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kestirmeler'de Odak'ı açmak için kullanılır.";
 "Süre (dakika)" = "Süre (dakika)";
 "Vakit girdikten sonraki ${dakika} dakika" = "Vakit girdikten sonraki ${dakika} dakika";
 "Namaz sessizliğinin bitişi" = "Namaz sessizliğinin bitişi";
@@ -52,7 +52,7 @@
 
 // GununAyetiGorseliIntent.swift (+ NamazKisayollari.swift shortTitle)
 "Günün ayeti görseli" = "Günün ayeti görseli";
-"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz.";
+"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kestirmeler'de Duvar Kâğıdı Fotoğrafını Ayarla adımıyla kullanabilirsiniz.";
 "Günün ayetini hazırlamak için uygulamayı bir kez açın." = "Günün ayetini hazırlamak için uygulamayı bir kez açın.";
 "Görsel hazırlanamadı. Biraz sonra yeniden deneyin." = "Görsel hazırlanamadı. Biraz sonra yeniden deneyin.";
 "Özel anlar" = "Özel anlar";

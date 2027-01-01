@@ -328,7 +328,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. Вижте в Карти.',
     baskaYer: 'По същия начин можете да добавите местоположение за дома, работата или друго място.',
     adim3: 'Включване във времената за намаз',
-    yolOtomasyon: ['Бързи команди', 'Автоматизация', '+', 'Приложение', 'Namaz Akışı', 'Е отворено'],
+    yolOtomasyon: ['Команди', 'Автоматизация', '+', 'Приложение', 'Namaz Akışı', 'Е отворено'],
     eylemSessizlik: 'Тишина за намаз',
     eylemSessizlikAyrinti: '{dk}-те минути след настъпване на времето за намаз',
     eylemEger: 'Ако',
@@ -338,8 +338,8 @@ export const cami: Sozluk['cami'] = {
     sessizlikSuresi: 'Продължителност на тишината',
     dk: 'мин',
     hemenCalistir: 'В автоматизацията изберете „Изпълнявай незабавно“. Когато докоснете известие за време за намаз, iPhone превключва на Фокус „Намаз“.',
-    kisayollariAcin: 'Отворете „Бързи команди“',
-    kisayollarAcilamadi: '„Бързи команди“ не можаха да се отворят. Приложението може да е изтрито; можете да го инсталирате от App Store.',
+    kisayollariAcin: 'Отворете „Команди“',
+    kisayollarAcilamadi: '„Команди“ не можаха да се отворят. Приложението може да е изтрито; можете да го инсталирате от App Store.',
   },
   /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
   kildinizMi: {

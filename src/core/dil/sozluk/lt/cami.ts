@@ -4,7 +4,7 @@ import type { Sozluk } from '../tr';
 /**
  * Tyla maldos metu: „Esu mečetėje“, Maldos režimas, „Mano mečetės“ žemėlapis, iPhone fokusavimo
  * vadovas. Mečečių PAVADINIMAI yra duomenys, neverčiami. Android „Netrukdyti“; iOS meniu
- * pavadinimai (Fokusavimas, Spartieji klavišai) DOĞRULANMADI.
+ * pavadinimai (Fokusavimas, Komandos) DOĞRULANMADI.
  */
 export const cami: Sozluk['cami'] = {
   ondalik: ',',
@@ -334,7 +334,7 @@ export const cami: Sozluk['cami'] = {
     camiErisim: '{ad}, {mesafe}. Žiūrėti žemėlapiuose.',
     baskaYer: 'Namų, darbo ar kitos vietos vietovę galite pridėti tuo pačiu keliu.',
     adim3: 'Įjungti maldų laikais',
-    yolOtomasyon: ['Spartieji klavišai', 'Automatizavimas', '+', 'Programa', 'Namaz Akışı', 'Atidarius'],
+    yolOtomasyon: ['Komandos', 'Automatizavimas', '+', 'Programa', 'Namaz Akışı', 'Atidarius'],
     eylemSessizlik: 'Maldos tyla',
     eylemSessizlikAyrinti: '{dk} min. po maldos laiko pradžios',
     eylemEger: 'Jei',
@@ -344,8 +344,8 @@ export const cami: Sozluk['cami'] = {
     sessizlikSuresi: 'Tylos trukmė',
     dk: 'min.',
     hemenCalistir: 'Automatizavime pasirinkite „Vykdyti iškart“. Palietus maldos laiko pranešimą, iPhone persijungs į fokusavimą „Malda“.',
-    kisayollariAcin: 'Atidaryti „Spartieji klavišai“',
-    kisayollarAcilamadi: 'Nepavyko atidaryti „Spartieji klavišai“. Galbūt programa ištrinta; ją galite įdiegti iš „App Store“.',
+    kisayollariAcin: 'Atidaryti „Komandos“',
+    kisayollarAcilamadi: 'Nepavyko atidaryti „Komandos“. Galbūt programa ištrinta; ją galite įdiegti iš „App Store“.',
   },
   /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
   kildinizMi: {

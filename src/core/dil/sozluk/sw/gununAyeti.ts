@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Washa',
   },
   ios: {
-    adim1:
-      'Katika programu ya Shortcuts, unda njia mkato mpya. Ongeza kwanza kitendo cha "Picha ya aya ya siku", kisha kitendo kinachoweka picha ya mandhari (tafuta "Wallpaper").',
+    eylemAdi: 'Picha ya aya ya siku',
+    adim1: 'Chagua saa baada ya Alfajiri (kwa mfano 07:30)',
+    adim2: 'Ongeza vitendo hivi viwili kwa mpangilio',
+    adim3: 'Gusa mshale katika kitendo cha mandhari, zima chaguo hili kisha uhifadhi',
     kisayollariAcin: 'Fungua Shortcuts',
-    adim2: 'Katika Shortcuts, kwenye kichupo cha Automation, unda otomatiki mpya ya Time of Day na uchague saa baada ya Alfajiri (kwa mfano 07:30).',
-    adim3: 'Chagua Run Immediately na uunganishe njia mkato uliyoongeza.',
     gorseliKaydedin: 'Hifadhi picha ya leo',
   },
 };

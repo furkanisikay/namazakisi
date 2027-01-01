@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'I-on',
   },
   ios: {
-    adim1:
-      'Sa app na Shortcuts, gumawa ng bagong shortcut. Idagdag muna ang action na "Verse of the day image", pagkatapos ang action na nagtatakda ng wallpaper na larawan (hanapin ang "Wallpaper").',
+    eylemAdi: 'Larawan ng talata ng araw',
+    adim1: 'Pumili ng oras pagkatapos ng Fajr (halimbawa 07:30)',
+    adim2: 'Idagdag ang dalawang action na ito nang sunod-sunod',
+    adim3: 'I-tap ang arrow sa action ng wallpaper, i-off ang opsyong ito, at i-save',
     kisayollariAcin: 'Buksan ang Shortcuts',
-    adim2: 'Sa Shortcuts, sa tab na Automation, gumawa ng bagong automation na Time of Day at pumili ng oras pagkatapos ng Fajr (halimbawa 07:30).',
-    adim3: 'Piliin ang Run Immediately at ikonekta ang idinagdag ninyong shortcut.',
     gorseliKaydedin: 'I-save ang larawan ngayon',
   },
 };

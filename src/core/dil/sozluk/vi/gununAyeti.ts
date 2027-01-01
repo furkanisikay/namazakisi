@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Bật',
   },
   ios: {
-    adim1:
-      'Trong ứng dụng Phím tắt, tạo một phím tắt mới. Thêm tác vụ “Ảnh câu Kinh hôm nay” trước, sau đó thêm tác vụ đặt ảnh làm hình nền (tìm “Hình nền”).',
+    eylemAdi: 'Ảnh câu Kinh hôm nay',
+    adim1: 'Chọn một giờ sau Fajr (ví dụ 07:30)',
+    adim2: 'Thêm hai tác vụ này theo thứ tự',
+    adim3: 'Chạm vào mũi tên trong tác vụ hình nền, tắt tùy chọn này rồi lưu',
     kisayollariAcin: 'Mở Phím tắt',
-    adim2: 'Trong Phím tắt, ở thẻ Tự động hóa, tạo một mục tự động hóa Thời gian trong ngày mới và chọn một giờ sau Fajr (ví dụ 07:30).',
-    adim3: 'Chọn Chạy ngay lập tức và kết nối phím tắt bạn đã thêm.',
     gorseliKaydedin: 'Lưu ảnh hôm nay',
   },
 };

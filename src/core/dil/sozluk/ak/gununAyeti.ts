@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Bue',
   },
   ios: {
-    adim1:
-      'Wɔ Shortcuts app no mu no, yɛ shortcut foforo. Di kan fa "Ɛnnɛ Aaya mfoni" dwumadie no ka ho, na afei dwumadie a ɛde skrin mfoni to hɔ no (hwehwɛ "Wallpaper").',
+    eylemAdi: 'Ɛnnɛ Aaya mfoni',
+    adim1: 'Paw berɛ bi wɔ Fajr akyi (sɛ nhwɛsoɔ 07:30)',
+    adim2: 'Di kan fa "Ɛnnɛ Aaya mfoni" dwumadie no ka ho, na afei dwumadie a ɛde skrin mfoni to hɔ no (hwehwɛ "Wallpaper")',
+    adim3: 'Show Preview: Ato mu',
     kisayollariAcin: 'Bue Shortcuts',
-    adim2: 'Wɔ Shortcuts mu, wɔ Automation ntab no so, yɛ Time of Day automation foforo na paw berɛ bi wɔ Fajr akyi (sɛ nhwɛsoɔ 07:30).',
-    adim3: 'Paw Run Immediately na fa shortcut a wode kaa ho no bɔ mu.',
     gorseliKaydedin: 'Sie ɛnnɛ mfoni no',
   },
 };

@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Ativar',
   },
   ios: {
-    adim1:
-      'Na aplicação Atalhos, crie um novo atalho. Adicione primeiro a ação "Imagem do versículo do dia" e depois a ação que define a fotografia do papel de parede (pesquise "Papel de parede").',
+    eylemAdi: 'Imagem do versículo do dia',
+    adim1: 'Escolha uma hora depois do Fajr (por exemplo, 07:30)',
+    adim2: 'Adicione estas duas ações por ordem',
+    adim3: 'Toque na seta na ação do papel de parede, desative esta opção e guarde',
     kisayollariAcin: 'Abrir Atalhos',
-    adim2: 'Em Atalhos, no separador Automatização, crie uma nova automatização Hora do dia e escolha uma hora depois do Fajr (por exemplo, 07:30).',
-    adim3: 'Escolha Executar imediatamente e associe o atalho que adicionou.',
     gorseliKaydedin: 'Guardar a imagem de hoje',
   },
 };

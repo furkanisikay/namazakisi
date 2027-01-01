@@ -154,11 +154,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Aanzetten',
   },
   ios: {
-    adim1:
-      'Maak in de app Opdrachten een nieuwe opdracht. Voeg eerst de actie "Afbeelding van het vers van de dag" toe en daarna de actie die de achtergrondfoto instelt (zoek op "Achtergrond").',
+    eylemAdi: 'Afbeelding van het vers van de dag',
+    adim1: 'Kies een tijd na Fajr (bijvoorbeeld 07:30)',
+    adim2: 'Voeg deze twee acties in volgorde toe',
+    adim3: 'Tik op de pijl in de achtergrondactie, schakel deze optie uit en bewaar',
     kisayollariAcin: 'Opdrachten openen',
-    adim2: 'Maak in Opdrachten op het tabblad Automatisering een nieuwe automatisering voor een tijdstip en kies een tijd na Fajr (bijvoorbeeld 07:30).',
-    adim3: 'Kies "Voer direct uit" en koppel de opdracht die u hebt toegevoegd.',
     gorseliKaydedin: 'Afbeelding van vandaag bewaren',
   },
 };

@@ -18,7 +18,7 @@
 
 // NamazOtomasyonIntentleri.swift
 "Sıradaki vaktin adı" = "Kitos maldos pavadinimas";
-"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Pateikia kitos maldos pavadinimą. Sparčiuosiuose klavišuose galite jį naudoti kaip sąlygą.";
+"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Pateikia kitos maldos pavadinimą. Komandose galite jį naudoti kaip sąlygą.";
 "Sıradaki vakte kalan dakika" = "Minutės iki kitos maldos";
 "Sıradaki namaz vaktinin girmesine kaç dakika kaldığını verir. Bilgi yoksa -1 döner." = "Pateikia, kiek minučių liko iki kitos maldos laiko pradžios. Jei informacijos nėra, grąžina -1.";
 "Şu anki vakit kılındı mı?" = "Ar dabartinė malda pažymėta kaip atlikta?";
@@ -26,7 +26,7 @@
 
 // NamazSessizlikIntentleri.swift
 "Namaz sessizliği" = "Maldos tyla";
-"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Grąžina „true“ per pirmąsias minutes nuo maldos laiko pradžios. Naudojama sparčiuosiuose klavišuose Fokusavimui įjungti.";
+"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Grąžina „true“ per pirmąsias minutes nuo maldos laiko pradžios. Naudojama programoje „Komandos“ Fokusavimui įjungti.";
 "Süre (dakika)" = "Trukmė (minutėmis)";
 "Vakit girdikten sonraki ${dakika} dakika" = "${dakika} min. nuo maldos laiko pradžios";
 "Namaz sessizliğinin bitişi" = "Maldos tylos pabaiga";
@@ -52,7 +52,7 @@
 
 // GununAyetiGorseliIntent.swift (+ NamazKisayollari.swift shortTitle)
 "Günün ayeti görseli" = "Dienos ajato paveikslėlis";
-"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Pateikia šiandienos ajatą kaip jūsų ekrano dydžio paveikslėlį. Sparčiuosiuose klavišuose galite jį naudoti su veiksmu „Nustatyti ekrano foną“.";
+"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Pateikia šiandienos ajatą kaip jūsų ekrano dydžio paveikslėlį. Komandose galite jį naudoti su veiksmu „Nustatyti ekrano foną“.";
 "Günün ayetini hazırlamak için uygulamayı bir kez açın." = "Kad paruoštumėte dienos ajatą, vieną kartą atidarykite programą.";
 "Görsel hazırlanamadı. Biraz sonra yeniden deneyin." = "Nepavyko paruošti paveikslėlio. Netrukus bandykite dar kartą.";
 "Özel anlar" = "Ypatingos akimirkos";

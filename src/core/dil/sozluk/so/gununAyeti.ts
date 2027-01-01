@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Shid',
   },
   ios: {
-    adim1:
-      'Barnaamijka "Shortcuts", samee gaagaabin cusub. Marka hore ku dar ficilka "Sawirka aayadda maanta", kadib ficilka dejinaya sawirka asalka (raadi "Wallpaper").',
+    eylemAdi: 'Sawirka aayadda maanta',
+    adim1: 'Dooro waqti ka dambeeya Subax (tusaale 07:30)',
+    adim2: 'Marka hore ku dar ficilka "Sawirka aayadda maanta", kadib ficilka dejinaya sawirka asalka (raadi "Wallpaper")',
+    adim3: 'Show Preview: Dansan',
     kisayollariAcin: 'Fur "Shortcuts"',
-    adim2: '"Shortcuts" gudahiisa, tabka "Automation", samee otomaatig cusub oo "Time of Day" ah oo dooro waqti ka dambeeya Subax (tusaale 07:30).',
-    adim3: 'Dooro "Run Immediately" oo ku xir gaagaabinta aad ku dartay.',
     gorseliKaydedin: 'Kaydi sawirka maanta',
   },
 };

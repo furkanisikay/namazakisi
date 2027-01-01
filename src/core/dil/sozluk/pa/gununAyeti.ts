@@ -158,11 +158,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'چالو کرو',
   },
   ios: {
-    adim1:
-      'Shortcuts ایپ وچ نواں شارٹ کٹ بناؤ۔ پہلاں “اج دی آیت دی تصویر” والا ایکشن، فیر وال پیپر دی تصویر لاون والا ایکشن شامل کرو (“Wallpaper” لبھو)۔',
+    eylemAdi: 'اج دی آیت دی تصویر',
+    adim1: 'فجر توں بعد دا کوئی وقت چُنو (جیویں 07:30)',
+    adim2: 'پہلاں “اج دی آیت دی تصویر” والا ایکشن، فیر وال پیپر دی تصویر لاون والا ایکشن شامل کرو (“Wallpaper” لبھو)',
+    adim3: 'Show Preview: بند',
     kisayollariAcin: 'Shortcuts کھولو',
-    adim2: 'Shortcuts وچ Automation ٹیب تے نویں Time of Day آٹومیشن بناؤ تے فجر توں بعد دا کوئی وقت چُنو (جیویں 07:30)۔',
-    adim3: 'Run Immediately چُنو تے اپنا شامل کیتا ہویا شارٹ کٹ جوڑو۔',
     gorseliKaydedin: 'اج دی تصویر محفوظ کرو',
   },
 };

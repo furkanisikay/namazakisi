@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'ߊ߬ ߘߊߦߟߍ߬',
   },
   ios: {
-    adim1:
-      'Shortcuts ߔߏߙߏߜߊߙߊߡߎ ߞߐ߬ߣߐ߸ ߊߟߎ߫ ߦߋ߫ Shortcut ߞߎߘߊ ߘߌߟߊ߲. ߊߟߎ߫ ߦߋ߫ "Verse of the day image" ߓߊ߯ߙߊ ߟߊ߫ ߝߟߐ߸ ߏ߬ ߞߐߝߍ߬ ߓߊ߯ߙߊ ߡߌ߲߬ ߓߍ߫ ߞߐߜߐߖߊ ߖߊ߭ ߟߊ߫ (ߊߟߎ߫ ߦߋ߫ "Wallpaper" ߢߌߣߌ).',
+    eylemAdi: 'ߓߌ߬ ߊߦߊ ߖߊ߭',
+    adim1: 'ߊߟߎ߫ ߦߋ߫ ߥߊ߯ߕߌ߫ ߘߐ߫ ߛߎߥߊ߲ߘߌ߫ ߖߍߡߎߙߍ߲ ߞߐߝߍ߬ (ߡߌߛߊߟߌ ߟߊ߫ 07:30)',
+    adim2: 'ߊߟߎ߫ ߦߋ߫ "ߓߌ߬ ߊߦߊ ߖߊ߭" ߓߊ߯ߙߊ ߟߊ߫ ߝߟߐ߸ ߏ߬ ߞߐߝߍ߬ ߓߊ߯ߙߊ ߡߌ߲߬ ߓߍ߫ ߞߐߜߐߖߊ ߖߊ߭ ߟߊ߫ (ߊߟߎ߫ ߦߋ߫ "Wallpaper" ߢߌߣߌ)',
+    adim3: 'Show Preview: ߊ߬ ߘߊߕߎߜߎ߲ߠߍ߲',
     kisayollariAcin: 'Shortcuts ߘߊߦߟߍ߬',
-    adim2: 'Shortcuts ߞߐ߬ߣߐ߸ Automation ߕߊߓߎߟߎ ߞߊ߲߸ ߊߟߎ߫ ߦߋ߫ Time of Day Automation ߞߎߘߊ ߘߌߟߊ߲ ߞߊ߬ ߥߊ߯ߕߌ߫ ߘߐ߫ ߛߎߥߊ߲ߘߌ߫ ߖߍߡߎߙߍ߲ ߞߐߝߍ߬ (ߡߌߛߊߟߌ ߟߊ߫ 07:30).',
-    adim3: 'ߊߟߎ߫ ߦߋ߫ Run Immediately ߛߎߥߊ߲ߘߌ߫ ߞߊ߬ ߊߟߎ߫ ߦߋ߫ Shortcut ߡߌ߲߬ ߟߊ߫߸ ߏ߬ ߝߙߊ߬ ߊ߬ ߞߊ߲.',
     gorseliKaydedin: 'ߓߌ߬ ߖߊ߭ ߡߙߊ߬',
   },
 };

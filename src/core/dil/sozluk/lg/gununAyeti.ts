@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Kiteekeko',
   },
   ios: {
-    adim1:
-      'Mu app ya Shortcuts, kola shortcut empya. Sooka ogatteko ekikolwa “Ekifaananyi ky’aaya y’olwaleero”, oluvannyuma ekikolwa ekiteekawo ekifaananyi ky’emabega (noonya “Wallpaper”).',
+    eylemAdi: 'Ekifaananyi ky’aaya y’olwaleero',
+    adim1: 'Londa essaawa oluvannyuma lwa Subuhi (okugeza 07:30)',
+    adim2: 'Sooka ogatteko ekikolwa “Ekifaananyi ky’aaya y’olwaleero”, oluvannyuma ekikolwa ekiteekawo ekifaananyi ky’emabega (noonya “Wallpaper”)',
+    adim3: 'Show Preview: Kiggyiddwako',
     kisayollariAcin: 'Ggulawo Shortcuts',
-    adim2: 'Mu Shortcuts, ku kitundu Automation, kola automation empya eya Time of Day olonde essaawa oluvannyuma lwa Subuhi (okugeza 07:30).',
-    adim3: 'Londa Run Immediately ogatte ku shortcut gy’ogasseeko.',
     gorseliKaydedin: 'Tereka ekifaananyi kya leero',
   },
 };

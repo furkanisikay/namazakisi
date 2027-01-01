@@ -314,7 +314,7 @@ export const cami = {
       'Uygulama kapalıyken camide olduğunuzu anlamak için konum izni "Her zaman" olmalı. Ayarlardan izin verip buraya dönebilirsiniz.',
     ayarlariAcin: 'Ayarları açın',
   },
-  /** iPhone "Namazda sessiz" (Odak + Kısayollar) rehberi. */
+  /** iPhone "Namazda sessiz" (Odak + Kestirmeler) rehberi. */
   ios: {
     semaErisim: 'Camiye varınca ya da vakit girince iPhone Namaz odağına geçer; hatırlatmalar sessiz gelir.',
     camiyeVarinca: 'Camiye varınca',
@@ -342,7 +342,7 @@ export const cami = {
     camiErisim: "{ad}, {mesafe}. Haritalar'da görün.",
     baskaYer: 'Ev, iş ya da başka bir yer için aynı yoldan konum ekleyebilirsiniz.',
     adim3: 'Namaz vakitlerinde açılsın',
-    yolOtomasyon: ['Kısayollar', 'Otomasyon', '+', 'Uygulama', 'Namaz Akışı', 'Açıldığında'],
+    yolOtomasyon: ['Kestirmeler', 'Otomasyon', '+', 'Uygulama', 'Namaz Akışı', 'Açıldığında'],
     eylemSessizlik: 'Namaz sessizliği',
     eylemSessizlikAyrinti: 'Vakit girdikten sonraki {dk} dakika',
     eylemEger: 'Eğer',
@@ -351,9 +351,9 @@ export const cami = {
     eylemOdakAyrinti: 'Namaz açık, bitiş: Namaz sessizliğinin bitişi',
     sessizlikSuresi: 'Sessizlik süresi',
     dk: 'dk',
-    hemenCalistir: "Otomasyonda Hemen çalıştır'ı seçin. Vakit bildirimine dokunduğunuzda iPhone Namaz odağına geçer.",
-    kisayollariAcin: "Kısayollar'ı açın",
-    kisayollarAcilamadi: "Kısayollar açılamadı. Uygulama silinmiş olabilir; App Store'dan yükleyebilirsiniz.",
+    hemenCalistir: "Otomasyonda Hemen Çalıştır'ı seçin. Vakit bildirimine dokunduğunuzda iPhone Namaz odağına geçer.",
+    kisayollariAcin: "Kestirmeler'i açın",
+    kisayollarAcilamadi: "Kestirmeler açılamadı. Uygulama silinmiş olabilir; App Store'dan yükleyebilirsiniz.",
   },
   /** iPhone camiden çıkış sorusu (Android `camigeofence_kildiniz_mi` ile aynı söz). */
   kildinizMi: {

@@ -1,20 +1,21 @@
-/** iPhone: uygulama duvar kâğıdını kendisi değiştiremez; Kısayollar otomasyonu bir kez kurulur. */
+/** iPhone: uygulama duvar kâğıdını kendisi değiştiremez; Kestirmeler otomasyonu bir kez kurulur. */
 import * as React from 'react';
 import { Dimensions, Linking, Text, TouchableOpacity, View, type ViewInstance } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../../core/theme';
 import { gokMu } from '../../../../core/icerik/duvarCizimi';
+import { KESTIRME_OTOMASYON_ADRESI, kestirmeAdlari } from '../../../../core/siri/kestirmeAdlari';
+import { cihazYerelAyari } from '../../../../domain/services/DilServisi';
 import { useMetin } from '../../../hooks/useMetin';
 import { YonluIkon } from '../../common/YonluIkon';
 import { kisaBildirimGoster } from '../../common/KisaBildirim';
 import { IkonCipi } from '../../ortak/IkonCipi';
 import { NotSatiri } from '../../ortak/NotSatiri';
+import { YolCipleri } from '../../sessizIos/SessizIosParcalari';
 import { ayetGorseliniPaylas } from '../AyetGorseli';
 import { DuvarOnizleme, type DuvarOnizlemeProps } from '../duvar/DuvarOnizleme';
 import { useAyetSikligi } from '../duvar/useBugununAyeti';
 import { PanelBasligi, PanelDugmesi } from './PanelParcalari';
-
-const KISAYOLLAR_ADRESI = 'shortcuts://';
 
 interface Props extends Pick<DuvarOnizlemeProps, 'ayar' | 'ayet' | 'foto' | 'yaziTipleri'> {
   onKapat: () => void;
@@ -29,6 +30,7 @@ export const KilitKurulumPaneli: React.FC<Props> = ({ onKapat, onNasilDuracak, .
   const [mesgul, setMesgul] = React.useState(false);
   const { width, height } = Dimensions.get('screen');
   const { ayar } = cizim;
+  const ad = React.useMemo(() => kestirmeAdlari(cihazYerelAyari()), []);
 
   const gorseliKaydet = async () => {
     setMesgul(true);
@@ -42,9 +44,11 @@ export const KilitKurulumPaneli: React.FC<Props> = ({ onKapat, onNasilDuracak, .
   };
 
   const adimlar = [
-    { ikon: 'layer-group', metin: m.ios.adim1 },
-    { ikon: 'clock', metin: m.ios.adim2 },
-    { ikon: 'check', metin: m.ios.adim3 },
+    { ikon: 'clock', metin: m.ios.adim1, yol: [ad.saat, ad.hemen, ad.sonraki] },
+    // Kestirmeler varsayılan olarak ana ekranı da değiştirir; yalnız kilit isteyene yerini de seçtirir.
+    { ikon: 'layer-group', metin: m.ios.adim2, yol: [ad.yeni, m.ios.eylemAdi, ad.duvar, ...(ayar.yer === 'kilit' ? [ad.kilitli] : [])] },
+    // Önizleme açık kalırsa otomasyon her seferinde onay bekler, duvar kâğıdı kendiliğinden değişmez.
+    { ikon: 'toggle-off', metin: m.ios.adim3, yol: [ad.onizleme] },
   ];
 
   return (
@@ -65,18 +69,21 @@ export const KilitKurulumPaneli: React.FC<Props> = ({ onKapat, onNasilDuracak, .
           <IkonCipi ikon="lock" boyut="buyuk" />
         </View>
         {adimlar.map((a) => (
-          <View key={a.ikon} style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
+          <View key={a.ikon} style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 14 }}>
             <IkonCipi ikon={a.ikon} boyut="kucuk" />
-            <Text style={{ flex: 1, marginStart: 12, fontSize: 15, lineHeight: 21, color: renkler.metin }}>{a.metin}</Text>
+            <View style={{ flex: 1, marginStart: 12, gap: 8 }}>
+              <Text style={{ fontSize: 15, lineHeight: 21, color: renkler.metin }}>{a.metin}</Text>
+              <YolCipleri adimlar={a.yol} testID={`gunun-ayeti-yol-${a.ikon}`} />
+            </View>
           </View>
         ))}
-        {/* Vakte uyan gök, Kısayollar'ın çalıştığı andaki göktür: gün içinde ek otomasyon gerekir. */}
+        {/* Vakte uyan gök, otomasyonun çalıştığı andaki göktür: gün içinde ek otomasyon gerekir. */}
         {gunluk && ayar.vakteUysun && gokMu(ayar.zemin) ? <NotSatiri testID="gunun-ayeti-vakte-uysun-ios" metin={m.duvar.vakteUysunIos} style={{ marginTop: 12 }} /> : null}
         {/* Android'de onay penceresindeki notun karşılığı. */}
         <NotSatiri metin={m.ayar.arapcaNot} style={{ marginTop: 12 }} />
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
           <PanelDugmesi testID="gunun-ayeti-nasil-duracak" ikon="eye" metin={m.ekran.nasilDuracak} onPress={onNasilDuracak} />
-          <PanelDugmesi testID="gunun-ayeti-kisayollar" ana ikon="external-link-alt" metin={m.ios.kisayollariAcin} onPress={() => void Linking.openURL(KISAYOLLAR_ADRESI).catch(() => undefined)} />
+          <PanelDugmesi testID="gunun-ayeti-kisayollar" ana ikon="external-link-alt" metin={m.ios.kisayollariAcin} onPress={() => void Linking.openURL(KESTIRME_OTOMASYON_ADRESI).catch(() => undefined)} />
         </View>
         <TouchableOpacity
           testID="gunun-ayeti-gorsel-kaydet"

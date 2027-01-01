@@ -26,6 +26,7 @@ import { useAppSelector } from '../store/hooks';
 import { bugunuAl } from '../../core/utils/TarihYardimcisi';
 import { widgetVerisiOlustur } from '../../core/widget/widgetYuku';
 import { gununSessizlikPencereleri, namazSessizligi, SESSIZLIK_EN_AZ_DK, SESSIZLIK_EN_COK_DK } from '../../core/siri/sessizlikKarari';
+import { KESTIRME_OTOMASYON_ADRESI } from '../../core/siri/kestirmeAdlari';
 import { vakitGorunenAdi } from '../../core/siri/siriKarari';
 import { yakinCamileriBul, type YakinCamiOzeti } from '../../domain/services/IosCamiAramaServisi';
 import { useIosSessizKurulum } from '../hooks/useIosSessizKurulum';
@@ -341,7 +342,7 @@ export const NamazdaSessizIosSayfasi: React.FC = () => {
                             {m.hemenCalistir}
                         </Text>
                         {birincilDugme('kisayollari-ac', 'magic', m.kisayollariAcin, () =>
-                            ac('shortcuts://', m.kisayollarAcilamadi)
+                            ac(KESTIRME_OTOMASYON_ADRESI, m.kisayollarAcilamadi)
                         )}
                     </KurulumAdimi>
                 </View>

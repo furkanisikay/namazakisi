@@ -153,11 +153,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Hidupkan',
   },
   ios: {
-    adim1:
-      'Dalam aplikasi Pintasan, cipta pintasan baharu. Tambahkan tindakan "Imej ayat hari ini" dahulu, kemudian tindakan yang menetapkan foto kertas dinding (cari "Kertas Dinding").',
+    eylemAdi: 'Imej ayat hari ini',
+    adim1: 'Pilih waktu selepas Subuh (contohnya 07:30)',
+    adim2: 'Tambahkan kedua-dua tindakan ini mengikut urutan',
+    adim3: 'Ketik anak panah pada tindakan kertas dinding, matikan pilihan ini dan simpan',
     kisayollariAcin: 'Buka Pintasan',
-    adim2: 'Dalam Pintasan, pada tab Automasi, cipta automasi Masa dalam Hari yang baharu dan pilih waktu selepas Subuh (contohnya 07:30).',
-    adim3: 'Pilih Jalankan Serta-merta dan sambungkan pintasan yang anda tambah.',
     gorseliKaydedin: 'Simpan imej hari ini',
   },
 };

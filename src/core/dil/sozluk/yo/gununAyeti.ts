@@ -152,11 +152,11 @@ export const gununAyeti: Sozluk['gununAyeti'] = {
     acin: 'Tan',
   },
   ios: {
-    adim1:
-      'Nínú ìṣàfilọ́lẹ̀ Shortcuts, ẹ ṣẹ̀dá shortcut tuntun. Ẹ kọ́kọ́ fi ìṣe "Àwòrán āyah ti òní" kún un, lẹ́yìn náà ìṣe tí ó ń fi fọ́tò sí àwòrán ìbòjú (ẹ wá "Wallpaper").',
+    eylemAdi: 'Àwòrán āyah ti òní',
+    adim1: 'Ẹ yan àkókò kan lẹ́yìn Subh (fún àpẹẹrẹ 07:30)',
+    adim2: 'Ẹ kọ́kọ́ fi ìṣe "Àwòrán āyah ti òní" kún un, lẹ́yìn náà ìṣe tí ó ń fi fọ́tò sí àwòrán ìbòjú (ẹ wá "Wallpaper")',
+    adim3: 'Show Preview: Ó wà ní pípa',
     kisayollariAcin: 'Ṣí Shortcuts',
-    adim2: 'Nínú Shortcuts, lórí táàbù Automation, ẹ ṣẹ̀dá Time of Day automation tuntun, kí ẹ sì yan àkókò kan lẹ́yìn Subh (fún àpẹẹrẹ 07:30).',
-    adim3: 'Ẹ yan Run Immediately, kí ẹ sì so shortcut tí ẹ fi kún un pọ̀.',
     gorseliKaydedin: 'Fi àwòrán òní pamọ́',
   },
 };

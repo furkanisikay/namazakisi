@@ -19,7 +19,7 @@
 
 // NamazOtomasyonIntentleri.swift
 "Sıradaki vaktin adı" = "Келесі намаздың атауы";
-"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Келесі намаз уақытының атауын береді. Оны жылдам пәрмендерде шарт ретінде пайдалана аласыз.";
+"Sıradaki namaz vaktinin adını verir. Kısayollarda koşul olarak kullanabilirsiniz." = "Келесі намаз уақытының атауын береді. Оны «Пәрмендер» қолданбасында шарт ретінде пайдалана аласыз.";
 "Sıradaki vakte kalan dakika" = "Келесі намазға қалған минут";
 "Sıradaki namaz vaktinin girmesine kaç dakika kaldığını verir. Bilgi yoksa -1 döner." = "Келесі намаз уақытының кіруіне неше минут қалғанын береді. Ақпарат болмаса, -1 қайтарады.";
 "Şu anki vakit kılındı mı?" = "Қазіргі намаз оқылды ма?";
@@ -27,7 +27,7 @@
 
 // NamazSessizlikIntentleri.swift
 "Namaz sessizliği" = "Намаз тыныштығы";
-"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Намаз уақыты кіргеннен кейінгі алғашқы минуттарда болсаңыз, «дұрыс» қайтарады. Жылдам пәрмендерде Фокусты қосу үшін қолданылады.";
+"Bir namaz vakti girdikten sonraki ilk dakikalardaysanız doğru döner. Kısayollar'da Odak'ı açmak için kullanılır." = "Намаз уақыты кіргеннен кейінгі алғашқы минуттарда болсаңыз, «дұрыс» қайтарады. Пәрмендерде Фокусты қосу үшін қолданылады.";
 "Süre (dakika)" = "Ұзақтығы (минут)";
 "Vakit girdikten sonraki ${dakika} dakika" = "Намаз уақыты кіргеннен кейінгі ${dakika} минут";
 "Namaz sessizliğinin bitişi" = "Намаз тыныштығының соңы";
@@ -53,7 +53,7 @@
 
 // GununAyetiGorseliIntent.swift (+ NamazKisayollari.swift shortTitle)
 "Günün ayeti görseli" = "Күннің аяты суреті";
-"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Бүгінгі аятты экраныңыздың өлшеміндегі сурет ретінде береді. Оны жылдам пәрмендердегі тұсқағазды орнату қадамымен пайдалана аласыз.";
+"Bugünün ayetini ekranınızın boyutunda bir görsel olarak verir. Kısayollar'da Duvar Kâğıdını Ayarla adımıyla kullanabilirsiniz." = "Бүгінгі аятты экраныңыздың өлшеміндегі сурет ретінде береді. Оны «Пәрмендер» қолданбасындагі тұсқағазды орнату қадамымен пайдалана аласыз.";
 "Günün ayetini hazırlamak için uygulamayı bir kez açın." = "Күннің аятын дайындау үшін қолданбаны бір рет ашыңыз.";
 "Görsel hazırlanamadı. Biraz sonra yeniden deneyin." = "Сурет дайындалмады. Біраздан кейін қайталап көріңіз.";
 "Özel anlar" = "Ерекше сәттер";
