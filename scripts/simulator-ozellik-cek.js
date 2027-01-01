@@ -127,6 +127,24 @@ async function kutulariKoy(tur) {
     execFileSync('idb', ['connect', UDID], { stdio: 'inherit' });
 }
 
+/** Durum cubugu 24 saat yazsin ("4:12" degil "16:12"): tercih simulator KAPALIYKEN yazilir. */
+function yirmiDortSaat() {
+    const tercih = path.join(os.homedir(), 'Library/Developer/CoreSimulator/Devices', UDID, 'data/Library/Preferences/.GlobalPreferences.plist');
+    s.simctl('shutdown', UDID);
+    for (const is of ['Delete :AppleICUForce24HourTime', 'Add :AppleICUForce24HourTime bool true']) {
+        try {
+            execFileSync('/usr/libexec/PlistBuddy', ['-c', is, tercih], { stdio: 'ignore' });
+        } catch {
+            /* silinecek anahtar yok */
+        }
+    }
+    s.simctl('boot', UDID);
+    s.simctl('bootstatus', UDID, '-b');
+    s.simctl('status_bar', UDID, 'override', '--time', macSaati.MAGAZA_SAATI, '--batteryState', 'charged', '--batteryLevel', '100', '--cellularBars', '4', '--wifiBars', '3');
+    execFileSync('idb', ['kill'], { stdio: 'inherit' });
+    execFileSync('idb', ['connect', UDID], { stdio: 'inherit' });
+}
+
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
     const magaza = BOLUM === 'magaza' && MAGAZA_BOLUMLERI.includes(ad);
@@ -217,6 +235,7 @@ async function sahurdaAc(dk) {
     );
 
     const eskiDilim = [process.env.TZ, process.env.SIMCTL_CHILD_TZ];
+    if (BOLUM === 'magaza') yirmiDortSaat();
     await bolum('sahur ani', async () => {
         const seridiAc = await sahurdaAc(64);
         await seridiAc(60);
