@@ -25,7 +25,8 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
     await adim(`${o}arama`, ARA, null, { son: true }); await yaz('Namaz', AYET, `${o}ara-ayet`); await adim(`${o}eylem1`, AYET, null, { son: true });
     await adim(`${o}arama2`, ARA, null, { son: true }); await yaz('duvar', DUVAR, `${o}ara-duvar`); await adim(`${o}eylem2`, DUVAR, null, { son: true });
     const g = await gorun(/Olarak Ayarla/, 8); const y = g ? g[g.length - 1].y : 338; tap(376, y); await bekle(3); const a = kare(`${o}ayrinti`);
-    const t = a.find((q) => /nizleme/i.test(q.m)); if (t) { tap(392, t.y); await bekle(3); kare(`${o}onizleme-kapali`); } else console.log('ONIZLEME YOK');
+    for (const r of [/nizlemeyi G/i, /Kadar K/i, /Okunurluk/i]) { const t = a.find((q) => r.test(q.m)); if (t) { tap(374, t.y); await bekle(2); } else console.log('ANAHTAR YOK', r); }
+    kare(`${o}onizleme-kapali`);
   };
   await blok('otomasyon', async () => {
     sim('terminate', U, 'com.furkanisikay.namazakisi');
