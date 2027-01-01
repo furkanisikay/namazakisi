@@ -83,6 +83,8 @@ public final class SiriDeposu: @unchecked Sendable {
         static let saatUyandirma = "namazakisi.siri.saatUyandirma"
         /// Saatte basilan teheccud "Kildim"lari (farz kuyruguna ASLA girmez), JS TUKETIR.
         static let saatNafileKildim = "namazakisi.siri.saatNafileKildim"
+        /// Rekat sayma plani (JS yazar; sayac ve Kontrol Merkezi denetimi okur).
+        static let rekatPlani = "namazakisi.rekat.plan"
         static let hepsi = [cizelge, kilinanlar, kuyruk, odak, ekranIstegi, saatUyandirma, saatNafileKildim]
         /// Intent'in yazip JS'in TUKETTIGI anahtarlar: goc sonrasi kaynakta birakilmaz.
         static let olaylar = [kuyruk, odak, ekranIstegi, saatNafileKildim]
@@ -103,6 +105,8 @@ public final class SiriDeposu: @unchecked Sendable {
         public let kaynak: String
         public let ms: Int64
         public var deneme: Int
+        /// Namazin gercek baslangici (ms); yalniz rekat sayimi yazar.
+        public var baslangic: Int64? = nil
         /// Saatten "Geri al" (JS isareti kaldirir). nil: "Kildim".
         public var geri: Bool?
     }
@@ -251,17 +255,21 @@ public final class SiriDeposu: @unchecked Sendable {
     /// `KildimKuyruguKurallari.KAYNAK_CIHAZ` ile ayni; ortak fikstur
     /// `android/app/src/test/resources/kildim-kaynaklari.json` (Swift testi bunu okur).
     public static let cihazKaynagi = "cihaz"
+    /// Rekat sayimi (cepteki telefon / bilekteki saat).
+    public static let rekatTelefonKaynagi = "rekat-telefon"
+    public static let rekatSaatKaynagi = "rekat-saat"
 
     /// Intent: "Kildim" ekler. Ayni tarih + vakit zaten bekliyorsa ikinci kez eklemez.
     /// `geri` (saatteki "Geri al") ile "Kildim" birlikte durmaz: son basilan kalir.
     @discardableResult
-    public func kildimEkle(tarih: String, vakit: String, kaynak: String, simdiMs: Int64, geri: Bool = false) -> Bool {
+    public func kildimEkle(tarih: String, vakit: String, kaynak: String, simdiMs: Int64, geri: Bool = false, baslangic: Int64? = nil) -> Bool {
         let eklendi: Bool = kilitli {
             var liste = kuyrukOku()
             if liste.contains(where: { $0.tarih == tarih && $0.vakit == vakit && ($0.geri == true) == geri }) { return false }
             liste.removeAll { $0.tarih == tarih && $0.vakit == vakit }
             liste.append(KuyrukOgesi(
-                id: UUID().uuidString, tarih: tarih, vakit: vakit, kaynak: kaynak, ms: simdiMs, deneme: 0, geri: geri ? true : nil
+                id: UUID().uuidString, tarih: tarih, vakit: vakit, kaynak: kaynak, ms: simdiMs, deneme: 0,
+                baslangic: baslangic, geri: geri ? true : nil
             ))
             if liste.count > Self.azamiKuyruk { liste.removeFirst(liste.count - Self.azamiKuyruk) }
             kuyrukYaz(liste)
@@ -333,6 +341,18 @@ public final class SiriDeposu: @unchecked Sendable {
               let istek = try? JSONDecoder().decode(EkranIstegi.self, from: veri) else { return nil }
         let yas = simdiMs - istek.ms
         return (yas >= -5_000 && yas <= Self.ekranIstegiTazelikMs) ? istek.ekran : nil
+    }
+
+    // MARK: - Rekat sayma plani
+
+    public func rekatPlaniYaz(_ json: String) { kilitli { defaults.set(json, forKey: Anahtar.rekatPlani) } }
+    public func rekatPlani() -> String? { kilitli { defaults.string(forKey: Anahtar.rekatPlani) } }
+
+    /// Plandaki hazir arayuz metni (`m.<anahtar>`); widget uzantisi plan turunu tasimaz.
+    public func rekatMetni(_ anahtar: String) -> String? {
+        guard let v = rekatPlani()?.data(using: .utf8),
+              let o = try? JSONSerialization.jsonObject(with: v) as? [String: Any] else { return nil }
+        return (o["m"] as? [String: String])?[anahtar]
     }
 
     // MARK: - Apple Watch sessiz uyandirma (#285 cilasi, Android `SaatUyandirmaDeposu` ikizi)

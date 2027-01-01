@@ -83,6 +83,12 @@ android {
         // yalnız debug derlemede okunur (AnaAktivite) — release davranışı değişmez.
         buildConfig = true
     }
+    // Telefonla ortak saf Kotlin (rekat sayaci) ve ortak fikstur: tek dosya, iki uygulama.
+    sourceSets {
+        getByName("main").java.srcDir("../../android/ortak")
+        getByName("test").resources.srcDir("../../android/ortak-test/resources")
+        getByName("test").java.srcDir("../../android/ortak-test/java")
+    }
     testOptions {
         unitTests.isReturnDefaultValues = true
     }

@@ -13,7 +13,7 @@ const TASINAN = [
   'gunun_ayeti_siklik', 'hatirlatma_izi', 'ilk_kurulum_tamamlandi', 'kapatma_oncesi_secim', 'kaza_defteri_gocu', 'kaza_durumu',
   'kaza_oneri_kaydi', 'kaza_son_tarama', 'kaza_tempo_gecmis', 'kible_modu', 'kildim_izi', 'koc_onerileri', 'konum_ayarlari',
   'konum_takip_ayarlari', 'nafile_kilinan', 'namaz_gun_migrasyon_tamam', 'namaz_rehberi_tercihi',
-  'ramazan_karti_goruldu', 'seferilik_kart_hafizasi', 'sehir_farki', 'seri_onarildi', 'tani_hatirlatma_acik',
+  'ramazan_karti_goruldu', 'rekat_ayarlari', 'seferilik_kart_hafizasi', 'sehir_farki', 'seri_onarildi', 'tani_hatirlatma_acik',
 ].map((a) => `@namaz_akisi/${a}`);
 
 it('kayıtlar yalnız telefondan telefona taşınır, buluta ve adb yedeğine çıkmaz', () => {

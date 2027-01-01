@@ -12,7 +12,11 @@ import * as path from 'path';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { camideyimAyarlariniNormalize } from '../../cami/camideyimAyarlari';
 import { orucAyarlariniNormalize } from '../../oruc/orucAyarlari';
-import { DEPOLAMA_ANAHTARLARI } from '../../constants/UygulamaSabitleri';
+import { DEPOLAMA_ANAHTARLARI, NamazAdi } from '../../constants/UygulamaSabitleri';
+import { aliskanligiBul } from '../../koc/aliskanlik';
+import { rekatAyarlariniNormalize } from '../../rekat/rekatAyarlari';
+import { gunVakitleriniHesapla } from '../../nafile/gunVakitleri';
+import { bugunuAl } from '../../utils/TarihYardimcisi';
 import { LocalNafileServisi } from '../../../data/local/LocalNafileServisi';
 import { LocalYatisHatirlatmaServisi } from '../../../data/local/LocalYatisHatirlatmaServisi';
 import { LocalCamiyeGitServisi } from '../../../data/local/LocalCamiyeGitServisi';
@@ -92,7 +96,7 @@ describe('ozellik turu tohumu', () => {
         expect(cuma.aktif).toBe(true);
 
         expect(await LocalKazaOneriServisi.ayarlariGetir()).toEqual({
-            farzSonrasiOner: !['kildim', 'ikindi', 'bildirim', 'dunya', 'jakim', 'baku', 'duneksik', 'yatsieksik'].includes(varyant),
+            farzSonrasiOner: !['kildim', 'ikindi', 'bildirim', 'dunya', 'jakim', 'baku', 'duneksik', 'yatsieksik', 'rekat'].includes(varyant),
         });
         expect((await LocalSadeGorunumServisi.getAyarlar()).aktif).toBe(varyant === 'sade');
     });
@@ -253,6 +257,21 @@ describe('ozellik turu tohumu — bildirim', () => {
             expect(dakikalar.length).toBeGreaterThanOrEqual(19);
         }
     );
+});
+
+describe('özellik turu tohumu: rekât sayma', () => {
+    it('akşam bekliyor, alışılan saat akşamdan 45 dk sonra çıkıyor', () => {
+        const depo = ozellikTohumVerisi({ varyant: 'rekat' });
+        const ham = JSON.parse(depo[DEPOLAMA_ANAHTARLARI.REKAT_AYARLARI]);
+        expect(rekatAyarlariniNormalize(ham)).toEqual(ham);
+        expect(JSON.parse(depo[`namaz_gun_${bugunuAl()}`])['Akşam']).toBeUndefined();
+        const { lat, lng } = JSON.parse(depo[DEPOLAMA_ANAHTARLARI.KONUM_AYARLARI]).koordinatlar;
+        const aksam = aliskanligiBul(JSON.parse(depo[DEPOLAMA_ANAHTARLARI.KILDIM_IZI]), NamazAdi.Aksam, bugunuAl(), (t) => {
+            const g = gunVakitleriniHesapla({ lat, lng }, t);
+            return { giris: g.aksam.getTime(), cikis: g.yatsi.getTime() };
+        });
+        expect(Math.abs((aksam?.ortancaDk ?? 0) - 45)).toBeLessThanOrEqual(10);
+    });
 });
 
 describe('ozellik turu tohumu — koçun önerileri', () => {

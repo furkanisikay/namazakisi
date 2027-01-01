@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Traduzione</string>
   <string name="widget_ayar_ayet_icerik_hat">Testo arabo (calligrafia)</string>
   <string name="kutu_kildim_etiket">Ho pregato</string>
+  <string name="kutu_rekat_etiket">Conta le unità</string>
   <string name="kisayol_kildim_kisa">Ho pregato</string>
   <string name="kisayol_kildim_uzun">Ho compiuto la preghiera attuale</string>
   <string name="kisayol_kible_kisa">Qibla</string>

@@ -135,7 +135,11 @@ public struct SaatBekleyen: Codable, Equatable {
     /// true: "Geri al" (isaret kaldirilacak); nil: "Kildim".
     public var geri: Bool?
 
-    public init(tarih: String, vakit: String, ms: Int64, geri: Bool? = nil) {
+    /// Namazin gercek baslangici; yalniz rekat sayimi yazar.
+    public var baslangic: Int64?
+
+    public init(tarih: String, vakit: String, ms: Int64, geri: Bool? = nil, baslangic: Int64? = nil) {
+        self.baslangic = baslangic
         self.geri = geri
         self.tarih = tarih
         self.vakit = vakit

@@ -43,7 +43,7 @@ const REHBER_NAMAZLARI = ['tesbihat', 'tesrik', 'sehiv', 'tilavet', 'cuma', 'ter
 const REHBER_KONULARI = ['kilinis', 'yanilma'] as const;
 type RehberId = `rehber-${(typeof REHBER_NAMAZLARI)[number] | (typeof REHBER_KONULARI)[number]}`;
 
-type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'bayram-tesrik' | 'sabah-alarmi' | 'ekran-koruyucu' | 'hizli-ayarlar' | 'sayfa-hutbe' | RehberId;
+type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'sayfa-rekat' | 'bayram-tesrik' | 'sabah-alarmi' | 'ekran-koruyucu' | 'hizli-ayarlar' | 'sayfa-hutbe' | RehberId;
 type GrupId = keyof Sozluk['ayarlar']['aramaGruplari'];
 
 interface KayitTanimi {
@@ -60,6 +60,7 @@ const bol = (dize: string): string[] => dize.split(',').map((k) => k.trim()).fil
 /** Başlığı kendi sözlüğünde duran satırlar arama sözlüğünde yinelenmez. */
 function aramaMetni(s: Sozluk, id: AramaId): { baslik: string; kelimeler: string } {
   if (id === 'sayfa-namaz-rehberi') return s.rehber;
+  if (id === 'sayfa-rekat') return { baslik: s.rekat.baslik, kelimeler: [s.rekat.say, s.rekat.ozet].join() };
   if (id === 'sayfa-hutbe') return { baslik: s.hutbe.baslik, kelimeler: 'diyanet' };
   if (id === 'bayram-tesrik') return { baslik: bayramTesrikBasligi(s), kelimeler: s.ozelGun.tesrik };
   if (id === 'sabah-alarmi') return { baslik: s.hatirlatma.sabahAlarmi.baslik, kelimeler: s.hatirlatma.sabahAlarmi.uyari };
@@ -102,6 +103,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'sayfa-seferilik', sayfa: 'SeferilikAyarlari', grup: 'namazVakitleri' },
   { id: 'sayfa-seri', sayfa: 'SeriHedefAyarlari', grup: 'namaz' },
   { id: 'sayfa-namaz-rehberi', sayfa: 'NamazRehberi', grup: 'namaz' },
+  { id: 'sayfa-rekat', sayfa: 'RekatAyarlari', grup: 'namaz' },
   ...REHBER_NAMAZLARI.map((namaz) => ({ id: `rehber-${namaz}`, sayfa: 'NamazRehberi', grup: 'namaz', hedef: { namaz } }) as const),
   ...REHBER_KONULARI.map((konu) => ({ id: `rehber-${konu}`, sayfa: 'NamazRehberi', grup: 'namaz', hedef: { konu } }) as const),
   { id: 'sayfa-ramazan', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar' },

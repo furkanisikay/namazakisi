@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">अनुवाद</string>
   <string name="widget_ayar_ayet_icerik_hat">अरबी पाठ (सुलेखन)</string>
   <string name="kutu_kildim_etiket">नमाज पढें</string>
+  <string name="kutu_rekat_etiket">रकात गन्नुहोस्</string>
   <string name="kisayol_kildim_kisa">नमाज पढें</string>
   <string name="kisayol_kildim_uzun">हालको नमाज पढें</string>
   <string name="kisayol_kible_kisa">किब्ला</string>

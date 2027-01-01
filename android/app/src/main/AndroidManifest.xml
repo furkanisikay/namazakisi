@@ -53,7 +53,12 @@
       tools:node="remove"/>
   <uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"
       tools:node="remove"/>
-  <!-- Foreground service KULLANILMIYOR (AGENTS.md: konum = geofence, anons = exact
+  <!-- Rekât sayma: cepteki, kilitli telefonda hareket ölçümü. Uygulamanın TEK ön plan servisi
+       (health). Yüksek hızlı algılayıcı izni `health` türünün ön şartıdır; ikisi de normal
+       izindir, kişiye sorulmaz. Play Console'da "Ön plan hizmetleri" beyanı ve video ister. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH"/>
+  <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"/>
+  <!-- Başka ön plan servisi KULLANILMIYOR (AGENTS.md: konum = geofence, anons = exact
        alarm + goAsync). Kullanılmayan FGS türü Play Console'da beyan ve inceleme
        yükü getirir. expo-location'ın konum servisi yalnız startLocationUpdatesAsync
        ile başlar; o API kodda yok — çağrılırsa bu satırlar geri alınmalı. -->
@@ -317,6 +322,27 @@
         <category android:name="android.intent.category.DEFAULT"/>
       </intent-filter>
     </service>
+    <!-- Rekât sayma: ölçüm servisi, pencere alarmları ve hızlı ayarlar kutusu. -->
+    <service
+        android:name=".rekat.RekatTelefonServisi"
+        android:exported="false"
+        android:foregroundServiceType="health"/>
+    <receiver android:name=".rekat.RekatTelefonAlicisi" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+      </intent-filter>
+    </receiver>
+    <service
+        android:name=".rekat.RekatKutusuServisi"
+        android:exported="true"
+        android:icon="@drawable/ic_rekat"
+        android:label="@string/kutu_rekat_etiket"
+        android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE"/>
+      </intent-filter>
+    </service>
     <!-- "Şu anki vakti kıldım" kısayolu: arayüzsüz geçiş etkinliği. Kısayol ve otomasyon
          uygulamaları açık bileşen adıyla çağırır; intent-filter YOK (MainActivity'nin
          namazakisi:// filtresiyle seçim penceresi açılmasın). -->
@@ -392,6 +418,11 @@
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/kapandi"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/tv/birlikte"/>
         <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/uyandirma/saatsarjda"/>
+      </intent-filter>
+      <!-- Saat rekât saymaya başladı / bitirdi (RekatEsi). -->
+      <intent-filter>
+        <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED"/>
+        <data android:scheme="wear" android:host="*" android:pathPrefix="/namazakisi/rekat"/>
       </intent-filter>
     </service>
     <!-- Saat W3: Camideyim modülünün paket-kapsamlı "durum değişti" yayını → saate durum. Dışa kapalı. -->

@@ -67,12 +67,12 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
      * O vaktin saatteki kalan hatirlatmalari hemen susar (telefon kaydi sonra gelir).
      */
     @discardableResult
-    func kildimKayit(tarih: String, vakit: String) -> Bool {
+    func kildimKayit(tarih: String, vakit: String, baslangic: Int64? = nil) -> Bool {
         guard SaatIletisi.kayitVakitleri.contains(vakit), SaatIletisi.isoTarihMi(tarih) else { return false }
         if let yuk = depo.yuk(), SaatHatirlatmaPlani.kilinmisMi(yuk, depo.bekleyenler(), tarih: tarih, vakit: vakit) {
             return false
         }
-        isle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: SaatDeposu.simdiMs()))
+        isle(SaatBekleyen(tarih: tarih, vakit: vakit, ms: SaatDeposu.simdiMs(), baslangic: baslangic))
         SaatHatirlatici.paylasilan.vaktiSustur(tarih: tarih, vakit: vakit)
         return true
     }
@@ -108,10 +108,22 @@ final class SaatBaglantisi: NSObject, ObservableObject, WCSessionDelegate, @unch
         degisti()
     }
 
+    #if NAMAZ_SAAT_REKAT
+    /// Rekat sayimi basladi/bitti (yalniz anlik; bayat ileti sonraki sayimi durdururdu).
+    func rekatBildir(sayiyor: Bool) {
+        guard WCSession.default.activationState == .activated, WCSession.default.isReachable else { return }
+        WCSession.default.sendMessage(SaatIletisi.rekatIletisi(sayiyor: sayiyor), replyHandler: nil, errorHandler: nil)
+    }
+
+    func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        if SaatIletisi.rekatCoz(message) == true { DispatchQueue.main.async { SaatRekat.paylasilan.esBasladi() } }
+    }
+    #endif
+
     // MARK: - Ic
 
     private func kildimYolla(_ b: SaatBekleyen) {
-        gonder(SaatIletisi.kildimIletisi(tarih: b.tarih, vakit: b.vakit, ms: b.ms, geri: b.geri == true)) {
+        gonder(SaatIletisi.kildimIletisi(tarih: b.tarih, vakit: b.vakit, ms: b.ms, geri: b.geri == true, baslangic: b.baslangic)) {
             self.depo.teslimEdildi(b)
         }
     }

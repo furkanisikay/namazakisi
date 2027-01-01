@@ -20,6 +20,8 @@
  *   - `cami`   : ozellik + iPhone cami bildirimi acik, bir yer "Cami degil" isaretli.
  *   - `bildirim`: kildim + vakit girdikten 5 dk sonra HER DAKIKA hatirlatma (gunun her saatinde
  *                gercek bildirim gelsin).
+ *   - `rekat`  : bugun aksam kilinmamis, son 14 gunun izi aksami girisinden 45 dk sonra kilmis gosterir;
+ *                kendiliginden sayma ACIK (`# hazirlik: rekat-ani` saati aksama alir).
  *   - `koc*`   : son 30 gunun kaydi ve izleri bir onerinin sebebini tasir; cihaz saati onumuzdeki
  *                pazar 08.30'a alinir (`# hazirlik: koc-ani`), `boylam` verilirse bugundur.
  *   - `butce`  : ozellik + YOGUN hatirlatmalar — bildirim siniri kartinin
@@ -52,7 +54,7 @@ const BUTUN_ROZETLER = JSON.stringify(
 /** Kocun onerileri (`koc<oneri>`): her biri kendi sebebinin gecmisini tasir. */
 const KOC_VARYANTLARI = ['kocsabah', 'kocsesli', 'kocerken', 'kockildim', 'kockusluk', 'kockutu', 'kocgun', 'kocyatsi', 'kocbayram', 'kocyoklama'];
 
-const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim', 'ikindi', 'cami'];
+const VARYANTLAR = [...KOC_VARYANTLARI, 'ozellik', 'sade', 'butce', 'ses', 'esitleme', 'kildim', 'dunya', 'jakim', 'baku', 'gecmis', 'duneksik', 'yatsieksik', 'sahur', 'sehir', 'guncelleme', 'bildirim', 'ikindi', 'cami', 'rekat'];
 
 /**
  * `ses` varyantinda sabaha secilmis sesin adi. Bu UYGULAMA METNI DEGIL: kullanicinin sectigi
@@ -546,6 +548,24 @@ function ozellikTohumVerisi({ varyant = 'ozellik', tema = 'acik', boylam, kendiY
             const n = [5, 4, 5, 3, 5, 0, 2, 5, 5, 1][(i * 7) % 10];
             depo[`namaz_gun_${gun(i)}`] = JSON.stringify(Object.fromEntries(VAKITLER.map((v, k) => [v, k < n])));
         }
+    }
+
+    if (varyant === 'rekat') {
+        depo[`namaz_gun_${gun(0)}`] = JSON.stringify({ Sabah: true, 'Öğle': true, 'İkindi': true });
+        const izler = {};
+        for (let i = 1; i <= 14; i++) {
+            const g = new Date();
+            g.setDate(g.getDate() - i);
+            const v = new PrayerTimes(new Coordinates(41.0082, boylam ?? 28.9784), g, CalculationMethod.Turkey());
+            const iz = (t, dk) => ({ an: t.getTime() + dk * 6e4, kaynak: 'uygulama' });
+            // Isaret namazdan 10 dk sonra sayilir (`aliskanlik.ts`).
+            izler[gun(i)] = { Sabah: iz(v.fajr, 40), 'Öğle': iz(v.dhuhr, 40), 'Akşam': iz(v.maghrib, 55) };
+        }
+        depo['@namaz_akisi/kildim_izi'] = JSON.stringify(izler);
+        depo['@namaz_akisi/rekat_ayarlari'] = JSON.stringify({ oto: true, cihaz: 'telefon', sunnet: true, yanilinca: false, guc: 'orta', sor: false, cuma: true, seferi: true, vakitler: { ikindi: { yanilinca: true } } });
+        depo.muhafiz_ayarlari = JSON.stringify({ ...JSON.parse(depo.muhafiz_ayarlari), aktif: false });
+        depo.kaza_oneri_ayarlari = JSON.stringify({ farzSonrasiOner: false });
+        depo.rozet_verileri = BUTUN_ROZETLER;
     }
 
     if (varyant === 'sade') {

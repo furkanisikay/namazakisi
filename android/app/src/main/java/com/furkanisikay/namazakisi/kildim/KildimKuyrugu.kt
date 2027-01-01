@@ -52,8 +52,9 @@ object KildimKuyrugu {
         vakit: String?,
         kaynak: String,
         ms: Long = System.currentTimeMillis(),
+        baslangic: Long = 0,
     ): Boolean {
-        if (!kayitEkle(context) { KildimKuyruguKurallari.ekle(it, tarih, vakit, kaynak, ms) }) return false
+        if (!kayitEkle(context) { KildimKuyruguKurallari.ekle(it, tarih, vakit, kaynak, ms, baslangic) }) return false
         try {
             MuhafizAlarmTemizligi.vaktiSustur(context, BildirimKildimKurallari.Vakit(tarih!!, vakit!!))
         } catch (e: Exception) {
@@ -136,6 +137,7 @@ object KildimKuyrugu {
                 kaynak = o.optString("kaynak", KildimKuyruguKurallari.KAYNAK_WEAR),
                 deneme = o.optInt("deneme", 0),
                 ms = o.optLong("ms", 0),
+                baslangic = o.optLong("baslangic", 0),
                 geri = o.optBoolean("geri", false),
             )
         }
@@ -153,6 +155,7 @@ object KildimKuyrugu {
                     .put("kaynak", it.kaynak)
                     .put("deneme", it.deneme)
                     .put("ms", it.ms)
+                    .apply { if (it.baslangic > 0) put("baslangic", it.baslangic) }
                     .apply { if (it.geri) put("geri", true) }
             )
         }

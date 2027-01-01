@@ -1,0 +1,43 @@
+# tohum: rekat
+# hazirlik: rekat-ani
+# profil: telefon
+# Rekât sayma sayfası. Akış saymayı başlatıp bırakır; hat hareket kaydını emülatörün algılayıcılarına
+# oynatır: yarım namaz sorusu, tam akşam namazı ve ertesi gün kendiliğinden sayma (39-rekat-*).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Rekât sayma|Rakat counter)\\..*"
+- takeScreenshot: ozk/39-rekat-ayarlar
+- tapOn:
+    text: "(Rekât sayma|Rakat counter)\\..*"
+- extendedWaitUntil:
+    visible: "(Rekât say|Count rakats)"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-rekat-sayfa
+- tapOn:
+    id: rekat-ayrinti
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/39-rekat-ayrinti
+- tapOn:
+    id: rekat-vakit-ikindi
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/39-rekat-vakit
+- tapOn: "(Tamam|Done)"
+- tapOn:
+    id: rekat-vakit-ogle
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/39-rekat-ogle
+- tapOn: "(Tamam|Done)"
+- back
+- tapOn: "(Rekât say|Count rakats)"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/39-rekat-cebe

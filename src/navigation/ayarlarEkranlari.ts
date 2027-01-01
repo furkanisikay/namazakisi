@@ -38,6 +38,10 @@ export const AYARLAR_EKRANLARI = [
   'HutbeMetni',
   // 3B namaz rehberi (yalnız Türkçe arayüzde satırı görünür)
   'NamazRehberi',
+  // Cepteki telefonun (ya da saatin) rekât sayması
+  'RekatAyarlari',
+  // Rekât saymanın vakit vakit seçimleri
+  'RekatAyrinti',
   'Yardim',
   'Camilerim',
   'KonumAyarlari',
@@ -92,6 +96,8 @@ export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametrele
   TelevizyonAyarlari: (OrtakAyarParametreleri & TvDerinParametreleri) | undefined;
   /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
+  /** `basla`: hatırlatmadan ya da Kontrol Merkezi'nden gelindi, sayma hemen başlar. */
+  RekatAyarlari: (OrtakAyarParametreleri & { basla?: boolean }) | undefined;
   /** `tarih`: hutbenin cuması (YYYY-MM-DD); yoksa telefondaki son hutbe. */
   CumaHutbesi: (OrtakAyarParametreleri & { tarih?: string }) | undefined;
   /** `vurgu`: özdeki sözün sırası; metin ona kaydırılır. */
