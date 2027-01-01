@@ -57,6 +57,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Udditee teelte Mode juulde',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Hino holla waktuuji juulde si hino loowee',
+    hizliAyarlar: 'Ɓeydee e Quick Settings',
     akilliSaat: 'Montoro ƴoƴƴo',
     appleWatchOzet: 'Ɗo finninde ndee sowtotoo',
     saatOzet: 'Ɗo finninde ndee sowtotoo e ɗo janngugol e hito waɗotoo',

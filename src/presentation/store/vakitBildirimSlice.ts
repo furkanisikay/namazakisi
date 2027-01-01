@@ -1,6 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { LocalVakitBildirimServisi, VakitBildirimAyarlari } from '../../data/local/LocalVakitBildirimServisi';
 import { VakitBildirimYoneticiServisi } from '../../domain/services/VakitBildirimYoneticiServisi';
+import { NamazVaktiHesaplayiciServisi } from '../../domain/services/NamazVaktiHesaplayiciServisi';
+import { WidgetServisi } from '../../domain/services/WidgetServisi';
 import {
     vakitSesiniAyarla,
     type VakitBildirimSesleri,
@@ -82,6 +84,9 @@ export const tumVakitBildirimAyarlariniGuncelle = createAsyncThunk(
 
         const yonetici = VakitBildirimYoneticiServisi.getInstance();
         await yonetici.bildirimleriGuncelle();
+        // Sabah alarmı uyarısının kararı native'dedir ve widget yüküyle gider.
+        const konum = NamazVaktiHesaplayiciServisi.getInstance().getKonfig();
+        if (konum) await WidgetServisi.getInstance().vakitleriyaz({ lat: konum.latitude, lng: konum.longitude });
 
         return ayarlar;
     }

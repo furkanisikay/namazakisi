@@ -54,6 +54,9 @@ export const saat = {
     namazModuAyarlari: 'Namaz modu ayarlarını açın',
   },
   sayfa: {
+    ekranKoruyucu: 'Ekran koruyucu',
+    ekranKoruyucuOzet: 'Şarjdayken namaz vakitlerini gösterir',
+    hizliAyarlar: 'Hızlı ayarlara ekleyin',
     akilliSaat: 'Akıllı saat',
     appleWatchOzet: 'Uyandırma nerede çalsın',
     saatOzet: 'Uyandırma ve sesli okuma nerede',

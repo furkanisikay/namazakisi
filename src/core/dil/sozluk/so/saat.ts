@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Fur dejinta qaabka Salaadda',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Waxay muujisaa waqtiyada salaadda marka la dallacayo',
+    hizliAyarlar: 'Ku dar Dejinta degdegga ah',
     akilliSaat: 'Saacad casri ah',
     appleWatchOzet: 'Meesha toosintu ka dhawaaqdo',
     saatOzet: 'Meesha toosintu ka dhawaaqdo iyo kor u akhrinta',

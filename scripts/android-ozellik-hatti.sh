@@ -381,7 +381,7 @@ hazirlik_uygula() {
       # Koc tohumlari (`koc*`) kendi oneri gunune gore yazilir (`kocGunu`); uygulama plani o sabah kurar.
       saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
-    sahur-ani|sehir-ani) ;;
+    sahur-ani|sehir-ani|kolay-yollar) ;;
     mescit-ani)
       # Hafta ici ogle vakti: tanitilan yerde durum hemen acilir.
       saat_kur 010613252027
@@ -557,6 +557,12 @@ hazirlik_bitir() {
         || adb shell service call alarm 3 s16 Europe/Istanbul >/dev/null 2>&1 || true
       ;;
     sabah) saati_geri_al ;;
+    kolay-yollar)
+      if [ "$2" != koyu ]; then
+        bash scripts/android-kolay-yollar.sh "$PAKET" "$CIKIS/${PROFIL}-$2" "$APK" || echo "UYARI: kolay yollar beklendigi gibi degil"
+      fi
+      saati_geri_al
+      ;;
     dunya-kutu)
       [ "$2" = koyu ] || bash scripts/android-dunya-kutu.sh "$CIKIS/${PROFIL}-$2" || echo "UYARI: dunya kutulari cekilemedi"
       saati_geri_al

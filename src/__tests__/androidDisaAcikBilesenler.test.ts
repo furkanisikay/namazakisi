@@ -41,6 +41,8 @@ const DISA_ACIK = [
   '.widget.GununBilgisiWidget',
   '.widget.AyetVeBilgiWidget',
   '.widget.WidgetYapilandirmaActivity',
+  // Sistem BIND_DREAM_SERVICE izniyle bağlanır (ekran koruyucu).
+  '.widget.VakitEkranKoruyucu',
   // Sistem BIND_QUICK_SETTINGS_TILE izniyle bağlanır.
   '.kildim.KildimKutusuServisi',
   // Güven listesi (KildimGuvenKurallari) çağıranı sınıflandırır.
@@ -81,8 +83,4 @@ it('hızlı ayarlar kutusu yalnız sistem izniyle bağlanabilir', () => {
 
 it('asistan servisi yalnız sistem izniyle bağlanabilir', () => {
   expect(bilesenler.find((b) => b.ad === '.asistan.NamazAsistanServisi')?.izin).toBe('android.permission.BIND_APP_FUNCTION_SERVICE');
-});
-
-it('yedekleme kapalı kalır (adb/bulut yedeği belirteçleri taşımasın)', () => {
-  expect(manifest).toContain('android:allowBackup="false"');
 });

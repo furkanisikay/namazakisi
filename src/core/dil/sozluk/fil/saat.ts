@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'Buksan ang mga setting ng Mode ng dasal',
   },
   sayfa: {
+    ekranKoruyucu: 'Screen saver',
+    ekranKoruyucuOzet: 'Ipinapakita ang mga oras ng dasal habang nagcha-charge',
+    hizliAyarlar: 'Idagdag sa mabilisang setting',
     akilliSaat: 'Smartwatch',
     appleWatchOzet: 'Kung saan tumutunog ang paggising',
     saatOzet: 'Kung saan tumutunog ang paggising at nagbabasa nang malakas',

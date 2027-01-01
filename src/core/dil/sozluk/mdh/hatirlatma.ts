@@ -47,6 +47,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Da patadem',
     dk: '{dk} min',
   },
+  sabahAlarmi: {
+    baslik: 'Alarm sa Subuh',
+    ozet: 'Amayka su alarm nu na mawli sa kasebang nu senang, pedtalu sekanin sa magabi',
+    uyari: 'Su alarm na tumunog amayka mapasad su kasebang nu senang',
+    kur: 'Betad sa alarm',
+  },
   ozet: {
     kapali: 'Naka-off',
     acik: 'Naka-on',

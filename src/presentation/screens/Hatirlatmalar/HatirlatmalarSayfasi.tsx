@@ -18,7 +18,7 @@
  */
 import * as React from 'react';
 import { useCallback } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { YonluIkon } from '../../components/common/YonluIkon';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../../core/theme';
@@ -229,6 +229,12 @@ const HatirlatmalarIcerik: React.FC = () => {
         dispatch(tumVakitBildirimAyarlariniGuncelle(v ? vakitler : { ...vakitler, bayramTesrik: false }));
     };
 
+    const sabahAlarmiDegistir = (v: boolean) => {
+        void butonTiklandiFeedback();
+        const { sabahAlarmi: _eski, ...vakitler } = vakitBildirim;
+        dispatch(tumVakitBildirimAyarlariniGuncelle(v ? vakitler : { ...vakitler, sabahAlarmi: false }));
+    };
+
     const cumaDegistir = (v: boolean) => {
         void butonTiklandiFeedback();
         const yeni = { ...cuma, aktif: v };
@@ -408,6 +414,16 @@ const HatirlatmalarIcerik: React.FC = () => {
                             onPress={() => git('YatisHatirlatmaAyarlari')}
                             testID="satir-yatis"
                         />
+                        {Platform.OS === 'android' ? (
+                            <AnahtarSatiri
+                                ikon="sun"
+                                baslik={sozluk.hatirlatma.sabahAlarmi.baslik}
+                                ozet={sozluk.hatirlatma.sabahAlarmi.ozet}
+                                deger={vakitBildirim.sabahAlarmi !== false}
+                                onDegistir={sabahAlarmiDegistir}
+                                testID="satir-sabah-alarmi"
+                            />
+                        ) : null}
                         <AnahtarSatiri
                             ikon="calendar-times"
                             baslik={ms.takvim}

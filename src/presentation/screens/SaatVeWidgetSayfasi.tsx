@@ -17,6 +17,7 @@ import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../core/theme';
 import { useNowBarOzeti } from '../hooks/useNowBarOzeti';
+import { ekranKoruyucuAyariniAc, hizliAyarKutusuEklenebilirMi, hizliAyarKutusunuEkle } from '../../domain/services/namazKutusu';
 import { KildimGuvenServisi } from '../../domain/services/KildimGuvenServisi';
 import { AyarSatiri } from './Ayarlar/AyarSatiri';
 import { VurguSaglayici } from '../components/ayar/VurguSaglayici';
@@ -26,6 +27,8 @@ import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { VakitSayaciBolumu } from '../components/hatirlatmalar/VakitSayaciBolumu';
 import { BileklikRehberKarti } from '../components/bildirim/BileklikRehberKarti';
 import { saatUygulamasiDestekli } from '../../../modules/expo-siri-kisayollari/src';
+import { kisaBildirimGoster } from '../components/common/KisaBildirim';
+import { bicim } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
 
 type Navigasyon = { navigate: (ekran: string) => void };
@@ -43,7 +46,8 @@ const SaatVeWidgetIcerik: React.FC = () => {
     const nowBar = useNowBarOzeti();
     const kildimGuvenVar = KildimGuvenServisi.kullanilabilirMi();
     const [gelismis, setGelismis] = useState(false);
-    const m = useMetin().saat.sayfa;
+    const sozluk = useMetin();
+    const m = sozluk.saat.sayfa;
     const ikon = renkler.birincil;
     const ayrac = { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: renkler.sinir };
 
@@ -72,6 +76,32 @@ const SaatVeWidgetIcerik: React.FC = () => {
                 baslik={Platform.OS === 'ios' ? m.canliEtkinlikler : m.canliSayaclar}
                 ozet={nowBar.ozet ?? ''}
                 onPress={() => navigation.navigate('NowBarAyarlari')}
+            />
+        );
+    }
+    if (hizliAyarKutusuEklenebilirMi()) {
+        satirlar.push(
+            <AyarSatiri
+                key="hizli-ayarlar"
+                varyant="navigasyon"
+                ikon={<FontAwesome5 name="check-circle" size={20} color={ikon} solid />}
+                baslik={m.hizliAyarlar}
+                ozet={sozluk.vakit.eylem.kildim}
+                onPress={async () => {
+                    if (await hizliAyarKutusunuEkle()) kisaBildirimGoster(bicim(sozluk.cihaz.ekle.eklendiErisim, { ad: sozluk.vakit.eylem.kildim }));
+                }}
+            />
+        );
+    }
+    if (Platform.OS === 'android') {
+        satirlar.push(
+            <AyarSatiri
+                key="ekran-koruyucu"
+                varyant="navigasyon"
+                ikon={<FontAwesome5 name="tablet-alt" size={20} color={ikon} solid />}
+                baslik={m.ekranKoruyucu}
+                ozet={m.ekranKoruyucuOzet}
+                onPress={() => void ekranKoruyucuAyariniAc()}
             />
         );
     }
