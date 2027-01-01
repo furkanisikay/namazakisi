@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Afaan khutbaa',
     telefon: 'Yeroo khutbaa bilbila kaa’uu',
     telefonOzeti: 'Masjiida keessatti qofa, yoo bilbilli harka keessan ture',
+    soruOzeti: 'Torban gaaffii qaban keessatti qofa',
   },
   bildirim: {
     konu: 'Khutbaa har’aa keessatti: {konu}',

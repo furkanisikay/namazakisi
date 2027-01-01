@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'ხუტბის ენა',
     telefon: 'ტელეფონის გადადება ხუტბისას',
     telefonOzeti: 'მხოლოდ მეჩეთში, თუ ტელეფონი ხელში გრჩებათ',
+    soruOzeti: 'მხოლოდ იმ კვირებში, როცა კითხვაა',
   },
   bildirim: {
     konu: 'დღეს ხუტბაში: {konu}',

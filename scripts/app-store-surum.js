@@ -107,12 +107,14 @@ async function surumBuildi(surumId) {
 }
 
 async function buildler(surum) {
-    let yol = '/v1/builds?filter[app]=' + APP + '&sort=-uploadedDate&limit=10&include=preReleaseVersion';
+    let yol = '/v1/builds?filter[app]=' + APP + '&sort=-uploadedDate&limit=10&include=preReleaseVersion,buildBetaDetail';
     if (surum) yol += '&filter[preReleaseVersion.version]=' + encodeURIComponent(surum);
     const r = await api('GET', yol);
     if (r.kod >= 300) hata('build\'ler okunamadi', r);
     const surumAdi = {};
+    const deneme = {};
     (r.j.included || []).forEach((x) => {
+        if (x.type === 'buildBetaDetails') deneme[x.id] = x.attributes.internalBuildState;
         if (x.type === 'preReleaseVersions') surumAdi[x.id] = x.attributes.version;
     });
     return r.j.data.map((b) => ({
@@ -120,6 +122,8 @@ async function buildler(surum) {
         surum: surumAdi[(((b.relationships || {}).preReleaseVersion || {}).data || {}).id] || '?',
         numara: b.attributes.version,
         durum: b.attributes.processingState,
+        // TestFlight ic testcisi indirebiliyor mu (VALID tek basina bunu soylemez).
+        testflight: deneme[(((b.relationships || {}).buildBetaDetail || {}).data || {}).id] || '?',
         sifreleme: b.attributes.usesNonExemptEncryption,
         suresiDoldu: b.attributes.expired,
         yuklendi: b.attributes.uploadedDate,
@@ -197,6 +201,8 @@ async function durum(a) {
                 b.numara +
                 ' ' +
                 b.durum +
+                ' testflight=' +
+                b.testflight +
                 ' sifreleme=' +
                 b.sifreleme +
                 (b.suresiDoldu ? ' (suresi doldu)' : '') +

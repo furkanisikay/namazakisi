@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'የኹጥባው ቋንቋ',
     telefon: 'በኹጥባ ጊዜ ስልክ ማስቀመጥ',
     telefonOzeti: 'በመስጂድ ብቻ፣ ስልኩ በእጅዎ ከቆየ',
+    soruOzeti: 'ጥያቄ ባለባቸው ሳምንታት ብቻ',
   },
   bildirim: {
     konu: 'በዛሬው ኹጥባ፦ {konu}',

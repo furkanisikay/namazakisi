@@ -3,9 +3,9 @@ name: 📖 Cuma hutbesi
 # Diyanet'in haftalık hutbesini uygulamanın okuduğu küçük JSON'a çevirir (scripts/hutbe/hutbe_uret.py).
 #
 # MASTER'A YAZMAZ, sürüm kesmez: veri `hutbe-verisi` dalında durur, uygulama jsDelivr üzerinden okur.
-#   - Tam metin üretilir üretilmez yayımlanır.
-#   - Öz (hutbeden seçilen cümleler) `otomatik/hutbe-ozu` dalından veri dalına açılan PR ile onaya
-#     sunulur; birleştirilmeden uygulamada görünmez.
+#   - Tam metin ve öz (hutbenin ayeti, hadisi, öğüt cümleleri) üretilir üretilmez yayımlanır; her sözün
+#     hutbede harfi harfine geçtiği denetlenmeden yayın olmaz. Seçimi değiştirmek için veri dalındaki
+#     `oz` elle düzenlenir, sonraki turlar onu korur.
 # Yayından kaldırma: veri dalına boş `KAPALI` dosyası koyup işi elle başlatın.
 
 on:
@@ -34,11 +34,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-      pull-requests: write
     env:
       VERI_DALI: hutbe-verisi
-      OZ_DALI: otomatik/hutbe-ozu
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: 📥 Kodu çek
         uses: actions/checkout@v7
@@ -72,7 +69,7 @@ jobs:
           path: veri/*.json
           retention-days: 7
 
-      - name: 🚀 Tam metni yayımla
+      - name: 🚀 Yayımla
         if: ${{ github.event_name != 'push' }}
         run: |
           set -euo pipefail
@@ -84,52 +81,8 @@ jobs:
             git commit -qm "Hutbe verisi $(date -u +%Y-%m-%d)"
             git push origin "HEAD:refs/heads/$VERI_DALI"
           fi
-          # Dal adresleri 12 saat önbellekte kalır; her turda boşaltmak onaylanan özü de öne alır.
+          # Dal adresleri 12 saat önbellekte kalır; her turda boşaltmak elle düzeltilen özü de öne alır.
           for d in tr en; do
             curl -fsS --max-time 30 "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@$VERI_DALI/$d.json" >/dev/null \
               || echo "::warning::$d.json önbelleği boşaltılamadı, en geç 12 saatte yenilenir"
           done
-
-      - name: ✍️ Özü onaya sun
-        if: ${{ github.event_name != 'push' }}
-        run: |
-          set -euo pipefail
-          python3 -I scripts/hutbe/hutbe_uret.py aday veri
-          python3 -I scripts/hutbe/hutbe_uret.py denetle veri
-          cd veri
-          if git diff --quiet; then
-            echo "Onay bekleyen öz yok."
-            exit 0
-          fi
-          BASLIK=$(python3 -I -c "import json; h=json.load(open('tr.json'))['hutbeler'][0]; print(h['tarih'], h['baslik'])")
-          if [ "$(gh pr list --head "$OZ_DALI" --base "$VERI_DALI" --state open --json title --jq '.[0].title // ""')" = "Hutbe özü: $BASLIK" ]; then
-            echo "Bu hutbenin önerisi zaten açık; elle yapılan seçim ezilmez."
-            exit 0
-          fi
-          git checkout -qB "$OZ_DALI"
-          git commit -qam "Hutbe özü: $BASLIK"
-          git push --force origin "HEAD:refs/heads/$OZ_DALI"
-          python3 -I - > "$RUNNER_TEMP/govde.md" <<'PY'
-          import json
-          for dil in ('tr', 'en'):
-              h = json.load(open(f'{dil}.json'))['hutbeler'][0]
-              oz = h.get('oz')
-              if not oz:
-                  continue
-              print(f"## {h['baslik']} ({dil})\n")
-              for s in oz['sozler']:
-                  print(f'- {s}')
-              for k in ('ayet', 'hadis'):
-                  if oz[k]:
-                      print(f"- {oz[k]['metin']} ({oz[k]['kunye']})")
-              if oz['soru']:
-                  print(f"\n**Soru:** {oz['soru']}")
-              print()
-          print('Birleştirince uygulamada görünür. Birleştirilmezse yalnız tam metin çıkar.')
-          PY
-          NO=$(gh pr list --head "$OZ_DALI" --base "$VERI_DALI" --state open --json number --jq '.[0].number // ""')
-          if [ -n "$NO" ]; then
-            gh pr edit "$NO" --title "Hutbe özü: $BASLIK" --body-file "$RUNNER_TEMP/govde.md"
-          else
-            gh pr create --base "$VERI_DALI" --head "$OZ_DALI" --title "Hutbe özü: $BASLIK" --body-file "$RUNNER_TEMP/govde.md"
-          fi

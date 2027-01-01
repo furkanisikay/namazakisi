@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Pamokslo kalba',
     telefon: 'Padėti telefoną per pamokslą',
     telefonOzeti: 'Tik mečetėje, jei telefonas lieka rankoje',
+    soruOzeti: 'Tik tomis savaitėmis, kai yra klausimas',
   },
   bildirim: {
     konu: 'Šiandien pamoksle: {konu}',

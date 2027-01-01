@@ -224,14 +224,18 @@ export const AcilisKatmani: React.FC = () => {
     }, [basla, sahne]);
 
     if (bitti) return null;
-    if (!sahne) return <View style={[StyleSheet.absoluteFill, { backgroundColor: renkler.arkaplan }]} />;
+    if (!sahne) return <View style={[StyleSheet.absoluteFill, stil.ust, { backgroundColor: renkler.arkaplan }]} />;
 
     // Yatay tablette kilim gerilip bozulmasın: ortada durur, içeri girerken yine ekranı kaplar.
     const en = Math.min(width, height * 0.8);
     const buyut = Math.max(4.7, (2 * width) / en);
     const poz = sahne.kurulum?.poz;
     // Yazı önce söner, sonra zemin: ana ekrandaki aynı vakit ve süreyle üst üste binmez.
-    const yaziOpakligi = giris.interpolate({ inputRange: [0, 0.08], outputRange: [1, 0], extrapolate: 'clamp' });
+    // Serilirken de mihrap üstüne gelince belirir.
+    const yaziOpakligi = Animated.multiply(
+        serim.interpolate({ inputRange: [0.5, 0.75], outputRange: [0, 1], extrapolate: 'clamp' }),
+        giris.interpolate({ inputRange: [0, 0.08], outputRange: [1, 0], extrapolate: 'clamp' }),
+    );
     const acil = giris.interpolate({ inputRange: [0.08, 0.4], outputRange: [1, 0], extrapolate: 'clamp' });
     const zemin = poz ? Animated.multiply(tam, acil) : acil;
     const ara = (kucuk: number, buyuk: number) => tam.interpolate({ inputRange: [0, 1], outputRange: [kucuk, buyuk] });
@@ -240,7 +244,7 @@ export const AcilisKatmani: React.FC = () => {
     const ad = sahne.sure && (sahne.sure.ad === 'ogle' && cumaEtiketi && cumaMi(new Date()) ? m.vakit.cuma : m.vakit.adlar[sahne.sure.ad]);
 
     return (
-        <Animated.View testID="acilis-katmani" pointerEvents={giriyor ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, stil.kok, { opacity: opaklik }]}>
+        <Animated.View testID="acilis-katmani" pointerEvents={giriyor ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, stil.ust, stil.kok, { opacity: opaklik }]}>
             <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: renkler.arkaplan, opacity: zemin }]} />
             {sahne.sure ? (
                 <Animated.View style={[stil.yazi, { width: icGenislik, top: height * 0.4, opacity: yaziOpakligi }]}>
@@ -277,6 +281,8 @@ export const AcilisKatmani: React.FC = () => {
 };
 
 const stil = StyleSheet.create({
+    // Alttaki kartlar (güncelleme: zIndex 9999, elevation 16) açılışın üstüne çıkmasın.
+    ust: { zIndex: 10000, elevation: 24 },
     kok: { overflow: 'hidden' },
     yazi: { position: 'absolute', alignSelf: 'center', alignItems: 'center' },
     ad: { fontSize: 26, fontWeight: '700', marginBottom: 4 },

@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'Уағыз тілі',
     telefon: 'Уағыз кезінде телефонды қою',
     telefonOzeti: 'Тек мешітте, телефон қолыңызда қалса',
+    soruOzeti: 'Тек сұрағы бар апталарда',
   },
   bildirim: {
     konu: 'Бүгін уағызда: {konu}',

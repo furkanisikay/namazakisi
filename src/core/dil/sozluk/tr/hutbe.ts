@@ -30,6 +30,7 @@ export const hutbe = {
     dil: 'Hutbenin dili',
     telefon: 'Hutbede telefon hatırlatması',
     telefonOzeti: 'Yalnız camide, telefon elinizde kalırsa',
+    soruOzeti: 'Sorusu olan haftalarda',
   },
   bildirim: {
     konu: 'Bugün hutbede: {konu}',
