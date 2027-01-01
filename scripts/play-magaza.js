@@ -211,7 +211,7 @@ function surumNotunuOku(surum, ek = '') {
 }
 
 /**
- * Yeni surum ic test kanalindaki eskisinin yerini alir; paket Play'de durur ama kanalda gorunmez.
+ * Yeni surum ic test kanalindaki eskisinin yerini alir; eski paket Play'de birkac gun daha yazilabilir kalir.
  * O zaman kodlar notun ustundeki "Play kodu: 123,456" satirindan okunur.
  */
 function nottakiKodlar(surum, ek = '') {

@@ -8,6 +8,7 @@
  *   node scripts/app-store-surum.js surum-hazirla      [--surum X.Y.Z]
  *   node scripts/app-store-surum.js build-bagla        [--surum X.Y.Z] [--bekle 45]
  *   node scripts/app-store-surum.js incelemeye-gonder  [--surum X.Y.Z]
+ *   node scripts/app-store-surum.js geri-cek            --surum X.Y.Z
  *   node scripts/app-store-surum.js diller             [--surum X.Y.Z]
  *   node scripts/app-store-surum.js birincil-dil
  *   node scripts/app-store-surum.js ulkeler | ulkeler-ac
@@ -24,6 +25,7 @@
  *   uyumlulugunu (usesNonExemptEncryption=false) yazar ve surume baglar.
  * incelemeye-gonder: eksik var mi denetler, sonra reviewSubmission olusturup
  *   gonderir.
+ * geri-cek: incelemede bekleyen gonderimi iptal eder; surum duzenlenebilir olur, sirasi yanar.
  *
  * diller: butun mağaza dillerinin kaydini (ad, alt baslik, gizlilik adresi; aciklama, anahtar
  *   kelime, promosyon, yenilikler) duzenlenebilir surume yazar. Turkce kaynak
@@ -370,6 +372,26 @@ async function buildBagla(a) {
     console.log('  build #' + b.numara + ' surum ' + a.surum + '\'e baglandi');
 }
 
+async function geriCek(a) {
+    const s = (await surumler()).find((x) => x.attributes.versionString === a.surum);
+    const surumDurumu = s && s.attributes.appStoreState;
+    if (surumDurumu !== 'WAITING_FOR_REVIEW' && surumDurumu !== 'IN_REVIEW') {
+        throw new Error(a.surum + ' incelemede degil (' + (surumDurumu || 'yok') + ').');
+    }
+    const rs = await api(
+        'GET',
+        '/v1/reviewSubmissions?filter[app]=' + APP + '&filter[platform]=IOS&filter[state]=WAITING_FOR_REVIEW,IN_REVIEW'
+    );
+    if (rs.kod >= 300) hata('gonderimler okunamadi', rs);
+    if (rs.j.data.length !== 1) throw new Error('Tek acik gonderim beklenirken ' + rs.j.data.length + ' bulundu.');
+    const id = rs.j.data[0].id;
+    const r = await api('PATCH', '/v1/reviewSubmissions/' + id, {
+        data: { type: 'reviewSubmissions', id, attributes: { canceled: true } },
+    });
+    if (r.kod >= 300) hata('gonderim geri cekilemedi', r);
+    console.log('GERI CEKILDI: ' + a.surum + ' | gonderim ' + id + ' -> ' + r.j.data.attributes.state);
+}
+
 async function incelemeyeGonder(a) {
     const hedef = await duzenlenebilirSurum(await surumler());
     if (!hedef || hedef.attributes.versionString !== a.surum) {
@@ -683,6 +705,7 @@ const calistir = async () => {
         'surum-hazirla': surumHazirla,
         'build-bagla': buildBagla,
         'incelemeye-gonder': incelemeyeGonder,
+        'geri-cek': geriCek,
         diller,
         'birincil-dil': birincilDil,
         ulkeler,
