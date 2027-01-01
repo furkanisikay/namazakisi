@@ -35,11 +35,14 @@ jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn() }));
 // expo-file-system/legacy → readAsStringAsync içerik döndürür.
 const mockDosyaIcerik = jest.fn();
 const mockBilgi = jest.fn();
-const mockSil = jest.fn();
+const mockSil = jest.fn(async () => undefined);
+const mockKopyala = jest.fn();
 jest.mock('expo-file-system/legacy', () => ({
   readAsStringAsync: (...args: unknown[]) => mockDosyaIcerik(...args),
   getInfoAsync: (...args: unknown[]) => mockBilgi(...args),
-  deleteAsync: (...args: unknown[]) => mockSil(...args),
+  deleteAsync: (...args: unknown[]) => mockSil(...(args as [])),
+  copyAsync: (...args: unknown[]) => mockKopyala(...args),
+  cacheDirectory: 'file:///cache/',
   EncodingType: { UTF8: 'utf8' },
 }));
 
@@ -291,8 +294,11 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
     const e = render(sayfa);
     await waitFor(() => expect(e.getByText('Yedekten geri yükleyin')).toBeTruthy());
     expect(DocumentPicker.getDocumentAsync).not.toHaveBeenCalled();
-    expect(mockDosyaIcerik.mock.calls[0][0]).toBe('content://indirilenler/1');
-    expect(mockSil).not.toHaveBeenCalled();
+    // NÖBETÇİ: okuyucu `content://` adresini reddeder, önce kopyalanır.
+    const kopya = 'file:///cache/gelen-yedek.json';
+    expect(mockKopyala).toHaveBeenCalledWith({ from: 'content://indirilenler/1', to: kopya });
+    expect(mockDosyaIcerik.mock.calls[0][0]).toBe(kopya);
+    expect(mockSil).toHaveBeenCalledWith(kopya, { idempotent: true });
     expect(e.queryByText('Akıllı birleştir')).toBeNull();
 
     fireEvent.press(e.getByText('Yedekten geri yükleyin'));

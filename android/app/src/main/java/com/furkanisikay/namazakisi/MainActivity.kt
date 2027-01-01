@@ -9,6 +9,7 @@ import android.os.Bundle
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
+import com.facebook.react.ReactApplication
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
@@ -44,6 +45,9 @@ class MainActivity : ReactActivity() {
     // super'den ÖNCE: sistem getReferrer()'ı yalnız onNewIntent çağrısı boyunca yeni
     // intent'e göre verir; JS bağlantı olayını super içinde alır.
     KildimDerinBaglantiKaydi.yakala(this, intent)
+    // Süreç arka planda öldüyse yeni bağlantı, JS kurulmadan gelir ve React olayı düşürür
+    // ("context is not ready"). Niyet saklanır; JS açılınca `getInitialURL` ile okur.
+    if ((application as ReactApplication).reactHost?.currentReactContext == null) setIntent(intent)
     super.onNewIntent(intent)
   }
 

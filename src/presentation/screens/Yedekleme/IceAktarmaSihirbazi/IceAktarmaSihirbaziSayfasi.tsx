@@ -202,10 +202,13 @@ export const IceAktarmaSihirbaziSayfasi: React.FC<IceAktarmaProps> = ({ route })
     try {
       // Belleğe almadan önce boyut sınırı (JS iş parçacığı donmasın).
       if (typeof boyut === 'number' && boyut > AZAMI_YEDEK_DOSYASI_BAYT) throw new Error('Yedek dosyası çok büyük');
-      // Klasik readAsStringAsync, Android'in content:// URI'lerini güvenle okur.
-      const icerik = await FileSystem.readAsStringAsync(uri, {
+      // Okuyucu, başka uygulamanın `content://` adresini tanımaz ("Unsupported scheme"); kopyalayıcı tanır.
+      const kopya = uri.startsWith('content://') ? `${FileSystem.cacheDirectory}gelen-yedek.json` : null;
+      if (kopya) await FileSystem.copyAsync({ from: uri, to: kopya });
+      const icerik = await FileSystem.readAsStringAsync(kopya ?? uri, {
         encoding: FileSystem.EncodingType.UTF8,
       });
+      if (kopya) await FileSystem.deleteAsync(kopya, { idempotent: true }).catch(() => undefined);
       await dosyayiCozumle(icerik);
     } catch (error) {
       Logger.error('IceAktarmaSihirbazi', 'Dosya okunamadı', error);
