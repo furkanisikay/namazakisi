@@ -39,10 +39,10 @@ python3 - <<'D' > cikti/dize.txt &
 import re,mmap
 g=set()
 for c in open('cikti/onbellek.txt').read().split('\n'):
-  if not c: continue
+  if not c or 'std' in c or '../' in c: continue
   with open(c,'rb') as f:
     m=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
-    for k in (rb'WFWorkflow\w{0,40}(?:Trigger|Automation)\w{0,40}',rb'WFTrigger\w{0,40}',rb'WFTimeOfDay\w{0,40}',rb'WF\w{0,40}TriggerRecord\w{0,30}',rb'[\x20-\x7e]{0,80}imported trigger[\x20-\x7e]{0,80}'): g.update(x.decode() for x in re.findall(k,m))
+    for k in (rb'WFWorkflow\w{0,40}(?:Trigger|Automation)\w{0,40}',rb'WFTrigger\w{0,40}',rb'WFTimeOfDay\w{0,40}',rb'WF\w{0,40}TriggerRecord\w{0,30}'): g.update(x.decode() for x in re.findall(k,m))
 print('\n'.join(sorted(g)))
 D
 python3 - "$K" <<'D' > cikti/tr.txt

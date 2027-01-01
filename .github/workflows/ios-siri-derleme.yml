@@ -11,7 +11,8 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
       - run: |
           brew tap facebook/fb; brew trust facebook/fb || true
-          brew install idb-companion
+          brew install idb-companion tesseract tesseract-lang
+          python3 -m pip install --break-system-packages pillow
           pipx install fb-idb || python3 -m pip install --break-system-packages fb-idb
       - run: npm ci --ignore-scripts || true
       - run: bash deneme/kos.sh
