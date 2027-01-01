@@ -137,3 +137,7 @@ Kaynak bağlantısının adresi sayfadan alınmaz, ekranda sabittir. Android'de 
 - Tarayıcıda: `sayfa.html`'i `file://` ile aç, `window.ReactNativeWebView`'i (`injectedObjectJson`, `postMessage`) sahtele. Emülatör: `scripts/maestro/ozellik/29-namaz-rehberi.yaml` + `29b-…-devam.yaml` (pencere açıkken arkada duran sahne çizilmez, pil için; emülatör donarsa günlük kare klasöründeki `logcat.txt`'tedir).
 - Emülatör ekran kartını yazılımla taklit eder; hız yalnız gerçek telefonda ölçülür.
 - **Gerçek cihazda ve iPhone'da DOĞRULANMADI:** hız, ısınma, ses geçişleri.
+
+## Televizyon
+- **Televizyon aynı `sayfa.html`'i kullanır**, kumanda katmanı `tv/rehber/`'dedir ve sayfadaki öğe adlarına bağlıdır. Kaynakta öğe adı ya da `M` metin yolu değişirse televizyonu da dene (kurallar: [wear-tv](wear-tv.md)).
+- `ayar.tv` açıkken sayfa çözünürlüğü yarıya kadar düşürür; yine yetişemezse `yavas` iletisini yollar.

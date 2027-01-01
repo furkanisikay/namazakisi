@@ -26,6 +26,8 @@ on:
       - 'src/core/vakit/**'
       - 'src/core/cihazAgi/yuk.ts'
       - 'src/core/constants/UygulamaSabitleri.ts'
+      - 'src/core/dil/paket/**'
+      - 'assets/rehber/**'
       - '.github/workflows/tv-build.yml'
   workflow_dispatch:
 

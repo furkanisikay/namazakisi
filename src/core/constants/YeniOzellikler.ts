@@ -638,15 +638,18 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         id: 'cihaz-agi-tv-esitleme',
         oncekiIdler: ['televizyona-konum-aktarma'],
         platformlar: ['android', 'ios'],
-        surum: '0.101.0',
-        tarih: '2026-12-31',
-        baslik: 'TV: Birlikte kılalım',
+        surum: '0.106.0',
+        tarih: '2027-01-01',
+        baslik: 'TV: Namaz rehberi büyük ekranda',
         aciklama:
-            'TV’de şehrinizi telefonsuz seçin, vakitler gökyüzüyle birlikte görünsün. Evdekileri namaza çağırmak için “Birlikte kılalım” geri sayımını başlatın, namaz rehberini büyük ekranda açın.',
+            'Hareketli ve sesli namaz rehberini kumandayla sürün, sûreleri ailece ezberleyin. İsterseniz vakit girince ekranda ezan okunsun.',
         detayAciklama:
             'İsterseniz TV’yi telefonunuza da bağlayın: kıldığınız namazları bilir, vakit daralırken kılmadıysanız ekranın altında sessiz bir bant gösterir. Telefon ile TV, ilk eşleştirmede birbirini onaylar: telefonunuzda TV’nin adını görür, TV’de kumandayla “Ekleyin”e basarsınız. Sonrası şifrelidir ve yalnız evinizin Wi-Fi ağında gider. TV’de durumunuzun sayılması varsayılan olarak kapalıdır; açmazsanız TV yalnız vakitleri gösterir. Ramazan’da iftar ve sahur sayacı, cuma günü cuma kartı da büyük ekranda görünür.',
         detaylar: [
-            'Namaz rehberi, köşede duran küçük vakit penceresi ve dört farklı görünüm',
+            'Bütün namazların hareketli ve sesli anlatımı, imama uyma, yanılınca ne yapılacağı, tesbihat',
+            'Cuma hutbesi, teravih sayacı, teşrik tekbiri, oruç niyeti',
+            'Siz açarsanız vakit girince ezan: cami sesi, yakın ses ya da yalnız yazı',
+            '“Birlikte kılalım” geri sayımı, köşede duran küçük vakit penceresi ve dört farklı görünüm',
             'Film açmadan önce bitince vakte ne kalacağını görün, Ramazan imsakiyesine ve kıble yönüne ekrandan bakın',
             'TV’deki kare kodu okutun, vakitler şehrinize göre görünsün; Wi-Fi ya da kamera yoksa 7 haneli kodu girin',
             'Telefonda ve TV’de çift onaylı eşleştirme',
