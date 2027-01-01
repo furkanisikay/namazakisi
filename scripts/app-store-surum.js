@@ -6,6 +6,7 @@
  * olarak ayri bir adimdir):
  *   node scripts/app-store-surum.js durum              [--surum X.Y.Z]
  *   node scripts/app-store-surum.js surum-hazirla      [--surum X.Y.Z]
+ *   node scripts/app-store-surum.js sifreleme-cevapla  [--surum X.Y.Z] [--bekle 45]
  *   node scripts/app-store-surum.js build-bagla        [--surum X.Y.Z] [--bekle 45]
  *   node scripts/app-store-surum.js incelemeye-gonder  [--surum X.Y.Z]
  *   node scripts/app-store-surum.js geri-cek            --surum X.Y.Z
@@ -21,8 +22,9 @@
  *   yazar. Inceleme iletisim bilgisi yeni surume TASINMAZ; onceki surumunkini
  *   kopyalar (degerler loga YAZILMAZ — depo herkese acik). Nota magaza-metinleri.md
  *   > "İnceleme notu" konum izni paragrafini ekler.
- * build-bagla: o surumun en yeni build'i VALID olana kadar bekler, ihracat
- *   uyumlulugunu (usesNonExemptEncryption=false) yazar ve surume baglar.
+ * sifreleme-cevapla: o surumun en yeni build'i VALID olana kadar bekler, ihracat
+ *   uyumlulugunu (usesNonExemptEncryption=false) yazar; TestFlight'tan indirilebilir olur.
+ * build-bagla: sifreleme-cevapla'yi kosar ve build'i surume baglar.
  * incelemeye-gonder: eksik var mi denetler, sonra reviewSubmission olusturup
  *   gonderir.
  * geri-cek: incelemede bekleyen gonderimi iptal eder; surum duzenlenebilir olur, sirasi yanar.
@@ -330,13 +332,16 @@ async function surumHazirla(a) {
     for (const l of locs) console.log('  ' + l.attributes.locale + ' ekranlari: ' + JSON.stringify(await ekranSayilari(l.id)));
 }
 
-async function buildBagla(a) {
-    const hedef = await duzenlenebilirSurum(await surumler());
-    if (!hedef) throw new Error('Duzenlenebilir surum yok; once surum-hazirla calistirin.');
-    if (hedef.attributes.versionString !== a.surum) {
-        throw new Error('Duzenlenebilir surum ' + hedef.attributes.versionString + ', beklenen ' + a.surum + '.');
-    }
+/** 0.104.0 oncesi iPhone paketi kendi sifreleme kitapligini tasir; "muaf" cevabi onlarda dogru degil. */
+function yalnizSistemSifrelemesi(surum) {
+    const [b, k] = surum.split('.').map(Number);
+    return b > 0 || k >= 104;
+}
 
+async function sifrelemeCevapla(a) {
+    if (!yalnizSistemSifrelemesi(a.surum)) {
+        throw new Error(a.surum + ' kendi sifreleme kitapligini tasiyor; "muaf" yazilamaz (docs/ajan/veri-guvenligi.md).');
+    }
     const bitis = Date.now() + a.bekleDk * 60000;
     let b;
     for (;;) {
@@ -364,7 +369,17 @@ async function buildBagla(a) {
         if (r.kod >= 300) hata('ihracat uyumlulugu yazilamadi', r);
         console.log('  usesNonExemptEncryption=false yazildi');
     }
+    return b;
+}
 
+async function buildBagla(a) {
+    const hedef = await duzenlenebilirSurum(await surumler());
+    if (!hedef) throw new Error('Duzenlenebilir surum yok; once surum-hazirla calistirin.');
+    if (hedef.attributes.versionString !== a.surum) {
+        throw new Error('Duzenlenebilir surum ' + hedef.attributes.versionString + ', beklenen ' + a.surum + '.');
+    }
+
+    const b = await sifrelemeCevapla(a);
     const r = await api('PATCH', '/v1/appStoreVersions/' + hedef.id + '/relationships/build', {
         data: { type: 'builds', id: b.id },
     });
@@ -695,7 +710,7 @@ async function ulkelerAc() {
     await ulkeler();
 }
 
-module.exports = { konumNotu, notaKonumEkle };
+module.exports = { konumNotu, notaKonumEkle, yalnizSistemSifrelemesi };
 
 const calistir = async () => {
     kimlikDenetle();
@@ -703,6 +718,7 @@ const calistir = async () => {
     const islemler = {
         durum,
         'surum-hazirla': surumHazirla,
+        'sifreleme-cevapla': sifrelemeCevapla,
         'build-bagla': buildBagla,
         'incelemeye-gonder': incelemeyeGonder,
         'geri-cek': geriCek,
