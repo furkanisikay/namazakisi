@@ -23,6 +23,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Terjemahan</string>
   <string name="widget_ayar_ayet_icerik_hat">Teks Arab (khat)</string>
   <string name="kutu_kildim_etiket">Sudah solat</string>
+  <string name="kutu_rekat_etiket">Kira rakaat</string>
   <string name="kisayol_kildim_kisa">Sudah solat</string>
   <string name="kisayol_kildim_uzun">Sudah solat waktu semasa</string>
   <string name="kisayol_kible_kisa">Kiblat</string>

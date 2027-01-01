@@ -66,6 +66,8 @@ const DESTE_RESIMLERI = SAHNE_RESIMLERI.filter((ad) => ad.endsWith('.jpg'));
 const POD_KAYNAGI = path.join(KOK, 'modules', 'expo-siri-kisayollari', 'ios');
 /** Pod'dan saat hedeflerine kopyalanan SAF dosyalar (yalniz Foundation). */
 const POD_KOPYALARI = ['VakitKarari.swift', 'WidgetKarari.swift', 'SaatIletisi.swift'];
+/** Bilekte rekat sayma yalniz deneme derlemesindedir (`withRekatDenemesi.js`). */
+const { denemeMi, SAGLIK, SAGLIK_ACIKLAMASI, SAGLIK_ANAHTARLARI } = require('./withRekatDenemesi');
 
 const SAAT_HEDEFI = 'NamazSaat';
 const WIDGET_HEDEFI = 'NamazSaatWidget';
@@ -155,8 +157,8 @@ function saatInfoPlist(surum, derleme, anaKimlik) {
   <key>WKBackgroundModes</key>
   <array>
     <string>alarm</string>
-  </array>
-${PLIST_SONU}`;
+${denemeMi() ? '    <string>workout-processing</string>\n' : ''}  </array>
+${denemeMi() ? SAGLIK_ANAHTARLARI.map((a) => `  <key>${a}</key>\n  <string>${SAGLIK_ACIKLAMASI}</string>\n`).join('') : ''}${PLIST_SONU}`;
 }
 
 function widgetInfoPlist(surum, derleme) {
@@ -168,12 +170,12 @@ function widgetInfoPlist(surum, derleme) {
 ${PLIST_SONU}`;
 }
 
-function entitlementsIcerigi() {
+function entitlementsIcerigi(saglik = false) {
   return `${PLIST_BASI}  <key>${GRUP_ANAHTARI}</key>
   <array>
     <string>${APP_GROUP}</string>
   </array>
-${PLIST_SONU}`;
+${saglik ? `  <key>${SAGLIK}</key>\n  <true/>\n` : ''}${PLIST_SONU}`;
 }
 
 /** watchOS tek boyutlu (1024) uygulama ikonu katalogu (Xcode 14+). */
@@ -208,7 +210,7 @@ function easHedefleriniBildir(config, anaKimlik) {
     targetName: SAAT_HEDEFI,
     bundleIdentifier: saatKimligi(anaKimlik),
     parentBundleIdentifier: anaKimlik,
-    entitlements: yetki,
+    entitlements: denemeMi() ? { ...yetki, [SAGLIK]: true } : yetki,
   });
   liste.push({
     targetName: WIDGET_HEDEFI,
@@ -307,7 +309,7 @@ function hedefKur(proje, { ad, urunTuru, urunUzantisi, dosyaTuru, kaynaklar, kat
       TARGETED_DEVICE_FAMILY: '4',
       WATCHOS_DEPLOYMENT_TARGET: WATCHOS_DAGITIM_HEDEFI,
       ...ayarlar,
-      SWIFT_ACTIVE_COMPILATION_CONDITIONS: yapilandirma === 'Debug' ? tirnak(`DEBUG ${kosul}`) : kosul,
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: yapilandirma === 'Debug' ? tirnak(`DEBUG ${kosul}`) : kosul.includes(' ') ? tirnak(kosul) : kosul,
       DEBUG_INFORMATION_FORMAT: yapilandirma === 'Debug' ? 'dwarf' : tirnak('dwarf-with-dsym'),
       SWIFT_OPTIMIZATION_LEVEL: yapilandirma === 'Debug' ? tirnak('-Onone') : tirnak('-O'),
     };
@@ -453,7 +455,7 @@ function saatHedefleriniEkle(proje, { anaHedefUuid, anaKimlik, saatKaynaklari, w
     kaynaklar: saatKaynaklari,
     katalog: 'Assets.xcassets',
     paketKaynaklari: [...SAAT_FONTLARI, ...SAHNE_RESIMLERI],
-    kosul: 'NAMAZ_SAAT_UYGULAMASI',
+    kosul: denemeMi() ? 'NAMAZ_SAAT_UYGULAMASI NAMAZ_SAAT_REKAT' : 'NAMAZ_SAAT_UYGULAMASI',
     ayarlar: {
       ASSETCATALOG_COMPILER_APPICON_NAME: 'AppIcon',
       LD_RUNPATH_SEARCH_PATHS: '"$(inherited) @executable_path/Frameworks"',
@@ -493,7 +495,7 @@ function kaynaklariKopyala(hedefDizin, kaynakDizinleri) {
       adlar.push(ad);
     }
   }
-  for (const ad of POD_KOPYALARI) {
+  for (const ad of denemeMi() ? [...POD_KOPYALARI, 'RekatSayaci.swift'] : POD_KOPYALARI) {
     fs.copyFileSync(path.join(POD_KAYNAGI, ad), path.join(hedefDizin, ad));
     adlar.push(ad);
   }
@@ -543,7 +545,7 @@ async function saatDosyalariniYaz({ projectRoot, platformKoku, ikonYolu, surum, 
   for (const ad of DESTE_RESIMLERI) fs.copyFileSync(path.join(SAHNE_KAYNAGI, ad), path.join(widgetDizini, ad));
 
   fs.writeFileSync(path.join(saatDizini, 'Info.plist'), saatInfoPlist(surum, derleme, anaKimlik));
-  fs.writeFileSync(path.join(saatDizini, `${SAAT_HEDEFI}.entitlements`), entitlementsIcerigi());
+  fs.writeFileSync(path.join(saatDizini, `${SAAT_HEDEFI}.entitlements`), entitlementsIcerigi(denemeMi()));
   fs.writeFileSync(path.join(widgetDizini, 'Info.plist'), widgetInfoPlist(surum, derleme));
   fs.writeFileSync(path.join(widgetDizini, `${WIDGET_HEDEFI}.entitlements`), entitlementsIcerigi());
 

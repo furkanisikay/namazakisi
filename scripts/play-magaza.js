@@ -31,6 +31,7 @@
  */
 const crypto = require('crypto');
 const fs = require('fs');
+const { editSilinirseYenile } = require('./play-tekrar');
 const https = require('https');
 const path = require('path');
 const { surumAdiEslesir } = require('./play-surum-adi');
@@ -133,6 +134,18 @@ async function commitEt(editId) {
     if (c.kod >= 300) throw new Error('commit basarisiz: ' + c.kod + ' ' + JSON.stringify(c.j).slice(0, 300));
     if (elle) console.log("::warning title=Play incelemesi::Kaydedildi; inceleme isteyen degisiklik Play Console > Yayin ozeti'nden gonderilmeli.");
     return elle;
+}
+
+/** Yuklenecek kareler, sirali. Yarim set (uret.js > eksik.txt) bos doner: magazadaki tam seti silmesin. */
+function kareleriOku(klasor) {
+    if (fs.existsSync(path.join(klasor, 'eksik.txt'))) {
+        console.log('::warning::' + klasor + ' eksik, magazadaki set degismedi.');
+        return [];
+    }
+    return fs
+        .readdirSync(klasor)
+        .filter((f) => /^\d.*\.png$/i.test(f))
+        .sort();
 }
 
 /** Gorsel yukleme ayri bir host (upload) ve ikili govde ister. */
@@ -289,7 +302,7 @@ function gorselDiliniDenetle(klasor) {
     if (beklenen !== GORSEL_DIL) throw new Error('gorseller ' + uygulamaDili + ' dilinde uretilmis; ' + GORSEL_DIL + ' kaydina yuklenmez (--dil ' + (beklenen || '?') + ' verin)');
 }
 
-(async () => {
+async function calistir() {
     const mod = process.argv[2];
     const MODLAR = ['oku', 'yaz', 'diller', 'diller-deneme', 'surumler', 'uretime-al', 'aab-yukle', 'cihaz-kareleri', 'tv-ekle', 'gorseller'];
     if (!MODLAR.includes(mod)) {
@@ -440,11 +453,7 @@ function gorselDiliniDenetle(klasor) {
             for (const [bayrak, tur] of hedefler) {
                 const klasor = arg(bayrak);
                 if (!klasor || !fs.existsSync(klasor)) continue;
-                const kareler = fs
-                    .readdirSync(klasor)
-                    .filter((f) => /^\d.*\.png$/i.test(f))
-                    .sort()
-                    .slice(0, 8);
+                const kareler = kareleriOku(klasor).slice(0, 8);
                 if (!kareler.length) continue;
                 const sil = await api('DELETE', '/edits/' + editId + '/listings/' + encodeURIComponent(GORSEL_DIL) + '/' + tur);
                 console.log('eski ' + GORSEL_DIL + ' ' + tur + ' silindi:', sil.kod);
@@ -589,10 +598,7 @@ function gorselDiliniDenetle(klasor) {
         if (gi >= 0 && process.argv[gi + 1]) {
             const klasor = process.argv[gi + 1];
             gorselDiliniDenetle(klasor);
-            const telefon = fs
-                .readdirSync(klasor)
-                .filter((f) => /^\d.*\.png$/i.test(f))
-                .sort();
+            const telefon = kareleriOku(klasor);
             if (telefon.length) {
                 // Eskiler silinmezse yenileri ARKASINA eklenir ve magazada karisik sira olur.
                 const sil = await api('DELETE', '/edits/' + editId + '/listings/' + encodeURIComponent(GORSEL_DIL) + '/phoneScreenshots');
@@ -608,11 +614,7 @@ function gorselDiliniDenetle(klasor) {
             const ti = process.argv.indexOf('--tablet');
             const tabletKlasor = ti >= 0 ? process.argv[ti + 1] : null;
             if (tabletKlasor && fs.existsSync(tabletKlasor)) {
-                const tablet = fs
-                    .readdirSync(tabletKlasor)
-                    .filter((f) => /^\d.*\.png$/i.test(f))
-                    .sort()
-                    .slice(0, 8);
+                const tablet = kareleriOku(tabletKlasor).slice(0, 8);
                 for (const tur of tablet.length ? ['sevenInchScreenshots', 'tenInchScreenshots'] : []) {
                     const sil = await api('DELETE', '/edits/' + editId + '/listings/' + encodeURIComponent(GORSEL_DIL) + '/' + tur);
                     console.log('eski ' + tur + ' silindi:', sil.kod);
@@ -654,7 +656,9 @@ function gorselDiliniDenetle(klasor) {
     } finally {
         if (saltOkur) await api('DELETE', '/edits/' + editId).catch(() => {});
     }
-})().catch((e) => {
+}
+
+editSilinirseYenile(calistir).catch((e) => {
     console.error('HATA', e.message);
     process.exit(1);
 });

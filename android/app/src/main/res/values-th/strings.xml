@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">คำแปล</string>
   <string name="widget_ayar_ayet_icerik_hat">ตัวบทภาษาอาหรับ (อักษรวิจิตร)</string>
   <string name="kutu_kildim_etiket">ละหมาดแล้ว</string>
+  <string name="kutu_rekat_etiket">นับร็อกอะฮ์</string>
   <string name="kisayol_kildim_kisa">ละหมาดแล้ว</string>
   <string name="kisayol_kildim_uzun">ฉันละหมาดเวลาปัจจุบันแล้ว</string>
   <string name="kisayol_kible_kisa">กิบลัต</string>

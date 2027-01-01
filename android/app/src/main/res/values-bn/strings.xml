@@ -23,6 +23,7 @@
   <string name="widget_ayar_ayet_icerik_meal">অনুবাদ</string>
   <string name="widget_ayar_ayet_icerik_hat">আরবি লেখা (ক্যালিগ্রাফি)</string>
   <string name="kutu_kildim_etiket">নামাজ পড়েছি</string>
+  <string name="kutu_rekat_etiket">রাকাত গুনুন</string>
   <string name="kisayol_kildim_kisa">নামাজ পড়েছি</string>
   <string name="kisayol_kildim_uzun">বর্তমান নামাজ পড়েছি</string>
   <string name="kisayol_kible_kisa">কিবলা</string>

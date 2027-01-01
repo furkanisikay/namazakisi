@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">תרגום</string>
   <string name="widget_ayar_ayet_icerik_hat">הטקסט הערבי (קליגרפיה)</string>
   <string name="kutu_kildim_etiket">התפללתי</string>
+  <string name="kutu_rekat_etiket">ספירת רכעות</string>
   <string name="kisayol_kildim_kisa">התפללתי</string>
   <string name="kisayol_kildim_uzun">התפללתי את התפילה הנוכחית</string>
   <string name="kisayol_kible_kisa">קיבלה</string>

@@ -42,18 +42,23 @@ public enum SaatIletisi {
         /// Saatte basilan an; eski saat gondermezse nil.
         public let ms: Int64?
         public let geri: Bool
+        /// Namazin gercek baslangici; yalniz bilekte rekat sayimi yazar.
+        public let baslangic: Int64?
 
-        public init(tarih: String, vakit: String, ms: Int64? = nil, geri: Bool = false) {
+        public init(tarih: String, vakit: String, ms: Int64? = nil, geri: Bool = false, baslangic: Int64? = nil) {
             self.tarih = tarih
             self.vakit = vakit
             self.ms = ms
             self.geri = geri
+            self.baslangic = baslangic
         }
     }
 
     /// Saat → telefon "Kildim" iletisi (property list tipleri: WCSession sozlugu).
-    public static func kildimIletisi(tarih: String, vakit: String, ms: Int64, geri: Bool = false) -> [String: Any] {
-        return [turAnahtari: geri ? geriAlTuru : kildimTuru, "tarih": tarih, "vakit": vakit, "ms": NSNumber(value: ms)]
+    public static func kildimIletisi(tarih: String, vakit: String, ms: Int64, geri: Bool = false, baslangic: Int64? = nil) -> [String: Any] {
+        var i: [String: Any] = [turAnahtari: geri ? geriAlTuru : kildimTuru, "tarih": tarih, "vakit": vakit, "ms": NSNumber(value: ms)]
+        if let baslangic { i["baslangic"] = NSNumber(value: baslangic) }
+        return i
     }
 
     /// Telefon: gelen iletiyi dogrular. Gecersizse nil (kuyruga HICBIR SEY yazilmaz).
@@ -61,7 +66,20 @@ public enum SaatIletisi {
         guard let tur = ileti[turAnahtari] as? String, tur == kildimTuru || tur == geriAlTuru,
               let tarih = ileti["tarih"] as? String, isoTarihMi(tarih),
               let vakit = ileti["vakit"] as? String, kayitVakitleri.contains(vakit) else { return nil }
-        return Kildim(tarih: tarih, vakit: vakit, ms: (ileti["ms"] as? NSNumber)?.int64Value, geri: tur == geriAlTuru)
+        return Kildim(
+            tarih: tarih, vakit: vakit, ms: (ileti["ms"] as? NSNumber)?.int64Value, geri: tur == geriAlTuru,
+            baslangic: (ileti["baslangic"] as? NSNumber)?.int64Value
+        )
+    }
+
+    public static let rekatTuru = "rekat"
+
+    /// Iki yonlu: "saymaya basladim / bitirdim" (Android `RekatEsi`). Yalniz ANLIK gonderilir;
+    /// kuyruklu teslim bayat kalir ve sonraki sayimi durdururdu.
+    public static func rekatIletisi(sayiyor: Bool) -> [String: Any] { [turAnahtari: rekatTuru, "sayiyor": sayiyor] }
+
+    public static func rekatCoz(_ ileti: [String: Any]) -> Bool? {
+        (ileti[turAnahtari] as? String) == rekatTuru ? ileti["sayiyor"] as? Bool : nil
     }
 
     public static let uyandirmaTuru = "uyandirma"

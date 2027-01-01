@@ -22,6 +22,7 @@
   <string name="widget_ayar_ayet_icerik_meal">மொழிபெயர்ப்பு</string>
   <string name="widget_ayar_ayet_icerik_hat">அரபு உரை (எழுத்தணி)</string>
   <string name="kutu_kildim_etiket">தொழுதேன்</string>
+  <string name="kutu_rekat_etiket">ரக்அத்தை எண்ணு</string>
   <string name="kisayol_kildim_kisa">தொழுதேன்</string>
   <string name="kisayol_kildim_uzun">தற்போதைய தொழுகையைத் தொழுதேன்</string>
   <string name="kisayol_kible_kisa">கிப்லா</string>

@@ -13,6 +13,9 @@ import WatchKit
 
 enum SaatSayfa: Hashable {
     case gun, kible, tesbihat
+    #if NAMAZ_SAAT_REKAT
+    case rekat
+    #endif
 }
 
 struct AnaEkran: View {
@@ -44,6 +47,9 @@ struct AnaEkran: View {
                         case .gun: SaatVerisi { GunEkrani(veri: $0, simdi: $1) }
                         case .kible: SaatVerisi { veri, _ in KibleEkrani(konum: veri?.yuk.konum) }
                         case .tesbihat: TesbihatEkrani()
+                        #if NAMAZ_SAAT_REKAT
+                        case .rekat: RekatEkrani()
+                        #endif
                         }
                     }
                 }

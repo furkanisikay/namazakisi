@@ -1,7 +1,11 @@
 /** App Store inceleme notundaki "Her zaman" konum izni paragrafi (scripts/app-store-surum.js). */
 import * as path from 'path';
 
-const { konumNotu, notaKonumEkle } = require(path.resolve(__dirname, '../../../../scripts/app-store-surum'));
+const { konumNotu, notaKonumEkle, yalnizSistemSifrelemesi } = require(path.resolve(__dirname, '../../../../scripts/app-store-surum'));
+
+it('şifreleme cevabı yalnız sistem şifrelemesini kullanan sürümlerde yazılır', () => {
+  expect(['0.73.0', '0.103.1', '0.104.0', '0.110.2', '1.0.0'].map(yalnizSistemSifrelemesi)).toEqual([false, false, true, true, true]);
+});
 
 describe('inceleme notu', () => {
     const konum: string = konumNotu();

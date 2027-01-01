@@ -49,6 +49,8 @@ type AyarlarDerinParamList = {
     CumaHutbesi: { tarih?: string } | undefined;
     /** Bağlantısı yok; sahur bildirimindeki "Nasıl kılınır" açar (`useBildirimGezinmesi`). */
     NamazRehberi: { namaz?: NamazId } | undefined;
+    /** `basla` bağlantıdan alınmaz (dışarıdan açılan adres sayma başlatmasın); yalnız içeriden verilir. */
+    RekatAyarlari: { basla?: boolean } | undefined;
     /** Bağlantısı yok; koçun "Takvimime göre ayarlayın" düğmesi açar. */
     TakvimCakismaAyarlari: undefined;
     /** Bağlantısı yok; kapanma kartı ve açılmayan ekran açar (`SorunKarti`). */
@@ -75,6 +77,7 @@ const AYARLAR_YOLLARI: PathConfig<AyarlarDerinParamList> = {
         CihazEkle: 'cihaz',
         // Günün ayeti widget'ına dokunma (Android ve iOS widget'ı aynı adresi açar).
         GununAyeti: 'gunun-ayeti',
+        RekatAyarlari: 'rekat',
     },
 };
 

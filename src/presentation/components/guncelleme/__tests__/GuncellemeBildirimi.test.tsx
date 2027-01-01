@@ -127,7 +127,7 @@ function butonBul(tree: ReactTestRenderer, metin: string): ReactTestInstance {
 }
 
 // Bilesenin lazy import'u (mocklardan sonra)
-let GuncellemeBildirimi: React.FC;
+let GuncellemeBildirimi: React.FC<{ gizli?: boolean }>;
 
 beforeAll(() => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires

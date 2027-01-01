@@ -4,6 +4,7 @@ import android.util.Log
 import com.furkanisikay.namazakisi.cekirdek.KildimKuyruguKurallari
 import com.furkanisikay.namazakisi.cekirdek.SaatKomutKurallari
 import com.furkanisikay.namazakisi.kildim.KildimKuyrugu
+import com.furkanisikay.namazakisi.ortak.rekat.RekatEsi
 import com.furkanisikay.namazakisi.widget.WidgetGuncelleyici
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
@@ -11,6 +12,7 @@ import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.DataMapItem
+import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
 
@@ -53,6 +55,11 @@ class WearDinleyiciServisi : WearableListenerService() {
         return Tasks.forResult(cevap.toByteArray(Charsets.UTF_8))
     }
 
+    /** Saat rekât saymaya başladı ya da bitirdi (`RekatEsi`): ikisi birden saymaz. */
+    override fun onMessageReceived(olay: MessageEvent) {
+        RekatEsi.geldi(this, olay.path)
+    }
+
     /** Telefon uzaktayken verilen uyandırma cevabı: anlık komutla AYNI gövdeden işlenir. */
     private fun uyandirmaCevabi(oge: DataItem) {
         try {
@@ -83,11 +90,13 @@ class WearDinleyiciServisi : WearableListenerService() {
                 val simdi = System.currentTimeMillis()
                 // Basış anı saatten gelir: bağlantı geç kurulsa da işaretin anı ve sırası doğru kalır.
                 val ms = harita.getLong("zamanMs", simdi).takeIf { it in 1..simdi } ?: simdi
-                val kaynak = KildimKuyruguKurallari.KAYNAK_WEAR
+                // Saatte rekât sayımı farzı tamamladıysa kaynak ve başlangıç da gelir.
+                val kaynak = if (harita.getString("kaynak") == KildimKuyruguKurallari.KAYNAK_REKAT_SAAT) KildimKuyruguKurallari.KAYNAK_REKAT_SAAT
+                else KildimKuyruguKurallari.KAYNAK_WEAR
                 val eklendi = if (harita.getBoolean("geri", false)) {
                     KildimKuyrugu.geriEkle(this, tarih, vakit, kaynak, ms)
                 } else {
-                    KildimKuyrugu.ekle(this, tarih, vakit, kaynak, ms)
+                    KildimKuyrugu.ekle(this, tarih, vakit, kaynak, ms, harita.getLong("baslangic", 0))
                 }
                 if (eklendi) {
                     yeniOge = true

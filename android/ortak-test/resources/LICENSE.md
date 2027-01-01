@@ -1,0 +1,1 @@
+`rekat-ornekleri.json`: cep ve bilek hareketinin benzetimi. Dayandığı namaz hareket kaydı: İzmir Yüksek Teknoloji Enstitüsü Biyomekanik Laboratuvarı, TÜBİTAK Aperta, https://doi.org/10.48623/APERTA.252060, **CC BY 4.0**. Değiştirildi: hız, kumaş salınımı ve algılayıcı gürültüsü eklendi, ivme ve dönüş hızına çevrildi.

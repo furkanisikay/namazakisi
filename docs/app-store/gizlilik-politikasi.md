@@ -87,6 +87,12 @@ kullanılmaz.
 Kıble pusulası (telefonda ve Wear OS saatte), yönü göstermek için cihazın pusula
 ve hareket sensörlerini kullanır. Bu veri anlık olarak ekranda kullanılır, kaydedilmez.
 
+Rekât sayma (telefonda ve Wear OS saatte), kıyam, rükû ve secdeyi ayırt etmek için
+hareket sensörünü kullanır. Siz başlattığınızda, isteğe bağlı kendiliğinden başlama
+açıksa alıştığınız namaz saatinde çalışır; çalıştığı sürece bildirimi durur ve namaz
+bitince kapanır. Ölçümler cihazınızın belleğinde işlenip silinir. Kayıtta yalnız namazın
+başlangıç saati kalır.
+
 ### Kamera
 
 Kıble ekranının isteğe bağlı **Kamera** görünümü, Kâbe yönünü kamera görüntüsünün
