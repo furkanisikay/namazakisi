@@ -1,13 +1,23 @@
 /**
  * Dokunulan bildirimden Ayarlar yığınındaki sayfaya gezinme: sahur bildirimindeki "Nasıl kılınır" 3B
- * rehberi teheccüdde, hutbesi inmiş cumanın hatırlatması ve haftanın sorusu hutbeyi açar.
+ * rehberi teheccüdde, hutbesi inmiş cumanın hatırlatması ve haftanın sorusu hutbeyi,
+ * iPhone'daki rekât sayma hatırlatması sayma sayfasını açar.
  * Soğuk açılışta yanıt gezinme hazır olunca (`onReady`), uygulama açıkken dinleyiciden işlenir.
  */
 import { useCallback, useEffect } from 'react';
 import * as Notifications from 'expo-notifications';
 import type { NavigationContainerRefWithCurrent } from '@react-navigation/native';
+import { msYap } from '../../core/kildim/kildimIzi';
+import { REKAT_BILDIRIM_TIPI } from '../../core/rekat/rekatPlani';
 import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import type { RootStackParamList } from '../../navigation/AppNavigator';
+
+export function rekatSaymayiAc(navRef: NavigationContainerRefWithCurrent<RootStackParamList>): void {
+  navRef.navigate('MainTabs', {
+    screen: 'Ayarlar',
+    params: { screen: 'RekatAyarlari', params: { basla: true }, initial: false },
+  });
+}
 
 /** Aynı yanıt süreç boyunca bir kez gezdirir (son yanıt işletim sisteminde kalıcıdır). */
 let sonIslenen: string | null = null;
@@ -17,6 +27,10 @@ const HUTBE_TIPLERI: readonly unknown[] = ['cuma_hatirlatma', 'hutbe_soru'];
 function hedef(yanit: Notifications.NotificationResponse) {
   if (yanit.actionIdentifier === BILDIRIM_SABITLERI.AKSIYONLAR.NASIL_KILINIR) return { screen: 'NamazRehberi', params: { namaz: 'teheccud' } } as const;
   const veri = yanit.notification.request.content.data;
+  // Saatler önceki hatırlatmanın yanıtı işletim sisteminde kalır; sayma kendiliğinden başlamasın.
+  if (veri?.tip === REKAT_BILDIRIM_TIPI) {
+    return Date.now() - msYap(yanit.notification.date) < 3_600_000 ? ({ screen: 'RekatAyarlari', params: { basla: true } } as const) : null;
+  }
   // iPhone cami bildirimindeki "Cami değil": sayfada işaretli yer ve "Geri alın" görünür.
   if (yanit.actionIdentifier === BILDIRIM_SABITLERI.AKSIYONLAR.CAMI_DEGIL && typeof veri?.yer === 'string') {
     return { screen: 'CamideyimAyarlari', haricYer: veri.yer as string } as const;

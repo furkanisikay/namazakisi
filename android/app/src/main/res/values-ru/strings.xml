@@ -23,6 +23,7 @@
   <string name="widget_ayar_ayet_icerik_meal">Перевод смыслов</string>
   <string name="widget_ayar_ayet_icerik_hat">Арабский текст (каллиграфия)</string>
   <string name="kutu_kildim_etiket">Намаз совершён</string>
+  <string name="kutu_rekat_etiket">Считать ракааты</string>
   <string name="kisayol_kildim_kisa">Совершён</string>
   <string name="kisayol_kildim_uzun">Текущий намаз совершён</string>
   <string name="kisayol_kible_kisa">Кибла</string>

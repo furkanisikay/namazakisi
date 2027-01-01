@@ -67,7 +67,7 @@ export function kildimIziIsle(
 const VAKIT_BILDIRIMI = /^muhafiz_(\d{4}-\d{2}-\d{2})_vakit_([a-z]+)_seviye_\d+_dk_-?\d+$/;
 
 /** iOS `date` alanı saniye, Android milisaniyedir. */
-const msYap = (date: number): number => (date < 1e11 ? date * 1000 : date);
+export const msYap = (date: number): number => (date < 1e11 ? date * 1000 : date);
 
 /** Bildirim merkezinde duran muhafız hatırlatmalarını deftere işler; yoksa `null` (yazma gerekmez). */
 export function hatirlatmaIziIsle(

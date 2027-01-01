@@ -176,6 +176,12 @@ describe('Play edit yarışı', () => {
     expect(is).toHaveBeenCalledTimes(2);
   });
 
+  test('süresi dolan edit de yeniden denenir', async () => {
+    const doldu = new Error('paket yuklenemedi: 400 {"message":"This edit has expired, please create a new Edit."}');
+    const is = jest.fn().mockRejectedValueOnce(doldu).mockResolvedValueOnce('tamam');
+    await expect(editSilinirseYenile(is, { bekleMs: 0 })).resolves.toBe('tamam');
+  });
+
   test('sınırlı dener; başka hata yinelenmez', async () => {
     const hep = jest.fn().mockRejectedValue(silindi);
     await expect(editSilinirseYenile(hep, { bekleMs: 0 })).rejects.toThrow('deleted');
@@ -231,5 +237,18 @@ describe('mağaza betikleri', () => {
     fs.rmSync(bos, { recursive: true, force: true });
     expect(r.status).toBe(1);
     expect(r.stderr).toContain('icinde .png bulunamadi');
+  });
+
+  test('yarım görsel seti mağazadaki tam sete dokunmaz', () => {
+    const yarim = fs.mkdtempSync(path.join(os.tmpdir(), 'kare-'));
+    fs.writeFileSync(path.join(yarim, '02-sabah.png'), 'x');
+    fs.writeFileSync(path.join(yarim, 'eksik.txt'), '01-muhafiz\n');
+    const r = spawnSync('node', [path.join(KOK, 'scripts/app-store-ekran-goruntuleri.js'), yarim, '--degistir'], {
+      encoding: 'utf8',
+      env: { ...process.env, ASC_KEY_ID: 'x', ASC_KEY_ISSUER_ID: 'x', ASC_API_KEY: 'x' },
+    });
+    fs.rmSync(yarim, { recursive: true, force: true });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('seti degismedi');
   });
 });

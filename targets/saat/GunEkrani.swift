@@ -22,6 +22,9 @@ struct GunEkrani: View {
             ScrollView {
                 VStack(spacing: ara) {
                     ForEach(satirlar, id: \.vakit) { satir($0, boy: boy) }
+                    #if NAMAZ_SAAT_REKAT
+                    NavigationLink(value: SaatSayfa.rekat) { Image(systemName: "figure.mind.and.body") }
+                    #endif
                     if let u = uyandirici.kurulu {
                         Label {
                             Text(SaatDeposu.saatMetni(u.ms)).monospacedDigit()

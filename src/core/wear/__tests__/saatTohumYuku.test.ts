@@ -7,8 +7,10 @@
  */
 import { wearKonumuOlustur, wearYukuGecerliMi, WEAR_GUN_SAYISI, WEAR_KERAHAT_DK, WEAR_YUK_SURUMU } from '../wearYuku';
 import { gunVakitleriniHesapla } from '../../nafile/gunVakitleri';
+import { rekatPlaniOlustur } from '../../rekat/rekatPlani';
+import { VARSAYILAN_REKAT_AYARLARI } from '../../rekat/rekatAyarlari';
 
-const { tohumYuku, tercihXml, istanbulGunu, KOORDINAT } = require('../../../../scripts/saat/saat-tohum-yuku');
+const { tohumYuku, tercihXml, istanbulGunu, KOORDINAT, REKAT_PLANI } = require('../../../../scripts/saat/saat-tohum-yuku');
 
 // Istanbul 14.10.2026 (UTC+3): sabah ~05:43, ogle ~12:55, ikindi ~15:59, yatsi ~20:09.
 const OGLEDEN_SONRA = Date.parse('2026-10-14T13:30:00Z'); // 16:30 → ikindi suruyor
@@ -21,6 +23,19 @@ describe('saat tohum yuku', () => {
         expect(yuk.surum).toBe(WEAR_YUK_SURUMU);
         expect(yuk.gunler).toHaveLength(WEAR_GUN_SAYISI);
         expect(yuk.kerahatDk).toEqual(WEAR_KERAHAT_DK);
+    });
+
+    it('rekat plani uygulamanin urettigiyle birebir', () => {
+        expect(
+            rekatPlaniOlustur({
+                ayarlar: { ...VARSAYILAN_REKAT_AYARLARI, cihaz: 'saat', sunnet: true },
+                yolculukta: false,
+                izler: {},
+                bugun: '2026-10-14',
+                aralik: () => null,
+                gunAtlanirMi: () => false,
+            })
+        ).toEqual(REKAT_PLANI);
     });
 
     it('kible konumu telefonun yuvarlama kuraliyla birebir (1 ondalik)', () => {

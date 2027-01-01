@@ -126,6 +126,8 @@ const AYARLAR_EKRAN_TANIMLARI: Record<
   CumaHutbesi: { getComponent: ekranYukle.CumaHutbesiSayfasi, options: { headerShown: false, ...iosDurumCubugu(true) } },
   HutbeMetni: { getComponent: ekranYukle.HutbeMetniSayfasi, baslik: () => metin().hutbe.baslik },
   NamazRehberi: { getComponent: ekranYukle.NamazRehberiSayfasi, baslik: () => metin().rehber.baslik },
+  RekatAyarlari: { getComponent: ekranYukle.RekatAyarlariSayfasi, baslik: () => metin().rekat.baslik },
+  RekatAyrinti: { getComponent: ekranYukle.RekatAyrintiSayfasi, baslik: () => metin().rekat.ayrinti },
   Yardim: { getComponent: ekranYukle.YardimSayfasi, baslik: (e) => e.Yardim },
   Camilerim: { getComponent: ekranYukle.CamilerimSayfasi, baslik: (e) => e.Camilerim },
   KonumAyarlari: { getComponent: ekranYukle.KonumAyarlariSayfasi, baslik: (e) => e.KonumAyarlari },

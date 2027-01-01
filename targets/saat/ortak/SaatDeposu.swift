@@ -64,6 +64,8 @@ public final class SaatDeposu: @unchecked Sendable {
         }
     }
 
+    public func yukHam() -> String? { kilitli { defaults.string(forKey: Anahtar.yuk) } }
+
     /// Son gecerli yuk; saatte geri alinan vakitler dusulmus (telefon isleyene kadar).
     public func yuk() -> SaatYuku? {
         let (ham, geriler): (String?, [SaatBekleyen]) = kilitli {

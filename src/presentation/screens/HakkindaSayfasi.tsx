@@ -21,7 +21,7 @@ import {
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRenkler } from '../../core/theme';
-import { UYGULAMA } from '../../core/constants/UygulamaSabitleri';
+import { HAREKET_KAYDI, UYGULAMA } from '../../core/constants/UygulamaSabitleri';
 import { useAppSelector, useAppDispatch } from '../store/hooks';
 import { guncellemeKontrolEt } from '../store/guncellemeSlice';
 import { Logger } from '../../core/utils/Logger';
@@ -101,7 +101,8 @@ const BilgiSatiri: React.FC<BilgiSatiriProps> = ({ etiket, deger, ikonAdi, onPre
  */
 export const HakkindaSayfasi: React.FC = () => {
   const renkler = useRenkler();
-  const { ortak, genel: { hakkinda: m } } = useMetin();
+  const s = useMetin();
+  const { ortak, genel: { hakkinda: m } } = s;
   const dispatch = useAppDispatch();
   const baskaMagazadan = useBaskaMagazadan();
 
@@ -368,6 +369,17 @@ export const HakkindaSayfasi: React.FC = () => {
           >
             <Text className="text-xs text-center" style={{ color: renkler.metinIkincil }}>
               {m.geonames}
+            </Text>
+          </TouchableOpacity>
+          {/* Rekât sahnesinin hareketi (CC BY 4.0): sayfanın kendisinde atıf yok, burada zorunlu. */}
+          <TouchableOpacity
+            className="justify-center"
+            style={{ minHeight: 44 }}
+            onPress={() => Linking.openURL(HAREKET_KAYDI.ADRES).catch(() => undefined)}
+            accessibilityRole="link"
+          >
+            <Text className="text-xs text-center" style={{ color: renkler.metinIkincil }}>
+              {s.rehber.sayfa.bilgi.hareket} {HAREKET_KAYDI.AD}
             </Text>
           </TouchableOpacity>
         </View>

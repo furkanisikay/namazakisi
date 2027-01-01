@@ -56,6 +56,9 @@ export const saat: Sozluk['saat'] = {
     namazModuAyarlari: 'നമസ്കാര മോഡ് ക്രമീകരണങ്ങൾ തുറക്കുക',
   },
   sayfa: {
+    ekranKoruyucu: 'സ്ക്രീൻ സേവർ',
+    ekranKoruyucuOzet: 'ചാർജ് ചെയ്യുമ്പോൾ നമസ്കാര സമയങ്ങൾ കാണിക്കുന്നു',
+    hizliAyarlar: 'ദ്രുത ക്രമീകരണങ്ങളിൽ ചേർക്കുക',
     akilliSaat: 'സ്മാർട്ട് വാച്ച്',
     appleWatchOzet: 'ഉണർത്തൽ എവിടെ മുഴങ്ങും',
     saatOzet: 'ഉണർത്തലും ഉറക്കെ വായനയും എവിടെ',

@@ -43,7 +43,7 @@ const REHBER_NAMAZLARI = ['tesbihat', 'tesrik', 'sehiv', 'tilavet', 'cuma', 'ter
 const REHBER_KONULARI = ['kilinis', 'yanilma'] as const;
 type RehberId = `rehber-${(typeof REHBER_NAMAZLARI)[number] | (typeof REHBER_KONULARI)[number]}`;
 
-type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'bayram-tesrik' | 'sayfa-hutbe' | RehberId;
+type AramaId = keyof Sozluk['ayarlar']['arama'] | 'sayfa-namaz-rehberi' | 'sayfa-rekat' | 'bayram-tesrik' | 'sabah-alarmi' | 'ekran-koruyucu' | 'hizli-ayarlar' | 'sayfa-hutbe' | RehberId;
 type GrupId = keyof Sozluk['ayarlar']['aramaGruplari'];
 
 interface KayitTanimi {
@@ -57,11 +57,15 @@ interface KayitTanimi {
 /** Sözlükte anahtar kelimeler virgülle ayrılmış tek dizedir. */
 const bol = (dize: string): string[] => dize.split(',').map((k) => k.trim()).filter(Boolean);
 
-/** Rehberin, hutbenin ve bayram/teşrik satırının başlığı kendi sözlüklerindedir. */
+/** Başlığı kendi sözlüğünde duran satırlar arama sözlüğünde yinelenmez. */
 function aramaMetni(s: Sozluk, id: AramaId): { baslik: string; kelimeler: string } {
   if (id === 'sayfa-namaz-rehberi') return s.rehber;
+  if (id === 'sayfa-rekat') return { baslik: s.rekat.baslik, kelimeler: [s.rekat.say, s.rekat.ozet].join() };
   if (id === 'sayfa-hutbe') return { baslik: s.hutbe.baslik, kelimeler: 'diyanet' };
   if (id === 'bayram-tesrik') return { baslik: bayramTesrikBasligi(s), kelimeler: s.ozelGun.tesrik };
+  if (id === 'sabah-alarmi') return { baslik: s.hatirlatma.sabahAlarmi.baslik, kelimeler: s.hatirlatma.sabahAlarmi.uyari };
+  if (id === 'ekran-koruyucu') return { baslik: s.saat.sayfa.ekranKoruyucu, kelimeler: '' };
+  if (id === 'hizli-ayarlar') return { baslik: s.saat.sayfa.hizliAyarlar, kelimeler: s.vakit.eylem.kildim };
   if (!id.startsWith('rehber-')) return s.ayarlar.arama[id as keyof Sozluk['ayarlar']['arama']];
   const { namaz, not, secim, yanilma, tesbihatTur } = s.rehber.sayfa;
   if (id === 'rehber-kilinis') return { baslik: secim.sonradan, kelimeler: `${secim.nasil}, ${secim.uyan}, ${secim.kacinci}, ${secim.rukuNot}, ${SONRADAN_ARANANLAR}` };
@@ -99,6 +103,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'sayfa-seferilik', sayfa: 'SeferilikAyarlari', grup: 'namazVakitleri' },
   { id: 'sayfa-seri', sayfa: 'SeriHedefAyarlari', grup: 'namaz' },
   { id: 'sayfa-namaz-rehberi', sayfa: 'NamazRehberi', grup: 'namaz' },
+  { id: 'sayfa-rekat', sayfa: 'RekatAyarlari', grup: 'namaz' },
   ...REHBER_NAMAZLARI.map((namaz) => ({ id: `rehber-${namaz}`, sayfa: 'NamazRehberi', grup: 'namaz', hedef: { namaz } }) as const),
   ...REHBER_KONULARI.map((konu) => ({ id: `rehber-${konu}`, sayfa: 'NamazRehberi', grup: 'namaz', hedef: { konu } }) as const),
   { id: 'sayfa-ramazan', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar' },
@@ -126,6 +131,7 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'sadeGorunum', sayfa: 'GorünumAyarlari', grup: 'gorunum', capa: 'sadeGorunum' }, // dil-haric: kimlik (rota adı)
   { id: 'vakitBildirimleri', sayfa: 'VakitGirinceAyarlari', grup: 'hatirlatmalar', capa: 'vakitBildirimleri' },
   { id: 'bayram-tesrik', sayfa: 'Hatirlatmalar', grup: 'hatirlatmalar' },
+  { id: 'sabah-alarmi', sayfa: 'Hatirlatmalar', grup: 'hatirlatmalar' },
   { id: 'cumaHatirlatmasi', sayfa: 'CumaHatirlatmaAyarlari', grup: 'hatirlatmalar', capa: 'cumaHatirlatmasi' },
   { id: 'sayfa-hutbe', sayfa: 'CumaHutbesi', grup: 'namaz' },
   { id: 'orucSahur', sayfa: 'OrucAyarlari', grup: 'hatirlatmalar', capa: 'orucSahur' },
@@ -133,6 +139,8 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'camiyeGitHatirlatmasi', sayfa: 'CamiyeGitAyarlari', grup: 'hatirlatmalar', capa: 'camiyeGitHatirlatmasi' },
   { id: 'takvimCakismaUyarisi', sayfa: 'TakvimCakismaAyarlari', grup: 'hatirlatmalar', capa: 'takvimCakismaUyarisi' },
   { id: 'vakitSayaci', sayfa: 'SaatVeWidgetAyarlari', grup: 'saatWidget', capa: 'vakitSayaci' },
+  { id: 'hizli-ayarlar', sayfa: 'SaatVeWidgetAyarlari', grup: 'saatWidget' },
+  { id: 'ekran-koruyucu', sayfa: 'SaatVeWidgetAyarlari', grup: 'saatWidget' },
   // DİKKAT: ad "seri"yi çağrıştırır ama kontrol Hatırlatmalar'dadır (Dalga 3).
   { id: 'gunSonuBildirimi', sayfa: 'GunSonuAyarlari', grup: 'hatirlatmalar', capa: 'gunSonuBildirimi' },
   { id: 'tamGunEsigi', sayfa: 'SeriHedefAyarlari', grup: 'seriHedefi', capa: 'tamGunEsigi' },
@@ -145,5 +153,8 @@ const TANIMLAR: KayitTanimi[] = [
   { id: 'disaAktar', sayfa: 'YedeklemeAktarim', grup: 'yedek', capa: 'disaAktar' },
   { id: 'iceAktar', sayfa: 'YedeklemeAktarim', grup: 'yedek', capa: 'iceAktar' },
 ];
+
+/** Satırı yalnız Android'de çizilen kayıtlar; iPhone aramasında çıkmaz. */
+export const YALNIZ_ANDROID: ReadonlySet<string> = new Set<AramaId>(['sabah-alarmi', 'ekran-koruyucu', 'hizli-ayarlar']);
 
 export const AYAR_INDEKSI: AyarIndeksKaydi[] = TANIMLAR.map(kayit);

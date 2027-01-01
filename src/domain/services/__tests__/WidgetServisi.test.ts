@@ -16,6 +16,7 @@ jest.mock('../../../data/local/LocalNamazServisi', () => ({
     kayitDegistiDinleyicisiEkle: (...a: unknown[]) => mockDinleyiciEkle(...a),
 }));
 
+import { LocalVakitBildirimServisi } from '../../../data/local/LocalVakitBildirimServisi';
 import { WIDGET_ONARIM_ARALIGI_MS } from '../sonYazimKaydi';
 import { WIDGET_DINLEYICI_ADI, WidgetServisi } from '../WidgetServisi';
 
@@ -44,6 +45,17 @@ describe('vakitleriyaz', () => {
         expect(yuk.surum).toBe(2);
         expect(yuk.tarih).toBe(bugunuAl());
         expect(yuk.vakitler[0].tarih).toBe(dunuAl());
+    });
+
+    it('sabah alarmı uyarısı: kendiliğinden açık, kapatınca alan hiç yazılmaz', async () => {
+        const konum = { lat: 41.0082, lng: 28.9784 };
+        await servis.vakitleriyaz(konum);
+        const yuk = JSON.parse(modul.vakitlerKaydet.mock.calls[0][0]);
+        expect(yuk.sabahAlarmi).toMatchObject({ baslik: 'Sabah alarmı', kur: 'Alarm kur' });
+        expect(yuk.sabahAlarmi.gunler).toContain(bugunuAl());
+        await LocalVakitBildirimServisi.saveAyarlar({ ...(await LocalVakitBildirimServisi.getAyarlar()), sabahAlarmi: false });
+        await servis.vakitleriyaz(konum);
+        expect(JSON.parse(modul.vakitlerKaydet.mock.calls[1][0]).sabahAlarmi).toBeUndefined();
     });
 
     it('(0,0) konumunda yazmaz (Gine Körfezi vakitleri widget\'a gitmesin)', async () => {

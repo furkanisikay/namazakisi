@@ -47,6 +47,12 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     hatirlatmaYok: 'Alaa siftinooje',
     dk: '{dk} hj',
   },
+  sabahAlarmi: {
+    baslik: 'Alarm subaka',
+    ozet: 'Si alarm mon ko ɓaawo puɗal naange, himo habra on gila kikiiɗe',
+    uyari: 'Alarm on sowtoto ko ɓaawo puɗal naange',
+    kur: 'Waɗu alarm',
+  },
   ozet: {
     kapali: 'Ñifaa',
     acik: 'Huɓɓinaa',
