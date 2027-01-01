@@ -28,6 +28,7 @@ export const hutbe: Sozluk['hutbe'] = {
     dil: 'שפת הדרשה',
     telefon: 'הנחת הטלפון בזמן הדרשה',
     telefonOzeti: 'רק במסגד, אם הטלפון נשאר ביד',
+    soruOzeti: 'רק בשבועות שיש בהם שאלה',
   },
   bildirim: {
     konu: 'היום בדרשה: {konu}',

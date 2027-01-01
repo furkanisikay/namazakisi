@@ -154,7 +154,7 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         detaylar: [
             'Cuma hatırlatması o haftanın konusunu söyler',
             'Sözün altındaki düğme sizi metindeki yerine götürür',
-            'İsterseniz çarşamba akşamı hutbenin sorusu bir kez sorulur',
+            'Hutbede soru varsa çarşamba akşamı bir kez hatırlatılabilir',
             'Bir sözü resim olarak evdekilere gönderebilir, hutbeyi sesli dinleyebilirsiniz',
             'Açmak, kapatmak ve dilini seçmek için Hatırlatmalar sayfasından cumaya girin',
         ],

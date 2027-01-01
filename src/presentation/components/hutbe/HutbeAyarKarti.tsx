@@ -37,7 +37,7 @@ export const HutbeAyarKarti: React.FC = () => {
             <Text style={{ marginBottom: 8, fontSize: 14, color: renkler.metinIkincil }}>{m.ayar.dil}</Text>
             <SecenekListesi gorunum="cip" erisimEtiketi={m.ayar.dil} secenekler={DILLER} secili={dil} onSec={(d) => void ayarla({ dil: d })} />
           </View>
-          <AnahtarSatiri testID="satir-hutbe-soru" ikon="comment-dots" baslik={m.soru} ozet={`${s.tarih.gunler[3]} 20:15`} deger={ayarlar.soru === true} onDegistir={(d) => void ayarla({ soru: d })} />
+          <AnahtarSatiri testID="satir-hutbe-soru" ikon="comment-dots" baslik={m.soru} ozet={`${s.tarih.gunler[3]} 20:15. ${m.ayar.soruOzeti}`} deger={ayarlar.soru === true} onDegistir={(d) => void ayarla({ soru: d })} />
         </>
       ) : null}
       {camideyim.kullanilabilir ? (

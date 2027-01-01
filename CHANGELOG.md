@@ -5,6 +5,16 @@ Bu dosyada projenin tüm önemli değişiklikleri belgelenmiştir.
 Format [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) standardına dayanmaktadır.
 [Semantik Sürümleme](https://semver.org/lang/tr/) kullanılmaktadır.
 
+## [0.101.2] - 2027-01-01
+
+### Düzeltildi
+- [saat] okunur alt yazı, birimli Apple Watch kartı, titreşim simgesi (#492)
+
+## [0.101.1] - 2026-12-31
+
+### Düzeltildi
+- [hutbe] özet onay beklemeden, hutbeyle birlikte yayımlanır (#488)
+
 ## [0.101.0] - 2026-12-31
 
 ### Eklendi
