@@ -3,7 +3,7 @@
  * "Ekleyin" (telefonun ekleme penceresi). Başlatıcı desteklemiyorsa ve iPhone'da çizilmez.
  */
 import * as React from 'react';
-import { Animated, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useRenkler } from '../../../core/theme';
 import { useFeedback } from '../../../core/feedback';
@@ -25,7 +25,6 @@ const KutuResmi: React.FC<{ ad: KutuAdi; oran: number; etiket: string }> = ({ ad
     const renkler = useRenkler();
     const azalt = useHareketAzalt();
     const [adres, setAdres] = React.useState<string | null>(null);
-    const gorunme = React.useRef(new Animated.Value(0)).current;
     React.useEffect(() => {
         let iptal = false;
         kutuOnizlemesi(ad)
@@ -46,11 +45,7 @@ const KutuResmi: React.FC<{ ad: KutuAdi; oran: number; etiket: string }> = ({ ad
         >
             <FontAwesome5 name={ad === 'ayet' ? 'quran' : 'globe-asia'} size={28} color={renkler.sinir} solid />
             {adres ? (
-                <Animated.Image
-                    source={{ uri: adres }}
-                    onLoad={() => Animated.timing(gorunme, { toValue: 1, duration: azalt ? 0 : 240, useNativeDriver: true }).start()}
-                    style={{ position: 'absolute', width: '100%', height: '100%', opacity: gorunme }}
-                />
+                <Image source={{ uri: adres }} fadeDuration={azalt ? 0 : 240} style={{ position: 'absolute', width: '100%', height: '100%' }} />
             ) : null}
         </View>
     );

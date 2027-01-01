@@ -42,7 +42,7 @@ appId: com.furkanisikay.namazakisi
     timeout: 5000
 - takeScreenshot: ozk/143-hizli-ayar-penceresi
 - tapOn:
-    text: "(Add tile|Kutucuk ekle|Kutucuğu ekle|Kutu ekle|Kutuyu ekle|Karo ekle|Karoyu ekle|Blok ekle|Bloğu ekle)"
+    text: "(Add tile|Kart ekle|Kutucuk ekle|Kutucuğu ekle|Kutu ekle|Kutuyu ekle|Karo ekle|Karoyu ekle|Blok ekle|Bloğu ekle)"
     optional: true
 - waitForAnimationToEnd:
     timeout: 3000
