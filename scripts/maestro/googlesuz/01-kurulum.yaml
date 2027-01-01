@@ -1,0 +1,24 @@
+# Google hizmeti olmayan telefonda ilk acilis: "Konumumu bulun" konumu gercekten bulur mu?
+appId: com.furkanisikay.namazakisi
+---
+- launchApp:
+    stopApp: false
+    permissions:
+      all: unset
+- extendedWaitUntil:
+    visible:
+      id: "konum-bul"
+    timeout: 180000
+- tapOn:
+    id: "konum-bul"
+- extendedWaitUntil:
+    visible: "(While using the app|Uygulamayı kullanırken)"
+    timeout: 15000
+- tapOn: "(While using the app|Uygulamayı kullanırken)"
+- extendedWaitUntil:
+    visible:
+      id: "haber-verin"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: gsz/1-kurulum-konum

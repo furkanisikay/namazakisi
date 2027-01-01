@@ -736,6 +736,16 @@ describe('GuncellemeServisi — Play Store kaynak seçimi', () => {
     expect(mockPlayStoreKontrolEt).not.toHaveBeenCalled();
   });
 
+  it('öbür mağazadan kurulumda hiçbir güncelleme kaynağına bakılmaz', async () => {
+    mockKurulumKaynagiGetir.mockResolvedValue('baska_magaza');
+    const servis = GuncellemeServisi.getInstance();
+
+    expect(await servis.guncellemeKontrolEt(true)).toEqual({ guncellemeMevcut: false, bilgi: null });
+
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(mockPlayStoreKontrolEt).not.toHaveBeenCalled();
+  });
+
   it('"unknown" kurulum kaynağında GitHub provider kullanılır', async () => {
     mockKurulumKaynagiGetir.mockResolvedValue('unknown');
     const servis = GuncellemeServisi.getInstance();

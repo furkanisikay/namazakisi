@@ -152,5 +152,6 @@ Setup: `npm ci` (Node 22.13+; `postinstall: patch-package` atlanmamalı) · Doğ
 | [sistem-uyum](docs/ajan/sistem-uyum.md) | Güç/veri tasarrufu, Wi-Fi/ölçülen ağ, şarj, arka plan kısıtı algılama ve politikası (`expo-sistem-durumu`), eşitleme sıklığı/koşulları |
 | [expo-sdk-ve-bagimliliklar](docs/ajan/expo-sdk-ve-bagimliliklar.md) | Expo SDK yükseltmesi, bağımlılık/audit, patch-package |
 | [veri-guvenligi](docs/ajan/veri-guvenligi.md) | Veri yollarının envanteri, şifreleme ilkeleri, kuantum sonrası (PQ) durum, yeni sunucu/saklama yeri eklerken kontrol |
+| [magazalar](docs/ajan/magazalar.md) | Huawei, Samsung gibi öbür mağazalar; Google hizmeti olmayan telefonda konum, şehir takibi, Camideyim |
 | [ci-ve-yayin](docs/ajan/ci-ve-yayin.md) | GitHub Actions, sürümleme, EAS, dependabot, ajan ortamı |
 | [test-tuzaklari](docs/ajan/test-tuzaklari.md) | Jest tuzakları ayrıntısı (mock, zamanlayıcı, act, platform) |
