@@ -46,7 +46,7 @@
   function kahraman(id, konu) {
     const s = AYAR.simdi; $('#kah h1').textContent = konu ? (id === 'yanilma' ? M.yanilma.baslik : M.secim.gec) : ad(id); sigdir($('#kah h1'), 62, 34);
     const imamli = R().S.imam || R().S.yetisme;
-    $('#kah .u').textContent = id === s.id ? M.secim.simdi + (s.saat ? `, ${s.saat}` : '') : s.saatler[id] ? s.saatler[id] : '';
+    $('#kah .u').textContent = id === s.id ? s.suruyor ? s.saat : M.secim.simdi + (s.saat ? `, ${s.saat}` : '') : s.saatler[id] ? s.saatler[id] : '';
     $('#kah .n').textContent = konu ? (id === 'yanilma' ? M.yanilma.tek : M.secim.rukuNot) : imamli && BEY.includes(id) ? T.not : M.not[id] || AYAR.aciklama?.[id] || '';
     $('#kah .n').classList.toggle('uy', !!imamli);
     $('#bol').innerHTML = konu ? `<div class="d" data-y="konu" data-x="${id}">${OYNAT}${M.dugme.basla}</div>` : (namOku(id), bolumler(id).join('')); siraSigdir($('#bol'));

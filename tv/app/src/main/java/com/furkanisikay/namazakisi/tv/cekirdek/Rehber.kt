@@ -54,7 +54,7 @@ object Rehber {
         val saatler = JSONObject()
         if (durum != null) for ((ad, v) in FARZLAR) saatler.put(ad, saat(durum.vakitler.saat(v)))
         val id = if (durum == null) "sabah" else namaz(durum, kadin, bayramMi)
-        o.put("simdi", JSONObject().put("id", id).put("saat", saatler.optString(id)).put("saatler", saatler))
+        o.put("simdi", JSONObject().put("id", id).put("suruyor", durum != null && durum.aktif != Vakit.GUNES).put("saat", saatler.optString(id)).put("saatler", saatler))
         if (durum != null) o.put("tesrik", JSONArray(FARZLAR.filter { tesrikMi(durum.tarih, it.second) }.map { it.first }))
         return o
     }

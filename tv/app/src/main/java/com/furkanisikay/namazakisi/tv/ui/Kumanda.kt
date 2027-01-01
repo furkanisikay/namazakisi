@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -70,7 +71,7 @@ val SOLUK = Color(0x9EFFFFFF)
 fun OkumaYazisi(o: Okuma, anlam: String?, modifier: Modifier = Modifier, boy: TextUnit = 62.sp, satir: Int = 3) {
     val okunus = o.okunus(stringResource(R.string.dil_kodu))
     Column(modifier) {
-        SahneYazisi(o.ar, boy, Modifier.weight(1f, fill = false), satir = satir, agirlik = FontWeight.Normal, buyuk = false, enKucuk = .4f)
+        SahneYazisi(o.ar, boy, Modifier.weight(1f, fill = false), satir = satir, agirlik = FontWeight.Normal, buyuk = false, hiza = TextAlign.Right, enKucuk = .4f)
         if (okunus != null) {
             Spacer(Modifier.height(10.dp))
             SahneYazisi(okunus, 30.sp, renk = ALTIN, satir = satir, buyuk = false, enKucuk = .5f)

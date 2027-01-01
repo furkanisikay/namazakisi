@@ -77,7 +77,7 @@ fun TeravihEkrani(g: PanoGirdisi, rehber: (RehberHedefi) -> Unit, onGeri: () -> 
             Spacer(Modifier.height(10.dp))
             SahneYazisi(
                 if (bitti) soz("rehber.sayfa.sirada", "bolum" to soz("kaza.adlar.vitir")) else soz("rehber.sayfa.not.teravih").yerelRakam(),
-                26.sp, Modifier.widthIn(max = 500.dp), satir = 3, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f,
+                26.sp, Modifier.widthIn(max = 430.dp), satir = 4, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f,
             )
             Spacer(Modifier.weight(1f))
             val odak = remember { FocusRequester() }
@@ -123,7 +123,13 @@ fun TesrikEkrani(g: PanoGirdisi, rehber: (RehberHedefi) -> Unit, onGeri: () -> U
             SahneYazisi(soz("ozelGun.tesrikNeZaman"), 23.sp, Modifier.widthIn(max = 720.dp), satir = 2, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
             Spacer(Modifier.height(12.dp))
             satirlar.forEachIndexed { i, o ->
-                OkumaYazisi(o, null, Modifier.weight(1f).alpha(if (okunan < 0 || okunan == i) 1f else .4f), boy = 42.sp, satir = 1)
+                Row(
+                    Modifier.weight(1f).alpha(if (okunan < 0 || okunan == i) 1f else .4f),
+                    horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    SahneYazisi(o.ar, 46.sp, Modifier.weight(1f), agirlik = FontWeight.Normal, buyuk = false)
+                    o.okunus(dil)?.let { SahneYazisi(it, 30.sp, Modifier.weight(1f), renk = ALTIN, buyuk = false, enKucuk = .5f) }
+                }
             }
             if (sira != null) Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
                 for (i in 1..OzelGunler.TESRIK_VAKIT_SAYISI) Box(Modifier.size(if (i == sira) 15.dp else 9.dp).background(if (i <= sira) ALTIN else Color(0x59FFFFFF), CircleShape))
@@ -177,8 +183,10 @@ fun YazEkrani(onGeri: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 SahneYazisi(soz("genel.ekranlar.TaniGeriBildirim"), 64.sp, satir = 2)
                 Spacer(Modifier.height(14.dp))
-                // Okutulacak yer yazıyla değil biçimle anlatılır: telefon ve kare yan yana.
-                Ikon(R.drawable.ic_telefon, ALTIN, 64.dp)
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Ikon(R.drawable.ic_telefon, ALTIN, 44.dp)
+                    SahneYazisi(soz("cihaz.ekle.kodOkut"), 28.sp, satir = 2, agirlik = FontWeight.Medium, buyuk = false)
+                }
                 Spacer(Modifier.height(24.dp))
                 val odak = remember { FocusRequester() }
                 IlkOdak(odak)

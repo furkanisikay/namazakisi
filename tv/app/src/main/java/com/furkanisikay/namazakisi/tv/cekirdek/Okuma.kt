@@ -4,6 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 import java.util.Base64
+import java.util.Locale
 import java.util.zip.GZIPInputStream
 
 /** Arapçasıyla okunan metin ve üç okunuşu (Türkçe el yazımı, Latin, Kiril). */
@@ -57,6 +58,25 @@ class Okumalar(
 
 class EzberSuresi(val no: Int, val ad: Okuma, val ayetler: List<Okuma>) {
     fun baslik(dil: String) = ad.okunus(dil) ?: ad.ar
+}
+
+private val SOZCUK_SINIRI = Regex(""" |(?<=\p{L})(?=[’']\p{L}{1,3}-)|(?<=\p{L}{3})(?=[ia]ll(?:âh|ez))""")
+private val ONEKLER = setOf("ve", "fe", "li", "bi", "yâ")
+
+/**
+ * Metnin sözcükleri; yan yana konunca metnin kendisidir. Okunuş, Arapçasında ayrı yazılan yerden bölünür
+ * ("yevmi’d-dîn" iki, "ve lâ" bir sözcük), böylece iki satırda aynı sözcük gizlenir.
+ */
+fun sozcukler(metin: String): List<String> {
+    val sinir = SOZCUK_SINIRI.findAll(metin).map { it.range.last + 1 }.toList() + metin.length
+    val sonuc = mutableListOf<String>()
+    var bas = 0
+    for (s in sinir) {
+        if (metin.substring(bas, s).trim().lowercase(Locale.ROOT) in ONEKLER) continue
+        sonuc += metin.substring(bas, s)
+        bas = s
+    }
+    return sonuc
 }
 
 /**

@@ -52,7 +52,7 @@ fun SoruSahnesi(sahne: SahneTarifi, baslik: String, alt: String?, dugmeler: List
                 .yaziPerdesi(1f, LocalLayoutDirection.current == LayoutDirection.Rtl)
                 .padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp),
         ) {
-            Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {
+            Column(Modifier.weight(1f).padding(bottom = 16.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
                 if (ust != null) SahneYazisi(ust, 30.sp, Modifier.widthIn(max = 370.dp), satir = 2, renk = Color(0xFFFFD98A), agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
                 SahneYazisi(baslik, 66.sp, Modifier.weight(1f, fill = false).widthIn(max = 540.dp), satir = 3)
                 if (alt != null) {

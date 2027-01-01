@@ -48,6 +48,7 @@ export class Isaretler {
       const kap = []; for (const s of 'LR') { const [k, d] = cift(S[s].uyluk), [e, p] = cift(S[s].ayak), [om, di] = cift(S[s].omuz); kap.push([k, d, .1], [d, e, .06], [e, p, .035], [om, om.clone().lerp(di, .15), .11]); }
       { const [k, d] = cift(S.L.uyluk), [k2, d2] = cift(S.R.uyluk); kap.push([k.lerp(k2, .5), d.lerp(d2, .5), .1]); } // iki uyluğun arasını örten kumaş: kucak
       const p = v(), tm = v(); let i = .03; for (; i < 2.6; i += .01) { p.copy(a).addScaledVector(y, i); if (p.z <= .012 || (i > .14 && kap.some(([m, n, r]) => segman(p, m, n, tm) < r))) break; }
+      if (p.z <= .05 && p.y < -1.12) { p.set(p.x, -1.12, .012); y.copy(p).sub(a).normalize(); } // ayakta bakış secde yerindedir, seccadenin dışına taşmaz
       const yer = p.z < .1, r = kis(i * .055, .018, .085), bas = a.clone().addScaledVector(y, Math.min(.03, i * .3)), A = px(bas), T = px(p), hal = [], dik = v().crossVectors(y, tm.set(0, 0, 1)).normalize(), ust = yer ? v().crossVectors(tm, dik).normalize() : v().crossVectors(dik, y).normalize();
       for (let k = 0; k < 40; k++) { const u = k / 40 * 6.28318; hal.push(px(v().copy(p).addScaledVector(dik, Math.cos(u) * r).addScaledVector(ust, Math.sin(u) * r))); }
       const L = Math.hypot(T[0] - A[0], T[1] - A[1]);

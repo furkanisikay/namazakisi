@@ -42,6 +42,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,6 +56,7 @@ import com.furkanisikay.namazakisi.tv.cekirdek.EvDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.EzberSuresi
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.cekirdek.mealAc
+import com.furkanisikay.namazakisi.tv.cekirdek.sozcukler
 import com.furkanisikay.namazakisi.tv.veri.OkumaDeposu
 import com.furkanisikay.namazakisi.tv.veri.RehberSesi
 import kotlinx.coroutines.Dispatchers
@@ -185,7 +187,7 @@ private fun EzberCalisma(s: EzberSuresi, sonraki: () -> Unit, onGeri: () -> Unit
             val ayet = s.ayetler[i]
             key(tur, i) {
                 Column(Modifier.weight(1f).belir(), verticalArrangement = Arrangement.Center) {
-                    SahneYazisi(ayet.ar, 70.sp, Modifier.weight(1f, fill = false), satir = 3, agirlik = FontWeight.Normal, buyuk = false, susle = { gizle(it, tur) })
+                    SahneYazisi(ayet.ar, 70.sp, Modifier.weight(1f, fill = false), satir = 3, agirlik = FontWeight.Normal, buyuk = false, hiza = TextAlign.Right, susle = { gizle(it, tur) })
                     ayet.okunus(dil)?.let { SahneYazisi(it, 32.sp, Modifier.padding(top = 10.dp), satir = 2, renk = ALTIN, buyuk = false, susle = { m -> gizle(m, tur) }) }
                     if (tur == 0) meal?.getJSONObject("ayetler")?.optString("${s.no}:${i + 1}")?.takeIf { it.isNotBlank() && !(dil == "tr" && it.startsWith("Bismill")) }?.let {
                         SahneYazisi(it, 26.sp, Modifier.padding(top = 10.dp).widthIn(max = 780.dp), satir = 2, agirlik = FontWeight.Medium, buyuk = false)
@@ -206,8 +208,7 @@ private fun EzberCalisma(s: EzberSuresi, sonraki: () -> Unit, onGeri: () -> Unit
 
 /** İkinci turda sözcüklerin biri görünür biri silinir, üçüncü turda hepsi silinir; yerleri belli kalır. */
 private fun gizle(metin: String, tur: Int): AnnotatedString = if (tur == 0) AnnotatedString(metin) else buildAnnotatedString {
-    metin.split(' ').forEachIndexed { k, sozcuk ->
-        if (k > 0) append(' ')
+    sozcukler(metin).forEachIndexed { k, sozcuk ->
         if (tur == 1 && k % 2 == 0) append(sozcuk) else withStyle(SpanStyle(Color.White.copy(alpha = .16f), shadow = null)) { append(sozcuk) }
     }
 }

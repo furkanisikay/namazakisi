@@ -9,7 +9,7 @@ body,body button{font-family:system-ui,sans-serif}body{display:block!important;c
 /* kılarken: telefondaki metin alanı, uzaktan okunacak boyda */
 #panel{position:absolute!important;inset:0;width:auto;height:auto!important;max-height:none!important;padding:34px 0 0!important;padding-inline-start:48px!important;background:none!important;box-shadow:none!important;margin:0!important;display:block!important;transition:opacity .3s;pointer-events:none}
 #panel .bas{display:flex!important;width:440px;height:44px}#panel h1#ad{font:38px/1.1 Saat,system-ui!important;letter-spacing:-.02em;white-space:nowrap;font-size:38px!important}
-#panel>#oku{position:absolute;inset-inline-start:36px;top:118px;width:462px;height:306px;margin:0;padding:0 12px 40px;scrollbar-width:none;--g:1}
+#panel>#oku{position:absolute;inset-inline-start:36px;top:118px;width:462px;height:306px;margin:0;padding:0 12px 40px;scrollbar-width:none;--g:1}#oku::-webkit-scrollbar{display:none}
 #oku h2{font:600 21px/1.2 system-ui!important;color:var(--altin)}#oku .yap{font-size:22px!important;line-height:1.36!important;font-weight:500}#oku .niyet{font-size:23px!important;color:var(--altin)!important}#oku p.an,#oku .neden{font-size:19px!important;color:#c5d3d3}
 #oku section+section{border-color:#ffffff24!important}
 #oku .satir{padding:7px 8px!important;background:none!important;color:#fff}#oku .ar{font-size:34px!important;line-height:1.7!important;color:#fff}#oku .ok{font-size:23px!important;line-height:1.35;color:var(--altin)!important}#oku .an{font-size:20px!important;line-height:1.35;color:#c5d3d3!important}
@@ -20,7 +20,7 @@ body,body button{font-family:system-ui,sans-serif}body{display:block!important;c
 #panel .yer2{position:absolute;left:0;right:0;bottom:18px;height:104px;--film:104px;--kare:136px;--res:58px;margin:0;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .serit #panel .yer2{opacity:1;transform:none}#serit::before,#serit::after{display:none}.ad{display:grid!important;color:#dbe6e6!important;font-size:18px!important;line-height:1.1!important;height:42px!important}.res{background-color:#ffffff22!important}.igne{border-color:#fff!important;border-radius:16px!important}
 #sirada{inset:auto!important;top:4px!important;inset-inline-start:48px!important;width:auto!important;min-width:300px;height:60px;border-radius:30px!important;background:#fff!important;color:#0d1a2b!important}#sirada b{font-size:22px!important}
-.sirada #panel .yer2{opacity:1!important;transform:none!important}
+.sirada #oku .yap{display:none}.sirada #panel .yer2{opacity:1!important;transform:none!important}
 #bildir{z-index:9;inset:auto!important;bottom:140px!important;inset-inline-end:48px!important;margin:0!important;translate:none!important;background:rgba(var(--koyu),.9)!important;color:#fff!important;font-size:19px!important;max-width:380px!important;border-radius:18px!important;padding:12px 20px!important}
 /* rekât sayısı: dolan halkalar */
 #rekat{position:absolute;inset-inline-start:48px;top:84px;display:flex;gap:8px;align-items:center;font:600 18px/1 system-ui;color:#dbe6e6;transition:opacity .3s}#rekat i{width:12px;height:12px;border-radius:50%;border:2px solid var(--altin)}#rekat i.dol{background:var(--altin)}#rekat span{margin-inline-start:6px}

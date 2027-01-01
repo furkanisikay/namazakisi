@@ -26,9 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -123,13 +126,19 @@ private val EZAN_DUASI_ANLAMI = mapOf(
     "en" to "O Allah, Lord of this perfect call and of the prayer to be offered, grant Muhammad al-wasilah and al-fadilah, and raise him to the praised station You have promised him.",
 )
 
+/** Yanık önleme kaydırması kenarda açık şerit bırakmasın diye ekrandan taşar. */
+private fun Modifier.duaPerdesi() = drawBehind {
+    val pay = 16.dp.toPx()
+    drawRect(Color(0xA6060A1C), Offset(-pay, -pay), Size(size.width + 2 * pay, size.height + 2 * pay))
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EzanDuasi(dugmeler: List<Dugme>) {
     val dua = OkumaDeposu.al(LocalContext.current).ezanDuasi
     val odak = remember { FocusRequester() }
     IlkOdak(odak)
-    Column(Modifier.fillMaxSize().background(Color(0xA6060A1C)).padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
+    Column(Modifier.fillMaxSize().duaPerdesi().padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
         OkumaYazisi(dua, EZAN_DUASI_ANLAMI[stringResource(R.string.dil_kodu)], Modifier.weight(1f).widthIn(max = 620.dp).belir(), boy = 38.sp, satir = 4)
         SahneYazisi(if (stringResource(R.string.dil_kodu) == "tr") "Buhârî, Ezân 8" else "Bukhārī, Adhān 8", 17.sp, renk = SOLUK, buyuk = false)
         Spacer(Modifier.height(14.dp))
@@ -172,7 +181,7 @@ fun EzanEkrani(g: PanoGirdisi, onTamam: () -> Unit, onGeri: () -> Unit) {
                     IlkOdak(odak)
                     Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
                         Column(Modifier.weight(1f)) {
-                            SahneYazisi(stringResource(R.string.ezan_sorusu), 62.sp, Modifier.weight(1f, fill = false).widthIn(max = 540.dp), satir = 3)
+                            SahneYazisi(stringResource(R.string.ezan_sorusu), 62.sp, Modifier.weight(1f, fill = false).widthIn(max = 470.dp), satir = 3)
                             Spacer(Modifier.height(14.dp))
                             // Seçilince ne göreceği: yazı seçeneğinde ezanın ilk sözü.
                             if (bakilan != EzanSecimi.YOK) key(bakilan) { OkumaYazisi(OkumaDeposu.al(baglam).ezan[0], null, Modifier.widthIn(max = 480.dp).belir(), boy = 48.sp, satir = 1) }

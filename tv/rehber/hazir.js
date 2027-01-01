@@ -27,7 +27,8 @@
   function koy([no, g]) {
     const [, grup, x, y, w, h, ...yer] = veri.kare[no], z = resim(zemin, grup, veri.zemin[grup], 2), r = resim(kare, no, yer, TUT); if (!z || !r) return false;
     const v = R().sahne().kam.view, k = t.width / v.width, o = veri.olcek, [zx, zy, zw, zh] = veri.yer, X = a => (a - v.offsetX) * k, Y = a => (a - v.offsetY) * k;
-    c.globalAlpha = g; c.drawImage(z, X(zx), Y(zy), zw * k, zh * k); c.drawImage(r, X(x / o), Y(y / o), w / o * k, h / o * k); return true;
+    const d = [X(x / o), Y(y / o), w / o * k, h / o * k]; c.globalAlpha = g; c.save(); // figürün arkasına zemin ikinci kez karışmaz, yoksa geçişte beden saydamlaşır
+    if (g < 1) { c.beginPath(); c.rect(0, 0, t.width, t.height); c.rect(...d); c.clip('evenodd'); } c.drawImage(z, X(zx), Y(zy), zw * k, zh * k); c.restore(); c.globalAlpha = g; c.drawImage(r, ...d); return true;
   }
   function ciz(s) {
     son = s; const v = R().sahne().kam.view, en = Math.round(t.clientWidth * Math.min(devicePixelRatio, 1.5)); if (!en) return;

@@ -128,4 +128,13 @@ class YeniAnlarTest {
         assertTrue(tr.getJSONObject("ayetler").getString("1:2").isNotBlank())
         assertNull(mealAc(paket, "yok"))
     }
+
+    @Test
+    fun `ezberde iki satirda ayni sozcuk gizlenir`() {
+        for (dil in listOf("tr", "de", "kk")) for (s in okumalar.sureler) for (a in s.ayetler) {
+            val okunus = sozcukler(a.okunus(dil)!!)
+            assertEquals(a.okunus(dil), okunus.joinToString(""))
+            assertEquals("${s.no} $okunus", sozcukler(a.ar).size, okunus.size)
+        }
+    }
 }
