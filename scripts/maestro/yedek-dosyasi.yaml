@@ -1,0 +1,46 @@
+# android-ozellik-hatti.sh > yedek-dosyasi: telefonun Dosyalar ekrani aciktir, yedege dokunulur.
+# ADIM=dolu kayit olan telefon (yontem sorulur); ADIM=bos yeni kurulan telefon (sorulmaz).
+appId: com.furkanisikay.namazakisi
+---
+- extendedWaitUntil:
+    visible: "namaz-yedek.*"
+    timeout: 20000
+- takeScreenshot: ozk/150-dosyalar-${ADIM}
+- tapOn: "namaz-yedek.*"
+- waitForAnimationToEnd:
+    timeout: 3000
+# Baska uygulama da bu dosyayi acabiliyorsa telefon sorar.
+- runFlow:
+    when:
+      visible: "(Just once|Yalnızca bir kez|Bir kez)"
+    commands:
+      - takeScreenshot: ozk/150-hangi-uygulama-${ADIM}
+      - tapOn:
+          text: "Namaz Akışı"
+          optional: true
+      - tapOn:
+          text: "(Just once|Yalnızca bir kez|Bir kez)"
+          optional: true
+- extendedWaitUntil:
+    visible: "Yedeğiniz Hazır"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/151-yedek-hazir-${ADIM}
+- runFlow:
+    when:
+      true: ${ADIM == 'bos'}
+    commands:
+      - tapOn: "Yedekten geri yükleyin"
+      - extendedWaitUntil:
+          visible: "Bugüne geçin"
+          timeout: 60000
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: ozk/152-kaldiginiz-yerden
+      - tapOn: "Bugüne geçin"
+      - waitForAnimationToEnd:
+          timeout: 6000
+      - takeScreenshot: ozk/153-geri-yuklenen-ana-ekran
+      # Ana ekran bugunde, ustunde kutlama penceresi olmadan acilmali.
+      - assertVisible: "Kalan süre"

@@ -59,6 +59,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: '备份中有您的应用设置。',
     ayarYok: '备份中没有设置。',
     hazir: '您的备份已就绪',
+    kaldiginizYer: '从上次停下的地方继续',
+    buguneGecin: '前往今天',
     hazirAlt: '选择您希望如何合并备份',
     yedektekiGun: '备份中的天数',
     cakisanGun: '冲突的天数',

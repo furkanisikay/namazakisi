@@ -1,6 +1,7 @@
 /**
  * Saat ve widget (sade tasarım, Dalga 3) — telefonun DIŞINDAKİ yüzeyler tek yerde:
- * akıllı saat, canlı sayaçlar (Now Bar / Dinamik Ada), vakit sayacı, bileklik rehberi.
+ * ana ekran kutuları, akıllı saat, canlı sayaçlar (Now Bar / Dinamik Ada), hızlı ayarlardaki
+ * "Kıldım", vakit sayacı, bilekliğe ne gideceği.
  * Otomasyon ve "Kıldım işaretleyebilen uygulamalar" ileri kullanıcı içindir → "Gelişmiş"
  * katında (kapalı başlar).
  *
@@ -11,13 +12,12 @@
  * (vakit sayacı iOS'ta) ya da hiç çizilmez (Wear OS saat yalnız Android).
  */
 import * as React from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
 import { useRenkler } from '../../core/theme';
 import { useNowBarOzeti } from '../hooks/useNowBarOzeti';
-import { ekranKoruyucuAyariniAc, hizliAyarKutusuEklenebilirMi, hizliAyarKutusunuEkle } from '../../domain/services/namazKutusu';
 import { KildimGuvenServisi } from '../../domain/services/KildimGuvenServisi';
 import { AyarSatiri } from './Ayarlar/AyarSatiri';
 import { VurguSaglayici } from '../components/ayar/VurguSaglayici';
@@ -25,10 +25,12 @@ import { useVurguKurulumu } from '../components/ayar/useVurguKurulumu';
 import { AyarCapasi } from '../components/ayar/AyarCapasi';
 import { BolumBasligi } from '../components/ortak/BolumBasligi';
 import { VakitSayaciBolumu } from '../components/hatirlatmalar/VakitSayaciBolumu';
+import { AnaEkranaEkleKarti } from '../components/widget/AnaEkranaEkleKarti';
+import { EylemSatiri } from '../components/widget/EylemSatiri';
+import { ekranKoruyucuAyariniAc, hizliAyarDurumu, hizliAyaraEkle, type HizliAyarDurumu } from '../../domain/services/namazKutusu';
+import { saatteMagazayiAc, saatteUygulamaEksikMi } from '../../domain/services/saatteYukleme';
 import { BileklikRehberKarti } from '../components/bildirim/BileklikRehberKarti';
 import { saatUygulamasiDestekli } from '../../../modules/expo-siri-kisayollari/src';
-import { kisaBildirimGoster } from '../components/common/KisaBildirim';
-import { bicim } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
 
 type Navigasyon = { navigate: (ekran: string) => void };
@@ -46,8 +48,26 @@ const SaatVeWidgetIcerik: React.FC = () => {
     const nowBar = useNowBarOzeti();
     const kildimGuvenVar = KildimGuvenServisi.kullanilabilirMi();
     const [gelismis, setGelismis] = useState(false);
-    const sozluk = useMetin();
-    const m = sozluk.saat.sayfa;
+    const s = useMetin();
+    const m = s.saat.sayfa;
+    const [hizliAyar, setHizliAyar] = useState<HizliAyarDurumu>('yok');
+    const [saat, setSaat] = useState<'eksik' | 'acildi' | null>(null);
+    useEffect(() => {
+        let iptal = false;
+        hizliAyarDurumu()
+            .then((d) => {
+                if (!iptal && d !== 'yok') setHizliAyar(d);
+            })
+            .catch(() => undefined);
+        saatteUygulamaEksikMi()
+            .then((eksik) => {
+                if (!iptal && eksik) setSaat('eksik');
+            })
+            .catch(() => undefined);
+        return () => {
+            iptal = true;
+        };
+    }, []);
     const ikon = renkler.birincil;
     const ayrac = { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: renkler.sinir };
 
@@ -55,7 +75,24 @@ const SaatVeWidgetIcerik: React.FC = () => {
     // Apple Watch (#285 cilası): yalnız saat uygulamasını taşıyan build'de; orada saat
     // konuşmadığı için yalnız uyandırma seçimi vardır.
     const appleWatch = Platform.OS === 'ios' && saatUygulamasiDestekli();
-    if (Platform.OS === 'android' || appleWatch) {
+    if (saat) {
+        satirlar.push(
+            <EylemSatiri
+                key="saat"
+                testID="saate-yukle"
+                ikon="clock"
+                baslik={m.saatBagli}
+                ozet={m.saatteYok}
+                dugme={m.yukleyin}
+                bitti={saat === 'acildi' ? m.saatinizeBakin : null}
+                onPress={() => {
+                    saatteMagazayiAc()
+                        .then((acildi) => acildi && setSaat('acildi'))
+                        .catch(() => undefined);
+                }}
+            />
+        );
+    } else if (Platform.OS === 'android' || appleWatch) {
         satirlar.push(
             <AyarSatiri
                 key="saat"
@@ -79,16 +116,20 @@ const SaatVeWidgetIcerik: React.FC = () => {
             />
         );
     }
-    if (hizliAyarKutusuEklenebilirMi()) {
+    if (hizliAyar !== 'yok') {
         satirlar.push(
-            <AyarSatiri
-                key="hizli-ayarlar"
-                varyant="navigasyon"
-                ikon={<FontAwesome5 name="check-circle" size={20} color={ikon} solid />}
-                baslik={m.hizliAyarlar}
-                ozet={sozluk.vakit.eylem.kildim}
-                onPress={async () => {
-                    if (await hizliAyarKutusunuEkle()) kisaBildirimGoster(bicim(sozluk.cihaz.ekle.eklendiErisim, { ad: sozluk.vakit.eylem.kildim }));
+            <EylemSatiri
+                key="hizliAyar"
+                testID="hizli-ayar"
+                ikon="check-circle"
+                baslik={s.vakit.eylem.kildim}
+                ozet={m.hizliAyarOzet}
+                dugme={s.cihaz.ekle.ekleyin}
+                bitti={hizliAyar === 'ekli' ? m.eklendi : null}
+                onPress={() => {
+                    hizliAyaraEkle()
+                        .then((eklendi) => eklendi && setHizliAyar('ekli'))
+                        .catch(() => undefined);
                 }}
             />
         );
@@ -113,6 +154,7 @@ const SaatVeWidgetIcerik: React.FC = () => {
             contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
             showsVerticalScrollIndicator={false}
         >
+            <AnaEkranaEkleKarti />
             {satirlar.length > 0 ? (
                 <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: renkler.kartArkaplan, marginBottom: 24 }}>
                     {satirlar.map((s, i) => (

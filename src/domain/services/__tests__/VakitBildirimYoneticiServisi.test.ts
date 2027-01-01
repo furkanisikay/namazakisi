@@ -447,6 +447,20 @@ describe('VakitBildirimYoneticiServisi', () => {
             }
         });
 
+        it('bilekliğe yalnız hatırlatmalar seçiliyse her vakit sessiz kanaldan gider', async () => {
+            jest.useFakeTimers();
+            jest.setSystemTime(new Date('2024-06-15T03:00:00'));
+            (LocalVakitBildirimServisi.getBileklikYalniz as jest.Mock).mockResolvedValueOnce(true);
+            try {
+                await service.bildirimleriGuncelle();
+                const kanallar = (Notifications.scheduleNotificationAsync as jest.Mock).mock.calls.map((c) => c[0].trigger.channelId);
+                expect(new Set(kanallar)).toEqual(new Set(['sessiz_soru']));
+                expect(Notifications.setNotificationChannelAsync).toHaveBeenCalledWith('sessiz_soru', expect.anything());
+            } finally {
+                jest.useRealTimers();
+            }
+        });
+
         it('kanal kurulamazsa (eski native ikili) o vakit TABAN kanalda kalır', async () => {
             jest.useFakeTimers();
             jest.setSystemTime(new Date('2024-06-15T03:00:00'));

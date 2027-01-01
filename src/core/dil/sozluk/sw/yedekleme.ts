@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Nakala ina mipangilio ya programu yako.',
     ayarYok: 'Nakala haina mipangilio.',
     hazir: 'Nakala yako iko tayari',
+    kaldiginizYer: 'Pale ulipoishia',
+    buguneGecin: 'Nenda kwa leo',
     hazirAlt: 'Chagua jinsi unavyotaka kuunganisha nakala yako',
     yedektekiGun: 'Siku katika nakala',
     cakisanGun: 'Siku zinazogongana',

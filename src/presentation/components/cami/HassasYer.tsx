@@ -251,7 +251,10 @@ export const HassasTanitma: React.FC<TanitmaProps> = ({ yerId, ad, secim, basinc
                     testID="hassas-wifi-yok"
                     style={{ marginTop: 10 }}
                     durum={{ tip: 'uyari', metin: m.wifiAcin, eylem: 'uygulamaAyarlari', eylemEtiketi: metinler.ortak.ayarlariAcin }}
-                    onEylem={() => Linking.sendIntent('android.settings.WIFI_SETTINGS').catch(() => undefined)}
+                    // Panel uygulamanın üstünde açılır, kişi ekrandan çıkmaz; yoksa ayar sayfası.
+                    onEylem={() => Linking.sendIntent('android.settings.panel.action.WIFI')
+                        .catch(() => Linking.sendIntent('android.settings.WIFI_SETTINGS'))
+                        .catch(() => undefined)}
                 />
             ) : sonuc === 'hata' ? (
                 <Text accessibilityLiveRegion="assertive" style={{ fontSize: 14, marginTop: 10, color: renkler.metin }}>{bicim(m.taninmadi, { ad })}</Text>

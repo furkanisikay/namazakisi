@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Билип коюңуз',
     adimEtiketi: '{n}-кадам: {metin}',
+    kopyalayin: 'Көчүрүү',
+    kopyalandi: 'Көчүрүлдү',
     rutinTetikBaslik: 'Намаз убактысы киргенде бир нерсе аткаруу',
     rutinTetikAdimlar: [
       'Телефонуңуздагы Жөндөөлөр > Режимдер жана тартиптер > Тартиптер бөлүмүн ачып, жаңы тартип кошуңуз.',

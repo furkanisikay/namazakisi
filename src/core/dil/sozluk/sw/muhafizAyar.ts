@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Ni vizuri kujua',
     adimEtiketi: 'Hatua {n}: {metin}',
+    kopyalayin: 'Nakili',
+    kopyalandi: 'Imenakiliwa',
     rutinTetikBaslik: 'Fanya jambo wakati wa Swala unapoingia',
     rutinTetikAdimlar: [
       'Fungua Mipangilio > Modes and Routines > Routines kwenye simu yako na uongeze ratiba mpya.',

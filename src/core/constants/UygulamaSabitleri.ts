@@ -199,6 +199,8 @@ export const DEPOLAMA_ANAHTARLARI = {
   // MediaStore kimliği başka cihazda BAŞKA bir dosyayı gösterebilir → yedekleme beyaz
   // listesine GİRMEZ (yanlış ses çalmaktansa yeni cihazda varsayılan ses).
   VAKIT_BILDIRIM_SESLERI: '@namaz_akisi/vakit_bildirim_sesleri',
+  // Bilekliğe yalnız hatırlatmalar gitsin: "Vakit girdi" sessiz kanaldan gelir. CİHAZA ÖZGÜ, yedeklenmez.
+  BILEKLIK_YALNIZ_HATIRLATMA: '@namaz_akisi/bileklik_yalniz_hatirlatma',
   // Cuma namazı hatırlatması (issue #173) — varsayılan KAPALI
   CUMA_HATIRLATMA_AYARLARI: 'cuma_hatirlatma_ayarlari',
   // Oruç günleri + sahura kaldırma (issue #426) — varsayılan KAPALI; yedeklenir (üç yer).

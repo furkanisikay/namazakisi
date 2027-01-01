@@ -101,6 +101,13 @@
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="namazakisi"/>
       </intent-filter>
+      <!-- Yedek dosyasına dokununca geri yükleme açılır (`useYedekDosyasi`). Paylaşım (SEND) YOK:
+           kendi yedeğinizi paylaşırken uygulama kendini önerirdi. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="content" android:mimeType="application/json"/>
+      </intent-filter>
       <!-- Hızlı ayarlar kutusuna uzun basış uygulamayı açar (issue #276) -->
       <intent-filter>
         <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/>

@@ -12,7 +12,7 @@
  * (AGENTS.md: sayfa başlığı TEK yerde).
  */
 import * as React from 'react';
-import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { NativeModules, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { YonluIkon } from '../components/common/YonluIkon';
 import { useNavigation } from '@react-navigation/native';
@@ -150,6 +150,51 @@ const Notlar: React.FC<{ renkler: Renkler; notlar: string[] }> = ({ renkler, not
     </View>
 );
 
+/**
+ * Dokununca kelimeyi panoya alır; "harfiyen yazın" yerine yapıştırılır.
+ * shortcut: RN çekirdeğindeki `Clipboard` modülü (JS dışa aktarımı uyarı basar); çekirdekten kalkarsa expo-clipboard.
+ */
+const KopyaSatiri: React.FC<{ renkler: Renkler; kelime: string; aciklama: string }> = ({ renkler, kelime, aciklama }) => {
+    const mo = useMetin().muhafizAyar.otomasyon;
+    const [kopyalandi, setKopyalandi] = React.useState(false);
+    React.useEffect(() => {
+        if (!kopyalandi) return;
+        const t = setTimeout(() => setKopyalandi(false), 2000);
+        return () => clearTimeout(t);
+    }, [kopyalandi]);
+    return (
+        <TouchableOpacity
+            onPress={() => {
+                const pano = NativeModules.Clipboard as { setString?: (s: string) => void } | undefined;
+                if (!pano?.setString) return;
+                pano.setString(kelime);
+                setKopyalandi(true);
+            }}
+            activeOpacity={0.7}
+            accessibilityRole="button"
+            accessibilityLabel={`${kelime}. ${aciklama}`}
+            accessibilityHint={mo.kopyalayin}
+            className="flex-row items-center px-3 py-2 rounded-xl"
+            style={{ minHeight: 48, backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: kopyalandi ? renkler.birincil : renkler.sinir }}
+        >
+            <View className="flex-1 mr-2">
+                <Text className="text-sm font-bold" style={{ color: renkler.metin }}>
+                    {kelime}
+                </Text>
+                <Text className="text-xs" style={{ color: renkler.metinIkincil }}>
+                    {aciklama}
+                </Text>
+            </View>
+            {kopyalandi ? (
+                <Text accessibilityLiveRegion="polite" className="text-xs font-bold mr-2" style={{ color: renkler.metin }}>
+                    {mo.kopyalandi}
+                </Text>
+            ) : null}
+            <FontAwesome5 name={kopyalandi ? 'check' : 'copy'} size={15} color={renkler.birincil} />
+        </TouchableOpacity>
+    );
+};
+
 const RutinlerRehberi: React.FC<{ renkler: Renkler; onkosul: string | null }> = ({ renkler, onkosul }) => {
     const mo = useMetin().muhafizAyar.otomasyon;
     return (
@@ -158,18 +203,7 @@ const RutinlerRehberi: React.FC<{ renkler: Renkler; onkosul: string | null }> = 
             <Adimlar renkler={renkler} adimlar={[...mo.rutinTetikAdimlar]} />
             <View className="mt-4" style={{ gap: 8 }}>
                 {rutinAnahtarKelimeleri().map((k) => (
-                    <View
-                        key={k.kelime}
-                        className="flex-row items-center px-3 py-2 rounded-xl"
-                        style={{ backgroundColor: renkler.arkaplan, borderWidth: 1, borderColor: renkler.sinir }}
-                    >
-                        <Text selectable className="text-sm font-bold mr-2" style={{ color: renkler.metin }}>
-                            {k.kelime}
-                        </Text>
-                        <Text className="flex-1 text-xs text-right" style={{ color: renkler.metinIkincil }}>
-                            {k.aciklama}
-                        </Text>
-                    </View>
+                    <KopyaSatiri key={k.kelime} renkler={renkler} kelime={k.kelime} aciklama={k.aciklama} />
                 ))}
             </View>
             {/* Anahtar kelime dile bağlıdır (Türkçe dahil her dilde söylenir). */}
@@ -200,16 +234,9 @@ const EklentiRehberi: React.FC<{ renkler: Renkler }> = ({ renkler }) => {
             <Text className="text-xs font-bold mt-4 mb-2" style={{ color: renkler.metinIkincil }}>
                 {mo.degiskenler}
             </Text>
-            <View style={{ gap: 6 }}>
+            <View style={{ gap: 8 }}>
                 {EKLENTI_DEGISKENLERI.map((d) => (
-                    <View key={d.ad} className="flex-row">
-                        <Text selectable className="text-sm font-bold w-24" style={{ color: renkler.metin }}>
-                            {d.ad}
-                        </Text>
-                        <Text className="flex-1 text-sm" style={{ color: renkler.metinIkincil }}>
-                            {d.aciklama}
-                        </Text>
-                    </View>
+                    <KopyaSatiri key={d.ad} renkler={renkler} kelime={d.ad} aciklama={d.aciklama} />
                 ))}
             </View>
         </Kart>

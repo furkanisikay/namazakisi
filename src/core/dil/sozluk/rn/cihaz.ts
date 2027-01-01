@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} yongewemwo',
     eklenmedi: 'Ntiyongewemwo. Murashobora kuvugurura kode mukongera kugerageza.',
     yabanciKod: 'Iyi kode QR si iya Namaz Akışı. Ku kindi gikoresho, mwugurure ”Mwerekane kode kuri iki gikoresho”.',
-    tvKodu: 'Iyi kode ni iya televiziyo. Mwongere televiziyo muri Ibikoresho vyanje › Mwongere televiziyo.',
     kameraIzni: 'Uruhusha rwa kamera rurakenewe kugira musome kode. Mufungure kamera mu mahitamwo ya terefone yanyu.',
     kameraYok: 'Kamera ntiyashoboye kwuguruka kuri iki gikoresho.',
     agYokIkisi: 'Iki gikoresho gisa n’ikitari ku murongo w’aho hantu. Ibikoresho vyompi bitegerezwa kuba kuri Wi-Fi imwe.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Nta cemezo caje kivuye kuri televiziyo. Mwongere musome kode mukande ”Mwongere” kuri televiziyo mukoresheje telekomande.',
       red: '”Oya” yahiswemwo kuri televiziyo; iyi terefone ntiyongewemwo.',
       gecersizQr: 'Iyi kode QR si iya Namaz Akışı TV. Musome kode iri ku rupapuro ”Mwongere terefone yanyu” rwa televiziyo.',
-      cihazKodu: 'Iyi kode ni iya tabuleti canke terefone. Muyisome muri Amahitamwo › Ibikoresho vyanje › Mwongere igikoresho.',
       eskiTv:
         'Namaz Akışı iri kuri televiziyo ntivuguruye. Muyivugurure muri Google Play kuri televiziyo; gushika ico gihe murashobora kurungika ikibanza canyu na kode y’ibiharuro 7 iri munsi.',
       tarayiciYok: 'Kamera ntiyashoboye kwuguruka kuri iyi terefone. Mwandike kode y’ibiharuro 7 iri munsi kuri televiziyo.',

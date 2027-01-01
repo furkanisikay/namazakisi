@@ -513,23 +513,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Petkom za podne stiže Vaš podsjetnik za džumu; ovaj podsjetnik se ne šalje posebno.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Šta da stiže na narukvicu?',
+    altBaslik: 'Za narukvice poput Galaxy Fit, Mi Band, Huawei Band',
+    yalniz: 'Samo podsjetnici',
+    yalnizAciklama: 'Obavještenja o nastupu vakta stižu nečujno na telefon',
+    gelmiyorsa: 'Obavještenja uopće ne stižu?',
+    uygulamaAdimi:
       'U aplikaciji za narukvicu na telefonu (Galaxy Wearable, Mi Fitness, Huawei Health) otvorite obavještenja i uključite Namaz Akışı.',
-      'Ove aplikacije biraju obavještenja po aplikaciji; obično nema mogućnosti da se izdvoje samo podsjetnici za namaz.',
-      'Ako želite da na narukvicu idu samo podsjetnici Čuvara namaza, dugmetom ispod otvorite kategorije obavještenja; „{vakit}” i kategorije čiji se naziv završava s „odbrojavanje” postavite na „Tiho”; kategorije koje počinju s „{muhafiz}” i „{acil}” ostavite kako jesu.',
-    ],
-    notlar: [
-      'Tiha obavještenja se na većinu narukvica ne prenose; to se može razlikovati prema marki i modelu.',
-      'Naslovi su prilagođeni malim ekranima: naziv vakta i preostalo vrijeme vide se na samom početku (npr. „Jacija · još 25 min”).',
-      'Da li se dugme „Klanjano” vidi na narukvici zavisi od modela.',
-    ],
+    sessizNotu: 'Tiha obavještenja se na većinu narukvica ne prenose; to se može razlikovati prema marki i modelu.',
     samsungNotu:
       'Ako u Samsung Rutinama imate rutinu postavljenu s „{kelime}”, ne utišavajte obavještenja o vaktima; rutina se možda neće pokrenuti.',
-    baslik: 'Šaljite na narukvicu samo podsjetnike za namaz',
-    kapatir: 'Zatvara vodič',
-    acar: 'Otvara vodič',
-    altBaslik: 'Za narukvice poput Galaxy Fit, Mi Band, Huawei Band',
-    adimEtiketi: 'Korak {n}: {metin}',
     kategoriler: 'Otvorite kategorije obavještenja',
   },
   butce: {

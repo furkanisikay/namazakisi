@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'දැනගත යුතු දේ',
     adimEtiketi: 'පියවර {n}: {metin}',
+    kopyalayin: 'පිටපත් කරන්න',
+    kopyalandi: 'පිටපත් කළා',
     rutinTetikBaslik: 'සලාත් වේලාවක් ආරම්භ වූ විට යමක් කරන්න',
     rutinTetikAdimlar: [
       'ඔබගේ දුරකථනයේ සැකසීම් > ප්‍රකාර සහ චර්යා > චර්යා විවෘත කර නව චර්යාවක් එක් කරන්න.',

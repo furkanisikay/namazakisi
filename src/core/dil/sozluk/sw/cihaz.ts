@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} kimeongezwa',
     eklenmedi: 'Hakijaongezwa. Unaweza kuonyesha upya msimbo na kujaribu tena.',
     yabanciKod: 'Msimbo huu wa QR si wa Namaz Akışı. Kwenye kifaa kingine, fungua “Onyesha msimbo kwenye kifaa hiki”.',
-    tvKodu: 'Msimbo huu ni wa TV. Ongeza TV kutoka Vifaa vyangu › Ongeza TV.',
     kameraIzni: 'Ruhusa ya kamera inahitajika ili kuchanganua msimbo. Washa kamera katika mipangilio ya simu yako.',
     kameraYok: 'Kamera haikuweza kufunguka kwenye kifaa hiki.',
     agYokIkisi: 'Kifaa hiki hakionekani kuwa kwenye mtandao wa ndani. Vifaa vyote viwili lazima viwe kwenye Wi-Fi ile ile.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Hakuna uthibitisho uliokuja kutoka kwenye TV. Changanua msimbo tena na ubonyeze “Ongeza” kwenye TV kwa rimoti.',
       red: '“Hapana” imechaguliwa kwenye TV; simu hii haikuongezwa.',
       gecersizQr: 'Msimbo huu wa QR si wa Namaz Akışı TV. Changanua msimbo ulio kwenye skrini ya “Ongeza simu yako” ya TV.',
-      cihazKodu: 'Msimbo huu ni wa kompyuta kibao au simu. Uchanganue kutoka Mipangilio › Vifaa vyangu › Ongeza kifaa.',
       eskiTv:
         'Namaz Akışı kwenye TV imepitwa na wakati. Isasishe kutoka Google Play kwenye TV; hadi wakati huo unaweza kuhamisha mahali pako kwa msimbo wa tarakimu 7 ulio hapa chini.',
       tarayiciYok: 'Kamera haikuweza kufunguka kwenye simu hii. Weka msimbo wa tarakimu 7 ulio hapa chini kwenye TV.',

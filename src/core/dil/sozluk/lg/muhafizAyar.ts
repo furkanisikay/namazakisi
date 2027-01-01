@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Kirungi okumanya',
     adimEtiketi: 'Omutendera {n}: {metin}',
+    kopyalayin: 'Koppa',
+    kopyalandi: 'Kikoppeddwa',
     rutinTetikBaslik: 'Kola ekintu ng’ekiseera ky’esswala kituuse',
     rutinTetikAdimlar: [
       'Ggulawo Settings > Modes and Routines > Routines ku ssimu yo ogatteko routine empya.',

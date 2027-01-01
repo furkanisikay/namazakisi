@@ -26,16 +26,13 @@ function onPlandaMi(durum: AppStateStatus | string | null | undefined): boolean 
 }
 
 /**
- * Ekran şu an GÖRÜNÜR mü? (gezinme odağı + uygulama ön planda). "Animasyonları azalt"a
- * BAKMAZ: geri sayım gibi bilgi taşıyan canlı içerik azaltılmış harekette de akmalı.
- * Gezinme bağlamı yoksa (test, gezinme dışı ağaç) odakta sayılır — `useIsFocused` gibi
- * fırlatmaz.
+ * Ekran gezinmede ODAKTA mı? (uygulama arka planda olsa da). Kendiliğinden açılan pencere buna
+ * bağlanır: odakta olmayan sekmenin `<Modal>`'ı Android'de BOŞ ve dokunuşları yutan pencere açar.
  */
-export function useEkranCanli(): boolean {
+export function useEkranOdakta(): boolean {
     const baglam = (Gezinme as { NavigationContext?: React.Context<OdakKaynagi | undefined> }).NavigationContext ?? BOS_BAGLAM;
     const gezinme = React.useContext(baglam);
     const [odak, setOdak] = React.useState<boolean>(() => gezinme?.isFocused?.() ?? true);
-    const [onPlan, setOnPlan] = React.useState<boolean>(() => onPlandaMi(AppState.currentState));
 
     React.useEffect(() => {
         if (!gezinme?.addListener) return;
@@ -47,6 +44,19 @@ export function useEkranCanli(): boolean {
             ayrildi?.();
         };
     }, [gezinme]);
+
+    return odak;
+}
+
+/**
+ * Ekran şu an GÖRÜNÜR mü? (gezinme odağı + uygulama ön planda). "Animasyonları azalt"a
+ * BAKMAZ: geri sayım gibi bilgi taşıyan canlı içerik azaltılmış harekette de akmalı.
+ * Gezinme bağlamı yoksa (test, gezinme dışı ağaç) odakta sayılır — `useIsFocused` gibi
+ * fırlatmaz.
+ */
+export function useEkranCanli(): boolean {
+    const odak = useEkranOdakta();
+    const [onPlan, setOnPlan] = React.useState<boolean>(() => onPlandaMi(AppState.currentState));
 
     React.useEffect(() => {
         const abonelik = AppState.addEventListener?.('change', (d) => setOnPlan(onPlandaMi(d)));

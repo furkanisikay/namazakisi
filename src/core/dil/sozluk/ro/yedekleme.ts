@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Backupul conține setările aplicației.',
     ayarYok: 'Backupul nu conține setări.',
     hazir: 'Backupul este pregătit',
+    kaldiginizYer: 'De unde ați rămas',
+    buguneGecin: 'Mergeți la astăzi',
     hazirAlt: 'Alegeți cum doriți să îmbinați backupul',
     yedektekiGun: 'Zile în backup',
     cakisanGun: 'Zile în conflict',

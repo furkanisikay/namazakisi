@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Kopi irimo igenamiterere rya porogaramu yanyu.',
     ayarYok: 'Kopi ntirimo igenamiterere.',
     hazir: 'Kopi yanyu iriteguye',
+    kaldiginizYer: 'Aho mwari mugeze',
+    buguneGecin: 'Mujye ku uyu munsi',
     hazirAlt: 'Muhitemo uko mushaka guhuza kopi yanyu',
     yedektekiGun: 'Iminsi iri muri kopi',
     cakisanGun: 'Iminsi ivuguruzanya',

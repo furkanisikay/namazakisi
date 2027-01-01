@@ -123,6 +123,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Белергә кирәкле нәрсәләр',
     adimEtiketi: '{n} адым: {metin}',
+    kopyalayin: 'Күчереп алыгыз',
+    kopyalandi: 'Күчереп алынды',
     rutinTetikBaslik: 'Вакыт кергәч бер гамәл башкару',
     rutinTetikAdimlar: [
       'Телефоныгызның Көйләүләр > Режимнар һәм гадәтләр > Гадәтләр бүлеген ачып, яңа гадәт өстәгез.',

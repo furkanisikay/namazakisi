@@ -1,0 +1,47 @@
+diff --git a/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt b/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt
+index 5eaa606..b209e6d 100644
+--- a/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt
++++ b/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt
+@@ -107,19 +107,26 @@ class ComposePagerView(context: Context) : FrameLayout(context) {
+     // Fragment view-tree replacement while still following pause/stop events
+     // from the currently active host.
+     composeLifecycleOwner.attach(findViewTreeLifecycleOwner()?.lifecycle)
+-    if (composeView == null) {
+-      val view = createComposeView()
+-      composeView = view
+-      super.addView(view)
+-      view.setContent {
+-        PagerContent()
+-      }
+-    }
++    createContentIfSized()
+     post {
+       measureAndLayoutComposeView()
+     }
+   }
+ 
++  // Namaz Akisi: genisligi sifirken (display: none sekme) dogan Compose pager'i son sayfaya
++  // atliyor ve initialPage'i yok sayiyor. Icerik ilk gercek olcuyle kurulur.
++  private fun createContentIfSized() {
++    if (composeView != null || !isAttachedToWindow || width <= 0 || height <= 0) {
++      return
++    }
++    val view = createComposeView()
++    composeView = view
++    super.addView(view)
++    view.setContent {
++      PagerContent()
++    }
++  }
++
+   override fun onDetachedFromWindow() {
+     updateSameOrientationAncestorsGestureState(false)
+     // composeView is intentionally left attached and alive here: its
+@@ -178,6 +185,7 @@ class ComposePagerView(context: Context) : FrameLayout(context) {
+ 
+   override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
+     super.onSizeChanged(width, height, oldWidth, oldHeight)
++    createContentIfSized()
+     measureAndLayoutComposeView()
+   }
+ 

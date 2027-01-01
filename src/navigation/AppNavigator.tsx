@@ -51,6 +51,7 @@ import {
 import { KildimIzinModali } from '../presentation/components/kildim/KildimIzinModali';
 import { useSiriEkranIstegi } from '../presentation/hooks/useSiriEkranIstegi';
 import { useBildirimGezinmesi } from '../presentation/hooks/useBildirimGezinmesi';
+import { useYedekDosyasi } from '../presentation/hooks/useYedekDosyasi';
 import { useKocOnerisiIstegi } from '../presentation/hooks/useKocOnerisiIstegi';
 import { SorunKarti } from '../presentation/components/Tani/SorunKarti';
 import { KocPenceresi } from '../presentation/components/koc/KocPenceresi';
@@ -567,6 +568,8 @@ export const AppNavigator: React.FC = () => {
   const navRef = useNavigationContainerRef<RootStackParamList>();
   const siriEkranIstegiIsle = useSiriEkranIstegi(ilkKurulum === false, navRef);
   const bildirimGezinmesiIsle = useBildirimGezinmesi(ilkKurulum === false, navRef);
+  const yedekDosyasiniAc = useYedekDosyasi(navRef);
+  const [geriYukleniyor, setGeriYukleniyor] = useState(false);
   const kocOnerisi = useKocOnerisiIstegi(ilkKurulum === false);
 
   if (ilkKurulum === null) {
@@ -579,9 +582,14 @@ export const AppNavigator: React.FC = () => {
       onReady={() => {
         siriEkranIstegiIsle();
         bildirimGezinmesiIsle();
+        yedekDosyasiniAc();
         // Ana sayfa kendi içeriği çizilince haber verir; bağlantıyla başka ekrana açıldıysa beklenmez.
         const rota = navRef.getCurrentRoute()?.name;
         if (rota && rota !== 'AnaSayfa' && rota !== 'KurulumSihirbazi') acilisEkraniHazir();
+      }}
+      onStateChange={() => {
+        yedekDosyasiniAc();
+        setGeriYukleniyor(navRef.getCurrentRoute()?.name === 'IceAktarmaSihirbazi');
       }}
       linking={ilkKurulum ? undefined : derinBaglantiYapilandirmasi}
     >
@@ -595,8 +603,8 @@ export const AppNavigator: React.FC = () => {
         </RootStack.Navigator>
       </ErrorBoundary>
       <ErrorBoundary name="GuncellemeBoundary">
-        {/* Kurulum açılışında çıkmaz: kart sihirbazın ana düğmesini örter. */}
-        {ilkKurulum ? null : <GuncellemeBildirimi />}
+        {/* Kurulum açılışında ve geri yüklemede çıkmaz: kart sihirbazın ana düğmesini örter. */}
+        {ilkKurulum ? null : <GuncellemeBildirimi gizli={geriYukleniyor} />}
       </ErrorBoundary>
       <KildimIzinModali
         vakitAdi={kildimOnayi.onayAdayi?.vakitAdi ?? null}

@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' On Fridays, your Jumu’ah reminder arrives for Dhuhr; this reminder isn’t sent separately.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'What should go to your band?',
+    altBaslik: 'For bands like Galaxy Fit, Mi Band and Huawei Band',
+    yalniz: 'Only reminders',
+    yalnizAciklama: 'Prayer time notifications arrive silently on your phone',
+    gelmiyorsa: 'No notifications arriving at all?',
+    uygulamaAdimi:
       'In your band’s phone app (Galaxy Wearable, Mi Fitness, Huawei Health), open the notifications section and turn on Namaz Akışı.',
-      'These apps choose notifications per app; there’s usually no way to separate prayer reminders only.',
-      'If you want only Prayer Guardian reminders on your band, open the notification categories with the button below; set “{vakit}” and the categories whose names end with “countdown” to “Silent”; leave the categories starting with “{muhafiz}” and “{acil}” as they are.',
-    ],
-    notlar: [
-      'Silent notifications aren’t forwarded to most bands; this varies by brand and model.',
-      'Titles are arranged for small screens: the prayer name and time left come first (e.g. “Isha · 25m left”).',
-      'Whether the “I’ve prayed” button appears on the band depends on the model.',
-    ],
+    sessizNotu: 'Silent notifications aren’t forwarded to most bands; this varies by brand and model.',
     samsungNotu:
       'If you set up a routine in Samsung Routines with “{kelime}”, don’t silence prayer time notifications; the routine may not trigger.',
-    baslik: 'Send only prayer reminders to your band',
-    kapatir: 'Closes the guide',
-    acar: 'Opens the guide',
-    altBaslik: 'For bands like Galaxy Fit, Mi Band and Huawei Band',
-    adimEtiketi: 'Step {n}: {metin}',
     kategoriler: 'Open notification categories',
   },
   butce: {

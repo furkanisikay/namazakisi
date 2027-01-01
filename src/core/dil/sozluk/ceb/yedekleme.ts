@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Anaa sa backup ang mga setting sa inyong app.',
     ayarYok: 'Walay setting ang backup.',
     hazir: 'Andam na ang inyong backup',
+    kaldiginizYer: 'Gikan sa inyong gihunongan',
+    buguneGecin: 'Adto sa karon nga adlaw',
     hazirAlt: 'Pilia kung giunsa ninyo paghiusa ang inyong backup',
     yedektekiGun: 'Mga adlaw sa backup',
     cakisanGun: 'Nagkasumpaki nga mga adlaw',

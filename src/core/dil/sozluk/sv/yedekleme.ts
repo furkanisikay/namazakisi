@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Säkerhetskopian innehåller dina appinställningar.',
     ayarYok: 'Säkerhetskopian innehåller inga inställningar.',
     hazir: 'Din säkerhetskopia är klar',
+    kaldiginizYer: 'Där du slutade',
+    buguneGecin: 'Till idag',
     hazirAlt: 'Välj hur du vill slå samman säkerhetskopian',
     yedektekiGun: 'Dagar i säkerhetskopian',
     cakisanGun: 'Dagar som krockar',

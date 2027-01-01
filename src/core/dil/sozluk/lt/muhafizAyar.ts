@@ -123,6 +123,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Ką reikia žinoti',
     adimEtiketi: '{n} žingsnis: {metin}',
+    kopyalayin: 'Kopijuoti',
+    kopyalandi: 'Nukopijuota',
     rutinTetikBaslik: 'Atlikti veiksmą prasidėjus maldos laikui',
     rutinTetikAdimlar: [
       'Telefono nustatymuose atidarykite Režimai ir rutinos > Rutinos ir pridėkite naują rutiną.',

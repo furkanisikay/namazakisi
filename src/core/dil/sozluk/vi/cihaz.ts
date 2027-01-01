@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: 'Đã thêm {ad}',
     eklenmedi: 'Chưa được thêm. Bạn có thể làm mới mã và thử lại.',
     yabanciKod: 'Mã QR này không thuộc Namaz Akışı. Trên thiết bị kia, hãy mở “Hiện mã trên thiết bị này”.',
-    tvKodu: 'Mã này thuộc về TV. Hãy thêm TV trong Thiết bị của tôi › Thêm TV.',
     kameraIzni: 'Cần quyền máy ảnh để quét mã. Hãy bật máy ảnh trong cài đặt điện thoại.',
     kameraYok: 'Không thể mở máy ảnh trên thiết bị này.',
     agYokIkisi: 'Thiết bị này có vẻ không ở trong mạng cục bộ. Cả hai thiết bị phải dùng cùng Wi-Fi.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Không có xác nhận từ TV. Hãy quét lại mã và nhấn “Thêm” trên TV bằng điều khiển.',
       red: 'Đã chọn “Không” trên TV; điện thoại này chưa được thêm.',
       gecersizQr: 'Mã QR này không thuộc Namaz Akışı TV. Hãy quét mã trên màn hình “Thêm điện thoại” của TV.',
-      cihazKodu: 'Mã này thuộc về máy tính bảng hoặc điện thoại. Hãy quét trong Cài đặt › Thiết bị của tôi › Thêm thiết bị.',
       eskiTv:
         'Namaz Akışı trên TV đã cũ. Hãy cập nhật từ Google Play trên TV; trong lúc chờ, bạn có thể chuyển vị trí bằng mã 7 chữ số bên dưới.',
       tarayiciYok: 'Không thể mở máy ảnh trên điện thoại này. Hãy nhập mã 7 chữ số bên dưới trên TV.',

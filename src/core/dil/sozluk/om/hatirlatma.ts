@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Guyyaa Jimaataa, yaadachiisni Jimaataa keessanii Zuhriif dhufa; yaadachiisni kun addaan hin ergamu.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Maaltu gara kaardii harkaa haa ergamu?',
+    altBaslik: 'Kaardii harkaa akka Galaxy Fit, Mi Band fi Huawei Band',
+    yalniz: 'Yaadachiisa qofa',
+    yalnizAciklama: 'Beeksisni yeroo salaataa sagalee malee gara bilbilaa dhufa',
+    gelmiyorsa: 'Beeksisni tokkollee hin dhufuu?',
+    uygulamaAdimi:
       'Appii bilbilaa kaardii harkaa keessanii (Galaxy Wearable, Mi Fitness, Huawei Health) keessatti kutaa beeksisaa banaatii Namaz Akışı banaa.',
-      "Appiiwwan kun beeksisa appii tokkoon tokkoon filatu; yeroo baay'ee yaadachiisa salaataa qofa addaan baasuun hin danda'amu.",
-      'Yoo kaardii harkaa keessan irratti yaadachiisa Eegduu Salaataa qofa barbaaddan, qabduu gadii jiruun gosa beeksisaa banaa; “{vakit}”fi gosoota maqaan isaanii “lakkoofsa duubaa”n xumuramu “Callisaa” godhaa; gosoota “{muhafiz}”fi “{acil}”n jalqaban akkuma jiranitti dhiisaa.',
-    ],
-    notlar: [
-      "Beeksisni callisaa kaardii harkaa baay'eetti hin dabarfamu; kun akka gosa meeshaatti garaa garummaa qaba.",
-      "Mata dureen fuula xiqqaaf qindaa'e: maqaan salaataafi yeroon hafe dura dhufu (fkn. “Ishaa'ii · 25d hafe”).",
-      "Qabduun “Ani salaateera” kaardii harkaa irratti mul'achuun isaa gosa meeshaa irratti hundaa'a.",
-    ],
+    sessizNotu: "Beeksisni callisaa kaardii harkaa baay'eetti hin dabarfamu; kun akka gosa meeshaatti garaa garummaa qaba.",
     samsungNotu:
       "Yoo Samsung Routines keessatti “{kelime}”n rutiinii qopheessitan, beeksisa yeroo salaataa hin callisinaa; rutiiniin ka'uu dhiisuu danda'a.",
-    baslik: 'Kaardii harkaa keessanitti yaadachiisa salaataa qofa ergaa',
-    kapatir: 'Qajeelfama cufa',
-    acar: 'Qajeelfama bana',
-    altBaslik: 'Kaardii harkaa akka Galaxy Fit, Mi Band fi Huawei Band',
-    adimEtiketi: 'Tarkaanfii {n}: {metin}',
     kategoriler: 'Gosoota beeksisaa banaa',
   },
   butce: {

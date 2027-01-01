@@ -101,4 +101,19 @@ export const LocalVakitBildirimServisi = {
             return false;
         }
     },
+
+    /** Bilekliğe yalnız hatırlatmalar gitsin mi (CİHAZA ÖZGÜ, yedeklenmez)? */
+    getBileklikYalniz: async (): Promise<boolean> => {
+        try {
+            return (await AsyncStorage.getItem(DEPOLAMA_ANAHTARLARI.BILEKLIK_YALNIZ_HATIRLATMA)) === '1';
+        } catch (e) {
+            Logger.error('LocalVakitBildirimServisi', 'Bileklik seçimi okunamadı:', e);
+            return false;
+        }
+    },
+
+    saveBileklikYalniz: (yalniz: boolean): Promise<void> =>
+        yalniz
+            ? AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.BILEKLIK_YALNIZ_HATIRLATMA, '1')
+            : AsyncStorage.removeItem(DEPOLAMA_ANAHTARLARI.BILEKLIK_YALNIZ_HATIRLATMA),
 };

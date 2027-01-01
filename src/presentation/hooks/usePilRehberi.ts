@@ -39,8 +39,11 @@ export function usePilRehberi(sistem: Pick<SistemDurumu, 'pil' | 'yenile'>) {
         if (!acilan) {
             donusBekleniyor.current = false;
             kisaBildirimGoster(metin().ayarlar.pil.acilamadi, true);
+        } else if (acilan === 'uygulama' && !samsung) {
+            // Rehber Pil sayfasını anlattı ama bir üst ekran açıldı: eksik kalan adım söylenir.
+            kisaBildirimGoster(metin().ayarlar.pil.adimlar[0], true);
         }
-    }, []);
+    }, [samsung]);
 
     return {
         rehberGorunur: gorunur,

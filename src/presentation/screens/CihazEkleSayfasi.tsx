@@ -9,13 +9,15 @@
 import * as React from 'react';
 import { AccessibilityInfo, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { useRenkler } from '../../core/theme';
 import { BildirimModali } from '../components/common/BildirimModali';
 import { KareKod } from '../components/cihazlar/KareKod';
-import { cihazQrYaz, eslesmeQrCoz, type EslesmeQr } from '../../core/cihazAgi/eslesme';
+import { cihazQrYaz, eslesmeQrAlanlari, eslesmeQrCoz, type EslesmeQr } from '../../core/cihazAgi/eslesme';
 import { buCihazinTuru, CihazEsServisi, cihazAgiDinleyicisiVarMi, cihazKimligi, type EslesmeIstegi } from '../../domain/services/CihazEsServisi';
 import { esles, telefonAdi } from '../../domain/services/CihazEslesmeServisi';
 import { TvEslemeServisi } from '../../domain/services/TvEslemeServisi';
+import type { CihazDerinParametreleri } from '../../navigation/ayarlarEkranlari';
 import { bicim, metin } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
 
@@ -27,7 +29,9 @@ const KOD_OMRU_MS = 3 * 60_000;
 export const CihazEkleSayfasi: React.FC = () => {
     const renkler = useRenkler();
     const m = useMetin().cihaz.ekle;
-    const [mod, setMod] = React.useState<Mod>(() => (buCihazinTuru() === 'tablet' ? 'goster' : 'okut'));
+    const navigation = useNavigation() as unknown as { replace: (ekran: string, p: object) => void; setParams: (p: object) => void };
+    const p = (useRoute() as unknown as { params?: CihazDerinParametreleri }).params;
+    const [mod, setMod] = React.useState<Mod>(() => (!p?.s && buCihazinTuru() === 'tablet' ? 'goster' : 'okut'));
     const [qrMetni, setQrMetni] = React.useState<string | null>(null);
     const [istek, setIstek] = React.useState<EslesmeIstegi | null>(null);
     const [onayBekleyen, setOnayBekleyen] = React.useState<EslesmeQr | null>(null);
@@ -88,13 +92,26 @@ export const CihazEkleSayfasi: React.FC = () => {
     const metniIsle = React.useCallback((okunan: string) => {
         const qr = eslesmeQrCoz(okunan);
         if (!qr) return setDurum({ tur: 'hata', metin: metin().cihaz.ekle.yabanciKod });
-        if (qr.tur !== 'cihaz') return setDurum({ tur: 'hata', metin: metin().cihaz.ekle.tvKodu });
+        // Kod doğru, sayfa yanlış: TV sayfası aynı kodla açılır.
+        if (qr.tur !== 'cihaz') return navigation.replace('TelevizyonAyarlari', eslesmeQrAlanlari(okunan));
         setDurum({ tur: 'bos' });
         setOnayBekleyen(qr);
-    }, []);
+    }, [navigation]);
     const metniIsleRef = React.useRef(metniIsle);
     metniIsleRef.current = metniIsle;
     React.useEffect(() => TvEslemeServisi.iosOkumaDinle((m) => metniIsleRef.current(m)), []);
+
+    // Telefonun kamerasıyla ya da TV sayfasında okutulan kod: yalnız ONAY PENCERESİNİ açar.
+    const derinQr = p?.s && destek
+        ? `namazakisi://cihaz?v=${p.v ?? ''}&a=${p.a ?? ''}&p=${p.p ?? ''}&i=${p.i ?? ''}&s=${p.s}&d=${encodeURIComponent(p.d ?? '')}&t=${p.t ?? ''}`
+        : null;
+    React.useEffect(() => {
+        if (!derinQr) return;
+        // Sayfa zaten açıksa (kod gösterirken) kod oturumu kapanır, onay tek başına kalır.
+        setMod('okut');
+        navigation.setParams({ v: undefined, a: undefined, p: undefined, i: undefined, s: undefined, d: undefined, t: undefined });
+        metniIsleRef.current(derinQr);
+    }, [derinQr, navigation]);
 
     const okut = React.useCallback(async () => {
         if (islemde.current) return;

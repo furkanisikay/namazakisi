@@ -1,5 +1,6 @@
 package com.furkanisikay.namazakisi.kildim
 
+import android.content.Context
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
@@ -28,7 +29,18 @@ class KildimKutusuServisi : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
+        ekliYaz(this, true)
         ciz()
+    }
+
+    override fun onTileAdded() {
+        super.onTileAdded()
+        ekliYaz(this, true)
+    }
+
+    override fun onTileRemoved() {
+        super.onTileRemoved()
+        ekliYaz(this, false)
     }
 
     override fun onClick() {
@@ -61,5 +73,19 @@ class KildimKutusuServisi : TileService() {
             KutuDurumu.KULLANILAMAZ -> Tile.STATE_UNAVAILABLE
         }
         kutu.updateTile()
+    }
+
+    companion object {
+        private const val PREFS = "kildim_kutusu"
+        private const val EKLI = "ekli"
+
+        /** Panelde duruyor mu: sistem bunu sorduracak bir yol vermez, eklenip kaldırılması izlenir. */
+        fun ekliMi(context: Context): Boolean = prefs(context).getBoolean(EKLI, false)
+
+        fun ekliYaz(context: Context, ekli: Boolean) {
+            if (ekliMi(context) != ekli) prefs(context).edit().putBoolean(EKLI, ekli).apply()
+        }
+
+        private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     }
 }

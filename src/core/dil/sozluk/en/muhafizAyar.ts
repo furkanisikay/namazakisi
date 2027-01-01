@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Good to know',
     adimEtiketi: 'Step {n}: {metin}',
+    kopyalayin: 'Copy',
+    kopyalandi: 'Copied',
     rutinTetikBaslik: 'Do something when a prayer time begins',
     rutinTetikAdimlar: [
       'Open Settings > Modes and Routines > Routines on your phone and add a new routine.',

@@ -482,23 +482,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Alizumma dabsili, yi Alizumma teebu kanaa Azafari zuɣu; bɛ bi tumdi teebu ŋɔ di koŋko.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Bo n-yɛn chaŋ nuu baŋgu zuɣu?',
+    altBaslik: 'Nuu baŋsi kamani Galaxy Fit, Mi Band mini Huawei Band',
+    yalniz: 'Teebu koŋko',
+    yalnizAciklama: 'Jiŋli saha lahabaya kanna tilifoŋ ni baalim',
+    gelmiyorsa: 'Lahabali shɛli bi kanna?',
+    uygulamaAdimi:
       'Yi nuu baŋgu tilifoŋ app ni (Galaxy Wearable, Mi Fitness, Huawei Health), yoomi ya lahabaya polo ka yooi Namaz Akışı.',
-      'App ŋɔ nima piiri lahabaya app kam zuɣu; soli shɛli bi saha kam ni yi gahim jiŋli teebu koŋko.',
-      'Yi yi bɔri ni Jiŋli Gulana teebu koŋko n-kana yi nuu baŋgu zuɣu, yoomi ya lahabali balibu ni buttin din be gbunni ŋɔ; zalimi ya “{vakit}” mini balibu shɛŋa yuya naari ni “saha kalibu” ka di nyɛ “Silent”; chɛmi ya balibu shɛŋa piligiri ni “{muhafiz}” mini “{acil}” lala.',
-    ],
-    notlar: [
-      'Lahabaya din ka kukoli bi chaŋdi nuu baŋsi pam zuɣu; di taɣiri ni kpatuɣili balibu.',
-      'Bɛ mali yuya ka di saɣi yaɣili bila: jiŋli yuli mini saha din kpalim n-daŋ (kamani “Isha’i · 25min kpalim”).',
-      'Di yi nyɛ ni “N puhi jiŋli” buttin ni yi nuu baŋgu zuɣu, di doli la kpatuɣili balibu.',
-    ],
+    sessizNotu: 'Lahabaya din ka kukoli bi chaŋdi nuu baŋsi pam zuɣu; di taɣiri ni kpatuɣili balibu.',
     samsungNotu:
       'Yi yi zali routine Samsung Routines ni ni “{kelime}”, di kpari ya jiŋli saha lahabaya kukoli; routine maa ni tooi bi piligi.',
-    baslik: 'Tummi ya jiŋli teebu koŋko yi nuu baŋgu zuɣu',
-    kapatir: 'Di kpihiri soli wuhibu',
-    acar: 'Di yooiri soli wuhibu',
-    altBaslik: 'Nuu baŋsi kamani Galaxy Fit, Mi Band mini Huawei Band',
-    adimEtiketi: 'Kpalinli {n}: {metin}',
     kategoriler: 'Yoomi ya lahabali balibu',
   },
   butce: {

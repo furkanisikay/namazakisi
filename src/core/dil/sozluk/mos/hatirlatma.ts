@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Arzũm rasem, y Arzũma tẽegrã wata Zafar yĩnga; b pa tʋmd tẽegr-kãngã a yembr ye.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Bõe n segd n kẽng y nug-pẽndã zugu?',
+    altBaslik: 'Nug-pẽnd wala Galaxy Fit, Mi Band la Huawei Band yĩnga',
+    yalniz: 'Tẽegr bala',
+    yalnizAciklama: 'Pʋʋsg wakat kibar wata telefõnẽ wã n ka koɛɛga',
+    gelmiyorsa: 'Kibar baa a yembr pa wat sɩda?',
+    uygulamaAdimi:
       'Y nug-pẽndã telefõn aplikaasõ wã pʋgẽ (Galaxy Wearable, Mi Fitness, Huawei Health), pak-y kibar zĩigã la y pak Namaz Akışı.',
-      'Aplikaasõ-kãens tũusda kibarã aplikaasõ fãa yĩnga; wʋsgo, sor ka be n welg pʋʋsg tẽegr bal ye.',
-      'Y sã n dat Pʋʋsg Gũudã tẽegr bal y nug-pẽndã zugu, pak-y kibar bʋʋdã ne bʋtõ ning sẽn be tẽngrã; segl-y “{vakit}” la bʋʋd nins yʋʋr sẽn baasd ne “sõdgo” tɩ b yɩ “Silent”; bas-y bʋʋd nins sẽn sɩngd ne “{muhafiz}” la “{acil}” woto.',
-    ],
-    notlar: [
-      'Kibar sẽn ka tar koɛɛg pa kẽngd nug-pẽnd wʋsg zug ye; a teegda ne a maandb la a buudu.',
-      'B seglda zu-gʋlsgã ekraan bõoneg yĩnga: pʋʋsgã yʋʋr la wakat sẽn kellã n deng (makr: “Sãanfo · 25min n kell”).',
-      '“M pʋʋsa” bʋtõ wã sẽn pukd nug-pẽndã zug maa ka pukd ye bee a buudã zugu.',
-    ],
+    sessizNotu: 'Kibar sẽn ka tar koɛɛg pa kẽngd nug-pẽnd wʋsg zug ye; a teegda ne a maandb la a buudu.',
     samsungNotu:
       'Y sã n segl rutin Samsung Routines pʋgẽ ne “{kelime}”, ra pag-y pʋʋsg wakat kibarã koɛɛg ye; rutinã tõe n pa sɩng ye.',
-    baslik: 'Tʋm-y pʋʋsg tẽegr bal y nug-pẽndã zugu',
-    kapatir: 'A pagda kãndgrã',
-    acar: 'A pakda kãndgrã',
-    altBaslik: 'Nug-pẽnd wala Galaxy Fit, Mi Band la Huawei Band yĩnga',
-    adimEtiketi: 'Tʋʋm {n}: {metin}',
     kategoriler: 'Pak-y kibar bʋʋdã',
   },
   butce: {

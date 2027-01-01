@@ -125,6 +125,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'هغه څه چې باید یې پوه شئ',
     adimEtiketi: '{n}. ګام: {metin}',
+    kopyalayin: 'کاپي کړئ',
+    kopyalandi: 'کاپي شو',
     rutinTetikBaslik: 'د وخت په پیل کې یو کار وکړئ',
     rutinTetikAdimlar: [
       'د خپل موبایل Settings > Modes and Routines > Routines برخه پرانیزئ او یو نوی روټین اضافه کړئ.',

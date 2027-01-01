@@ -127,7 +127,7 @@ function butonBul(tree: ReactTestRenderer, metin: string): ReactTestInstance {
 }
 
 // Bilesenin lazy import'u (mocklardan sonra)
-let GuncellemeBildirimi: React.FC;
+let GuncellemeBildirimi: React.FC<{ gizli?: boolean }>;
 
 beforeAll(() => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -236,6 +236,41 @@ describe('GuncellemeBildirimi', () => {
     act(() => { jest.runAllTimers(); });
 
     // Bilesen hala render olur ama pointerEvents="none" ile etkilesime kapali
+    const json = JSON.stringify(tree!.toJSON());
+    expect(json).toContain('"pointerEvents":"none"');
+
+    act(() => { tree!.unmount(); });
+  });
+
+  it('gizliyken (geri yükleme ekranı) kart bekler, düğmeleri örtmez', () => {
+    const store = storeOlustur({
+      guncelleme: {
+        kontrolEdiliyor: false,
+        guncellemeMevcut: true,
+        bilgi: {
+          yeniVersiyon: '1.0.0',
+          mevcutVersiyon: '0.3.0',
+          degisiklikNotlari: 'Test',
+          indirmeBaglantisi: 'https://example.com',
+          yayinTarihi: '2026-02-14',
+          kaynak: 'github',
+          zorunluMu: false,
+        },
+        bildirimiKapatti: false,
+        hata: null,
+      },
+    });
+
+    let tree: ReactTestRenderer;
+    act(() => {
+      tree = create(
+        <Provider store={store}>
+          <GuncellemeBildirimi gizli />
+        </Provider>
+      );
+    });
+    act(() => { jest.runAllTimers(); });
+
     const json = JSON.stringify(tree!.toJSON());
     expect(json).toContain('"pointerEvents":"none"');
 

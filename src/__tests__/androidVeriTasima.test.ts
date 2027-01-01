@@ -9,7 +9,7 @@ const silinen = [...ajan.matchAll(/^\s+"([^"]+)",$/gm)].map((m) => m[1]);
 
 /** Yeni telefona gelmesi istenen `@namaz_akisi/` anahtarları (kayıt, tercih, tek seferlik göç işareti). */
 const TASINAN = [
-  'bonus_puan', 'cemaat_ipucu_kullanildi', 'dun_kilmadim', 'gorulen_ozellikler', 'gunun_ayeti_icerik', 'gunun_ayeti_paylasim',
+  'bileklik_yalniz_hatirlatma', 'bonus_puan', 'cemaat_ipucu_kullanildi', 'dun_kilmadim', 'gorulen_ozellikler', 'gunun_ayeti_icerik', 'gunun_ayeti_paylasim',
   'gunun_ayeti_siklik', 'hatirlatma_izi', 'ilk_kurulum_tamamlandi', 'kapatma_oncesi_secim', 'kaza_defteri_gocu', 'kaza_durumu',
   'kaza_oneri_kaydi', 'kaza_son_tarama', 'kaza_tempo_gecmis', 'kible_modu', 'kildim_izi', 'koc_onerileri', 'konum_ayarlari',
   'konum_takip_ayarlari', 'nafile_kilinan', 'namaz_gun_migrasyon_tamam', 'namaz_rehberi_tercihi',

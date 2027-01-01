@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'ምትኬው የመተግበሪያ ቅንብሮችዎን ይዟል።',
     ayarYok: 'ምትኬው ቅንብሮችን አልያዘም።',
     hazir: 'ምትኬዎ ዝግጁ ነው',
+    kaldiginizYer: 'ካቆሙበት ቦታ',
+    buguneGecin: 'ወደ ዛሬ ይሂዱ',
     hazirAlt: 'ምትኬዎን እንዴት ማዋሃድ እንደሚፈልጉ ይምረጡ',
     yedektekiGun: 'በምትኬው ውስጥ ያሉ ቀናት',
     cakisanGun: 'የሚጋጩ ቀናት',

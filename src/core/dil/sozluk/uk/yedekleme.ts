@@ -62,6 +62,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Резервна копія містить налаштування застосунку.',
     ayarYok: 'Резервна копія не містить налаштувань.',
     hazir: 'Резервна копія готова',
+    kaldiginizYer: 'З того самого місця',
+    buguneGecin: 'Перейти до сьогодні',
     hazirAlt: 'Виберіть, як об’єднати резервну копію',
     yedektekiGun: 'Днів у копії',
     cakisanGun: 'Днів зі збігом',

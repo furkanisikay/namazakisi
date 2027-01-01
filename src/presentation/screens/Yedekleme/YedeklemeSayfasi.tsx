@@ -129,7 +129,7 @@ const YedeklemeIcerik: React.FC = () => {
   const renkler = useRenkler();
   const m = useMetin().yedekleme.sayfa;
   const scrollRef = useVurguKurulumu();
-  const navigation = useNavigation();
+  const navigation = useNavigation<{ navigate: (ad: string, params?: { hemenSec: boolean }) => void }>();
   const { butonTiklandiFeedback, hataFeedback } = useFeedback();
 
   const [yedekleniyor, setYedekleniyor] = useState(false);
@@ -186,12 +186,12 @@ const YedeklemeIcerik: React.FC = () => {
 
   const handleEsitleme = async () => {
     await butonTiklandiFeedback();
-    navigation.navigate('EsitlemeAyarlari' as never);
+    navigation.navigate('EsitlemeAyarlari');
   };
 
   const handleIceAktar = async () => {
     await butonTiklandiFeedback();
-    navigation.navigate('IceAktarmaSihirbazi' as never);
+    navigation.navigate('IceAktarmaSihirbazi', { hemenSec: true });
   };
 
   return (

@@ -89,6 +89,14 @@ export const AKILLI_SECIMLER: Readonly<KategoriSecimleri> = Object.freeze({
 /** Ham hareket dizisinin bu sürümün çözebildiği kısmı (çözülemeyenler planda ayrıca korunur). */
 export const kazaHareketleriniCoz = (ham: unknown): KazaHareketi[] => hareketleriAyristir(ham).taninan;
 
+/** `kaza` görüntüsü boş defterde de doludur (sıfırlarla); hareket alanı varsa yalnız ona bakılır. */
+const kazaKaydiVarMi = (p: YedekPayload): boolean => (p.kazaHareketleri ? p.kazaHareketleri.length > 0 : p.kaza != null);
+
+/** Telefonda korunacak namaz ya da kaza kaydı yok mu? Öyleyse birleştirme yöntemi sorulmaz. */
+export const telefonBosMu = (mevcut: YedekPayload): boolean =>
+  !Object.values(mevcut.namazGunleri).some((gun) => Object.values(gun).some(Boolean)) &&
+  !kazaKaydiVarMi(mevcut);
+
 /** İki tarafta da bulunan tarihlerin (kümeler kesişimi) sayısı. */
 const cakisanSayisi = (a: Record<string, unknown>, b: Record<string, unknown>): number =>
   Object.keys(a).filter((tarih) => tarih in b).length;
@@ -107,7 +115,7 @@ export const farkCikar = (mevcut: YedekPayload, gelen: YedekPayload): FarkOzeti 
     mevcutGunSayisi: Object.keys(mevcut.namazGunleri).length,
     cakisanGunSayisi: cakisanSayisi(mevcut.namazGunleri, gelen.namazGunleri),
     rozetVar: gelen.rozetler.length > 0,
-    kazaVar: gelen.kaza != null || kazaHareketleriniCoz(gelen.kazaHareketleri).length > 0,
+    kazaVar: kazaKaydiVarMi(gelen),
     ayarVar,
   };
 };

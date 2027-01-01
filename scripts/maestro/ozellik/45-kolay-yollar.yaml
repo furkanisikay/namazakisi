@@ -35,7 +35,7 @@ appId: com.furkanisikay.namazakisi
     waitToSettleTimeoutMs: 1500
 - takeScreenshot: ozk/111-saat-ve-widget
 - tapOn:
-    text: "(Hızlı ayarlara ekleyin|Add to Quick Settings)\\..*"
+    id: "hizli-ayar-dugme"
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ozk/112-hizli-ayar-penceresi

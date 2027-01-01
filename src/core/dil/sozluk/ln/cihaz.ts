@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} ebakisami',
     eklenmedi: 'Ebakisami te. Bokoki kozongisa code ya sika mpe komeka lisusu.',
     yabanciKod: 'Code QR oyo ezali ya Namaz Akışı te. Na esaleli mosusu, bofungola “Bolakisa code na esaleli oyo”.',
-    tvKodu: 'Code oyo ezali ya TV. Bobakisa TV na Bisaleli na ngai › Bobakisa TV.',
     kameraIzni: 'Ndingisa ya kamera esengeli mpɔ na kotanga code. Bofungola kamera na mibongiseli ya telefone na bino.',
     kameraYok: 'Kamera ekoki kofungwama te na esaleli oyo.',
     agYokIkisi: 'Emonani ete esaleli oyo ezali na Wi-Fi ya ndako te. Bisaleli mibale esengeli kozala na Wi-Fi mɔkɔ.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Bondimi eyaki te na TV. Botanga code lisusu mpe bofina “Bobakisa” na TV na télécommande.',
       red: '“Te” eponamaki na TV; telefone oyo ebakisami te.',
       gecersizQr: 'Code QR oyo ezali ya Namaz Akışı TV te. Botanga code oyo ezali na ekran “Bobakisa telefone na bino” ya TV.',
-      cihazKodu: 'Code oyo ezali ya tablɛti to ya telefone. Botanga yango na Mibongiseli › Bisaleli na ngai › Bobakisa esaleli.',
       eskiTv:
         'Namaz Akışı na TV ezali ya kala. Bobongisa yango na Google Play na TV; tii wana bokoki kotinda esika na bino na code ya mitango 7 oyo ezali na nse.',
       tarayiciYok: 'Kamera ekoki kofungwama te na telefone oyo. Bokoma code ya mitango 7 oyo ezali na nse na TV.',

@@ -128,6 +128,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Warto wiedzieć',
     adimEtiketi: 'Krok {n}: {metin}',
+    kopyalayin: 'Kopiuj',
+    kopyalandi: 'Skopiowano',
     rutinTetikBaslik: 'Zrób coś na początku czasu modlitwy',
     rutinTetikAdimlar: [
       'Otwórz w telefonie Ustawienia > Tryby i procedury > Procedury i dodaj nową procedurę.',

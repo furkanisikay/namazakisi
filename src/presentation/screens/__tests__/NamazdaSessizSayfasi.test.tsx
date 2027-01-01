@@ -10,7 +10,7 @@
  * native'e doğru kaydı yazar; Namaz modu erişimi yoksa rehber çıkar.
  */
 import React from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Linking, Platform, StyleSheet } from 'react-native';
 import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { useAppSelector } from '../../store/hooks';
@@ -496,6 +496,10 @@ describe('Hassas algılama (kendi yer)', () => {
         fireEvent.press(e.getByTestId('hassas-icindeyim'));
         await waitFor(() => expect(e.getByTestId('hassas-wifi-yok')).toBeTruthy());
         expect(e.queryByTestId('hassas-tanindi')).toBeNull();
+        // Önce uygulamanın üstünde açılan panel; telefonda yoksa ayar sayfası.
+        const niyet = jest.spyOn(Linking, 'sendIntent').mockRejectedValueOnce(new Error('yok')).mockResolvedValue(undefined);
+        fireEvent.press(e.getByText('Ayarları açın'));
+        await waitFor(() => expect(niyet.mock.calls.map(([n]) => n)).toEqual(['android.settings.panel.action.WIFI', 'android.settings.WIFI_SETTINGS']));
     });
 
     it('tanınmış yer: "Yeniden tanıtın" eski bilgiyi silmez, vazgeçilebilir', async () => {

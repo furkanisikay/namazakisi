@@ -133,6 +133,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Что нужно знать',
     adimEtiketi: 'Шаг {n}: {metin}',
+    kopyalayin: 'Копировать',
+    kopyalandi: 'Скопировано',
     rutinTetikBaslik: 'Действие при наступлении времени',
     rutinTetikAdimlar: [
       'Откройте в телефоне Настройки > Режимы и сценарии > Сценарии и добавьте новый сценарий.',

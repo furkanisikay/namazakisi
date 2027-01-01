@@ -59,6 +59,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Bản sao lưu có cài đặt ứng dụng.',
     ayarYok: 'Bản sao lưu không có cài đặt.',
     hazir: 'Bản sao lưu đã sẵn sàng',
+    kaldiginizYer: 'Tiếp tục từ nơi bạn dừng lại',
+    buguneGecin: 'Đến hôm nay',
     hazirAlt: 'Chọn cách bạn muốn gộp bản sao lưu',
     yedektekiGun: 'Số ngày trong bản sao lưu',
     cakisanGun: 'Số ngày xung đột',

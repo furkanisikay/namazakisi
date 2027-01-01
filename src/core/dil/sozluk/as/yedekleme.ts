@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'বেকআপত আপোনাৰ এপৰ ছেটিং আছে।',
     ayarYok: 'বেকআপত কোনো ছেটিং নাই।',
     hazir: 'আপোনাৰ বেকআপ সাজু',
+    kaldiginizYer: 'য’ত এৰিছিল তাৰ পৰাই',
+    buguneGecin: 'আজিলৈ যাওক',
     hazirAlt: 'আপোনাৰ বেকআপ কেনেকৈ একত্ৰিত কৰিব বিচাৰে বাছনি কৰক',
     yedektekiGun: 'বেকআপত থকা দিন',
     cakisanGun: 'সংঘাত হোৱা দিন',

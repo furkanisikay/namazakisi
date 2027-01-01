@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Il backup contiene le impostazioni dell’app.',
     ayarYok: 'Il backup non contiene impostazioni.',
     hazir: 'Il backup è pronto',
+    kaldiginizYer: 'Da dove aveva lasciato',
+    buguneGecin: 'Vai a oggi',
     hazirAlt: 'Scelga come unire il backup',
     yedektekiGun: 'Giorni nel backup',
     cakisanGun: 'Giorni in conflitto',

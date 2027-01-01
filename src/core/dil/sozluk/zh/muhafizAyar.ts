@@ -116,6 +116,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: '须知',
     adimEtiketi: '第{n}步: {metin}',
+    kopyalayin: '复制',
+    kopyalandi: '已复制',
     rutinTetikBaslik: '礼拜时间开始时执行操作',
     rutinTetikAdimlar: [
       '在手机上打开 设置 > 模式和例程 > 例程，并添加一个新例程。',

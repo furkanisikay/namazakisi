@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: " Op vrijdag komt uw herinnering voor Djoemoe'a voor Dhuhr; deze herinnering wordt dan niet apart verstuurd.",
   },
   bileklik: {
-    adimlar: [
+    soru: 'Wat moet er naar uw polsband?',
+    altBaslik: 'Voor polsbanden zoals Galaxy Fit, Mi Band en Huawei Band',
+    yalniz: 'Alleen herinneringen',
+    yalnizAciklama: 'Meldingen bij gebedstijd komen stil binnen op uw telefoon',
+    gelmiyorsa: 'Komen er helemaal geen meldingen?',
+    uygulamaAdimi:
       'Open in de telefoonapp van uw polsband (Galaxy Wearable, Mi Fitness, Huawei Health) het onderdeel meldingen en zet Namaz Akışı aan.',
-      'Deze apps kiezen meldingen per app; meestal is er geen manier om alleen gebedsherinneringen te scheiden.',
-      'Wilt u alleen herinneringen van de Gebedswachter op uw polsband, open dan met de knop hieronder de meldingscategorieën; zet "{vakit}" en de categorieën waarvan de naam met "aftelling" begint op "Stil"; laat de categorieën die beginnen met "{muhafiz}" en "{acil}" zoals ze zijn.',
-    ],
-    notlar: [
-      'Stille meldingen worden naar de meeste polsbanden niet doorgestuurd; dit verschilt per merk en model.',
-      'Titels zijn ingedeeld voor kleine schermen: de naam van het gebed en de resterende tijd komen eerst (bijv. "Isha · nog 25 min").',
-      'Of de knop "Gebeden" op de polsband verschijnt, hangt af van het model.',
-    ],
+    sessizNotu: 'Stille meldingen worden naar de meeste polsbanden niet doorgestuurd; dit verschilt per merk en model.',
     samsungNotu:
       'Als u in Samsung Routines een routine met "{kelime}" hebt ingesteld, demp de meldingen bij gebedstijd dan niet; anders wordt de routine mogelijk niet geactiveerd.',
-    baslik: 'Alleen gebedsherinneringen naar uw polsband sturen',
-    kapatir: 'Sluit de handleiding',
-    acar: 'Opent de handleiding',
-    altBaslik: 'Voor polsbanden zoals Galaxy Fit, Mi Band en Huawei Band',
-    adimEtiketi: 'Stap {n}: {metin}',
     kategoriler: 'Meldingscategorieën openen',
   },
   butce: {

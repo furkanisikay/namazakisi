@@ -123,6 +123,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'دانستنی‌ها',
     adimEtiketi: 'مرحلهٔ {n}: {metin}',
+    kopyalayin: 'کپی کنید',
+    kopyalandi: 'کپی شد',
     rutinTetikBaslik: 'هنگام رسیدن وقت نماز کاری انجام دهید',
     rutinTetikAdimlar: [
       'در تلفن خود تنظیمات > حالت‌ها و روال‌ها > روال‌ها را باز کنید و یک روال جدید بیفزایید.',

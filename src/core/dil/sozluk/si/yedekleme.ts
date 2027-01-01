@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'උපස්ථයේ ඔබගේ යෙදුම් සැකසීම් ඇත.',
     ayarYok: 'උපස්ථයේ සැකසීම් නැත.',
     hazir: 'ඔබගේ උපස්ථය සූදානම්',
+    kaldiginizYer: 'ඔබ නැවතූ තැනින්ම',
+    buguneGecin: 'අදට යන්න',
     hazirAlt: 'ඔබගේ උපස්ථය ඒකාබද්ධ කිරීමට අවශ්‍ය ආකාරය තෝරන්න',
     yedektekiGun: 'උපස්ථයේ දින',
     cakisanGun: 'ගැටෙන දින',

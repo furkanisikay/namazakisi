@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'بیک اپ وچ تہاڈیاں ایپ دیاں ترتیباں موجود نیں۔',
     ayarYok: 'بیک اپ وچ ترتیباں دا ریکارڈ نہیں۔',
     hazir: 'تہاڈا بیک اپ تیار اے',
+    kaldiginizYer: 'اوتھوں ای جتھے تسیں چھڈیا سی',
+    buguneGecin: 'اج تے جاؤ',
     hazirAlt: 'چُنو کہ بیک اپ نوں کیویں رَلاؤنا اے',
     yedektekiGun: 'بیک اپ وچ دن',
     cakisanGun: 'ٹکراؤ والے دن',

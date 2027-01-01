@@ -92,8 +92,12 @@ type OrtakAyarParametreleri = { vurgula?: string; ac?: boolean };
  */
 export type TvDerinParametreleri = { v?: string; a?: string; p?: string; k?: string; i?: string; s?: string; d?: string };
 
+/** `namazakisi://cihaz?…` (telefon ↔ tablet kare kodu) alanları; aynı doğrulama kapısından geçer. */
+export type CihazDerinParametreleri = { v?: string; a?: string; p?: string; i?: string; s?: string; d?: string; t?: string };
+
 export type AyarlarStackParamList = Record<AyarlarEkranAdi, OrtakAyarParametreleri | undefined> & {
   TelevizyonAyarlari: (OrtakAyarParametreleri & TvDerinParametreleri) | undefined;
+  CihazEkle: (OrtakAyarParametreleri & CihazDerinParametreleri) | undefined;
   /** `namaz`: rehber sıradaki yerine bu namazla açılır. */
   NamazRehberi: (OrtakAyarParametreleri & { anaEkrandan?: boolean; namaz?: NamazId }) | undefined;
   /** `basla`: hatırlatmadan ya da Kontrol Merkezi'nden gelindi, sayma hemen başlar. */

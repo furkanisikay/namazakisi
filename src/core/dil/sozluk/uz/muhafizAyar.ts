@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Билиш фойдали',
     adimEtiketi: '{n}-қадам: {metin}',
+    kopyalayin: 'Нусха олиш',
+    kopyalandi: 'Нусха олинди',
     rutinTetikBaslik: 'Намоз вақти кирганда бирор амал бажариш',
     rutinTetikAdimlar: [
       'Телефонингизда Созламалар > Режимлар ва тартиблар > Тартиблар бўлимини очиб, янги тартиб қўшинг.',

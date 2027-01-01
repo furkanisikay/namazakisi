@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'სარეზერვო ასლში აპის პარამეტრებია.',
     ayarYok: 'სარეზერვო ასლში პარამეტრები არ არის.',
     hazir: 'სარეზერვო ასლი მზადაა',
+    kaldiginizYer: 'იქიდან, სადაც შეჩერდით',
+    buguneGecin: 'დღევანდელზე გადასვლა',
     hazirAlt: 'აირჩიეთ, როგორ გსურთ სარეზერვო ასლის გაერთიანება',
     yedektekiGun: 'დღეები ასლში',
     cakisanGun: 'კონფლიქტური დღეები',

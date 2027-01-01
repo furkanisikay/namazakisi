@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Baş e ku bizanin',
     adimEtiketi: 'Gav {n}: {metin}',
+    kopyalayin: 'Kopî bikin',
+    kopyalandi: 'Hat kopîkirin',
     rutinTetikBaslik: 'Gava dema nimêjê dest pê dike tiştekî bikin',
     rutinTetikAdimlar: [
       'Li ser telefona xwe Settings > Modes and Routines > Routines vekin û rûtîneke nû zêde bikin.',

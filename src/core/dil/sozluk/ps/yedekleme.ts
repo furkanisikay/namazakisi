@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'په بیک اپ کې د اپ ترتیبات شته.',
     ayarYok: 'په بیک اپ کې د ترتیباتو ریکارډ نشته.',
     hazir: 'ستاسو بیک اپ چمتو دی',
+    kaldiginizYer: 'له هماغه ځایه چې پاتې وئ',
+    buguneGecin: 'نن ته ولاړ شئ',
     hazirAlt: 'وټاکئ چې ستاسو بیک اپ څنګه یوځای شي',
     yedektekiGun: 'په بیک اپ کې ورځې',
     cakisanGun: 'ټکر لرونکې ورځې',

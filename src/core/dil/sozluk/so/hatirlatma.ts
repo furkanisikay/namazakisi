@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Maalmaha Jimcaha, xusuusintaada Jimce ayaa timaada Duhur; xusuusintan si gooni ah looma diro.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Maxaa loo diraa xariggaaga?',
+    altBaslik: 'Xargaha sida Galaxy Fit, Mi Band iyo Huawei Band',
+    yalniz: 'Xusuusin oo kaliya',
+    yalnizAciklama: 'Ogeysiisyada waqtiga salaadda si aamusan ayay telefoonka ugu yimaaddaan',
+    gelmiyorsa: 'Wax ogeysiis ah ma imanayaan?',
+    uygulamaAdimi:
       'Barnaamijka taleefanka ee xariggaaga (Galaxy Wearable, Mi Fitness, Huawei Health), fur qaybta ogeysiisyada oo shid Namaz Akışı.',
-      'Barnaamijyadani waxay doortaan ogeysiisyada barnaamij barnaamij; caadi ahaan ma jiro hab lagu kala saaro xusuusinta salaadda oo kaliya.',
-      'Haddii aad rabto xusuusinta Ilaaliyaha Salaadda oo kaliya xariggaaga, ku fur qaybaha ogeysiiska badhanka hoose; u deji "{vakit}" iyo qaybaha magacoodu ku dhammaado "tirin" "Silent"; qaybaha ku bilaabma "{muhafiz}" iyo "{acil}" sidooda u daa.',
-    ],
-    notlar: [
-      'Ogeysiisyada aamusan looma gudbiyo xargaha badankood; tani way ku kala duwan tahay nooca iyo moodeelka.',
-      'Cinwaannada waxaa loo habeeyay shaashadaha yaryar: magaca salaadda iyo waqtiga haray ayaa hore u yimaada (tusaale "Cishe · 25daq haray").',
-      'Inuu badhanka "Waan tukaday" ka muuqdo xarigga waxay ku xiran tahay moodeelka.',
-    ],
+    sessizNotu: 'Ogeysiisyada aamusan looma gudbiyo xargaha badankood; tani way ku kala duwan tahay nooca iyo moodeelka.',
     samsungNotu:
       'Haddii aad hawl-maalmeed ku dejisay Samsung Routines adigoo isticmaalaya "{kelime}", ha aamusin ogeysiisyada waqtiga salaadda; hawl-maalmeedku waxaa laga yaabaa inuusan kicin.',
-    baslik: 'U dir xusuusinta salaadda oo kaliya xariggaaga',
-    kapatir: 'Wuxuu xiraa hagaha',
-    acar: 'Wuxuu furaa hagaha',
-    altBaslik: 'Xargaha sida Galaxy Fit, Mi Band iyo Huawei Band',
-    adimEtiketi: 'Tallaabada {n}: {metin}',
     kategoriler: 'Fur qaybaha ogeysiiska',
   },
   butce: {

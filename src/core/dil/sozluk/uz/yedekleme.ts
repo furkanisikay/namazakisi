@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Заҳира нусхада илова созламаларингиз бор.',
     ayarYok: 'Заҳира нусхада созламалар йўқ.',
     hazir: 'Заҳира нусхангиз тайёр',
+    kaldiginizYer: 'Қолган жойингиздан',
+    buguneGecin: 'Бугунга ўтиш',
     hazirAlt: 'Заҳира нусхангизни қандай бирлаштиришни танланг',
     yedektekiGun: 'Заҳирадаги кунлар',
     cakisanGun: 'Зид келадиган кунлар',

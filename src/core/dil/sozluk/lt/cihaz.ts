@@ -123,7 +123,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} pridėtas',
     eklenmedi: 'Nepridėta. Jei norite, atnaujinkite kodą ir bandykite dar kartą.',
     yabanciKod: 'Šis QR kodas nepriklauso „Namaz Akışı“. Kitame įrenginyje atidarykite „Rodyti kodą šiame įrenginyje“.',
-    tvKodu: 'Šis kodas priklauso televizoriui. Televizorių pridėkite puslapyje Mano įrenginiai › Pridėti televizorių.',
     kameraIzni: 'Kodui nuskaityti reikia kameros leidimo. Įjunkite kamerą telefono nustatymuose.',
     kameraYok: 'Šiame įrenginyje kameros atidaryti nepavyko.',
     agYokIkisi: 'Panašu, kad šis įrenginys neprijungtas prie vietinio tinklo. Abu įrenginiai turi būti tame pačiame „Wi-Fi“ tinkle.',
@@ -161,7 +160,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Iš televizoriaus negautas patvirtinimas. Nuskaitykite kodą iš naujo ir televizoriuje nuotolinio valdymo pulteliu paspauskite „Pridėti“.',
       red: 'Televizoriuje pasirinkta „Ne“; šis telefonas nepridėtas.',
       gecersizQr: 'Šis QR kodas nepriklauso „Namaz Akışı“ televizoriui. Nuskaitykite kodą iš televizoriaus ekrano „Pridėkite telefoną“.',
-      cihazKodu: 'Šis kodas priklauso planšetei ar telefonui. Nuskaitykite jį puslapyje Nustatymai › Mano įrenginiai › Pridėti įrenginį.',
       eskiTv:
         '„Namaz Akışı“ televizoriuje yra senos versijos. Atnaujinkite ją televizoriuje per „Google Play“; iki tol vietovę galite perkelti žemiau esančiu 7 skaitmenų kodu.',
       tarayiciYok: 'Šiame telefone kameros atidaryti nepavyko. Įveskite žemiau esantį 7 skaitmenų kodą televizoriuje.',

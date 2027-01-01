@@ -31,11 +31,17 @@ import android.util.Log
  * sayfasinda — Samsung dahil her cihazda ayni yol.
  *
  * ZINCIR (her adim ActivityNotFoundException'a karsi korunur, cagri ASLA cokmez):
- *   1. Uygulama ayrintilari (Pil satiri buradan acilir).
- *   2. ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS (tum uygulamalar listesi).
+ *   1. Uygulamanin Pil sayfasi, dogrudan (bir dokunus az). Android'in Ayarlar
+ *      uygulamasinda disa acik ama SDK'da sabiti yok (Android 12, 14 ve 16 kaynaginda
+ *      okundu). Samsung'da calistigi DOGRULANMADI ve orada acilip bos kalan bir ayar
+ *      sayfasi yasandi (`AyarEkraniKarari`) -> Samsung'da denenmez.
+ *   2. Uygulama ayrintilari (Pil satiri buradan acilir).
+ *   3. ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS (tum uygulamalar listesi).
  */
 object PilAyarlari {
     private const val ETIKET = "PilAyarlari"
+
+    private const val UYGULAMA_PIL_SAYFASI = "android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL"
 
     fun samsungMu(): Boolean = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
 
@@ -47,10 +53,11 @@ object PilAyarlari {
         null
     }
 
-    /** @return acilan ekran: "uygulama" | "pil" | null (hicbiri acilamadi) */
+    /** @return acilan ekran: "uygulamaPili" | "uygulama" | "pil" | null (hicbiri acilamadi) */
     fun ac(aktivite: Activity): String? {
-        if (dene(aktivite, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                Uri.fromParts("package", aktivite.packageName, null)))) return "uygulama"
+        val paket = Uri.fromParts("package", aktivite.packageName, null)
+        if (!samsungMu() && dene(aktivite, Intent(UYGULAMA_PIL_SAYFASI, paket))) return "uygulamaPili"
+        if (dene(aktivite, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, paket))) return "uygulama"
         if (dene(aktivite, Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) return "pil"
         return null
     }

@@ -308,6 +308,38 @@ export const KarsilastirmaAdimi: React.FC<{
   );
 };
 
+/** Telefonda kayıt yokken 2. adım: yedekte ne olduğu, yöntem sorusu yok. */
+export const GeriYukleAdimi: React.FC<{ renkler: Renkler; fark: FarkOzeti }> = ({ renkler, fark }) => {
+  const m = useMetin().yedekleme.sihirbaz;
+  const satirlar = [
+    fark.kazaVar && { ikon: 'book', metin: m.kazaVar },
+    fark.rozetVar && { ikon: 'medal', metin: m.rozetVar },
+    fark.ayarVar && { ikon: 'cog', metin: m.ayarVar },
+  ].filter((s) => s !== false);
+  return (
+    <ScrollView style={styles.scrollAdim} contentContainerStyle={styles.scrollIcerik} showsVerticalScrollIndicator={false}>
+      <View style={[styles.buyukIkonCember, { backgroundColor: `${renkler.birincil}20`, alignSelf: 'center' }]}>
+        <FontAwesome5 name="calendar-check" size={40} color={renkler.birincil} />
+      </View>
+      <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.hazir}</Text>
+      <View accessible style={{ alignItems: 'center', marginTop: 8, marginBottom: 20 }}>
+        <Text style={{ fontSize: 56, fontWeight: '800', color: renkler.metin }}>{fark.gelenGunSayisi}</Text>
+        <Text style={{ fontSize: 14, color: renkler.metinIkincil }}>{m.yedektekiGun}</Text>
+      </View>
+      {satirlar.length > 0 ? (
+        <View style={[styles.bilgiSatirKart, { backgroundColor: renkler.kartArkaplan, borderColor: `${renkler.sinir}80` }]}>
+          {satirlar.map((s) => (
+            <View key={s.ikon} style={styles.bilgiSatir}>
+              <FontAwesome5 name={s.ikon} size={14} color={renkler.birincil} solid />
+              <Text style={[styles.bilgiSatirMetin, { color: renkler.metin }]}>{s.metin}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </ScrollView>
+  );
+};
+
 // ─── Adım 2b: Gelişmiş kategori seçimi ───────────────────────────────────────
 
 export interface KategoriMeta {
@@ -439,8 +471,9 @@ export const UygulamaHatasiAdimi: React.FC<{ renkler: Renkler; hata: string | nu
 
 // ─── Adım 4: Özet (başarı) ───────────────────────────────────────────────────
 
-export const OzetAdimi: React.FC<{ renkler: Renkler; yazilanAnahtarSayisi: number }> = ({
+export const OzetAdimi: React.FC<{ renkler: Renkler; yazilanAnahtarSayisi: number; sade?: boolean }> = ({
   renkler,
+  sade,
   yazilanAnahtarSayisi,
 }) => {
   const m = useMetin().yedekleme.sihirbaz;
@@ -460,11 +493,12 @@ export const OzetAdimi: React.FC<{ renkler: Renkler; yazilanAnahtarSayisi: numbe
       <Animated.View style={[styles.basariIkonAlani, { transform: [{ scale: bounceAnim }] }]}>
         <FontAwesome5 name="check-circle" size={92} color={renkler.basarili} />
       </Animated.View>
-      <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{m.tamamBaslik}</Text>
+      <Text style={[styles.adimBaslik, { color: renkler.metin }]}>{sade ? m.kaldiginizYer : m.tamamBaslik}</Text>
       <Text style={[styles.adimAltBaslik, { color: renkler.metinIkincil }]}>
         {m.tamamAlt}
       </Text>
 
+      {sade ? null : (
       <View style={[styles.ozetKutu, { backgroundColor: renkler.kartArkaplan, borderColor: `${renkler.sinir}80` }]}>
         <View style={styles.ozetSatir}>
           <FontAwesome5 name="check" size={14} color={renkler.basarili} />
@@ -487,6 +521,7 @@ export const OzetAdimi: React.FC<{ renkler: Renkler; yazilanAnahtarSayisi: numbe
           </Text>
         </View>
       </View>
+      )}
     </View>
   );
 };

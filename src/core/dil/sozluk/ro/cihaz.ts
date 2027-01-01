@@ -126,7 +126,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} a fost adăugat',
     eklenmedi: 'Nu a fost adăugat. Puteți reîmprospăta codul și încerca din nou.',
     yabanciKod: 'Acest cod QR nu aparține Namaz Akışı. Pe celălalt dispozitiv, deschideți „Afișați un cod pe acest dispozitiv”.',
-    tvKodu: 'Acest cod aparține unui televizor. Adăugați televizorul din Dispozitivele mele › Adăugați un televizor.',
     kameraIzni: 'Este necesară permisiunea pentru cameră ca să scanați codul. Activați camera din setările telefonului.',
     kameraYok: 'Camera nu a putut fi deschisă pe acest dispozitiv.',
     agYokIkisi: 'Acest dispozitiv nu pare să fie într-o rețea locală. Ambele dispozitive trebuie să fie în aceeași rețea Wi-Fi.',
@@ -164,7 +163,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Nu a venit nicio confirmare de la televizor. Scanați codul din nou și apăsați „Adăugați” pe televizor cu telecomanda.',
       red: 'Pe televizor s-a ales „Nu”; acest telefon nu a fost adăugat.',
       gecersizQr: 'Acest cod QR nu aparține Namaz Akışı TV. Scanați codul de pe ecranul „Adăugați telefonul” al televizorului.',
-      cihazKodu: 'Acest cod aparține unei tablete sau unui telefon. Scanați-l din Setări › Dispozitivele mele › Adăugați un dispozitiv.',
       eskiTv:
         'Namaz Akışı de pe televizor nu este actualizată. Actualizați-o din Google Play pe televizor; până atunci, puteți transfera locația cu codul de 7 cifre de mai jos.',
       tarayiciYok: 'Camera nu a putut fi deschisă pe acest telefon. Introduceți pe televizor codul de 7 cifre de mai jos.',

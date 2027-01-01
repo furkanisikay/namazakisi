@@ -477,23 +477,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Pada hari Jumaat, peringatan Jumaat anda datang untuk Zohor; peringatan ini tidak dihantar secara berasingan.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Apa yang dihantar ke gelang anda?',
+    altBaslik: 'Untuk gelang seperti Galaxy Fit, Mi Band dan Huawei Band',
+    yalniz: 'Peringatan sahaja',
+    yalnizAciklama: 'Pemberitahuan masuk waktu tiba tanpa bunyi pada telefon',
+    gelmiyorsa: 'Tiada pemberitahuan yang tiba?',
+    uygulamaAdimi:
       'Dalam aplikasi telefon gelang anda (Galaxy Wearable, Mi Fitness, Huawei Health), buka bahagian pemberitahuan dan hidupkan Namaz Akışı.',
-      'Aplikasi ini memilih pemberitahuan mengikut aplikasi; biasanya tiada cara untuk mengasingkan peringatan solat sahaja.',
-      'Jika anda mahu hanya peringatan Penjaga Solat dihantar ke gelang anda, buka kategori pemberitahuan dengan butang di bawah; tetapkan "{vakit}" dan kategori yang namanya bermula dengan "Kiraan detik" kepada "Senyap"; biarkan kategori yang bermula dengan "{muhafiz}" dan "{acil}" seperti asal.',
-    ],
-    notlar: [
-      'Pemberitahuan senyap tidak dihantar ke kebanyakan gelang; ini berbeza mengikut jenama dan model.',
-      'Tajuk disusun untuk skrin kecil: nama waktu dan baki masa dipaparkan dahulu (cth. "Isyak · 25m lagi").',
-      'Sama ada butang "Sudah solat" dipaparkan pada gelang bergantung pada model.',
-    ],
+    sessizNotu: 'Pemberitahuan senyap tidak dihantar ke kebanyakan gelang; ini berbeza mengikut jenama dan model.',
     samsungNotu:
       'Jika anda menyediakan rutin dalam Samsung Routines dengan "{kelime}", jangan senyapkan pemberitahuan waktu solat; rutin itu mungkin tidak dicetuskan.',
-    baslik: 'Hantar peringatan solat sahaja ke gelang anda',
-    kapatir: 'Menutup panduan',
-    acar: 'Membuka panduan',
-    altBaslik: 'Untuk gelang seperti Galaxy Fit, Mi Band dan Huawei Band',
-    adimEtiketi: 'Langkah {n}: {metin}',
     kategoriler: 'Buka kategori pemberitahuan',
   },
   butce: {

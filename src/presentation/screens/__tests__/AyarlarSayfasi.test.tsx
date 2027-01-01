@@ -18,6 +18,7 @@ import { Depolama } from '../../../data/local/Depolama';
 import { YENI_OZELLIKLER } from '../../../core/constants/YeniOzellikler';
 import { yeniOzellikGorunurMu } from '../../hooks/yeniOzellikYetenegi';
 import { AyarlarSayfasi } from '../AyarlarSayfasi';
+import { PilRehberModal } from '../../components/pil/PilRehberi';
 import { KildimGuvenServisi } from '../../../domain/services/KildimGuvenServisi';
 import { VARSAYILAN_NAFILE_AYARLARI } from '../../../core/nafile/nafileTipleri';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
@@ -386,6 +387,16 @@ describe('AyarlarSayfasi', () => {
         fireEvent.press(getByLabelText('Ayarları açın'));
       });
       expect(mockPilAyarlariniAc).toHaveBeenCalledTimes(1);
+    });
+
+    it("Samsung dışında Pil sayfası doğrudan açılır: rehberde \"Pil'e dokunun\" adımı yok; Samsung'da var", async () => {
+      const ADIM = "Açılan uygulama bilgisi ekranında Pil'e dokunun.";
+      const samsung = render(<PilRehberModal gorunur samsung onAc={jest.fn()} onKapat={jest.fn()} />);
+      expect(samsung.getByText(ADIM)).toBeTruthy();
+      samsung.unmount();
+      const oteki = render(<PilRehberModal gorunur samsung={false} onAc={jest.fn()} onKapat={jest.fn()} />);
+      expect(oteki.queryByText(ADIM)).toBeNull();
+      expect(oteki.getByText("Kısıtlanmamış'ı seçin.")).toBeTruthy();
     });
 
     it('NÖBETÇİ: durum okunamazsa (null) kartta pil uyarısı yok', async () => {

@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Aden sa backup su manga setting nu app.',
     ayarYok: 'Da setting sa backup.',
     hazir: 'Nahanda den su backup nu',
+    kaldiginizYer: 'Sa nategkaan nu',
+    buguneGecin: 'Pangay ka sa saguna',
     hazirAlt: 'Pamili i panun su kapagtimu sa backup nu',
     yedektekiGun: 'Manga gay sa backup',
     cakisanGun: 'Manga gay a pedsugat',

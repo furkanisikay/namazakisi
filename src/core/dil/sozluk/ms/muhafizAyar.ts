@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Perkara yang perlu diketahui',
     adimEtiketi: 'Langkah {n}: {metin}',
+    kopyalayin: 'Salin',
+    kopyalandi: 'Disalin',
     rutinTetikBaslik: 'Lakukan sesuatu apabila masuk waktu solat',
     rutinTetikAdimlar: [
       'Buka Tetapan > Mod dan Rutin > Rutin pada telefon anda dan tambah rutin baharu.',

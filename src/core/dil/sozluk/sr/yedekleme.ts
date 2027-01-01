@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'У резервној копији су подешавања апликације.',
     ayarYok: 'У резервној копији нема подешавања.',
     hazir: 'Резервна копија је спремна',
+    kaldiginizYer: 'Тамо где сте стали',
+    buguneGecin: 'Пређите на данас',
     hazirAlt: 'Изаберите како желите да спојите резервну копију',
     yedektekiGun: 'Дана у копији',
     cakisanGun: 'Дана који се преклапају',

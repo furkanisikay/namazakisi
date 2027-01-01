@@ -14,6 +14,7 @@ const kamera = require('expo-camera');
 
 const mockRoute: { params?: Record<string, string> } = {};
 const mockNavigate = jest.fn();
+const mockReplace = jest.fn();
 const mockSetParams = jest.fn();
 const mockEsles = jest.fn();
 const mockTvGonder = jest.fn();
@@ -22,7 +23,7 @@ let mockGpsAdres = { ilce: 'Kadıköy', il: 'İstanbul' };
 
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({
-    useNavigation: () => ({ navigate: mockNavigate, setParams: mockSetParams }),
+    useNavigation: () => ({ navigate: mockNavigate, replace: mockReplace, setParams: mockSetParams }),
     useRoute: () => mockRoute,
 }));
 jest.mock('../../store/hooks', () => ({
@@ -110,6 +111,14 @@ describe('TelevizyonSayfasi (v2)', () => {
         const { getByTestId } = render(<TelevizyonSayfasi />);
         fireEvent.press(getByTestId('tv-kodu-okut'));
         await waitFor(() => expect(getByTestId('tv-sonuc').props.children).toMatch(/TV'deki Namaz Akışı eski/));
+    });
+
+    it('telefon ya da tablet kodu okutulursa Cihaz ekleyin aynı kodla açılır, hiçbir şey gönderilmez', async () => {
+        kopru.qrOku.mockResolvedValue(QR.replace('tv?', 'cihaz?') + '&t=tablet');
+        const { getByTestId } = render(<TelevizyonSayfasi />);
+        fireEvent.press(getByTestId('tv-kodu-okut'));
+        await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('CihazEkle', { v: '2', a: '192.168.1.23', p: '47123', i: '0123456789abcdef', s: SIR, d: 'Salon TV', t: 'tablet' }));
+        expect(mockEsles).not.toHaveBeenCalled();
     });
 
     it('başka bir QR reddedilir', async () => {

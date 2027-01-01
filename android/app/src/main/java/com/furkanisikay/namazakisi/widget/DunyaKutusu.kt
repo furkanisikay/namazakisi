@@ -128,6 +128,19 @@ object DunyaKutusuGuncelleyici {
         val anahtar = anahtar(context, yonetici, id, boy, anlik, veri, hal)
         if (cizilen[id] == anahtar) return
         val (enDp, boyDp) = olcu(context, yonetici, id, boy)
+        val resim = resim(context, boy, enDp, boyDp, anlik, veri, hal)
+        // Çizim sürerken vakit ya da "Kıldım" değişmiş olabilir: yazı taze okunur.
+        val taze = WidgetVeriDeposu.anlik(context)
+        val v = yazi(context, yonetici, id, boy, taze, veri, hal(taze, veri))
+        v.setImageViewBitmap(R.id.widget_dunya_resim, resim)
+        yonetici.updateAppWidget(id, v)
+        cizilen[id] = anahtar ?: return
+    }
+
+    private fun resim(
+        context: Context, boy: Boy, enDp: Float, boyDp: Float,
+        anlik: WidgetVeriDeposu.Anlik, veri: DunyaVerisi, hal: DunyaHali,
+    ): Bitmap {
         val olcek = minOf(context.resources.displayMetrics.density, AZAMI_PX / max(enDp, boyDp))
         val en = (enDp * olcek).roundToInt()
         val yukseklik = (boyDp * olcek).roundToInt()
@@ -137,12 +150,23 @@ object DunyaKutusuGuncelleyici {
         isaretle(Canvas(resim), cizim, boy.cizim, veri, hal, olcek)
         // API 31 öncesinde başlatıcı kutunun köşesini kesmez.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) koseleriKes(resim, 24 * olcek)
-        // Çizim sürerken vakit ya da "Kıldım" değişmiş olabilir: yazı taze okunur.
-        val taze = WidgetVeriDeposu.anlik(context)
-        val v = yazi(context, yonetici, id, boy, taze, veri, hal(taze, veri))
-        v.setImageViewBitmap(R.id.widget_dunya_resim, resim)
-        yonetici.updateAppWidget(id, v)
-        cizilen[id] = anahtar ?: return
+        return resim
+    }
+
+    /** Henüz eklenmemiş kutunun bugünkü hâli ([KutuOnizleme]). Arka plan iş parçacığında çağrılır. */
+    fun onizleme(context: Context, saglayici: Class<*>): RemoteViews {
+        val boy = BOYLAR.getValue(saglayici.name)
+        val yonetici = AppWidgetManager.getInstance(context)
+        val id = AppWidgetManager.INVALID_APPWIDGET_ID
+        val anlik = WidgetVeriDeposu.anlik(context)
+        val veri = WidgetVeriDeposu.dunya(context)
+        val hal = hal(anlik, veri)
+        val v = yazi(context, yonetici, id, boy, anlik, veri, hal)
+        if (veri != null && hal != null) {
+            val (enDp, boyDp) = olcu(context, yonetici, id, boy)
+            v.setImageViewBitmap(R.id.widget_dunya_resim, resim(context, boy, enDp, boyDp, anlik, veri, hal))
+        }
+        return v
     }
 
     private fun boy(yonetici: AppWidgetManager, id: Int): Boy? = BOYLAR[yonetici.getAppWidgetInfo(id)?.provider?.className]

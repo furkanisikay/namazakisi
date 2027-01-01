@@ -62,6 +62,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Kopia zawiera ustawienia aplikacji.',
     ayarYok: 'Kopia nie zawiera ustawień.',
     hazir: 'Kopia zapasowa jest gotowa',
+    kaldiginizYer: 'Od miejsca, w którym skończono',
+    buguneGecin: 'Przejdź do dzisiaj',
     hazirAlt: 'Wybierz, jak scalić kopię zapasową',
     yedektekiGun: 'Dni w kopii',
     cakisanGun: 'Dni kolidujące',

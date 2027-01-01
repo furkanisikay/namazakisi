@@ -528,23 +528,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' W piątki przypomnienie o modlitwie piątkowej przychodzi dla Zuhr; to przypomnienie nie jest wysyłane osobno.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Co ma trafiać na opaskę?',
+    altBaslik: 'Dla opasek takich jak Galaxy Fit, Mi Band i Huawei Band',
+    yalniz: 'Tylko przypomnienia',
+    yalnizAciklama: 'Powiadomienia o czasie modlitwy przychodzą na telefon bez dźwięku',
+    gelmiyorsa: 'Nie przychodzą żadne powiadomienia?',
+    uygulamaAdimi:
       'W aplikacji opaski na telefonie (Galaxy Wearable, Mi Fitness, Huawei Health) otwórz sekcję powiadomień i włącz Namaz Akışı.',
-      'Te aplikacje wybierają powiadomienia według aplikacji; zwykle nie da się wydzielić samych przypomnień o modlitwie.',
-      'Jeśli na opasce mają być tylko przypomnienia Strażnika modlitwy, otwórz kategorie powiadomień przyciskiem poniżej; ustaw „{vakit}” i kategorie zaczynające się od „Odliczanie” na „Ciche”; kategorie zaczynające się od „{muhafiz}” i „{acil}” zostaw bez zmian.',
-    ],
-    notlar: [
-      'Ciche powiadomienia nie są przekazywane na większość opasek; zależy to od marki i modelu.',
-      'Tytuły są ułożone pod małe ekrany: najpierw nazwa modlitwy i pozostały czas (np. „Isza · 25 min zostało”).',
-      'To, czy przycisk „Odprawiono” pojawi się na opasce, zależy od modelu.',
-    ],
+    sessizNotu: 'Ciche powiadomienia nie są przekazywane na większość opasek; zależy to od marki i modelu.',
     samsungNotu:
       'Jeśli w Procedurach Samsung ustawiono procedurę z „{kelime}”, nie wyciszaj powiadomień o czasie modlitwy; procedura może się nie uruchomić.',
-    baslik: 'Wysyłaj na opaskę tylko przypomnienia o modlitwie',
-    kapatir: 'Zamyka przewodnik',
-    acar: 'Otwiera przewodnik',
-    altBaslik: 'Dla opasek takich jak Galaxy Fit, Mi Band i Huawei Band',
-    adimEtiketi: 'Krok {n}: {metin}',
     kategoriler: 'Otwórz kategorie powiadomień',
   },
   butce: {

@@ -62,6 +62,8 @@ export const yedekleme = {
     ayarVar: 'Yedekte uygulama ayarlarınız var.',
     ayarYok: 'Yedekte ayar kaydı yok.',
     hazir: 'Yedeğiniz Hazır',
+    kaldiginizYer: 'Kaldığınız yerden',
+    buguneGecin: 'Bugüne geçin',
     hazirAlt: 'Yedeğinizi nasıl birleştirmek istediğinizi seçin',
     yedektekiGun: 'Yedekteki gün',
     cakisanGun: 'Çakışan gün',

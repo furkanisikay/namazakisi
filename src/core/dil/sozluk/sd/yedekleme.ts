@@ -60,6 +60,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'بيڪ اپ ۾ ايپ جون سيٽنگون آهن.',
     ayarYok: 'بيڪ اپ ۾ ڪي سيٽنگون ناهن.',
     hazir: 'اوهان جو بيڪ اپ تيار آهي',
+    kaldiginizYer: 'اتان ئي جتي ڇڏيو هيو',
+    buguneGecin: 'اڄ تي وڃو',
     hazirAlt: 'چونڊيو ته بيڪ اپ ڪيئن گڏ ڪجي',
     yedektekiGun: 'بيڪ اپ ۾ ڏينهن',
     cakisanGun: 'ٽڪراءُ وارا ڏينهن',

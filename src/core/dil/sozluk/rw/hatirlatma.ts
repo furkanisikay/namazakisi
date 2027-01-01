@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Ku wa gatanu, icyibutsa cyanyu cya Ijuma kiza kuri Adhuhuri; iki cyibutsa ntikoherezwa ukwacyo.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Ni iki cyoherezwa ku gakomo?',
+    altBaslik: 'Ku dukomo nka Galaxy Fit, Mi Band na Huawei Band',
+    yalniz: 'Ibyibutsa gusa',
+    yalnizAciklama: 'Amamenyesha y’igihe cy’iswala agera kuri telefoni nta jwi',
+    gelmiyorsa: 'Nta menyesha na rimwe rihagera?',
+    uygulamaAdimi:
       'Muri porogaramu ya telefoni y’agakomo kanyu (Galaxy Wearable, Mi Fitness, Huawei Health), mufungure igice cy’amamenyesha maze mufungure Namaz Akışı.',
-      'Izi porogaramu zihitamo amamenyesha hakurikijwe porogaramu; akenshi nta buryo bwo gutandukanya ibyibutsa by’iswala byonyine.',
-      'Niba mushaka ibyibutsa by’Umurinzi gusa ku gakomo kanyu, mufungure amoko y’amamenyesha mukoresheje buto iri hasi; mushyire «{vakit}» n’amoko afite amazina arimo «igihe gisigaye» kuri «Bituje»; amoko atangirwa na «{muhafiz}» na «{acil}» muyareke uko ari.',
-    ],
-    notlar: [
-      'Amamenyesha atuje ntoherezwa ku dukomo twinshi; bitandukana bitewe n’ikirango n’ubwoko.',
-      'Imitwe itunganyirijwe ekarani nto: izina ry’iswala n’igihe gisigaye biza mbere (urugero «Isha · hasigaye 25 min»).',
-      'Kugaragara kwa buto «Nasali» ku gakomo biterwa n’ubwoko bwako.',
-    ],
+    sessizNotu: 'Amamenyesha atuje ntoherezwa ku dukomo twinshi; bitandukana bitewe n’ikirango n’ubwoko.',
     samsungNotu:
       'Niba mwarashyizeho igikorwa muri Samsung Routines gikoresha «{kelime}», ntimucecekeshe amamenyesha y’igihe cy’iswala; igikorwa gishobora kudatangira.',
-    baslik: 'Kohereza ibyibutsa by’iswala gusa ku gakomo',
-    kapatir: 'Bifunga ubuyobozi',
-    acar: 'Bifungura ubuyobozi',
-    altBaslik: 'Ku dukomo nka Galaxy Fit, Mi Band na Huawei Band',
-    adimEtiketi: 'Intambwe ya {n}: {metin}',
     kategoriler: 'Gufungura amoko y’amamenyesha',
   },
   butce: {

@@ -33,6 +33,8 @@ import { NamazAdi } from '../../../core/constants/UygulamaSabitleri';
 import { localNamazDurumunuGuncelle } from '../../../data/local/LocalNamazServisi';
 import { VARSAYILAN_NAFILE_AYARLARI } from '../../../core/nafile/nafileTipleri';
 import { useEkranSinifi } from '../../hooks/useEkranSinifi';
+import { ilkKutlamaSelector } from '../../store/seriSlice';
+import * as dongu from '../../components/hareket/dongu';
 import { tr } from '../../../core/dil/sozluk/tr';
 
 // AnaSayfa sabitleri: GECMIS_GUN_SAYISI = 90 → bugünün sayfa indeksi 90.
@@ -141,11 +143,12 @@ jest.mock('../../store/seriSlice', () => ({
 jest.mock('../../store/store', () => ({ store: { getState: jest.fn(() => ({})) } }));
 
 // ── Alt bileşenler: hafif taklitler ──────────────────────────────────────────
+const mockKutlamaGorunur: boolean[] = [];
 jest.mock('../../components', () => {
   const { View } = require('react-native');
   return {
     KutlamaAnimasyonu: () => <View />,
-    KutlamaModal: () => <View />,
+    KutlamaModal: (p: { gorunur: boolean }) => { mockKutlamaGorunur.push(p.gorunur); return <View />; },
     AnimasyonluButon: () => <View />,
     ToparlanmaModal: () => <View />,
   };
@@ -1139,6 +1142,22 @@ describe('AnaSayfa', () => {
     });
     ekran.rerender(<AnaSayfa />);
     await waitFor(() => expect(mockMuhafizBaslat).toHaveBeenCalledTimes(2));
+  });
+
+  it('NÖBETÇİ: başka sekmedeyken kutlama penceresi AÇILMAZ, ana ekrana dönünce açılır', async () => {
+    gunduzSenaryosu();
+    (ilkKutlamaSelector as unknown as jest.Mock).mockReturnValue({ tip: 'rozet_kazanildi' });
+    const odak = jest.spyOn(dongu, 'useEkranOdakta').mockReturnValue(false);
+    try {
+      const ekran = await kur(bugunuAl());
+      expect(mockKutlamaGorunur.at(-1)).toBe(false);
+      odak.mockReturnValue(true);
+      yenidenCiz(ekran);
+      expect(mockKutlamaGorunur.at(-1)).toBe(true);
+    } finally {
+      odak.mockRestore();
+      (ilkKutlamaSelector as unknown as jest.Mock).mockReturnValue(null);
+    }
   });
 
   it('NÖBETÇİ D-03: ana ekran ~3 sn boyunca saniyelik YENİDEN ÇİZİLMEZ', async () => {

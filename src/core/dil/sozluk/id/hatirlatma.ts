@@ -477,23 +477,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Pada hari Jumat, untuk Dzuhur Anda menerima pengingat Jumat; pengingat ini tidak dikirim terpisah.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Apa yang dikirim ke gelang Anda?',
+    altBaslik: 'Untuk gelang seperti Galaxy Fit, Mi Band, Huawei Band',
+    yalniz: 'Hanya pengingat',
+    yalnizAciklama: 'Notifikasi masuk waktu tiba tanpa suara di ponsel',
+    gelmiyorsa: 'Tidak ada notifikasi yang masuk?',
+    uygulamaAdimi:
       'Di aplikasi ponsel untuk gelang Anda (Galaxy Wearable, Mi Fitness, Huawei Health), buka bagian notifikasi dan aktifkan Namaz Akışı.',
-      'Aplikasi ini memilih notifikasi per aplikasi; biasanya tidak bisa memisahkan pengingat salat saja.',
-      'Jika ingin hanya pengingat Penjaga Salat yang masuk ke gelang, buka kategori notifikasi dengan tombol di bawah; jadikan "Senyap" kategori "{vakit}" dan kategori yang namanya diawali "Hitung mundur"; biarkan kategori yang diawali "{muhafiz}" dan "{acil}" apa adanya.',
-    ],
-    notlar: [
-      'Notifikasi senyap tidak diteruskan ke sebagian besar gelang; perilaku ini dapat berbeda menurut merek dan model.',
-      'Judul disesuaikan untuk layar kecil: nama waktu salat dan sisa waktu tampil paling awal (mis. "Isya · 25 mnt lagi").',
-      'Apakah tombol "Sudah salat" tampil di gelang bergantung pada modelnya.',
-    ],
+    sessizNotu: 'Notifikasi senyap tidak diteruskan ke sebagian besar gelang; perilaku ini dapat berbeda menurut merek dan model.',
     samsungNotu:
       'Jika Anda punya rutinitas di Rutinitas Samsung dengan kata kunci "{kelime}", jangan bisukan notifikasi waktu salat; rutinitas mungkin tidak terpicu.',
-    baslik: 'Kirim hanya pengingat salat ke gelang Anda',
-    kapatir: 'Menutup panduan',
-    acar: 'Membuka panduan',
-    altBaslik: 'Untuk gelang seperti Galaxy Fit, Mi Band, Huawei Band',
-    adimEtiketi: 'Langkah {n}: {metin}',
     kategoriler: 'Buka kategori notifikasi',
   },
   butce: {

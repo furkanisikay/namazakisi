@@ -14,14 +14,14 @@
  */
 import * as React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, ScrollView, Text, TouchableOpacity, View, type ScrollViewInstance } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Linking, Platform, ScrollView, Text, TouchableOpacity, View, type ScrollViewInstance } from 'react-native';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useRenkler } from '../../core/theme';
 import { useAppSelector } from '../store/hooks';
 import { konumMetniHesapla } from '../../core/ayarlar/konumMetni';
 import { koduBicimle, konumuKodla } from '../../core/tv/eslemeKodu';
-import { eslesmeQrCoz, tvQrSurumu, type EslesmeQr } from '../../core/cihazAgi/eslesme';
+import { eslesmeQrAlanlari, eslesmeQrCoz, tvQrSurumu, type EslesmeQr } from '../../core/cihazAgi/eslesme';
 import { TvEslemeServisi } from '../../domain/services/TvEslemeServisi';
 import { esles, type EslesmeSonucu } from '../../domain/services/CihazEslesmeServisi';
 import { TvSenkronServisi } from '../../domain/services/TvSenkronServisi';
@@ -30,8 +30,9 @@ import { BildirimModali } from '../components/common/BildirimModali';
 import type { TvDerinParametreleri } from '../../navigation/ayarlarEkranlari';
 import { bicim, metin } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
+import { PLAY_SAYFASI, TV_HERKESE_ACIK } from '../../core/constants/yayinDurumu';
 
-type Hata = Exclude<EslesmeSonucu, 'onay' | 'iptal'> | 'gecersizQr' | 'cihazKodu' | 'eskiTv' | 'tarayiciYok' | 'kameraIzniYok';
+type Hata = Exclude<EslesmeSonucu, 'onay' | 'iptal'> | 'gecersizQr' | 'eskiTv' | 'tarayiciYok' | 'kameraIzniYok';
 
 /** Hata cümlesi (sözlük `cihaz.tv.hata`); ulaşılamadıysa iPhone'a yerel ağ izni notu eklenir. */
 function hataMetni(hata: Hata): string {
@@ -43,8 +44,9 @@ type Rota = { params?: TvDerinParametreleri };
 
 export const TelevizyonSayfasi: React.FC = () => {
     const renkler = useRenkler();
-    const m = useMetin().cihaz.tv;
-    const navigation = useNavigation() as unknown as { navigate: (ekran: string) => void; setParams?: (p: object) => void };
+    const s = useMetin();
+    const m = s.cihaz.tv;
+    const navigation = useNavigation() as unknown as { navigate: (ekran: string) => void; replace: (ekran: string, p: object) => void; setParams?: (p: object) => void };
     const route = useRoute() as unknown as Rota;
     const konum = useAppSelector((s) => s.konum);
 
@@ -101,14 +103,15 @@ export const TelevizyonSayfasi: React.FC = () => {
             return;
         }
         if (qr.tur !== 'tv') {
-            setDurum('hata');
-            setHata('cihazKodu');
+            // Kod doğru, sayfa yanlış: öbür sayfa aynı kodla açılır. `replace`: iki sayfa birlikte
+            // açık kalırsa iPhone'da tarayıcı olayını ikisi de dinler.
+            navigation.replace('CihazEkle', eslesmeQrAlanlari(okunan));
             return;
         }
         setHata(null);
         setDurum('hazir');
         setOnayBekleyen(qr);
-    }, []);
+    }, [navigation]);
 
     const eslestir = useCallback(
         async (qr: EslesmeQr) => {
@@ -268,6 +271,21 @@ export const TelevizyonSayfasi: React.FC = () => {
 
                     <View style={{ marginTop: 20 }}>
                         <Adim sira={1} metin={m.adim1} />
+                        {/* Play'in cihaz seçicisi televizyona uzaktan kurar; eski adım yazısı da durur. */}
+                        {TV_HERKESE_ACIK ? (
+                            <TouchableOpacity
+                                testID="tv-yukle"
+                                onPress={() => {
+                                    Linking.openURL(PLAY_SAYFASI).catch(() => undefined);
+                                }}
+                                activeOpacity={0.8}
+                                accessibilityRole="button"
+                                style={{ alignSelf: 'flex-start', minHeight: 44, marginStart: 38, marginBottom: 12, paddingHorizontal: 16, borderRadius: 16, borderWidth: 1, borderColor: renkler.sinir, backgroundColor: renkler.kartArkaplan, flexDirection: 'row', alignItems: 'center' }}
+                            >
+                                <FontAwesome5 name="download" size={14} color={renkler.birincil} />
+                                <Text style={{ marginLeft: 8, fontSize: 15, fontWeight: '600', color: renkler.metin }}>{s.saat.sayfa.yukleyin}</Text>
+                            </TouchableOpacity>
+                        ) : null}
                         <Adim sira={2} metin={m.adim2} />
                         <Adim sira={3} metin={m.adim3} />
                     </View>

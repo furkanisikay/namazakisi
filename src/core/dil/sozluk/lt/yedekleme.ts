@@ -62,6 +62,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Atsarginėje kopijoje yra jūsų programos nustatymai.',
     ayarYok: 'Atsarginėje kopijoje nustatymų įrašų nėra.',
     hazir: 'Atsarginė kopija paruošta',
+    kaldiginizYer: 'Nuo ten, kur baigėte',
+    buguneGecin: 'Eiti į šiandieną',
     hazirAlt: 'Pasirinkite, kaip norite sujungti atsarginę kopiją',
     yedektekiGun: 'Dienos kopijoje',
     cakisanGun: 'Sutampančios dienos',

@@ -518,23 +518,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: " Isaky ny Zoma, tonga ho an'ny Zohr ny fampahatsiahivana Zoma; tsy alefa misaraka ity fampahatsiahivana ity.",
   },
   bileklik: {
-    adimlar: [
+    soru: "Inona no halefa any amin'ny fehin-tananao?",
+    altBaslik: "Ho an'ny fehin-tanana toy ny Galaxy Fit, Mi Band ary Huawei Band",
+    yalniz: 'Fampahatsiahivana ihany',
+    yalnizAciklama: "Tonga mangina amin'ny finday ny fampandrenesana fotoanan'ny soalat",
+    gelmiyorsa: 'Tsy misy fampandrenesana tonga mihitsy?',
+    uygulamaAdimi:
       "Ao amin'ny fampiharana finday mifandray amin'ny fehin-tananao (Galaxy Wearable, Mi Fitness, Huawei Health), sokafy ny fizarana fampandrenesana ary alefaso ny Namaz Akışı.",
-      "Isaky ny fampiharana no ifantenan'ireo fampiharana ireo ny fampandrenesana; matetika tsy misy fomba hanavahana ny fampahatsiahivana soalat irery.",
-      "Raha tianao ho tonga eo amin'ny fehin-tananao ny fampahatsiahivan'ny Mpiambina ny soalat ihany, sokafy amin'ny bokotra etsy ambany ny sokajin'ny fampandrenesana; apetraho ho « Mangina » ny « {vakit} » sy ireo sokajy mifarana amin'ny « fanisana mihemotra » ny anarany; avelao toy izany ny sokajy manomboka amin'ny « {muhafiz} » sy « {acil} ».",
-    ],
-    notlar: [
-      "Tsy alefa any amin'ny ankamaroan'ny fehin-tanana ny fampandrenesana mangina; miovaova arakaraka ny marika sy ny modely izany.",
-      "Voalamina ho an'ny efijery kely ny lohateny: ny anaran'ny soalat sy ny fotoana sisa no voalohany (ohatra « Isha · 25min sisa »).",
-      "Miankina amin'ny modely ny fisehoan'ny bokotra « Nivavaka aho » eo amin'ny fehin-tanana.",
-    ],
+    sessizNotu: "Tsy alefa any amin'ny ankamaroan'ny fehin-tanana ny fampandrenesana mangina; miovaova arakaraka ny marika sy ny modely izany.",
     samsungNotu:
       "Raha nanangana fanao ao amin'ny Samsung Routines miaraka amin'ny « {kelime} » ianao, aza ampanginina ny fampandrenesana amin'ny fotoanan'ny soalat; mety tsy handeha ilay fanao.",
-    baslik: "Alefaso any amin'ny fehin-tananao ny fampahatsiahivana soalat ihany",
-    kapatir: 'Manidy ny torolalana',
-    acar: 'Manokatra ny torolalana',
-    altBaslik: "Ho an'ny fehin-tanana toy ny Galaxy Fit, Mi Band ary Huawei Band",
-    adimEtiketi: 'Dingana {n}: {metin}',
     kategoriler: "Sokafy ny sokajin'ny fampandrenesana",
   },
   butce: {

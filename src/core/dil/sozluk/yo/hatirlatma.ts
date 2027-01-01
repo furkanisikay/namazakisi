@@ -479,23 +479,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Ní Ọjọ́ Ẹtì, ìránnilétí Jum‘ah yín ń dé fún Ṭḥuhr; a kì í fi ìránnilétí yìí ránṣẹ́ lọ́tọ̀.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Kí ni kó lọ sí ẹ̀gbà ọwọ́ yín?',
+    altBaslik: 'Fún ẹ̀gbà ọwọ́ bí Galaxy Fit, Mi Band àti Huawei Band',
+    yalniz: 'Ìránnilétí nìkan',
+    yalnizAciklama: 'Ìfitónilétí àkókò ìrun ń wọlé sórí fóònù láìláriwo',
+    gelmiyorsa: 'Ṣé ìfitónilétí kankan kò wọlé?',
+    uygulamaAdimi:
       'Nínú ìṣàfilọ́lẹ̀ fóònù ẹ̀gbà ọwọ́ yín (Galaxy Wearable, Mi Fitness, Huawei Health), ẹ ṣí apá ìfitónilétí, kí ẹ sì tan Namaz Akışı.',
-      'Àwọn ìṣàfilọ́lẹ̀ wọ̀nyí ń yan ìfitónilétí ní ìṣàfilọ́lẹ̀ kọ̀ọ̀kan; kò sábà sí ọ̀nà láti ya ìránnilétí ìrun nìkan sọ́tọ̀.',
-      'Tí ẹ bá fẹ́ ìránnilétí Olùṣọ́ Ìrun nìkan lórí ẹ̀gbà ọwọ́ yín, ẹ ṣí ẹ̀ka ìfitónilétí pẹ̀lú bọ́tìnnì nísàlẹ̀; ẹ ṣètò “{vakit}” àti àwọn ẹ̀ka tí orúkọ wọn bẹ̀rẹ̀ pẹ̀lú “Ìkàsẹ̀yìn” sí “Silent”; ẹ fi àwọn ẹ̀ka tí ó bẹ̀rẹ̀ pẹ̀lú “{muhafiz}” àti “{acil}” sílẹ̀ bí wọ́n ti wà.',
-    ],
-    notlar: [
-      'A kì í fi ìfitónilétí aláìláriwo ránṣẹ́ sí ọ̀pọ̀ ẹ̀gbà ọwọ́; èyí yàtọ̀ gẹ́gẹ́ bí ilé-iṣẹ́ àti irú rẹ̀.',
-      'A ṣètò àwọn àkọlé fún ojú-ìbòjú kékeré: orúkọ ìrun àti àkókò tó kù ló kọ́kọ́ wá (fún àpẹẹrẹ “‘Iṣā’ · ìṣj 25 ló kù”).',
-      'Bóyá bọ́tìnnì “Mo ti kírun” yóò hàn lórí ẹ̀gbà ọwọ́ gbára lé irú rẹ̀.',
-    ],
+    sessizNotu: 'A kì í fi ìfitónilétí aláìláriwo ránṣẹ́ sí ọ̀pọ̀ ẹ̀gbà ọwọ́; èyí yàtọ̀ gẹ́gẹ́ bí ilé-iṣẹ́ àti irú rẹ̀.',
     samsungNotu:
       'Tí ẹ bá ṣètò routine nínú Samsung Routines pẹ̀lú “{kelime}”, ẹ má ṣe pa ìfitónilétí àkókò ìrun lẹ́nu mọ́; routine náà lè má ṣiṣẹ́.',
-    baslik: 'Fi ìránnilétí ìrun nìkan ránṣẹ́ sí ẹ̀gbà ọwọ́ yín',
-    kapatir: 'Ó ń pa ìtọ́sọ́nà dé',
-    acar: 'Ó ń ṣí ìtọ́sọ́nà',
-    altBaslik: 'Fún ẹ̀gbà ọwọ́ bí Galaxy Fit, Mi Band àti Huawei Band',
-    adimEtiketi: 'Ìgbésẹ̀ {n}: {metin}',
     kategoriler: 'Ṣí ẹ̀ka ìfitónilétí',
   },
   butce: {

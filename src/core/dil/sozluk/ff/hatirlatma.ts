@@ -481,23 +481,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' E aljuma, siftinoore Juma mon hino ara ngam fanaa; ndee siftinoore neldetaake feere.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Hol ko nelditetee e ceŋol mon?',
+    altBaslik: 'Ngam ceŋe wa Galaxy Fit, Mi Band e Huawei Band',
+    yalniz: 'Siftinooje tan',
+    yalnizAciklama: 'Tintine waqutu juulde ngarata e telefon ko aldaa e sawto',
+    gelmiyorsa: 'Tintinol fof araani?',
+    uygulamaAdimi:
       'E jaaɓngal talifon ceŋol mon (Galaxy Wearable, Mi Fitness, Huawei Health), udditee fedde tintine, huɓɓinee Namaz Akışı.',
-      'Ɗee jaaɓe hino suɓa tintine jaaɓngal kala; ko ɓuri heewde alaa laawol seerndugol siftinooje juulde tan.',
-      'So njiɗon siftinooje Ndeenoowo Juulde tan e ceŋol mon, udditee fedde tintine e butoŋ les ngoo; waɗee “{vakit}” e fedde ɗe inɗe mum ngasirta e “saa’i heddiiɗo” “Deƴƴungal”; accee fedde fuɗɗotooɗe e “{muhafiz}” e “{acil}” no ngoni.',
-    ],
-    notlar: [
-      'Tintine deƴƴuɗe neldetaake e ceŋe ɓurɗe heewde; ɗum hino ceerta e marke e modeel.',
-      'Tiitooɗe hino feewnaa ngam yaynirɗe famɗuɗe: innde juulde e saa’i heddiiɗo hino adii (misal: “Geeƴe · 25hj heddii”).',
-      'So butoŋ “Mi juulii” hino ɓanngoo e ceŋol, ɗum rewi e modeel.',
-    ],
+    sessizNotu: 'Tintine deƴƴuɗe neldetaake e ceŋe ɓurɗe heewde; ɗum hino ceerta e marke e modeel.',
     samsungNotu:
       'So on teeltii routine e Samsung Routines e “{kelime}”, wota deƴƴin tintine waqutu juulde; routine oo hino waawi fuɗɗaaki.',
-    baslik: 'Neldee siftinooje juulde tan e ceŋol mon',
-    kapatir: 'Uddoto kollirgal ngal',
-    acar: 'Udditoto kollirgal ngal',
-    altBaslik: 'Ngam ceŋe wa Galaxy Fit, Mi Band e Huawei Band',
-    adimEtiketi: 'Taaɓe {n}: {metin}',
     kategoriler: 'Udditee fedde tintine',
   },
   butce: {

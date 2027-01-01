@@ -14,6 +14,7 @@ import { BILDIRIM_SABITLERI } from '../../core/constants/UygulamaSabitleri';
 import { vakitGirdiBasligi } from '../../core/otomasyon/anahtarKelimeler';
 import { kartaSigar } from '../../core/icerik/kartSigma';
 import { vakitBildirimKanalId, vakitIosSesi, type VakitBildirimSesleri } from '../../core/bildirim/vakitBildirimSesi';
+import { sessizKanaliKur } from './sessizKanal';
 import { vakitKanallariniHazirla } from './VakitKanalServisi';
 import { siraliCalistirici } from '../../core/utils/siraliCalistirici';
 import { hatirlatmaPlanKapisi, hatirlatmaPlanKaydiniSil } from './hatirlatmaPlanKapisi';
@@ -78,9 +79,11 @@ export class VakitBildirimYoneticiServisi {
 
         // 4. Önceki planlanmış vakit bildirimlerini temizle (kurulu plan aynıysa dokunma).
         const kayitliSesler = (await LocalVakitBildirimServisi.getSesler()) ?? {};
+        // Bilekliğe yalnız hatırlatmalar: sessiz kanaldaki bildirimi bilekliklerin çoğu aktarmaz.
+        const sessiz = Platform.OS === 'android' && (await LocalVakitBildirimServisi.getBileklikYalniz());
         const kapi = await hatirlatmaPlanKapisi({
             yuzey: 'vakitBildirim',
-            plan: [plan, kayitliSesler],
+            plan: sessiz ? [plan, kayitliSesler, 'sessiz'] : [plan, kayitliSesler],
             kimlikBizimMi: (id) => id.startsWith(VAKIT_BILDIRIM_ID_ONEKI),
             okuyucu,
         });
@@ -97,12 +100,15 @@ export class VakitBildirimYoneticiServisi {
         } catch (e) {
             Logger.warn('VakitBildirim', 'Vakit sesleri hazırlanamadı; varsayılan ses kullanılacak', e);
         }
+        if (sessiz) await sessizKanaliKur();
         for (const kayit of plan) {
             const sonuc = await this.tekBildirimPlanla(
                 kayit.vakit,
                 kayit.zaman,
                 kayit.id,
-                vakitBildirimKanalId(sesler[kayit.vakit]?.bildirimSesi),
+                sessiz
+                    ? BILDIRIM_SABITLERI.KANALLAR.SESSIZ_SORU
+                    : vakitBildirimKanalId(sesler[kayit.vakit]?.bildirimSesi),
                 // Android'de ses kanalın özelliğidir → `sound: true` birebir korunur.
                 Platform.OS === 'ios' ? vakitIosSesi(sesler[kayit.vakit]) : null,
                 kayit.govde

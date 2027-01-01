@@ -3,7 +3,7 @@
  * güven listesine geçiş ve iOS'ta "yalnız Android" bilgisi.
  */
 import React from 'react';
-import { Platform } from 'react-native';
+import { NativeModules, Platform } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { useRenkler } from '../../../core/theme';
 
@@ -58,6 +58,18 @@ describe('OtomasyonRehberiSayfasi', () => {
         expect(ekran.getByTestId('rehber-rutin-kildim')).toBeTruthy();
         expect(ekran.getByText(/Bazı One UI sürümlerinde/)).toBeTruthy();
         expect(ekran.queryByText('%vakit')).toBeNull();
+    });
+
+    it('kelimeye dokununca panoya kopyalanır ve satır bunu söyler', () => {
+        const yaz = jest.fn();
+        const eski = NativeModules.Clipboard;
+        NativeModules.Clipboard = { setString: yaz };
+        const ekran = kur();
+        fireEvent.press(ekran.getByLabelText(/^Öğle vakti girdi\./));
+        expect(yaz).toHaveBeenCalledWith('Öğle vakti girdi');
+        expect(ekran.getAllByText('Kopyalandı')).toHaveLength(1);
+        ekran.unmount();
+        NativeModules.Clipboard = eski;
     });
 
     it('Tasker sekmesine geçince eklenti adımları ve değişkenler görünür', () => {

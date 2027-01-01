@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} osime',
     eklenmedi: 'Osime wee. Kood qusbisaay kaadu mokkoraanam duddan.',
     yabanciKod: 'Ama QR kood Namaz Akışı le hinna. Aka aalatal “Ama aalatal kood ubulsa” faka.',
-    tvKodu: 'Ama kood TV le. TV Yi aalat › TV ossa addak ossa.',
     kameraIzni: 'Kood ikriyaanamah kaamera idni faxxima. Sinni telefoonih massossiyyal kaamera faka.',
     kameraYok: 'Ama aalatal kaamera fakime wee.',
     agYokIkisi: 'Ama aalat ahal tan network addal mali yaybulle. Namma aalat inki Wi-Fil tekkem faxxa.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'TVk oggolo yemeete wee. Kood kaadu ikriyaay TVl remote luk “Ossa” xagisa.',
       red: 'TVl “Maleey” doorime; ama telefoon osime wee.',
       gecersizQr: 'Ama QR kood Namaz Akışı TV le hinna. TVh “Sinni telefoon ossa” foocal tan kood ikriya.',
-      cihazKodu: 'Ama kood tablet hinnay telefoon le. Massossiyya › Yi aalat › Aalat ossa addak ikriya.',
       eskiTv:
         'TVl tan Namaz Akışı qusba hinna. TVl Google Playak qusbisa; toh fanah gubal tan 7 loowo le koodat sinni arac rubaanam duddan.',
       tarayiciYok: 'Ama telefoonal kaamera fakime wee. Gubal tan 7 loowo le kood TVl uktuba.',

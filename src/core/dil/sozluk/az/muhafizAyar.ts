@@ -123,6 +123,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Bilməli olduqlarınız',
     adimEtiketi: 'Addım {n}: {metin}',
+    kopyalayin: 'Kopyalayın',
+    kopyalandi: 'Kopyalandı',
     rutinTetikBaslik: 'Vaxt daxil olanda bir iş görün',
     rutinTetikAdimlar: [
       'Telefonunuzun Parametrlər > Rejimlər və rutinlər > Rutinlər bölməsini açın, yeni rutin əlavə edin.',

@@ -99,6 +99,15 @@
         "UIDesignRequiresCompatibility": true,
         "UIViewControllerBasedStatusBarAppearance": true,
         "RCTAsyncStorageExcludeFromBackup": false,
+        "LSSupportsOpeningDocumentsInPlace": false,
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "JSON",
+            "CFBundleTypeRole": "Viewer",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": ["public.json"]
+          }
+        ],
         "UIApplicationShortcutItems": [
           {
             "UIApplicationShortcutItemType": "com.furkanisikay.namazakisi.kildim",

@@ -1,11 +1,12 @@
 /**
- * Pil kısıtı rehberi — uygulama bilgisi → Pil → Kısıtlanmamış.
+ * Pil kısıtı rehberi — uygulamanın Pil sayfası → Kısıtlanmamış
+ * (Samsung'da önce uygulama bilgisi açılır, bir adım fazladır).
  *
  * Uygulama izin İSTEMEZ (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` Play riski);
  * telefonun kendi ayar ekranını açar. O ekranda ne yapılacağını kullanıcı
  * önceden görsün diye kısa bir rehber gösterilir: küçük bir ekran örneği
  * (imza öğesi — seçilecek "Kısıtlanmamış" seçeneği hafifçe nabız atar, hareket
- * azaltma açıksa yalnız çerçeve) ve üç adım.
+ * azaltma açıksa yalnız çerçeve) ve kalan adımlar.
  *
  * İki yerde kullanılır: Ayarlar'daki kurulum sağlığı kartı (bottom-sheet) ve
  * kurulum sihirbazının Samsung adımı (gömülü `PilMinyatur` + `PilAdimlari`).
@@ -107,9 +108,11 @@ export const PilMinyatur: React.FC = () => {
     );
 };
 
-export const PilAdimlari: React.FC = () => {
+/** `samsung`: uygulama bilgisi açılır, önce "Pil'e dokunun" gerekir; öbürlerinde Pil sayfası doğrudan açılır. */
+export const PilAdimlari: React.FC<{ samsung: boolean }> = ({ samsung }) => {
     const renkler = useRenkler();
-    const adimlar = useMetin().ayarlar.pil.adimlar;
+    const tumAdimlar = useMetin().ayarlar.pil.adimlar;
+    const adimlar = samsung ? tumAdimlar : tumAdimlar.slice(1);
     return (
         <View>
             {adimlar.map((metin, i) => (
@@ -177,7 +180,7 @@ export const PilRehberModal: React.FC<PilRehberModalProps> = ({ gorunur, samsung
 
                     <PilMinyatur />
                     <View className="mt-4">
-                        <PilAdimlari />
+                        <PilAdimlari samsung={samsung} />
                     </View>
 
                     <View className="flex-row items-start mt-4">

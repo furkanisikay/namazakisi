@@ -10,6 +10,7 @@
 
 import {
   farkCikar,
+  telefonBosMu,
   birlestirNamazGunleri,
   birlestirmePlaniOlustur,
   YEDEK_AYAR_ALANLARI,
@@ -63,6 +64,18 @@ const secimler = (s: KategoriSecimleri['namaz']): KategoriSecimleri => ({
   puan: s,
   kaza: s,
   ayarlar: s,
+});
+
+describe('YedekBirlestirmeServisi — telefonBosMu', () => {
+  it('işaretli vakit ya da kaza kaydı varsa boş değildir; boş gün ve ayar sayılmaz', () => {
+    expect(telefonBosMu(payloadKur({}))).toBe(true);
+    expect(telefonBosMu(payloadKur({ namazGunleri: { g1: { Sabah: false } } }))).toBe(true);
+    expect(telefonBosMu(payloadKur({ namazGunleri: { g1: { Sabah: false, 'Öğle': true } } }))).toBe(false);
+    // NÖBETÇİ: boş defterin görüntüsü de null değildir.
+    expect(telefonBosMu(payloadKur({ kaza: { toplamKalan: 0 }, kazaHareketleri: [] }))).toBe(true);
+    expect(telefonBosMu(payloadKur({ kaza: { toplamKalan: 0 }, kazaHareketleri: [{ id: 'yeni-surum' }] }))).toBe(false);
+    expect(telefonBosMu(payloadKur({ kaza: { toplamKalan: 3 } }))).toBe(false);
+  });
 });
 
 describe('YedekBirlestirmeServisi — birlestirNamazGunleri', () => {

@@ -61,6 +61,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'בגיבוי יש הגדרות אפליקציה.',
     ayarYok: 'אין בגיבוי רשומות הגדרות.',
     hazir: 'הגיבוי מוכן',
+    kaldiginizYer: 'מהמקום שבו עצרתם',
+    buguneGecin: 'מעבר להיום',
     hazirAlt: 'בחרו איך למזג את הגיבוי',
     yedektekiGun: 'ימים בגיבוי',
     cakisanGun: 'ימים חופפים',

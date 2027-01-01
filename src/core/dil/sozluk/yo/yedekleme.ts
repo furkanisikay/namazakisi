@@ -59,6 +59,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Ẹ̀dà ìpamọ́ náà ní ètò ìṣàfilọ́lẹ̀ yín.',
     ayarYok: 'Ẹ̀dà ìpamọ́ náà kò ní ètò.',
     hazir: 'Ẹ̀dà ìpamọ́ yín ti ṣetán',
+    kaldiginizYer: 'Láti ibi tí ẹ dúró sí',
+    buguneGecin: 'Ẹ lọ sí òní',
     hazirAlt: 'Ẹ yan bí ẹ ṣe fẹ́ pa ẹ̀dà ìpamọ́ yín pọ̀',
     yedektekiGun: 'Ọjọ́ nínú ẹ̀dà ìpamọ́',
     cakisanGun: 'Ọjọ́ tí ó takora',

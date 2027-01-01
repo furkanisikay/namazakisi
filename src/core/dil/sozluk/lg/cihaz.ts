@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} kigattiddwako',
     eklenmedi: 'Tekigattiddwako. Osobola okuzza obuggya koodi oddemu ogezeeko.',
     yabanciKod: 'Koodi eno eya QR si ya Namaz Akışı. Ku kyuma ekirala, ggulawo “Laga koodi ku kyuma kino”.',
-    tvKodu: 'Koodi eno ya TV. Gattako TV okuva mu Ebyuma byange › Gattako TV.',
     kameraIzni: 'Olukusa lwa kamera lwetaagisa okusoma koodi. Teekako kamera mu ntegeka z’essimu yo.',
     kameraYok: 'Kamera tesobodde kugguka ku kyuma kino.',
     agYokIkisi: 'Ekyuma kino kirabika nga tekiri ku mukutu gw’omu kitundu. Ebyuma byombi birina okuba ku Wi-Fi y’emu.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Tewali kukakasa kwavudde ku TV. Ddamu osome koodi onyige “Gattako” ku TV ne rimooti.',
       red: '“Nedda” kyalondeddwa ku TV; essimu eno tegattiddwako.',
       gecersizQr: 'Koodi eno eya QR si ya Namaz Akışı TV. Soma koodi eri ku lupapula lwa TV “Gattako essimu yo”.',
-      cihazKodu: 'Koodi eno ya taabuleti oba essimu. Gisome okuva mu Entegeka › Ebyuma byange › Gattako ekyuma.',
       eskiTv:
         'Namaz Akışı ku TV nkadde. Gilongoose okuva ku Google Play ku TV; okutuusa olwo osobola okusindika ekifo kyo ne koodi ey’ennamba 7 eri wansi.',
       tarayiciYok: 'Kamera tesobodde kugguka ku ssimu eno. Wandiika koodi ey’ennamba 7 eri wansi ku TV.',

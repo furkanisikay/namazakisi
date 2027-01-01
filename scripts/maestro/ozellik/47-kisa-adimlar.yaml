@@ -1,0 +1,139 @@
+# tohum: ozellik
+# hazirlik: yedek-dosyasi
+# profil: telefon
+# Kutu ve hizli ayar dugmesini uygulamadan ekleme, bileklik secimi, otomasyonda kopyalama, yedek dosyasi.
+# Geri yukleme hazirlik_bitir'dedir: dosyaya telefonun Dosyalar uygulamasindan dokunulur (yedek-dosyasi.yaml).
+appId: com.furkanisikay.namazakisi
+---
+- runFlow: _ayarlar.yaml
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Saat ve widget|Watch and widgets)\\..*"
+- tapOn:
+    text: "(Saat ve widget|Watch and widgets)\\..*"
+- extendedWaitUntil:
+    visible:
+      id: "kutu-resmi-genis"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/140-saat-ve-widget
+- swipe:
+    start: 85%, 25%
+    end: 15%, 25%
+    duration: 500
+- extendedWaitUntil:
+    visible:
+      id: "kutu-resmi-ayet"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: ozk/141-kutular-devami
+- swipe:
+    start: 15%, 25%
+    end: 95%, 25%
+    duration: 400
+- tapOn:
+    id: "kutu-ekle-genis"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/142-kutu-penceresi
+- tapOn: "(Add to home screen|Ana ekrana ekle)"
+- waitForAnimationToEnd:
+    timeout: 5000
+# Ikinci temada dugme zaten eklidir, satir "Eklendi" der.
+- tapOn:
+    id: "hizli-ayar-dugme"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/143-hizli-ayar-penceresi
+- tapOn:
+    text: "(Add tile|Kart ekle|Kutucuk ekle|Kutucuğu ekle|Kutu ekle|Kutuyu ekle|Karo ekle|Karoyu ekle|Blok ekle|Bloğu ekle)"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/144-hizli-ayar-sonra
+- scrollUntilVisible:
+    element:
+      id: "bileklik-rehberi-baslik"
+    direction: DOWN
+    timeout: 60000
+- takeScreenshot: ozk/145-bileklik-tumu
+- tapOn:
+    id: "bileklik-yalniz"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/146-bileklik-yalniz
+- scrollUntilVisible:
+    element:
+      id: "saat-gelismis"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "bileklik-rehberi-baslik"
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: ozk/147-bileklik-gelmiyorsa
+- scrollUntilVisible:
+    element:
+      id: "saat-gelismis"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "saat-gelismis"
+- scrollUntilVisible:
+    element:
+      text: "(Otomasyonlarla kullanın|Use with automations)\\..*"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    text: "(Otomasyonlarla kullanın|Use with automations)\\..*"
+- scrollUntilVisible:
+    element:
+      text: "%vakit\\..*"
+    direction: DOWN
+    timeout: 60000
+    centerElement: true
+- tapOn:
+    text: "%vakit\\..*"
+- takeScreenshot: ozk/148-otomasyon-kopyalandi
+- pressKey: Back
+- pressKey: Back
+- runFlow:
+    file: _liste-kaydir.yaml
+    env:
+      HEDEF: "(Yedek ve eşitleme|Backup and sync)\\..*"
+- tapOn:
+    text: "(Yedek ve eşitleme|Backup and sync)\\..*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn: "(Yedek oluşturun|Create.*backup)"
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: ozk/149-yedek-paylasim
+# Eklenen kutu ve dugme telefonda: kutu ana ekranin ilk bos sayfasina duser.
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: ozk/155-ana-ekran
+- swipe:
+    start: 90%, 45%
+    end: 10%, 45%
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/156-ana-ekran-ikinci
+- swipe:
+    start: 50%, 1%
+    end: 50%, 80%
+    duration: 400
+- swipe:
+    start: 50%, 20%
+    end: 50%, 90%
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ozk/157-hizli-ayar-paneli
+- pressKey: Home

@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Донистанӣ',
     adimEtiketi: 'Қадами {n}: {metin}',
+    kopyalayin: 'Нусха гиред',
+    kopyalandi: 'Нусха гирифта шуд',
     rutinTetikBaslik: 'Ҳангоми расидани вақт коре кунед',
     rutinTetikAdimlar: [
       'Дар телефонатон Танзимот > Modes and Routines > Routines-ро кушоед ва реҷаи нав илова кунед.',

@@ -122,6 +122,8 @@ export const muhafizAyar: Sozluk['muhafizAyar'] = {
     sekmeEklenti: 'Tasker · MacroDroid',
     notlarBaslik: 'Abin da ya kamata ku sani',
     adimEtiketi: 'Mataki {n}: {metin}',
+    kopyalayin: 'Ku kwafa',
+    kopyalandi: 'An kwafa',
     rutinTetikBaslik: 'Yi wani abu idan lokacin salla ya yi',
     rutinTetikAdimlar: [
       'Ku buɗe Saituna > Modes and Routines > Routines a wayarku ku ƙara sabuwar routine.',

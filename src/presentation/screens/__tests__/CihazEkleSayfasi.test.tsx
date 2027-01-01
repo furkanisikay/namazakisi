@@ -8,7 +8,7 @@ import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { CihazEkleSayfasi } from '../CihazEkleSayfasi';
 import { useRenkler } from '../../../core/theme';
 import { kareKodYolu } from '../../components/cihazlar/KareKod';
-import { cihazQrYaz } from '../../../core/cihazAgi/eslesme';
+import { cihazQrYaz, eslesmeQrAlanlari } from '../../../core/cihazAgi/eslesme';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 
 const mockServis = {
@@ -23,6 +23,10 @@ const mockServis = {
 let mockTur: 'tablet' | 'telefon' = 'tablet';
 const mockEsles = jest.fn();
 const mockQrOku = jest.fn();
+const mockRoute: { params?: Record<string, string> } = {};
+const mockGezinme = { replace: jest.fn(), setParams: jest.fn() };
+
+jest.mock('@react-navigation/native', () => ({ useNavigation: () => mockGezinme, useRoute: () => mockRoute }));
 
 jest.mock('../../../core/theme', () => ({ useRenkler: jest.fn() }));
 jest.mock('../../../domain/services/CihazEsServisi', () => ({
@@ -52,6 +56,7 @@ const SIR = new Uint8Array(32).fill(3);
 
 beforeEach(() => {
     jest.clearAllMocks();
+    mockRoute.params = undefined;
     (useRenkler as jest.Mock).mockReturnValue({
         arkaplan: '#fff', kartArkaplan: '#f0f0f0', birincil: '#4CAF50', birincilMetin: '#FFFFFF', metin: '#333', metinIkincil: '#666', sinir: '#ccc', hata: '#F44336', bilgi: '#2196F3', basarili: '#4CAF50',
     });
@@ -101,12 +106,22 @@ it('segment etiketleri ortalı ve iç boşluklu; okut düğmesinin metni esner (
     expect(StyleSheet.flatten(getByTestId('cihaz-ekle-okut').props.style)).toMatchObject({ paddingHorizontal: 12 });
 });
 
-it('TV kodu okutulursa yön gösterir', async () => {
+it('TV kodu okutulursa TV sayfası aynı kodla açılır', async () => {
     mockTur = 'telefon';
     mockQrOku.mockResolvedValue({ tur: 'okundu', metin: 'namazakisi://tv?v=2&a=192.168.1.23&p=47123&i=0123456789abcdef&s=AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&d=TV' });
     const { getByTestId } = render(<CihazEkleSayfasi />);
     fireEvent.press(getByTestId('cihaz-ekle-okut-dugme'));
-    await waitFor(() => expect(getByTestId('cihaz-ekle-durum').props.children).toMatch(/TV’ye ait/));
+    await waitFor(() => expect(mockGezinme.replace).toHaveBeenCalledWith('TelevizyonAyarlari', expect.objectContaining({ a: '192.168.1.23', p: '47123', d: 'TV' })));
+});
+
+it('NÖBETÇİ: kodla açılan sayfa (kamera, TV sayfası) tablette de yalnız onay sorar, kendi kodunu göstermez, göndermez', async () => {
+    mockTur = 'tablet';
+    mockRoute.params = eslesmeQrAlanlari(cihazQrYaz({ adres: '192.168.1.50', port: 47555, aliciKimlik: 'bbbbbbbbbbbbbbbb', sir: SIR, aliciAdi: 'Salon & tableti', aliciTuru: 'tablet' }));
+    const { findByText } = render(<CihazEkleSayfasi />);
+    await findByText(/Şu cihaza bağlanıyorsunuz: Salon & tableti/);
+    expect(mockEsles).not.toHaveBeenCalled();
+    expect(mockServis.eslesmeOturumuAc).not.toHaveBeenCalled();
+    expect(mockGezinme.setParams).toHaveBeenCalled();
 });
 
 describe('CihazEkleSayfasi — İngilizce', () => {

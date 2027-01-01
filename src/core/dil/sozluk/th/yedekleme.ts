@@ -59,6 +59,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'ข้อมูลสำรองมีการตั้งค่าแอปของคุณ',
     ayarYok: 'ข้อมูลสำรองไม่มีการตั้งค่า',
     hazir: 'ข้อมูลสำรองของคุณพร้อมแล้ว',
+    kaldiginizYer: 'ต่อจากที่ค้างไว้',
+    buguneGecin: 'ไปที่วันนี้',
     hazirAlt: 'เลือกวิธีที่ต้องการรวมข้อมูลสำรอง',
     yedektekiGun: 'จำนวนวันในข้อมูลสำรอง',
     cakisanGun: 'วันที่ขัดแย้งกัน',

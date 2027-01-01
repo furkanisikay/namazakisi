@@ -480,23 +480,16 @@ export const hatirlatma: Sozluk['hatirlatma'] = {
     cumaNotu: ' Ku Lwakutaano, ekijjukizo kyo eky’Ejjuma kituuka ku Dhuhur; ekijjukizo kino tekisindikibwa kinnoomu.',
   },
   bileklik: {
-    adimlar: [
+    soru: 'Kiki ekiba kigenda ku kyuma ky’omukono?',
+    altBaslik: 'Ku byuma by’omukono nga Galaxy Fit, Mi Band ne Huawei Band',
+    yalniz: 'Ebijjukizo byokka',
+    yalnizAciklama: 'Obubaka bw’ebiseera by’esswala butuuka ku ssimu mu kasirise',
+    gelmiyorsa: 'Tewali bubaka butuuka?',
+    uygulamaAdimi:
       'Mu app y’essimu ey’ekyuma kyo eky’omukono (Galaxy Wearable, Mi Fitness, Huawei Health), ggulawo ekitundu ky’obubaka oteekeko Namaz Akışı.',
-      'App zino zirondera obubaka okusinziira ku app; bulijjo tewali ngeri ya kwawula bijjukizo bya sswala byokka.',
-      'Bw’oba oyagala ebijjukizo by’Omukuumi w’Esswala byokka ku kyuma ky’omukono, ggulawo ebika by’obubaka ne pesa wansi; teeka “{vakit}” n’ebika ebirina amannya agaggweera ku “okubala” ku “Silent”; leka ebika ebitandika ne “{muhafiz}” ne “{acil}” nga bwe biri.',
-    ],
-    notlar: [
-      'Obubaka obusirifu tebusindikibwa ku byuma bya mukono ebisinga; kino kyawukana okusinziira ku kika n’omuze.',
-      'Emitwe gitegekeddwa ku lutimbe olutono: erinnya ly’esswala n’ekiseera ekisigadde bisooka (okugeza “Ishai · 25dk zisigadde”).',
-      'Oba pesa “Nsaaze” erabika ku kyuma ky’omukono kisinziira ku muze.',
-    ],
+    sessizNotu: 'Obubaka obusirifu tebusindikibwa ku byuma bya mukono ebisinga; kino kyawukana okusinziira ku kika n’omuze.',
     samsungNotu:
       'Bw’oba wateekawo routine mu Samsung Routines ne “{kelime}”, tosirisa bubaka bw’ebiseera by’esswala; routine eyinza obutatandika.',
-    baslik: 'Sindika ebijjukizo by’esswala byokka ku kyuma ky’omukono',
-    kapatir: 'Kiggalawo ekiragiro',
-    acar: 'Kiggulawo ekiragiro',
-    altBaslik: 'Ku byuma by’omukono nga Galaxy Fit, Mi Band ne Huawei Band',
-    adimEtiketi: 'Omutendera {n}: {metin}',
     kategoriler: 'Ggulawo ebika by’obubaka',
   },
   butce: {

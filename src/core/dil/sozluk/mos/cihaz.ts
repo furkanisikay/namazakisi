@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: 'B paasa {ad}',
     eklenmedi: 'B pa paas-a ye. Y tõe n leb n wilg koodã la y leb n maan.',
     yabanciKod: 'QR kood-kãngã pa Namaz Akışı rẽnd ye. Masĩn a to wã zugu, pak-y “Wilg-y kood masĩn-kãngã zugu”.',
-    tvKodu: 'Kood-kãngã yaa TV rẽnda. Paas-y TV wã M masĩni › Paas-y TV pʋgẽ.',
     kameraIzni: 'B data kameera sor n karem koodã. Pak-y kameerã y telefõnã seglgã pʋgẽ.',
     kameraYok: 'Kameerã pa tõog n pak masĩn-kãngã zug ye.',
     agYokIkisi: 'A pa wõnd masĩn-kãngã bee zak-lagm pʋgẽ ye. Masĩn a yiibã segd n be Wi-Fi a ye pʋgẽ.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Sak-n-tũ pa yi TV wã nengẽ ye. Leb-y n karem koodã la y dig “Paas-y” TV wã zugu ne telekomandã.',
       red: 'B tũusa “Ayo” TV wã zugu; b pa paas telefõn-kãngã ye.',
       gecersizQr: 'QR kood-kãngã pa Namaz Akışı TV rẽnd ye. Karem-y kood ning sẽn be TV wã “Paas-y y telefõnã” ekraanẽ wã.',
-      cihazKodu: 'Kood-kãngã yaa tablɛt maa telefõn rẽnda. Karem-y-a Seglgo › M masĩni › Paas-y masĩni pʋgẽ.',
       eskiTv:
         'Namaz Akışı TV wã zugu yaa kʋdre. Teeg-y-a Google Play pʋgẽ TV wã zugu; n tãag rẽ, y tõe n tʋm y zĩigã ne kood ning sẽn tar sõor 7 tẽngrã.',
       tarayiciYok: 'Kameerã pa tõog n pak telefõn-kãngã zug ye. Gʋls-y kood ning sẽn tar sõor 7 tẽngrã TV wã zugu.',

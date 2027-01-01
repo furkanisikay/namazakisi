@@ -82,6 +82,7 @@ import { BolgeTakvimiModali } from '../components/home/BolgeTakvimiModali';
 import { ulkeAdi } from '../../core/konum/ulkeAdlari';
 import { aktifDil, bicim, sayili } from '../../core/dil/aktifDil';
 import { useMetin } from '../hooks/useMetin';
+import { useEkranOdakta } from '../components/hareket/dongu';
 import { kayitliUlkeKodu } from '../../core/konum/ulkeTespiti';
 import { Logger } from '../../core/utils/Logger';
 /** Kaza önerisinin Kıldım duasından sonra açılma gecikmesi. */
@@ -168,6 +169,8 @@ export const AnaSayfa: React.FC = () => {
   const seriYuklendiMi = !!seriSonYukleme;
   const seriOzeti = useAppSelector(seriOzetiSelector);
   const ilkKutlama = useAppSelector(ilkKutlamaSelector);
+  // Kutlama ve öneriler başka sekmedeyken sırada bekler, ana ekrana dönünce açılır.
+  const odakta = useEkranOdakta();
   const muhafizAyarlari = useAppSelector((state) => state.muhafiz);
   // Tek beyin: ikinci cihaz (tablet/iPad) ve ev ekranı modu ön plan muhafızını da
   // (banner, ses, sesli anons) başlatmaz — hatırlatmayı ana telefon verir.
@@ -1333,9 +1336,9 @@ export const AnaSayfa: React.FC = () => {
           gununKartiUst={gununKartiUst}
           gununKarti={gununKartiAlt}
         />
-        <KutlamaModal kutlama={ilkKutlama} gorunur={!!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
+        <KutlamaModal kutlama={ilkKutlama} gorunur={odakta && !!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
         <KazaOneriModal
-          gorunur={kazaOneriVar && kazaOneriHazir && !ilkKutlama}
+          gorunur={odakta && kazaOneriVar && kazaOneriHazir && !ilkKutlama}
           kilinanFarz={kazaOnerisi.oneri?.kilinanFarz ?? null}
           kazaNamazi={kazaOnerisi.oneri?.kazaNamazi ?? null}
           isleniyor={kazaOnerisi.isleniyor}
@@ -1344,7 +1347,7 @@ export const AnaSayfa: React.FC = () => {
           onBirDahaSorma={kazaOnerisi.birDahaSorma}
         />
         <BolgeTakvimiModali
-          gorunur={!!bolgeTakvimi && !ilkKutlama && !(kazaOneriVar && kazaOneriHazir)}
+          gorunur={odakta && !!bolgeTakvimi && !ilkKutlama && !(kazaOneriVar && kazaOneriHazir)}
           ulkeAdi={bolgeTakvimi ? ulkeAdi(bolgeTakvimi.ulke, aktifDil()) : ''}
           yerAdi={konumMetni ?? ''}
           koordinat={konumAyarlari.koordinatlar ?? null}
@@ -1441,12 +1444,12 @@ export const AnaSayfa: React.FC = () => {
           onChange={handleTarihSecildi}
         />
       )}
-      <KutlamaModal kutlama={ilkKutlama} gorunur={!!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
+      <KutlamaModal kutlama={ilkKutlama} gorunur={odakta && !!ilkKutlama} onKapat={() => dispatch(kutlamayiKaldir())} />
 
       {/* Kerahat (mekruh) vaktinde işaretleme öncesi kibar onay (issue #82) */}
       {/* Kutlama modalı açıkken beklesin; kapanınca görünür (iki modal üst üste binmesin). */}
       <KazaOneriModal
-        gorunur={kazaOneriVar && kazaOneriHazir && !ilkKutlama}
+        gorunur={odakta && kazaOneriVar && kazaOneriHazir && !ilkKutlama}
         kilinanFarz={kazaOnerisi.oneri?.kilinanFarz ?? null}
         kazaNamazi={kazaOnerisi.oneri?.kazaNamazi ?? null}
         isleniyor={kazaOnerisi.isleniyor}
@@ -1456,7 +1459,7 @@ export const AnaSayfa: React.FC = () => {
       />
 
       <BolgeTakvimiModali
-        gorunur={!!bolgeTakvimi && !ilkKutlama && !(kazaOneriVar && kazaOneriHazir)}
+        gorunur={odakta && !!bolgeTakvimi && !ilkKutlama && !(kazaOneriVar && kazaOneriHazir)}
         ulkeAdi={bolgeTakvimi ? ulkeAdi(bolgeTakvimi.ulke, aktifDil()) : ''}
         yerAdi={konumMetni ?? ''}
         koordinat={konumAyarlari.koordinatlar ?? null}

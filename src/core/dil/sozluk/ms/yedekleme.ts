@@ -57,6 +57,8 @@ export const yedekleme: Sozluk['yedekleme'] = {
     ayarVar: 'Sandaran mengandungi tetapan aplikasi anda.',
     ayarYok: 'Sandaran tiada tetapan.',
     hazir: 'Sandaran anda sudah sedia',
+    kaldiginizYer: 'Dari tempat anda berhenti',
+    buguneGecin: 'Pergi ke hari ini',
     hazirAlt: 'Pilih cara anda mahu menggabungkan sandaran',
     yedektekiGun: 'Hari dalam sandaran',
     cakisanGun: 'Hari bercanggah',

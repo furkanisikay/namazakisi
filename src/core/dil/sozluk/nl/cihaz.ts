@@ -122,7 +122,6 @@ export const cihaz: Sozluk['cihaz'] = {
     eklendiErisim: '{ad} toegevoegd',
     eklenmedi: 'Niet toegevoegd. U kunt de code vernieuwen en het opnieuw proberen.',
     yabanciKod: 'Deze QR-code hoort niet bij Namaz Akışı. Open op het andere apparaat “Code op dit apparaat tonen”.',
-    tvKodu: 'Deze code hoort bij een tv. Voeg de tv toe via Mijn apparaten › Een tv toevoegen.',
     kameraIzni: 'Om de code te scannen is cameratoestemming nodig. Zet de camera aan in de instellingen van uw telefoon.',
     kameraYok: 'De camera kon op dit apparaat niet worden geopend.',
     agYokIkisi: 'Dit apparaat lijkt niet met een lokaal netwerk verbonden. Beide apparaten moeten op dezelfde wifi zitten.',
@@ -160,7 +159,6 @@ export const cihaz: Sozluk['cihaz'] = {
       zamanAsimi: 'Er kwam geen bevestiging van de tv. Scan de code opnieuw en druk op de tv met de afstandsbediening op “Toevoegen”.',
       red: 'Op de tv is “Nee” gekozen; deze telefoon is niet toegevoegd.',
       gecersizQr: 'Deze QR-code hoort niet bij Namaz Akışı TV. Scan de code op het scherm “Uw telefoon toevoegen” van de tv.',
-      cihazKodu: 'Deze code hoort bij een tablet of telefoon. Scan hem via Instellingen › Mijn apparaten › Een apparaat toevoegen.',
       eskiTv:
         'Namaz Akışı op de tv is verouderd. Werk het bij via Google Play op de tv; tot die tijd kunt u uw locatie met de 7-cijferige code hieronder overzetten.',
       tarayiciYok: 'De camera kon op deze telefoon niet worden geopend. Voer de 7-cijferige code hieronder in op de tv.',
