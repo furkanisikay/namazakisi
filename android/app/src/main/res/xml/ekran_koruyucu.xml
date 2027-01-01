@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sistemin "Ekran koruyucu seçin" kartındaki resim (Android 13+). -->
+<dream xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:previewImage="@drawable/ekran_koruyucu_onizleme"
+    tools:ignore="UnusedAttribute" />

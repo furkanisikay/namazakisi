@@ -70,7 +70,9 @@ done
 adb shell settings put system user_rotation 0
 
 echo "== yeni telefona tasima =="
-T=com.google.android.gms/.backup.migrate.service.D2dTransport
+# Play hizmetlerinin D2dTransport'u yalniz yedek alir ("Can't restore from D2d Transport"); iki yonu de
+# deneyen, sistemin telefondan telefona bayragi tasiyan deneme tasiyicisidir (Android'in kendi testleri gibi).
+T=com.android.localtransport/.LocalTransport
 tercih=/data/data/$PAKET/shared_prefs; vt=/data/data/$PAKET/databases/RKStorage
 sayi() { adb shell ls -la "$vt" 2>/dev/null | awk '{print $5}'; }
 once=$(sayi); echo "once veritabani: $once bayt"; adb shell ls "$tercih"
@@ -78,7 +80,7 @@ once=$(sayi); echo "once veritabani: $once bayt"; adb shell ls "$tercih"
 adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 15
 adb shell input keyevent KEYCODE_HOME; sleep 3
 adb shell bmgr enable true
-adb shell settings put secure backup_enable_d2d_test_mode 1
+adb shell settings put secure backup_local_transport_parameters is_device_transfer=true
 adb shell bmgr list transports
 adb shell bmgr transport "$T"
 adb shell bmgr init "$T"
@@ -87,7 +89,7 @@ if grep -q "Package $PAKET with result: Success" /tmp/yedek.txt; then
   adb uninstall "$PAKET" >/dev/null
   adb install -t "$APK"
   sleep 10
-  kume=$(adb shell bmgr list sets | tee /dev/stderr | awk '/:/{print $1; exit}')
+  kume=$(adb shell bmgr list sets | awk '/:/{print $1; exit}')
   [ -n "$(sayi)" ] || { echo "kurulumda gelmedi, elle geri yukleniyor"; adb shell bmgr restore "$kume" "$PAKET"; sleep 5; }
   echo "sonra veritabani: $(sayi) bayt"
   adb shell ls -R "/data/data/$PAKET" | head -60
@@ -100,7 +102,7 @@ if grep -q "Package $PAKET with result: Success" /tmp/yedek.txt; then
 else
   yok "yedek alinamadi, telefondan telefona tasima denenemedi"
 fi
-adb shell settings delete secure backup_enable_d2d_test_mode
+adb shell settings delete secure backup_local_transport_parameters
 adb shell bmgr transport com.google.android.gms/.backup.BackupTransportService
 adb logcat -d | grep -iE "VeriTasima|SabahAlarmi|BackupRestore.*$PAKET|FullBackup|PFTBT" | tail -40
 exit $HATA
