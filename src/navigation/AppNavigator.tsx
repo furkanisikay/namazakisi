@@ -426,7 +426,8 @@ const MainTabs: React.FC = () => {
           borderTopWidth: 1,
           paddingBottom: 8 + insets.bottom,
           paddingTop: 8,
-          height: 65 + insets.bottom,
+          // Tarayıcıda satır yüksekliği daha büyük, 65'te etiketin altı kesilir.
+          height: (Platform.OS === 'web' ? 76 : 65) + insets.bottom,
           elevation: 8,
           shadowColor: '#000',
           shadowOffset: { width: 0, height: -2 },

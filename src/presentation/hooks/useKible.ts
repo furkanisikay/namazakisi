@@ -249,6 +249,17 @@ export const useKible = (aktif = true): UseKibleSonuc => {
         // diyaloğu Play'in "önce açıklama" kuralına aykırıdır; ekran `DurumSatiri` sunar.
         const izin = await Location.getForegroundPermissionsAsync();
         if (izin.status !== 'granted') {
+          // Tarayıcıda yön zaten kuzeye göre çizilir; seçilen şehir yeter, konum izni istenmez.
+          const secili = PlatformRN.OS === 'web' ? await kayitliKonumuOku() : null;
+          if (secili) {
+            if (!isMounted) return;
+            konumMsRef.current = Infinity; // izinsiz tazeleme denenmesin
+            kibleYaz(secili.lat, secili.lng);
+            setIzinVerildi(true);
+            setHata(null);
+            setYukleniyor(false);
+            return;
+          }
           if (isMounted) {
             setIzinTekrarSorulabilir(typeof izin.canAskAgain === 'boolean' ? izin.canAskAgain : null);
             setHata(metin().kible.hata.izinGerekli);
