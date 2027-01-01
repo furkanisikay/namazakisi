@@ -82,7 +82,7 @@ private val TUSLAR = mapOf(
 @Composable
 fun RehberEkrani(g: PanoGirdisi, hedef: RehberHedefi?, uzaktan: Int?, onGeri: () -> Unit) {
     var bozuk by remember { mutableStateOf(false) }
-    if (bozuk) return RehberResimleri(g.ayar, uzaktan, onGeri)
+    if (bozuk) return if (hedef?.id == "tesbihat") TesbihatEkrani(onGeri) else RehberResimleri(g.ayar, uzaktan, onGeri)
 
     val baglam = LocalContext.current
     val dil = stringResource(R.string.dil_kodu)

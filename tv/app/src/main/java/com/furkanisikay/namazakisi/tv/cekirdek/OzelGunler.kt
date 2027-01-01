@@ -1,7 +1,10 @@
 package com.furkanisikay.namazakisi.tv.cekirdek
 
 import org.json.JSONObject
+import java.time.DayOfWeek
 import java.time.LocalDate
+
+enum class OrucTuru { PAZARTESI, PERSEMBE, AREFE }
 
 /**
  * Diyanet'in Ramazan ve bayram günleri (`tv-tablo.json`; kaynak telefonun
@@ -28,8 +31,24 @@ class OzelGunler(
     /** "arefe", "kadir", "kandil", "ramazanBayrami", "kurbanBayrami"…; olağan günde null. */
     fun tur(gun: LocalDate): String? = gunler[gun]
 
-    /** Oruç tutulmayan bayram günleri. */
-    fun orucYasak(gun: LocalDate) = tur(gun)?.endsWith("Bayrami") == true
+    /**
+     * Oruç tutulmayan günler: Ramazan bayramının yalnız ilk günü, Kurban bayramının dördü
+     * (telefon ikizi `core/oruc/orucGunleri.ts > orucYasakGunuMu`).
+     */
+    fun orucYasak(gun: LocalDate) = when (tur(gun)) {
+        "kurbanBayrami" -> true
+        "ramazanBayrami" -> tur(gun.minusDays(1)) == "arefe"
+        else -> false
+    }
+
+    /** Akşamdan sorulacak nafile oruç günü: Kurban arefesi, pazartesi, perşembe. Tablonun bilmediği yılda sorulmaz. */
+    fun orucTuru(gun: LocalDate): OrucTuru? = when {
+        !biliyor(gun) || ramazanMi(gun) || orucYasak(gun) -> null
+        tur(gun) == "arefe" -> OrucTuru.AREFE.takeIf { tur(gun.plusDays(1)) == "kurbanBayrami" }
+        gun.dayOfWeek == DayOfWeek.MONDAY -> OrucTuru.PAZARTESI
+        gun.dayOfWeek == DayOfWeek.THURSDAY -> OrucTuru.PERSEMBE
+        else -> null
+    }
 
     /** Bu namaz gününün farzı teşrik tekbirinin 23 vaktinden kaçıncısı (telefon ikizi `core/ozelGun/tesrik.ts`). */
     fun tesrikSirasi(gun: LocalDate, vakit: Vakit): Int? {

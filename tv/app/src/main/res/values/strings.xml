@@ -215,4 +215,42 @@
     <string name="rehber_rekat_secin">Rekâtı seçin</string>
     <string name="rehber_sayin">Sayın</string>
     <string name="rehber_sayilir">Kumandada OK tuşuna her basışta bir tane sayılır.</string>
+    <!-- Ezan. Sözlerin anlamları: kısa, bilinen çeviri -->
+    <string name="ezan">Ezan</string>
+    <string name="ezan_sorusu">Vakit girince ezan okunsun mu?</string>
+    <string name="ezan_yok">Okunmasın</string>
+    <string name="ezan_yok_alt">Yalnız vakit yazar.</string>
+    <string name="ezan_yazi">Yalnız yazı</string>
+    <string name="ezan_yazi_alt">Ses çıkmaz, ezanın sözleri yazılır.</string>
+    <string name="ezan_cami">Cami sesi</string>
+    <string name="ezan_cami_alt">Kalkan’da bir camiden, gerçek kayıt.</string>
+    <string name="ezan_yakin">Yakın ses</string>
+    <string name="ezan_yakin_alt">Odanızda okunuyormuş gibi.</string>
+    <string name="ezan_ac">Ezanı açın</string>
+    <string name="ezan_sabah_notu">Sabah ses çıkmaz, sözleri yazılır.</string>
+    <string name="ezan_sehadet1">Şahitlik ederim ki Allah’tan başka ilah yoktur.</string>
+    <string name="ezan_sehadet2">Şahitlik ederim ki Muhammed Allah’ın elçisidir.</string>
+    <string name="ezan_felah">Haydi kurtuluşa!</string>
+    <string name="ezan_hayrun">Namaz uykudan hayırlıdır.</string>
+    <string name="ezan_dua_anlam">Allah’ım! Bu eksiksiz çağrının ve kılınacak namazın Rabbi! Muhammed’e vesileyi ve fazileti ver, onu vaat ettiğin makam-ı mahmûda ulaştır.</string>
+    <!-- Cuma hutbesi -->
+    <string name="hutbe_dinle">Dinleyelim</string>
+    <string name="hutbe_oku">Okuyalım</string>
+    <!-- Teravih ve oruç -->
+    <string name="teravih_ilk">Bu gece ilk teravih</string>
+    <string name="teravih_dort">Dört rekât kıldık</string>
+    <string name="oruc_soru">Yarın oruçlu musunuz?</string>
+    <string name="oruc_sorulsun">Akşamdan sorulsun</string>
+    <string name="oruc_niyet">Niyet ettim Allah rızası için oruç tutmaya</string>
+    <string name="oruc_niyet_not">İçinizden geçirmeniz yeter.</string>
+    <!-- Bize yazın -->
+    <string name="yaz_alt">Telefonunuzun kamerasını kareye tutun. Mektubun konusu hazır gelir, gerisini telefonda yazarsınız.</string>
+    <!-- Sûre ezberi: hafız okur, sonra aile tekrar eder -->
+    <string name="ezber">Sûre ezberi</string>
+    <string name="ezber_hafiz">Hafız okuyor</string>
+    <string name="ezber_sira">Sıra sizde</string>
+    <string name="ezber_bakarak">Bakarak</string>
+    <string name="ezber_yarim">Yarısı gizli</string>
+    <string name="ezber_ezberden">Ezberden</string>
+    <string name="ezber_bitti">Bakmadan okudunuz</string>
 </resources>

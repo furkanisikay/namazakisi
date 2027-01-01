@@ -3,7 +3,6 @@ package com.furkanisikay.namazakisi.tv.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -24,21 +24,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.furkanisikay.namazakisi.tv.R
@@ -54,8 +45,10 @@ private class ImsakiyeGunu(val gun: LocalDate, val imsak: String, val iftar: Str
 
 /** Ramazan'ın 27. gecesi: 26. günün akşamı. */
 private const val KADIR = 25
+private const val GORUNEN = 8
+private const val HAFTA = 7
 
-/** Buzdolabındaki imsakiyenin televizyondaki hâli: bütün ay tek ekranda, sağda seçili gün. */
+/** Seçili gün solda büyük, çevresindeki günler sağda: koltuktan okunan boyda. Yukarı aşağı gün, sol sağ hafta, OK bugün. */
 @Composable
 fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
     BackHandler(onBack = onGeri)
@@ -70,19 +63,14 @@ fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
             ImsakiyeGunu(it, Bicim.saat(v.imsak, bolge), Bicim.saat(v.aksam, bolge))
         }.toList()
     }
-    var secili by remember { mutableIntStateOf(gunler.indexOfFirst { it.gun == bugun }.coerceAtLeast(0)) }
-    // Son hücre bayramdır.
-    val satir = (gunler.size + 3) / 3
-    val sagdanSola = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val odak = remember { FocusRequester() }
-    IlkOdak(odak)
+    val bugunku = gunler.indexOfFirst { it.gun == bugun }.coerceAtLeast(0)
+    var secili by remember { mutableIntStateOf(bugunku) }
     val s = gunler[secili]
     val gunAdi = stringResource(R.string.imsakiye_gun, secili + 1).yerelRakam()
     val tarih = Bicim.tarih(s.gun, dil).yerelRakam()
     val imsakAdi = Vakit.IMSAK.ad(dil)
     val iftarAdi = stringResource(R.string.imsakiye_iftar)
-    val kadirAdi = stringResource(R.string.imsakiye_kadir)
-    val kadir = kadirAdi.takeIf { secili == KADIR }
+    val kadir = stringResource(R.string.imsakiye_kadir)
 
     Box(Modifier.fillMaxSize()) {
         Sahne(SahneTarifi(R.drawable.sahne_sahur), simdi)
@@ -90,62 +78,55 @@ fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
             Modifier
                 .fillMaxSize()
                 .background(Color(0xB8060A1C))
-                .onPreviewKeyEvent { e ->
-                    val adim = when (e.key) {
-                        Key.DirectionDown -> 1
-                        Key.DirectionUp -> -1
-                        Key.DirectionRight -> if (sagdanSola) -satir else satir
-                        Key.DirectionLeft -> if (sagdanSola) satir else -satir
-                        else -> return@onPreviewKeyEvent false
-                    }
-                    if (e.type == KeyEventType.KeyDown) secili = (secili + adim).coerceIn(gunler.indices)
+                .kumanda { t ->
+                    secili = when (t) {
+                        Yon.YUKARI -> secili - 1
+                        Yon.ASAGI -> secili + 1
+                        Yon.ONCEKI -> secili - HAFTA
+                        Yon.SONRAKI -> secili + HAFTA
+                        Yon.TAMAM -> bugunku
+                    }.coerceIn(gunler.indices)
                     true
                 }
-                .focusRequester(odak)
-                .focusable()
                 .clearAndSetSemantics {
                     liveRegion = LiveRegionMode.Polite
-                    contentDescription = listOfNotNull(gunAdi, tarih, kadir, "$imsakAdi ${s.imsak}", "$iftarAdi ${s.iftar}").joinToString()
+                    contentDescription = listOfNotNull(gunAdi, tarih, kadir.takeIf { secili == KADIR }, "$imsakAdi ${s.imsak}", "$iftarAdi ${s.iftar}").joinToString()
                 }
-                .padding(start = 40.dp, top = 30.dp, end = 48.dp, bottom = 30.dp),
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
+                .padding(start = 56.dp, top = 32.dp, end = 56.dp, bottom = 32.dp),
         ) {
-            Row(Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (k in 0 until 3) {
-                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Row(Modifier.fillMaxWidth().height(26.dp).padding(horizontal = 8.dp)) {
-                            Spacer(Modifier.weight(1f))
-                            SahneYazisi(imsakAdi, 17.sp, Modifier.width(SAAT_ENI).padding(end = 6.dp), renk = SOLUK, buyuk = false, enKucuk = .5f)
-                            SahneYazisi(iftarAdi, 17.sp, Modifier.width(SAAT_ENI), renk = SOLUK, buyuk = false, enKucuk = .5f)
-                        }
-                        for (r in 0 until satir) {
-                            val i = k * satir + r
-                            val yer = Modifier.weight(1f).fillMaxWidth()
-                            when {
-                                i < gunler.size -> Hucre(i, gunler[i], dil, secili = i == secili, bugun = gunler[i].gun == bugun, gecti = gunler[i].gun < bugun, yer)
-                                i == gunler.size -> Box(yer.padding(horizontal = 10.dp), contentAlignment = Alignment.CenterStart) {
-                                    SahneYazisi("${stringResource(R.string.imsakiye_bayram)} ${kisaTarih(aralik.endInclusive.plusDays(1), dil)}".yerelRakam(), 19.sp, renk = ALTIN, buyuk = false, enKucuk = .5f)
-                                }
-                                else -> Spacer(yer)
-                            }
-                        }
+            Column(Modifier.width(344.dp).fillMaxHeight().padding(end = 32.dp)) {
+                SahneYazisi(g.il.ad, 22.sp, buyuk = false, enKucuk = .7f)
+                Spacer(Modifier.height(10.dp))
+                SahneYazisi(gunAdi, 54.sp, satir = 2)
+                SahneYazisi(tarih, 25.sp, satir = 2, buyuk = false, enKucuk = .7f)
+                SahneYazisi(if (secili == KADIR) kadir else "", 25.sp, renk = ALTIN, buyuk = false, enKucuk = .6f)
+                Spacer(Modifier.weight(1f))
+                for ((ad, saat) in listOf(imsakAdi to s.imsak, iftarAdi to s.iftar)) {
+                    SahneYazisi(ad, 27.sp, renk = SOLUK, buyuk = false)
+                    SahneYazisi(saat.yerelRakam(), 92.sp)
+                }
+            }
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth().height(28.dp).padding(horizontal = 16.dp)) {
+                    Spacer(Modifier.weight(1f))
+                    SahneYazisi(imsakAdi, 20.sp, Modifier.width(SAAT_ENI).padding(end = 6.dp), renk = SOLUK, buyuk = false, enKucuk = .5f)
+                    SahneYazisi(iftarAdi, 20.sp, Modifier.width(SAAT_ENI), renk = SOLUK, buyuk = false, enKucuk = .5f)
+                }
+                // Son satır bayramdır.
+                val bas = (secili - GORUNEN / 2 + 1).coerceIn(0, gunler.size + 1 - GORUNEN)
+                for (i in bas until bas + GORUNEN) {
+                    val yer = Modifier.weight(1f).fillMaxWidth()
+                    if (i < gunler.size) Satir(i, gunler[i], dil, kadir, secili = i == secili, bugun = i == bugunku && gunler[i].gun == bugun, gecti = gunler[i].gun < bugun, yer)
+                    else Box(yer.padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+                        SahneYazisi("${stringResource(R.string.imsakiye_bayram)}, ${kisaTarih(aralik.endInclusive.plusDays(1), dil)}".yerelRakam(), 27.sp, renk = ALTIN, buyuk = false, enKucuk = .5f)
                     }
                 }
             }
-            Column(Modifier.width(200.dp).fillMaxHeight()) {
-                SahneYazisi(g.il.ad, 22.sp, buyuk = false, enKucuk = .7f)
-                Spacer(Modifier.height(14.dp))
-                SahneYazisi(gunAdi, 46.sp, satir = 2)
-                SahneYazisi(tarih, 21.sp, satir = 2, buyuk = false, enKucuk = .7f)
-                Box(Modifier.height(40.dp), contentAlignment = Alignment.CenterStart) {
-                    // Listedeki altın satırın adı: her zaman tarihiyle yazar.
-                    if (gunler.size > KADIR) SahneYazisi(kadir ?: "$kadirAdi, ${kisaTarih(gunler[KADIR].gun, dil)}".yerelRakam(), if (kadir != null) 25.sp else 19.sp, renk = ALTIN, buyuk = false, enKucuk = .6f)
-                }
-                for ((ad, saat) in listOf(imsakAdi to s.imsak, iftarAdi to s.iftar)) {
-                    Spacer(Modifier.height(10.dp))
-                    SahneYazisi(ad, 24.sp, renk = SOLUK, buyuk = false)
-                    SahneYazisi(saat.yerelRakam(), 72.sp)
-                }
+            // Ayın neresinde olunduğu.
+            Column(Modifier.padding(start = 14.dp, top = 32.dp).width(5.dp).fillMaxHeight().background(Color(0x33FFFFFF), CircleShape)) {
+                if (secili > 0) Spacer(Modifier.weight(secili.toFloat()))
+                Box(Modifier.width(5.dp).weight(4f).background(ALTIN, CircleShape))
+                if (secili < gunler.lastIndex) Spacer(Modifier.weight((gunler.lastIndex - secili).toFloat()))
             }
         }
     }
@@ -154,25 +135,25 @@ fun ImsakiyeEkrani(g: PanoGirdisi, onGeri: () -> Unit) {
 private fun kisaTarih(gun: LocalDate, dil: String) = "${gun.dayOfMonth} ${tvDili(dil).aylar[gun.monthValue - 1]}"
 
 @Composable
-private fun Hucre(i: Int, g: ImsakiyeGunu, dil: String, secili: Boolean, bugun: Boolean, gecti: Boolean, modifier: Modifier) {
+private fun Satir(i: Int, g: ImsakiyeGunu, dil: String, kadir: String, secili: Boolean, bugun: Boolean, gecti: Boolean, modifier: Modifier) {
     val renk = when { secili -> ODAK_YAZISI; i == KADIR -> ALTIN; gecti -> SOLUK; else -> Color.White }
-    val sekil = RoundedCornerShape(9.dp)
+    val sekil = RoundedCornerShape(14.dp)
     Row(
         modifier
             .background(if (secili) Color.White else Color(0x14FFFFFF), sekil)
             .then(if (bugun) Modifier.border(2.dp, ALTIN, sekil) else Modifier)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Saatler ölçülmeden yazılır: otuz günün hepsi zayıf televizyonda da hemen çizilsin.
-        val yazi = sahneYazisi("0", 18.sp, buyuk = false, golge = false).copy(color = renk)
-        BasicText("${i + 1}".yerelRakam(), Modifier.width(30.dp), yazi, maxLines = 1, softWrap = false)
-        SahneYazisi(kisaTarih(g.gun, dil).yerelRakam(), 16.sp, Modifier.weight(1f).padding(end = 6.dp), renk = renk.copy(alpha = .8f), buyuk = false, enKucuk = .5f)
+        val yazi = sahneYazisi("0", 28.sp, buyuk = false, golge = false).copy(color = renk)
+        BasicText("${i + 1}".yerelRakam(), Modifier.width(44.dp), yazi, maxLines = 1, softWrap = false)
+        SahneYazisi(
+            (kisaTarih(g.gun, dil) + if (i == KADIR) ", $kadir" else "").yerelRakam(), 24.sp, Modifier.weight(1f).padding(end = 8.dp),
+            renk = renk.copy(alpha = .85f), buyuk = false, enKucuk = .5f,
+        )
         BasicText(g.imsak.yerelRakam(), Modifier.width(SAAT_ENI), yazi, maxLines = 1, softWrap = false)
         BasicText(g.iftar.yerelRakam(), Modifier.width(SAAT_ENI), yazi, maxLines = 1, softWrap = false)
     }
 }
 
-private val SAAT_ENI = 52.dp
-private val ALTIN = Color(0xFFFFD98A)
-private val SOLUK = Color(0x9EFFFFFF)
+private val SAAT_ENI = 86.dp

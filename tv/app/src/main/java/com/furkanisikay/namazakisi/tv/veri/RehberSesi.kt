@@ -62,6 +62,19 @@ class RehberSesi(context: Context, private val dil: String) {
         }
     }
 
+    /** İnternetteki kaydı inmeden çalar (hutbenin okunuşu). [adres] çağıranın doğruladığı kaynaktandır. */
+    fun calAdres(adres: String, basladi: (Int) -> Unit = {}, bitti: (String) -> Unit) = oynat(yeni(bitti), { it.setDataSource(adres) }, 0.0, null, basladi)
+
+    fun duraklat(dur: Boolean) {
+        calar?.let { if (dur) it.pause() else it.start() }
+    }
+
+    /** Kaydı kesmeden sesini açar, kapatır. */
+    fun sessiz(kapali: Boolean) {
+        val s = if (kapali) 0f else 1f
+        calar?.setVolume(s, s)
+    }
+
     /** Sıradaki âyetler önceden iner; inemeyen, sırası gelince yeniden denenir. */
     fun hazirla(ayetler: List<String>) = ayetler.mapNotNull(Rehber::kayit).forEach { k -> if (!kapandi.get()) indirici.execute { indir(k) } }
 

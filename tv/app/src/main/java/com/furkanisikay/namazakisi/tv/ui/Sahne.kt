@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -259,3 +261,47 @@ private val SAHUR_ISIKLARI = listOf(
     Triple(47.08f, 217f, 12.58f), Triple(520.96f, 209f, 10.88f), Triple(210.2f, 225f, 11.22f), Triple(191.72f, 225f, 11.22f),
     Triple(173.24f, 273f, 11.22f), Triple(556.8f, 233f, 10.88f), Triple(627.4f, 239f, 10.54f), Triple(67.8f, 217f, 12.58f),
 )
+
+/** Ezan okunurken minarenin şerefesinden yayılan ses. Minare bütün vakit sahnelerinde aynı yerdedir. */
+@Composable
+fun SesHalkalari() {
+    if (hareketAzaltilmis()) return
+    val o by rememberInfiniteTransition(label = "ses").animateFloat(0f, 1f, infiniteRepeatable(tween(3600, easing = LinearEasing)), label = "ses")
+    Canvas(Modifier.fillMaxSize().yonluAyna()) {
+        birimle {
+            for (i in 0..2) {
+                val t = (o + i / 3f) % 1f
+                drawCircle(Color(0xFFFFD98A).copy(alpha = .5f * (1 - t)), 5f + 44f * t, Offset(553f, 112f), style = Stroke(1.6f))
+            }
+        }
+    }
+}
+
+/**
+ * Mahya: iki minare arasındaki ipte beş kandil; her dört rekâtta biri yanar. Yanan kandil
+ * yavaşça parlar. Ölçü sahneyle aynı 640×360 birimdir.
+ */
+@Composable
+fun Mahya(yanan: Int) {
+    val azalt = hareketAzaltilmis()
+    val isik by animateFloatAsState(yanan.toFloat(), tween(if (azalt) 0 else 900), label = "mahya")
+    Canvas(Modifier.fillMaxSize().yonluAyna()) {
+        birimle {
+            drawPath(MAHYA_IPI, Color(0xFF8A93B8), style = Stroke(1f))
+            for (i in 0 until 5) {
+                val u = (i + .5f) / 5
+                val x = 352 + 201 * u
+                val y = 84 + 44 * u * (1 - u)
+                val a = (isik - i).coerceIn(0f, 1f)
+                drawLine(Color(0xFF8A93B8), Offset(x, y), Offset(x, y + 8), 1f)
+                drawCircle(Color(0xFF26335F), 6f, Offset(x, y + 13))
+                if (a > 0f) {
+                    hale(x, y + 13, 26f, Color(0xFFFFC35A), .55f * a)
+                    drawCircle(Color(0xFFFFE7A6).copy(alpha = a), 6.5f, Offset(x, y + 13))
+                }
+            }
+        }
+    }
+}
+
+private val MAHYA_IPI = PathParser().parsePathString("M352 84Q452.5 106 553 84").toPath()

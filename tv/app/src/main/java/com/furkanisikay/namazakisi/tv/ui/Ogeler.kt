@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -90,6 +91,7 @@ fun SahneYazisi(
     buyuk: Boolean = true,
     hiza: TextAlign = TextAlign.Start,
     enKucuk: Float = .38f,
+    susle: (String) -> AnnotatedString = ::AnnotatedString,
 ) {
     val olcer = rememberTextMeasurer(4)
     BoxWithConstraints(modifier) {
@@ -105,7 +107,7 @@ fun SahneYazisi(
             } ?: enKucuk
         }
         BasicText(
-            metin, style = sahneYazisi(metin, boy * oran, agirlik, buyuk, golge = renk.luminance() > .5f).copy(color = renk, textAlign = hiza),
+            susle(metin), style = sahneYazisi(metin, boy * oran, agirlik, buyuk, golge = renk.luminance() > .5f).copy(color = renk, textAlign = hiza),
             maxLines = satir, overflow = TextOverflow.Ellipsis,
         )
     }

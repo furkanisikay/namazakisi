@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,9 +30,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -60,24 +57,24 @@ import com.furkanisikay.namazakisi.tv.cekirdek.tvDili
 import kotlinx.coroutines.delay
 import java.time.ZoneId
 
-private const val TESBIH_SONU = 99
-private const val TESBIH_ARASI_MS = 1100L
+/** Namazdan sonra dua ekranı bu kadar durur, sonra ana ekrana dönülür. */
+private const val DUA_MS = 180_000L
 
-/** Kendi sayan bu kadar durursa sayım sürer: yanlışlıkla basılan tuş ekranı açık bırakmasın. */
-private const val ELLE_BEKLEME_MS = 20_000L
-private val ONAY = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
-
-private enum class BirlikteAsamasi { SOR, SAY, HAYDI, NAMAZ, DUA, TESBIHAT }
+private enum class BirlikteAsamasi { SOR, SAY, HAYDI, NAMAZ, DUA }
 
 /**
  * "Birlikte kılalım": ev halkı için geri sayım. Süre ilerledikçe seccadeler sırayla serilir,
  * bitince ekran "Haydi namaza" deyip kararır; namaz boyunca yalnız loş saat durur. Kim kıldı
  * sorulmaz; namaz bitince [onKilindi] ile yalnız vakit bildirilir, bağlı telefonlar kendi sahibine
  * sorar. [istenenDk]: telefondan ya da saatten başlatıldı, süre sorulmaz. [vakitBitisMs]: vakte
- * sığmayan süre sunulmaz, hiçbiri sığmazsa sormadan "Haydi namaza" denir.
+ * sığmayan süre sunulmaz, hiçbiri sığmazsa sormadan "Haydi namaza" denir. [onTesrik] yalnız teşrik
+ * vakitlerinde: tekbir farzın hemen ardından söylendiği için tesbihattan önce gelir.
  */
 @Composable
-fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: Int?, onKilindi: () -> Unit, onBitti: () -> Unit) {
+fun BirlikteEkrani(
+    vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: Int?, onKilindi: () -> Unit,
+    onTesrik: (() -> Unit)?, onTesbihat: () -> Unit, onBitti: () -> Unit,
+) {
     BackHandler(onBack = onBitti)
     val dil = stringResource(R.string.dil_kodu)
     val simdi by simdiyiIzle()
@@ -90,13 +87,8 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
     val sureler = Birlikte.sureler(simdi, vakitBitisMs)
     LaunchedEffect(sureler.isEmpty()) { if (sureler.isEmpty() && asama == BirlikteAsamasi.SOR) asama = BirlikteAsamasi.HAYDI }
 
-    // Namazdan sonra tesbihat: kendiliğinden ilerler, OK'a basan kendi sayar. Ses yok.
-    var tesbih by remember { mutableIntStateOf(0) }
-    var elle by remember { mutableStateOf(false) }
-    LaunchedEffect(tesbih == TESBIH_SONU) { if (tesbih == TESBIH_SONU) { delay(3000); onBitti() } }
-
     LaunchedEffect(asama) {
-        if (asama != BirlikteAsamasi.SOR) kok.dene()
+        if (asama != BirlikteAsamasi.SOR && asama != BirlikteAsamasi.DUA) kok.dene()
         when (asama) {
             BirlikteAsamasi.SAY -> {
                 delay((hedef - Saat.simdi()).coerceAtLeast(0))
@@ -104,18 +96,10 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
             }
             BirlikteAsamasi.HAYDI -> { delay(3200); asama = BirlikteAsamasi.NAMAZ }
             BirlikteAsamasi.NAMAZ -> { delay(Birlikte.NAMAZ_MS); asama = BirlikteAsamasi.DUA }
-            BirlikteAsamasi.DUA -> { onKilindi(); delay(5000); asama = BirlikteAsamasi.TESBIHAT }
-            BirlikteAsamasi.TESBIHAT, BirlikteAsamasi.SOR -> Unit
+            BirlikteAsamasi.DUA -> { onKilindi(); delay(DUA_MS); onBitti() }
+            BirlikteAsamasi.SOR -> Unit
         }
     }
-    LaunchedEffect(asama, tesbih) {
-        if (asama == BirlikteAsamasi.TESBIHAT && tesbih < TESBIH_SONU) {
-            delay(if (elle) ELLE_BEKLEME_MS else TESBIH_ARASI_MS)
-            elle = false
-            tesbih++
-        }
-    }
-
     val ilerleme = when (asama) {
         BirlikteAsamasi.SOR -> 0f
         BirlikteAsamasi.SAY -> Bicim.ilerleme(baslangic, hedef, simdi)
@@ -123,7 +107,7 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
     }
     val serilme by animateFloatAsState(ilerleme, tween(if (hareketAzaltilmis()) 0 else 1000, easing = LinearEasing), label = "seccade")
     val karart by animateFloatAsState(
-        when (asama) { BirlikteAsamasi.NAMAZ -> .8f; BirlikteAsamasi.DUA -> .35f; BirlikteAsamasi.TESBIHAT -> .72f; else -> 0f }, tween(1400), label = "karart",
+        when (asama) { BirlikteAsamasi.NAMAZ -> .8f; BirlikteAsamasi.DUA -> .35f; else -> 0f }, tween(1400), label = "karart",
     )
     Box(
         Modifier
@@ -132,12 +116,6 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
                 // Namaz hâlinde herhangi bir tuş duaya geçer; geri tuşu ana ekrana döner.
                 if (asama == BirlikteAsamasi.NAMAZ && e.type == KeyEventType.KeyDown && e.nativeKeyEvent.keyCode != android.view.KeyEvent.KEYCODE_BACK) {
                     asama = BirlikteAsamasi.DUA
-                    true
-                } else if (asama == BirlikteAsamasi.TESBIHAT && e.key in ONAY) {
-                    if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0) {
-                        elle = true
-                        if (tesbih < TESBIH_SONU) tesbih++
-                    }
                     true
                 } else {
                     false
@@ -187,10 +165,18 @@ fun BirlikteEkrani(vakit: Vakit, vakitBitisMs: Long, sehir: String, istenenDk: I
                 BirlikteAsamasi.NAMAZ -> SahneYazisi(
                     Bicim.saat(simdi, ZoneId.systemDefault()).yerelRakam(), 100.sp, sol.padding(top = 60.dp), renk = Color.White.copy(alpha = .6f),
                 )
-                BirlikteAsamasi.DUA -> SahneYazisi(
-                    EvDurumu.kabulDuasi(dil), 65.sp, sol.padding(top = 95.dp).belir().widthIn(max = 560.dp), satir = 2,
-                )
-                BirlikteAsamasi.TESBIHAT -> Tesbihat(tesbih)
+                BirlikteAsamasi.DUA -> Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 95.dp, end = 56.dp, bottom = 35.dp)) {
+                    SahneYazisi(EvDurumu.kabulDuasi(dil), 65.sp, Modifier.weight(1f).belir().widthIn(max = 560.dp), satir = 2)
+                    val odak = remember { FocusRequester() }
+                    IlkOdak(odak)
+                    Row(Modifier.belir(1200), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        listOfNotNull(
+                            onTesrik?.let { Dugme(soz("ozelGun.tesrik"), R.drawable.ic_ses, it) },
+                            Dugme(soz("rehber.sayfa.namaz.tesbihat"), R.drawable.ic_rehber, onTesbihat),
+                            Dugme(soz("genel.ortak.kapat"), null, onBitti),
+                        ).forEachIndexed { i, d -> SahneDugmesi(d.metin, d.ikon, d.onClick, if (i == 0) Modifier.focusRequester(odak) else Modifier, ana = i == 0) }
+                    }
+                }
             }
         }
     }

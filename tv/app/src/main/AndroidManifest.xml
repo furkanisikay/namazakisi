@@ -3,9 +3,9 @@
   Namaz Akışı — Android TV vakit panosu (issue #286).
   applicationId telefonla AYNI (build.gradle.kts): Play'de aynı kaydın "Android TV"
   form faktörü izine ayrı AAB. Vakitler cihazda hesaplanır.
-  INTERNET yalnız telefondan eşleştirme içindir: eşleştirme ekranı açıkken evin YEREL
-  ağında tek seferlik bir port dinlenir (telefon konumu doğrudan TV'ye yollar). TV hiçbir
-  sunucuya bağlanmaz, internete veri göndermez.
+  INTERNET iki iş içindir: eşleştirme ekranı açıkken evin YEREL ağında tek seferlik bir port
+  dinlenir (telefon konumu doğrudan TV'ye yollar); hafız kayıtları ile haftanın hutbesi
+  (metni ve Diyanet'in okuyuşu) indirilir. TV internete veri göndermez.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

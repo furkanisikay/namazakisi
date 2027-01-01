@@ -2,10 +2,12 @@ package com.furkanisikay.namazakisi.tv.veri
 
 import android.content.Context
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.furkanisikay.namazakisi.tv.cekirdek.An
+import com.furkanisikay.namazakisi.tv.cekirdek.EzanSecimi
 import org.json.JSONObject
+import java.time.LocalDate
 
 enum class Gorunum { GOK, DUNYA, AYET, SADE }
 
@@ -65,8 +67,46 @@ class PanoAyarlari(context: Context) {
         get() = _kible
         set(v) { _kible = v; p.edit().apply { if (v == null) remove("kible") else putInt("kible", v) }.apply() }
 
-    /** Kişinin kapattığı "vakit girdi" sahnesinin giriş anı; yalnız bu oturumda geçerli. */
-    var kapatilanMs by mutableLongStateOf(0L)
+    /** Kişinin kapattığı anlar (`An.anahtar`): akşam kapatılan soru televizyon yeniden açılınca da sorulmaz. */
+    var kapatilanlar: Set<String> by mutableStateOf(p.getString("kapatilanlar", "")!!.split('|').toSet())
+        private set
+    fun kapat(an: An) {
+        kapatilanlar = (kapatilanlar + an.anahtar).toList().takeLast(KAPATILAN_SINIRI).toSet()
+        p.edit().putString("kapatilanlar", kapatilanlar.joinToString("|")).apply()
+    }
+
+    private var _ezan by mutableStateOf(enumOku("ezan", EzanSecimi.YOK))
+    /** Vakit girince okunacak ezan; seçilmedikçe ses çıkmaz. */
+    var ezan: EzanSecimi
+        get() = _ezan
+        set(v) { _ezan = v; ezanSoruldu = true; p.edit().putString("ezan", v.name).apply() }
+
+    private var _ezanSoruldu by mutableStateOf(p.getBoolean("ezan_soruldu", false))
+    var ezanSoruldu: Boolean
+        get() = _ezanSoruldu
+        private set(v) { _ezanSoruldu = v; p.edit().putBoolean("ezan_soruldu", v).apply() }
+
+    private var _orucSor by mutableStateOf(p.getBoolean("oruc_sor", true))
+    /** Pazartesi, perşembe ve arefeden önceki akşam "yarın oruçlu musunuz?" */
+    var orucSor: Boolean
+        get() = _orucSor
+        set(v) { _orucSor = v; p.edit().putBoolean("oruc_sor", v).apply() }
+
+    private var _oruclar by mutableStateOf(p.getStringSet("oruclar", null).orEmpty())
+    /** "Evet" denen gün; geçmiş günler her yazmada düşer. */
+    fun orucEkle(gun: LocalDate) {
+        _oruclar = _oruclar.filterTo(HashSet()) { it >= LocalDate.now().toString() } + gun.toString()
+        p.edit().putStringSet("oruclar", _oruclar).apply()
+    }
+    fun orucluMu(gun: LocalDate) = gun.toString() in _oruclar
+
+    /** Bu Ramazan gecesi kılınan teravih (dörder rekât); televizyon kapanıp açılsa da kaldığı yerden sürer. */
+    private var _teravih by mutableStateOf(p.getString("teravih", "")!!)
+    fun teravih(gun: LocalDate): Int = _teravih.split('|').let { if (it[0] == gun.toString()) it[1].toInt() else 0 }
+    fun teravihYaz(gun: LocalDate, dortluk: Int) {
+        _teravih = "$gun|$dortluk"
+        p.edit().putString("teravih", _teravih).apply()
+    }
 
     /** "Vakit girince açılsın mı?" bir kez kendiliğinden sorulur. */
     var izinSoruldu: Boolean
@@ -84,6 +124,7 @@ class PanoAyarlari(context: Context) {
     companion object {
         const val SAHUR_ONCESI_MS = 45 * 60_000L
         const val ACILIS_MS = 10_000L
+        private const val KAPATILAN_SINIRI = 20
     }
 
     private inline fun <reified T : Enum<T>> enumOku(anahtar: String, yoksa: T): T =

@@ -157,12 +157,18 @@ describe('Android TV panosu — telefonla vakit paritesi', () => {
     );
   });
 
+  it('ezan, teşrik, ezber sûreleri ve bilgiler telefonla aynı (tv-verisi-uret.js yeniden koşulmalı)', () => {
+    const { okumalar } = require('../../../../scripts/tv/tv-verisi-uret.js');
+    expect(JSON.parse(fs.readFileSync(path.join(KOK, 'tv/app/src/main/assets/tv-okuma.json'), 'utf8'))).toEqual(okumalar());
+  });
+
   it('Ramazan, bayram, bayram namazı ve günün ayeti telefonla aynı (tv-verisi-uret.js yeniden koşulmalı)', () => {
     const oku = (yol: string) => JSON.parse(fs.readFileSync(path.join(KOK, yol), 'utf8'));
     expect(oku('tv/app/src/main/assets/tv-tablo.json')).toEqual({
       ramazanlar: RAMAZAN_ARALIKLARI.map((r) => [r.baslangic, r.bitis]),
       bayramlar: OZEL_GUNLER.map((g) => g.tarih).filter(bayramNamaziGunuMu),
       sureler: SURE_ADLARI_TR,
+      gunler: Object.fromEntries(OZEL_GUNLER.map((g) => [g.tarih, g.tur])),
     });
     const f: {
       ayetler: { gun: string; dil: DilKodu; ref: string; meal: string }[];

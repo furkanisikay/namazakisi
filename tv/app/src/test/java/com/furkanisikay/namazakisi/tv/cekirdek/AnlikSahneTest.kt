@@ -20,8 +20,9 @@ class AnlikSahneTest {
 
     private fun ms(t: String) = LocalDateTime.parse(t).atZone(bolge).toInstant().toEpochMilli()
     private fun durum(t: Long) = PanoHesabi.hesapla(t, bolge) { VakitHesabi.hesapla(lat, lng, it) }
-    private fun an(t: Long, cikis: Long? = null, sahne: Boolean = true, kapatilan: Long = 0) = AnlikSahne.karar(
-        durum(t), t, bolge, ozel::ramazanMi, ozel::bayramMi, { VakitHesabi.bayramNamazi(lat, lng, it) }, cikis, sahne, kapatilan,
+    private fun an(t: Long, cikis: Long? = null, sahne: Boolean = true, kapatilan: String = "", oruclu: LocalDate? = null, sor: Boolean = false) = AnlikSahne.karar(
+        durum(t), t, bolge, ozel::ramazanMi, ozel::bayramMi, { VakitHesabi.bayramNamazi(lat, lng, it) }, cikis, sahne, setOf(kapatilan),
+        { ozel.ramazanMi(it) || it == oruclu }, { if (sor) ozel.orucTuru(it) else null },
     )
 
     @Test
@@ -33,7 +34,7 @@ class AnlikSahneTest {
         assertEquals(An.VakitGirdi(Vakit.AKSAM, v.aksam, false), an(v.aksam))
         assertEquals(An.VakitGirdi(Vakit.AKSAM, v.aksam, false), an(v.aksam + AnlikSahne.VAKIT_GIRDI_MS - 1))
         assertNull(an(v.aksam + AnlikSahne.VAKIT_GIRDI_MS))
-        assertNull(an(v.aksam, kapatilan = v.aksam))
+        assertNull(an(v.aksam, kapatilan = "vakit-${v.aksam}"))
         assertNull(an(v.aksam, sahne = false))
         assertNull("güneşin doğuşu vakit girişi değildir", an(v.gunes))
     }
@@ -53,7 +54,7 @@ class AnlikSahneTest {
 
     @Test
     fun `bayram sabahi namaz saatine kadar`() {
-        assertEquals(An.Bayram(ms("2027-03-09T07:58")), an(ms("2027-03-09T07:20")))
+        assertEquals(An.Bayram(LocalDate.of(2027, 3, 9), ms("2027-03-09T07:58")), an(ms("2027-03-09T07:20")))
         assertNull(an(ms("2027-03-09T07:59")))
         assertNull("ikinci gün", an(ms("2027-03-10T07:40")))
     }
@@ -63,6 +64,43 @@ class AnlikSahneTest {
         val v = VakitHesabi.hesapla(lat, lng, LocalDate.of(2027, 1, 1))
         assertEquals(An.Cuma(v.ogle, 5L), an(v.ogle - 48 * 60_000, cikis = 5L))
         assertNull(an(v.ogle - 95 * 60_000))
+    }
+
+    @Test
+    fun `teravih ilk gece arefede baslar, bayram gecesi yok`() {
+        fun yatsi(gun: LocalDate) = VakitHesabi.hesapla(lat, lng, gun).yatsi
+        val ilk = LocalDate.of(2027, 2, 7)
+        assertEquals(An.Teravih(ilk, true), an(yatsi(ilk) + 20 * 60_000))
+        assertEquals(An.VakitGirdi(Vakit.YATSI, yatsi(ilk), false), an(yatsi(ilk)))
+        assertEquals(An.Teravih(ilk.plusDays(1), false), an(yatsi(ilk.plusDays(1)) + 20 * 60_000))
+        assertNull(an(yatsi(ilk) + 71 * 60_000))
+        assertNull(an(yatsi(LocalDate.of(2027, 3, 8)) + 20 * 60_000))
+    }
+
+    @Test
+    fun `oruc aksamdan sorulur, evet denen gun sahur ve iftar gelir`() {
+        // 2027-01-03 pazar akşamı, yarın pazartesi.
+        val yarin = LocalDate.of(2027, 1, 4)
+        assertEquals(An.OrucSorusu(yarin, OrucTuru.PAZARTESI), an(ms("2027-01-03T21:00"), sor = true))
+        assertNull(an(ms("2027-01-03T20:00"), sor = true))
+        assertNull(an(ms("2027-01-03T23:45"), sor = true))
+        assertNull(an(ms("2027-01-03T21:00"), sor = true, kapatilan = "oruc-$yarin"))
+        val v = VakitHesabi.hesapla(lat, lng, yarin)
+        assertEquals(An.Sahur(v.imsak), an(v.imsak - 41 * 60_000, oruclu = yarin))
+        assertEquals(An.Iftar(v.aksam), an(v.aksam - 41 * 60_000, oruclu = yarin))
+    }
+
+    @Test
+    fun `oruc gunleri telefonla ayni kuralda`() {
+        fun tur(g: String) = ozel.orucTuru(LocalDate.parse(g))
+        assertEquals(OrucTuru.PERSEMBE, tur("2027-01-07"))
+        assertNull(tur("2027-01-05"))
+        assertNull("Ramazan", tur("2027-02-11"))
+        assertEquals("Kurban arefesi", OrucTuru.AREFE, tur("2027-05-15"))
+        assertNull("bayramın ikinci günü pazartesi", tur("2027-05-17"))
+        assertTrue(ozel.orucYasak(LocalDate.of(2027, 3, 9)))
+        assertFalse("Ramazan bayramının ikinci günü tutulabilir", ozel.orucYasak(LocalDate.of(2027, 3, 10)))
+        assertNull("tablo dışı yıl", tur("2040-01-02"))
     }
 
     @Test
