@@ -144,17 +144,20 @@ iCloud hâlâ bayrak arkasında (iOS beyanı değişmez). Değerlendirme:
 ## İnceleme notu — "Her zaman" konum izni (5.1.5, 2.5.4)
 
 Seyahatte vakit güncellemesi iPhone'da da açıldı (bölge izleme, `UIBackgroundModes`'a
-`location` EKLENMEDİ — sürekli konum okunmaz). İnceleme notu yeni sürüme önceki
-sürümden kopyalanır; bu paragrafı bir kez ASC'de nota ekleyin:
+`location` EKLENMEDİ — sürekli konum okunmaz). `surum-hazirla` aşağıdaki alıntıyı
+inceleme notuna kendisi ekler, nottaki eski hâlini günceller (elle ekleme yok):
 
-> Namaz Akışı asks for "Always" location only when the user turns on "Update prayer
-> times when traveling" in Settings → Location. It uses region monitoring (no continuous
-> location, no background location mode): when the user leaves a 2–10 km circle
-> around their last position, prayer times are recalculated for the new city so
-> that prayer reminders fire at the right time even if the app is not opened.
-> Location never leaves the device. If the user declines, the app keeps working
-> and refreshes the city when it is opened. To test: Settings → Location →
-> Automatic → "Update prayer times when traveling".
+> Namaz Akışı asks for "Always" location only when the user turns on one of two
+> optional features, both off by default. (1) "Update prayer times when traveling" in
+> Settings → Location: when the user leaves a 2–10 km circle around their last
+> position, prayer times are recalculated for the new city so that prayer reminders
+> fire at the right time even if the app is not opened. (2) "Ask 'Have you prayed?'
+> when I leave" in Settings → Silent during prayer: the app watches 100 m circles around nearby mosques
+> and, when the user leaves one around a prayer time, asks whether they prayed. Both
+> use region monitoring (no continuous location, no background location mode), and
+> prayer times and nearby mosques are worked out on the device. If the user declines,
+> the app keeps working and refreshes the city when it is opened. To test: Settings →
+> Location → Automatic → "Update prayer times when traveling".
 
 ## Yaş derecelendirmesi
 
