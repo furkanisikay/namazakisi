@@ -39,7 +39,7 @@ appId: com.furkanisikay.namazakisi
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ozk/112-hizli-ayar-penceresi
-- tapOn: "(Karo ekle|Kutu ekle|Kutuyu ekle|Add tile|Ekle|Add)"
+- tapOn: "(Kart ekle|Karo ekle|Kutu ekle|Kutuyu ekle|Add tile|Ekle|Add)"
 - waitForAnimationToEnd:
     timeout: 1500
 - takeScreenshot: ozk/113-hizli-ayar-eklendi

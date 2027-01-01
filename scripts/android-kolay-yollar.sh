@@ -50,14 +50,17 @@ adb shell cmd statusbar collapse
 echo "== ekran koruyucu =="
 adb shell settings put secure screensaver_components "$PAKET/.widget.VakitEkranKoruyucu"
 adb shell settings put secure screensaver_enabled 1
+adb shell settings put secure screensaver_activate_on_sleep 1
+# Sistem ekran koruyucuyu pilde acmaz; sanal cihaz sarjda sayilsin.
+adb shell dumpsys battery set ac 1; adb shell dumpsys battery set status 2
 koruyucu() {
   saat "${gun}$1${yil}"
   adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
-  adb shell am start -n com.android.systemui/.Somnambulator >/dev/null 2>&1
+  adb shell cmd dreams start-dreaming || adb shell am start -n com.android.systemui/.Somnambulator
   sleep 6
-  adb shell dumpsys dreams | grep -q "VakitEkranKoruyucu" || yok "ekran koruyucu acilmadi ($1)"
+  adb shell dumpsys dreams | grep -q "VakitEkranKoruyucu" || { yok "ekran koruyucu acilmadi ($1)"; adb shell dumpsys dreams | head -40; }
   kare "117-ekran-koruyucu-$2-$1"
-  adb shell input keyevent KEYCODE_WAKEUP; adb shell input keyevent KEYCODE_HOME; sleep 2
+  adb shell cmd dreams stop-dreaming; adb shell input keyevent KEYCODE_WAKEUP; adb shell input keyevent KEYCODE_HOME; sleep 2
 }
 adb shell settings put system accelerometer_rotation 0
 for yon in 0 1; do
@@ -71,18 +74,21 @@ T=com.google.android.gms/.backup.migrate.service.D2dTransport
 tercih=/data/data/$PAKET/shared_prefs; vt=/data/data/$PAKET/databases/RKStorage
 sayi() { adb shell ls -la "$vt" 2>/dev/null | awk '{print $5}'; }
 once=$(sayi); echo "once veritabani: $once bayt"; adb shell ls "$tercih"
-adb shell am force-stop "$PAKET"
+# Zorla durdurulmus uygulama yedeklenmez ("Backup is not allowed"): acilip arka plana alinir.
+adb shell monkey -p "$PAKET" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 15
+adb shell input keyevent KEYCODE_HOME; sleep 3
 adb shell bmgr enable true
 adb shell settings put secure backup_enable_d2d_test_mode 1
 adb shell bmgr list transports
 adb shell bmgr transport "$T"
 adb shell bmgr init "$T"
 adb shell bmgr backupnow "$PAKET" | tee /tmp/yedek.txt
-if grep -q "result: Success" /tmp/yedek.txt; then
+if grep -q "Package $PAKET with result: Success" /tmp/yedek.txt; then
   adb uninstall "$PAKET" >/dev/null
   adb install -t "$APK"
   sleep 10
-  adb shell bmgr list sets || true
+  kume=$(adb shell bmgr list sets | tee /dev/stderr | awk '/:/{print $1; exit}')
+  [ -n "$(sayi)" ] || { echo "kurulumda gelmedi, elle geri yukleniyor"; adb shell bmgr restore "$kume" "$PAKET"; sleep 5; }
   echo "sonra veritabani: $(sayi) bayt"
   adb shell ls -R "/data/data/$PAKET" | head -60
   [ -n "$(sayi)" ] || yok "kayitlar yeni kuruluma gelmedi"
@@ -92,7 +98,7 @@ if grep -q "result: Success" /tmp/yedek.txt; then
   kare 118-tasima-sonrasi
   adb shell am force-stop "$PAKET"
 else
-  echo "DENENEMEDI: bu goruntude telefondan telefona tasima kosmadi"
+  yok "yedek alinamadi, telefondan telefona tasima denenemedi"
 fi
 adb shell settings delete secure backup_enable_d2d_test_mode
 adb shell bmgr transport com.google.android.gms/.backup.BackupTransportService
