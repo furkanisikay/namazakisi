@@ -28,7 +28,8 @@ import java.util.Calendar
  * Telefonun sıradaki alarmı güneşten sonraya kalıyorsa yatsıda (kullanıcı alarmı akşam değiştirirse
  * hemen) tek bildirim; düğmesi telefonun kendi saatine alarm kurar. Uygun alarm kurulunca kalkar.
  *
- * Aynı saat için her gece yinelenmez: kullanıcı o gün sabahı kıldıysa zaten kalkabiliyordur.
+ * Aynı saat için her gece yinelenmez: o gün sabahı uyarıya uymadan kılan zaten kalkabiliyordur.
+ * Uyarıyla alarm kuran kişiye ertesi akşam yeniden söylenir (kurulan alarm tek seferliktir).
  */
 object SabahAlarmiUyarisi {
     private const val TAG = "SabahAlarmi"
@@ -42,12 +43,14 @@ object SabahAlarmiUyarisi {
             val yuk = WidgetVeriDeposu.sabahAlarmi(context)
             val simdi = System.currentTimeMillis()
             val vakitler = WidgetVeriDeposu.vakitler(context)
-            val u = yuk?.let { SabahAlarmiKarari.karar(vakitler, simdi, kullaniciAlarmi(context), it.gunler) }
+            val alarm = kullaniciAlarmi(context)
+            val prefs = context.getSharedPreferences(WidgetVeriDeposu.PREFS_NAME, Context.MODE_PRIVATE)
+            val (sonTarih, sonSaat) = (prefs.getString(KEY_SON, null) ?: "|").split("|")
+            if (SabahAlarmiKarari.duzeltildi(vakitler, simdi, alarm, sonTarih)) prefs.edit().remove(KEY_SON).apply()
+            val u = yuk?.let { SabahAlarmiKarari.karar(vakitler, simdi, alarm, it.gunler) }
             if (yuk == null || u == null) return nm.cancel(NUMARA)
             if (u.aksam && !alarmDegisti) return
             val saat = saatMetni(u.alarmMs)
-            val prefs = context.getSharedPreferences(WidgetVeriDeposu.PREFS_NAME, Context.MODE_PRIVATE)
-            val (sonTarih, sonSaat) = (prefs.getString(KEY_SON, null) ?: "|").split("|")
             val bugun = VakitCizelgesi.durumHesapla(vakitler, simdi).aktif?.tarih
             val sabahKilindi = VakitKodlari.SABAH in WidgetVeriDeposu.kilinanlar(context)[bugun].orEmpty()
             if (sonSaat == saat && (sonTarih == u.tarih || sabahKilindi)) return

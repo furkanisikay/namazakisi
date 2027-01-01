@@ -39,6 +39,18 @@ class SabahAlarmiKarariTest {
     }
 
     @Test
+    fun uyariylaKurulanAlarmErtesiAksamiSusturmaz() {
+        val duzeltildi = { simdi: Long, alarm: Long? -> SabahAlarmiKarari.duzeltildi(vakitler, simdi, alarm, "g2") }
+        assertTrue(duzeltildi(an(1, 19, 25), an(2, 7, 40)))
+        // Uymadı: alarm hâlâ güneşten sonra, sabah çalınca sıradaki yarınki olur.
+        assertEquals(false, duzeltildi(an(1, 19, 25), an(2, 9, 30)))
+        assertEquals(false, duzeltildi(an(2, 9, 30), an(3, 9, 30)))
+        assertEquals(false, duzeltildi(an(1, 19, 25), null))
+        assertEquals(false, SabahAlarmiKarari.duzeltildi(vakitler, an(1, 19, 25), an(2, 7, 40), ""))
+        assertEquals("g3", karar(an(2, 19, 20), an(3, 9, 30))!!.tarih)
+    }
+
+    @Test
     fun oneriImsaktanOnceOlmaz() {
         val kisa = vakitler.map { if (it.kod == "sabah") it.copy(ms = it.ms + 80 * dk) else it }
         assertEquals(an(2, 8, 10), SabahAlarmiKarari.karar(kisa, an(1, 20, 0), an(2, 9, 0), setOf("g2"))!!.onerilenMs)

@@ -108,7 +108,7 @@ Katmanlar: `core/yatis/{yatisAyarlari,yatisPlani}.ts` → `LocalYatisHatirlatmaS
 ### Sabah alarmı uyarısı (yalnız Android)
 - **Telefonun sıradaki alarmı güneş ile öğle arasındaysa yatsıda tek bildirim; karar NATIVE'dedir** (saf `cekirdek/SabahAlarmiKarari.kt`, teslim `widget/SabahAlarmiUyarisi.kt`), çünkü sıradaki alarmı yalnız o an okumak doğrudur. Yeni zamanlayıcı yok: widget sınır alarmı ve `NEXT_ALARM_CLOCK_CHANGED` tetikler; alan varken sınır alarmı widget yokken de kurulur. Nöbetçi: `SabahAlarmiKarariTest`.
 - **JS yalnız izin verir:** `WidgetServisi` yükünün `sabahAlarmi` alanı (metin + uyarılabilecek günler). Ayar kapalıysa, hatırlatma bu cihazda kurulmuyorsa alan hiç yazılmaz; özel günler listeden düşer. Ayar `vakitBildirim.sabahAlarmi: false`, varsayılan açık.
-- **Kendi alarmımız (`showIntent` paketi) sayılmaz;** o sıradayken kullanıcının alarmı bilinmiyordur, uyarı susar. Aynı saat aynı gün için ya da o sabah kılındıysa yinelenmez.
+- **Kendi alarmımız (`showIntent` paketi) sayılmaz;** o sıradayken kullanıcının alarmı bilinmiyordur, uyarı susar. Aynı saat aynı gün için ya da o sabah kılındıysa yinelenmez. İstisna: kişi uyarıdan sonra güneşten önceye alarm kurduysa (`duzeltildi`) kayıt silinir, ertesi akşam yeniden söylenir; kurulan alarm tek seferliktir, sabahı onunla kılmıştır.
 - iPhone başka uygulamanın alarmını göstermez, satır çizilmez.
 
 ## 6. Takvim çakışması uyarısı (issue #291)

@@ -32,4 +32,13 @@ object SabahAlarmiKarari {
         val oneri = maxOf((gunes.ms - GUNESTEN_ONCE) / (5 * DK) * (5 * DK), (imsak.ms + DK - 1) / DK * DK)
         return SabahAlarmiUyari(imsak.tarih, alarmMs, gunes.ms, oneri, son.kod == VakitKodlari.AKSAM)
     }
+
+    /**
+     * Uyarıdan sonra o sabaha yetişen bir alarm kuruldu mu? Kişi sabahı bu alarmla kılar; alarm tek
+     * seferliktir, ertesi akşam yeniden söylenmelidir ("kılmış, demek kalkabiliyor" sayılmaz).
+     */
+    fun duzeltildi(vakitler: List<VakitAni>, simdiMs: Long, alarmMs: Long?, uyariTarihi: String): Boolean {
+        val gunes = vakitler.firstOrNull { it.kod == VakitKodlari.GUNES && it.tarih == uyariTarihi } ?: return false
+        return alarmMs != null && simdiMs < gunes.ms && alarmMs < gunes.ms
+    }
 }

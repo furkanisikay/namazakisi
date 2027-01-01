@@ -128,7 +128,6 @@ export const YENI_OZELLIKLER: YeniOzellik[] = [
         aciklama: 'Cihazınız şarjda boşta kalınca saati, sıradaki vakte kalan süreyi ve güneşin gökteki yerini gösterir. Gece ekran kısılır.',
         detaylar: [
             'Saat ve widget sayfasından ekran koruyucu ayarını açıp Namaz Akışı’nı bir kez seçmeniz yeter',
-            '"Kıldım" düğmesini hızlı ayarlara da aynı sayfadan ekleyebilirsiniz',
         ],
         ikon: 'tablet-alt',
         hedefSayfa: 'SaatVeWidgetAyarlari',
