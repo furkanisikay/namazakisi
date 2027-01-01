@@ -101,7 +101,7 @@ describe('YedeklemeSayfasi', () => {
     const { getByText } = render(<YedeklemeSayfasi />);
     fireEvent.press(getByText('Yedekten geri yükleyin'));
     await waitFor(() => {
-      expect(mockNavigation.navigate).toHaveBeenCalledWith('IceAktarmaSihirbazi');
+      expect(mockNavigation.navigate).toHaveBeenCalledWith('IceAktarmaSihirbazi', { hemenSec: true });
     });
   });
 

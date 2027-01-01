@@ -3,13 +3,13 @@
  * Başka alanların bileşenleri (geri sayım bölümü, bileklik rehberi) kendi testlerinde denetlenir.
  */
 import React from 'react';
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Platform, Text } from 'react-native';
 import { SaatVeWidgetSayfasi } from '../SaatVeWidgetSayfasi';
 import { ingilizceyeGec, turkceKalanlar } from '../../../__tests__/yardimci/ingilizceDenetimi';
 
 jest.mock('../../../core/theme', () => ({
-    useRenkler: () => ({ arkaplan: '#fff', kartArkaplan: '#eee', birincil: '#4CAF50', metin: '#333', metinIkincil: '#666', sinir: '#ccc' }),
+    useRenkler: () => ({ arkaplan: '#fff', kartArkaplan: '#eee', birincil: '#4CAF50', metin: '#333', metinIkincil: '#666', sinir: '#ccc', birincilMetin: '#fff' }),
 }));
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: jest.fn() }) }));
 jest.mock('@expo/vector-icons/FontAwesome5', () => () => null);
@@ -29,6 +29,20 @@ jest.mock('../../components/ortak/BolumBasligi', () => {
     return { BolumBasligi: ({ metin }: { metin: string }) => <T>{metin}</T> };
 });
 jest.mock('../../../../modules/expo-siri-kisayollari/src', () => ({ saatUygulamasiDestekli: () => true }));
+
+jest.mock('../../components/widget/AnaEkranaEkleKarti', () => ({ AnaEkranaEkleKarti: () => null }));
+const mockDurum = jest.fn();
+const mockEkle = jest.fn();
+jest.mock('../../../domain/services/namazKutusu', () => ({ hizliAyarDurumu: () => mockDurum(), hizliAyaraEkle: () => mockEkle() }));
+const mockEksik = jest.fn();
+const mockMagaza = jest.fn();
+jest.mock('../../../domain/services/saatteYukleme', () => ({ saatteUygulamaEksikMi: () => mockEksik(), saatteMagazayiAc: () => mockMagaza() }));
+beforeEach(() => {
+    mockDurum.mockReset().mockResolvedValue('yok');
+    mockEksik.mockReset().mockResolvedValue(false);
+    mockEkle.mockReset().mockResolvedValue(true);
+    mockMagaza.mockReset().mockResolvedValue(true);
+});
 
 const YASAKLI = ['Saat', 'Geri', 'Otomasyon', 'Rutinler'];
 
@@ -52,5 +66,26 @@ describe('SaatVeWidgetSayfasi — İngilizce', () => {
         else expect(e.queryByText('Countdown')).toBeNull();
         expect(e.UNSAFE_getAllByType(Text).length).toBeGreaterThan(0);
         e.unmount();
+    });
+
+    it('eklenebilir hızlı ayar ve uygulamasız saat satırı, işten sonra onay yazar', async () => {
+        jest.replaceProperty(Platform, 'OS', 'android');
+        mockDurum.mockResolvedValue('eklenebilir');
+        mockEksik.mockResolvedValue(true);
+        const e = render(<SaatVeWidgetSayfasi />);
+        await waitFor(() => e.getByTestId('hizli-ayar-dugme'));
+        await waitFor(() => e.getByTestId('saate-yukle-dugme'));
+        expect(turkceKalanlar(e.toJSON() as never, YASAKLI)).toEqual([]);
+
+        // Telefonun penceresinde vazgeçilirse düğme yerinde kalır.
+        mockEkle.mockResolvedValueOnce(false);
+        fireEvent.press(e.getByTestId('hizli-ayar-dugme'));
+        await act(async () => undefined);
+        fireEvent.press(e.getByTestId('hizli-ayar-dugme'));
+        await waitFor(() => expect(e.queryByTestId('hizli-ayar-dugme')).toBeNull());
+        fireEvent.press(e.getByTestId('saate-yukle-dugme'));
+        await waitFor(() => expect(e.queryByTestId('saate-yukle-dugme')).toBeNull());
+        expect(mockEkle).toHaveBeenCalledTimes(2);
+        expect(turkceKalanlar(e.toJSON() as never, YASAKLI)).toEqual([]);
     });
 });

@@ -81,6 +81,32 @@ export type YeniOzellikCevirisi = Pick<YeniOzellik, 'baslik' | 'aciklama' | 'det
 
 export const YENI_OZELLIKLER: YeniOzellik[] = [
     {
+        id: 'uygulamadan-ekle',
+        platformlar: ['android'],
+        surum: '0.105.0',
+        tarih: '2027-01-01',
+        baslik: 'Ana ekranınıza tek dokunuşla ekleyin',
+        aciklama: 'Kutuların bugünkü hâlini görüp beğendiğinizi ana ekranınıza, "Kıldım" düğmesini hızlı ayarlara uygulamadan ekleyebilirsiniz.',
+        detaylar: [
+            'Bilekliğinize bütün bildirimler mi yoksa yalnız hatırlatmalar mı gitsin, aynı sayfadan seçebilirsiniz',
+            'Otomasyon rehberindeki kelimeler dokununca kopyalanır',
+        ],
+        ikon: 'plus-square',
+        hedefSayfa: 'SaatVeWidgetAyarlari',
+        ctaEtiketi: 'Kutuları görün',
+    },
+    {
+        id: 'yedege-dokunun',
+        platformlar: ['android', 'ios'],
+        surum: '0.105.0',
+        tarih: '2027-01-01',
+        baslik: 'Yedeğinize dokunun, kayıtlarınız gelsin',
+        aciklama: 'Yedek dosyanıza dokununca uygulama açılır. Telefonda henüz kayıt yoksa başka soru sormadan geri yükler.',
+        ikon: 'undo',
+        hedefSayfa: 'YedeklemeAktarim',
+        ctaEtiketi: 'Yedeklemeyi açın',
+    },
+    {
         id: 'seccadeli-acilis',
         platformlar: ['android', 'ios'],
         surum: '0.103.0',

@@ -12,6 +12,24 @@ import type { DilKodu } from '../dil/diller';
 import type { YeniOzellikCevirisi } from './YeniOzellikler';
 
 export const YENI_OZELLIK_CEVIRILERI: Record<string, Partial<Record<Exclude<DilKodu, 'tr'>, YeniOzellikCevirisi>>> = {
+  'uygulamadan-ekle': {
+    en: {
+        baslik: 'Add to your home screen in one tap',
+        aciklama: 'See today’s widgets, add the one you like to your home screen, and put the "I’ve prayed" button in quick settings, all from the app.',
+        detaylar: [
+            'On the same page, choose whether your band gets every notification or only reminders',
+            'Words in the automation guide are copied when you tap them',
+        ],
+        ctaEtiketi: 'See the widgets',
+    },
+  },
+  'yedege-dokunun': {
+    en: {
+        baslik: 'Tap your backup to get your records back',
+        aciklama: 'Tapping your backup file opens the app. If the phone has no records yet, it restores them without asking anything else.',
+        ctaEtiketi: 'Open backup',
+    },
+  },
   'seccadeli-acilis': {
     en: {
         baslik: 'Enter the app from a prayer rug',

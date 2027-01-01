@@ -21,11 +21,11 @@ import { useFeedback } from '../../../../../core/feedback';
 import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
 import { iceAktarmayiUygula } from '../../../../store/yedeklemeSlice';
 import { zarfiCoz, mevcutVeriyiTopla } from '../../../../../domain/services/YedeklemeServisi';
-import { farkCikar } from '../../../../../domain/services/YedekBirlestirmeServisi';
+import { farkCikar, telefonBosMu } from '../../../../../domain/services/YedekBirlestirmeServisi';
 import type { YedekPayload, FarkOzeti } from '../../../../../core/types';
 import { AZAMI_YEDEK_DOSYASI_BAYT } from '../../../../../core/yedek/yedekPayloadDogrula';
 import { ingilizceyeGec, turkceKalanlar } from '../../../../../__tests__/yardimci/ingilizceDenetimi';
-import { CozmeHatasiAdimi, CozumleniyorAdimi, OzetAdimi, UygulamaHatasiAdimi, UygulaniyorAdimi } from '../adimlar';
+import { CozmeHatasiAdimi, CozumleniyorAdimi, GeriYukleAdimi, OzetAdimi, UygulamaHatasiAdimi, UygulaniyorAdimi } from '../adimlar';
 
 // ─── Mocklar ──────────────────────────────────────────────────────────────────
 
@@ -34,8 +34,12 @@ jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn() }));
 
 // expo-file-system/legacy → readAsStringAsync içerik döndürür.
 const mockDosyaIcerik = jest.fn();
+const mockBilgi = jest.fn();
+const mockSil = jest.fn();
 jest.mock('expo-file-system/legacy', () => ({
   readAsStringAsync: (...args: unknown[]) => mockDosyaIcerik(...args),
+  getInfoAsync: (...args: unknown[]) => mockBilgi(...args),
+  deleteAsync: (...args: unknown[]) => mockSil(...args),
   EncodingType: { UTF8: 'utf8' },
 }));
 
@@ -55,6 +59,7 @@ jest.mock('../../../../../domain/services/YedeklemeServisi', () => ({
 }));
 jest.mock('../../../../../domain/services/YedekBirlestirmeServisi', () => ({
   farkCikar: jest.fn(),
+  telefonBosMu: jest.fn(),
 }));
 // Donanım geri tuşu hook'u: testte no-op.
 jest.mock('../../../../hooks/useDonanimGeriTusu', () => ({
@@ -107,7 +112,7 @@ const mockRenkler = {
 };
 
 describe('IceAktarmaSihirbaziSayfasi', () => {
-  const mockNavigation = { goBack: jest.fn(), navigate: jest.fn() };
+  const mockNavigation = { goBack: jest.fn(), navigate: jest.fn(), getParent: jest.fn() };
   const mockDispatch = jest.fn();
 
   // İçe aktarma durumu (selector mock'u bunu okur).
@@ -135,6 +140,9 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
 
     (mevcutVeriyiTopla as jest.Mock).mockResolvedValue({ namazGunleri: {} });
     (farkCikar as jest.Mock).mockReturnValue(sahteFark);
+    (telefonBosMu as jest.Mock).mockReturnValue(false);
+    mockBilgi.mockResolvedValue({ exists: true, size: 100 });
+    mockSil.mockResolvedValue(undefined);
   });
 
   it('açılışta dosya seçim ekranını gösterir', () => {
@@ -274,6 +282,56 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
     expect(getByText('Yedek Dosyanızı Seçin')).toBeTruthy();
     expect(queryByText('Yedeğiniz Hazır')).toBeNull();
   });
+
+  it('dosyayla açılınca seçici sorulmaz; boş telefonda yöntem de sorulmaz', async () => {
+    (telefonBosMu as jest.Mock).mockReturnValue(true);
+    mockDosyaIcerik.mockResolvedValue('zarf');
+    (zarfiCoz as jest.Mock).mockResolvedValue(sahtePayload);
+    const sayfa = <IceAktarmaSihirbaziSayfasi route={{ params: { uri: 'content://indirilenler/1', an: 1 } }} />;
+    const e = render(sayfa);
+    await waitFor(() => expect(e.getByText('Yedekten geri yükleyin')).toBeTruthy());
+    expect(DocumentPicker.getDocumentAsync).not.toHaveBeenCalled();
+    expect(mockDosyaIcerik.mock.calls[0][0]).toBe('content://indirilenler/1');
+    expect(mockSil).not.toHaveBeenCalled();
+    expect(e.queryByText('Akıllı birleştir')).toBeNull();
+
+    fireEvent.press(e.getByText('Yedekten geri yükleyin'));
+    await waitFor(() => expect(iceAktarmayiUygula).toHaveBeenCalledTimes(1));
+    expect((iceAktarmayiUygula as unknown as jest.Mock).mock.calls[0][0].secimler).toEqual({
+      namaz: 'akilli', puan: 'akilli', kaza: 'akilli', ayarlar: 'uzerineYaz',
+    });
+
+    yedeklemeDurumu = { durum: 'tamam', hata: null, sonOzet: { yazilanAnahtarSayisi: 3 } };
+    e.rerender(React.cloneElement(sayfa));
+    await waitFor(() => expect(e.getByText('Bugüne geçin')).toBeTruthy());
+    const kok = { navigate: jest.fn() };
+    mockNavigation.getParent.mockReturnValue(kok);
+    fireEvent.press(e.getByText('Bugüne geçin'));
+    expect(mockNavigation.goBack).toHaveBeenCalled();
+    expect(kok.navigate).toHaveBeenCalledWith('AnaSayfa');
+  });
+
+  it('NÖBETÇİ: dokunulan dosya sınırı aşıyorsa belleğe alınmaz', async () => {
+    mockBilgi.mockResolvedValue({ exists: true, size: AZAMI_YEDEK_DOSYASI_BAYT + 1 });
+    const e = render(<IceAktarmaSihirbaziSayfasi route={{ params: { uri: 'content://dev', an: 1 } }} />);
+    await waitFor(() => expect(e.getByText('Dosya Okunamadı')).toBeTruthy());
+    expect(mockDosyaIcerik).not.toHaveBeenCalled();
+  });
+
+  it('"hemen seçin" dosya seçiciyi kendiliğinden bir kez açar; iPhone kopyası okununca silinir', async () => {
+    (DocumentPicker.getDocumentAsync as jest.Mock).mockResolvedValue({ canceled: true, assets: null });
+    const e = render(<IceAktarmaSihirbaziSayfasi route={{ params: { hemenSec: true } }} />);
+    await waitFor(() => expect(DocumentPicker.getDocumentAsync).toHaveBeenCalledTimes(1));
+    expect(e.getByText('Dosya Seçin')).toBeTruthy();
+    e.unmount();
+
+    mockDosyaIcerik.mockResolvedValue('zarf');
+    (zarfiCoz as jest.Mock).mockResolvedValue(sahtePayload);
+    const uri = 'file:///Documents/Inbox/yedek.json';
+    render(<IceAktarmaSihirbaziSayfasi route={{ params: { uri, an: 2 } }} />);
+    await waitFor(() => expect(mockSil).toHaveBeenCalledWith(uri, { idempotent: true }));
+  });
+
   describe('İngilizce', () => {
     const YASAKLI = ['Yedek', 'Dosya', 'Tamam', 'Geri', 'Akilli', 'Eksikler', 'Vazge', 'Namaz\\b', 'Puan', 'Kaza\\b'];
     // Marka adı ("Namaz Akışı") her dilde aynı kalır.
@@ -308,6 +366,8 @@ describe('IceAktarmaSihirbaziSayfasi', () => {
         <UygulaniyorAdimi renkler={mockRenkler as never} />,
         <UygulamaHatasiAdimi renkler={mockRenkler as never} hata={null} />,
         <OzetAdimi renkler={mockRenkler as never} yazilanAnahtarSayisi={3} />,
+        <OzetAdimi renkler={mockRenkler as never} yazilanAnahtarSayisi={3} sade />,
+        <GeriYukleAdimi renkler={mockRenkler as never} fark={{ ...sahteFark, kazaVar: true, rozetVar: true, ayarVar: true }} />,
       ]) {
         const e = render(el);
         expect(kalan(e.toJSON())).toEqual([]);
