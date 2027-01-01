@@ -33,6 +33,7 @@ export const ortak: Sozluk['ortak'] = {
       herZaman: 'Permitir siempre',
       dnd: 'Permitir No molestar',
       takvim: 'Permitir',
+      izinler: 'Permisos',
       takvimIos: 'Acceso completo',
       alarm: 'Permitir programar alarmas y recordatorios',
       alarmIos: 'Alarmas',

@@ -5,7 +5,7 @@
  * - Pencere açılabiliyorsa tek düğme "Devam". iPhone'da vazgeçme yolu YOKTUR (Apple HIG: pencereden
  *   önceki ekran yalnız pencereye götürür), Android'de "Şimdi değil" durur.
  * - Pencere açılamıyorsa düğme ayar sayfasını açar, altındaki satır orada neye dokunulacağını gösterir;
- *   dönüşte izin yeniden okunur.
+ *   dönüşte izin yeniden okunur; hâlâ yoksa kart yolu göstermek için açık kalır.
  * - Pencere, kart AÇIKKEN istenir: kapanan modalla aynı anda istemek bazı telefonlarda pencereyi yutar.
  */
 import * as React from 'react';
@@ -34,25 +34,25 @@ const ios = () => Platform.OS === 'ios';
 const servis = () => require('../../../domain/services/IzinServisi') as typeof import('../../../domain/services/IzinServisi');
 
 /** Ayar sayfasında dokunulacak satır: adı ve görünüşü (anahtar ya da seçim). */
-function useAyarSatiri(tur: IzinTuru): { ad: string; secim: boolean } {
+function useAyarSatiri(tur: IzinTuru): { ad: string; secim: boolean; grup?: string } {
     const m = useMetin();
     const a = m.ortak.izin.ayar;
     switch (tur) {
         case 'bildirim':
             return { ad: a.bildirim, secim: false };
         case 'konum':
-            return { ad: a.kullanirken, secim: true };
+            return { ad: a.kullanirken, secim: true, grup: m.ayarlar.aramaGruplari.konum };
         case 'cami':
         case 'yol':
-            return { ad: a.herZaman, secim: true };
+            return { ad: a.herZaman, secim: true, grup: m.ayarlar.aramaGruplari.konum };
         case 'dnd':
             return { ad: a.dnd, secim: false };
         case 'kible':
         case 'qr':
-            return ios() ? { ad: m.kible.sekme.kamera, secim: false } : { ad: a.kullanirken, secim: true };
+            return ios() ? { ad: m.kible.sekme.kamera, secim: false } : { ad: a.kullanirken, secim: true, grup: m.kible.sekme.kamera };
         case 'takvim':
         case 'takvimEkle':
-            return { ad: ios() ? a.takvimIos : a.takvim, secim: true };
+            return { ad: ios() ? a.takvimIos : a.takvim, secim: true, grup: m.takvim.sayfa.takvim };
         case 'alarm':
             return { ad: ios() ? a.alarmIos : a.alarm, secim: false };
         case 'tamEkran':
@@ -75,7 +75,10 @@ const Kart: React.FC<{ istek: IzinIstegi; onKapandi: (verildi: boolean) => void 
     const { width, height } = useWindowDimensions();
     const en = Math.min(width, 560);
     const [pencere, setPencere] = React.useState(() => servis().pencereAcilir(tur, istek.durum));
-    const ayarda = !pencere || servis().ayardaBiter(tur);
+    const [onceKonum, setOnceKonum] = React.useState(istek.onceKonum);
+    const ayarda = !pencere || (servis().ayardaBiter(tur) && !onceKonum);
+    // Uygulamanın genel ayar sayfası açılacaksa satıra kadarki duraklar da yazılır.
+    const yol = pencere || !satir.grup ? satir.ad : [...(ios() ? [] : [m.ortak.izin.ayar.izinler]), satir.grup, satir.ad].join(' › ');
     const [mesgul, setMesgul] = React.useState(false);
     const [verildi, setVerildi] = React.useState(false);
     const y = React.useRef(new Animated.Value(0)).current;
@@ -104,9 +107,9 @@ const Kart: React.FC<{ istek: IzinIstegi; onKapandi: (verildi: boolean) => void 
         [onKapandi, y],
     );
 
-    const sonucla = React.useCallback(async () => {
+    const sonucla = React.useCallback(async (ayardan: boolean) => {
         const durum = await servis().izinOku(tur);
-        if (durum !== 'verildi') return kapat(false);
+        if (durum !== 'verildi') return ayardan ? undefined : kapat(false);
         // Yerel ağın sonucu okunamaz; "verildi" demek yalnız "anlatıldı"dır, onay gösterilmez.
         if (tur === 'yerelAg') return kapat(true);
         setVerildi(true);
@@ -117,7 +120,7 @@ const Kart: React.FC<{ istek: IzinIstegi; onKapandi: (verildi: boolean) => void 
         const abonelik = AppState.addEventListener('change', (d) => {
             if (d !== 'active' || !ayardaBekliyor.current || isteniyor.current) return;
             ayardaBekliyor.current = false;
-            void sonucla();
+            void sonucla(true);
         });
         return () => abonelik.remove();
     }, [sonucla]);
@@ -139,10 +142,11 @@ const Kart: React.FC<{ istek: IzinIstegi; onKapandi: (verildi: boolean) => void 
             const abonelik = AppState.addEventListener('change', (d) => {
                 if (d !== 'active') acildi = true;
             });
-            await servis().izinIste(tur);
+            await servis().izinIste(onceKonum ? 'konum' : tur);
             abonelik.remove();
             isteniyor.current = false;
-            if (acildi || tur === 'yerelAg' || (await servis().izinOku(tur)) === 'verildi') return await sonucla();
+            if (onceKonum && (await servis().izinOku('konum')) === 'verildi') return setOnceKonum(false);
+            if (acildi || tur === 'yerelAg' || (await servis().izinOku(tur)) === 'verildi') return await sonucla(ayarda);
             // Telefon pencereyi göstermedi (bir daha soramıyor): doğru ayar sayfası açılır.
             setPencere(false);
             await ayariAc();
@@ -176,11 +180,16 @@ const Kart: React.FC<{ istek: IzinIstegi; onKapandi: (verildi: boolean) => void 
                             <Text accessibilityRole="header" style={[st.baslik, { color: renkler.metin }]}>{kart.baslik}</Text>
                             <Text style={[st.cumle, { color: renkler.metinIkincil }]}>{kart.cumle}</Text>
                             {ayarda && !verildi ? (
-                                <View style={[st.satir, { borderColor: renkler.sinir, backgroundColor: renkler.arkaplan }]} testID="izin-ayar-satiri">
+                                <Pressable
+                                    onPress={() => void devam()}
+                                    accessible={false}
+                                    style={[st.satir, { borderColor: renkler.sinir, backgroundColor: renkler.arkaplan }]}
+                                    testID="izin-ayar-satiri"
+                                >
                                     <FontAwesome5 name="hand-point-up" size={17} color={renkler.birincil} solid />
-                                    <Text style={{ flex: 1, fontSize: 15, fontWeight: '600', color: renkler.metin }}>{satir.ad}</Text>
+                                    <Text style={{ flex: 1, fontSize: 15, fontWeight: '600', color: renkler.metin }}>{yol}</Text>
                                     <FontAwesome5 name={satir.secim ? 'dot-circle' : 'toggle-on'} size={satir.secim ? 20 : 24} color={renkler.birincil} />
-                                </View>
+                                </Pressable>
                             ) : null}
                             <TouchableOpacity
                                 testID="izin-devam"

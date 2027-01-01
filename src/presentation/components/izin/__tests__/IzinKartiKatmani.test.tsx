@@ -1,6 +1,6 @@
 /** Açıklama kartı: pencere yalnız "Devam"dan sonra açılır; düğmeler platforma ve izin durumuna göre değişir. */
 import * as React from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 const mockOku = jest.fn();
@@ -109,6 +109,52 @@ describe('IzinKartiKatmani', () => {
             fireEvent.press(screen.getByTestId('izin-vazgec'));
         });
         await expect(soz).resolves.toBe(false);
+    });
+
+    it('Android "her zaman" konum iki adımdır: önce "Devam" ile konum penceresi, sonra aynı kartta ayar satırı', async () => {
+        platform('android', 34);
+        const izin = { konum: 'sorulabilir', cami: 'sorulabilir' } as Record<string, string>;
+        mockOku.mockImplementation(async (t: string) => izin[t]);
+        mockIste.mockImplementation(async (t: string) => {
+            izin[t] = 'verildi';
+        });
+        const [soz] = await ac('cami');
+        expect(screen.queryByTestId('izin-ayar-satiri')).toBeNull();
+        await act(async () => {
+            fireEvent.press(screen.getByText(tr.ortak.izin.devam));
+        });
+        expect(mockIste.mock.calls).toEqual([['konum']]);
+        expect(screen.getByText(tr.ortak.izin.ayar.herZaman)).toBeTruthy();
+        await act(async () => {
+            fireEvent.press(screen.getByText(tr.ortak.ayarlariAcin));
+        });
+        expect(mockIste).toHaveBeenLastCalledWith('cami');
+        await expect(soz).resolves.toBe(true);
+    });
+
+    it('reddedilmiş takvim: satır ayardaki yolu yazar, satıra basmak da ayarı açar; izinsiz dönünce kart açık kalır', async () => {
+        platform('android', 34);
+        const dinleyiciler: ((d: string) => void)[] = [];
+        jest.spyOn(AppState, 'addEventListener').mockImplementation(((_: string, f: (d: string) => void) => {
+            dinleyiciler.push(f);
+            return { remove: jest.fn() };
+        }) as never);
+        mockOku.mockResolvedValue('reddedildi');
+        const [soz] = await ac('takvimEkle');
+        expect(screen.getByText('İzinler › Takvim › İzin ver')).toBeTruthy();
+        await act(async () => {
+            fireEvent.press(screen.getByTestId('izin-ayar-satiri'));
+        });
+        expect(mockAyar).toHaveBeenCalledWith('takvimEkle');
+        await act(async () => dinleyiciler.forEach((f) => f('active')));
+        expect(screen.getByTestId('izin-ayar-satiri')).toBeTruthy();
+
+        mockOku.mockResolvedValue('verildi');
+        await act(async () => {
+            fireEvent.press(screen.getByTestId('izin-devam'));
+        });
+        await act(async () => dinleyiciler.forEach((f) => f('active')));
+        await expect(soz).resolves.toBe(true);
     });
 
     it('kart uygulamanın dilinde çizilir', async () => {

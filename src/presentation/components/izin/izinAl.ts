@@ -18,6 +18,8 @@ export const modalKapansin = (): Promise<void> => new Promise((bitti) => setTime
 export interface IzinIstegi {
     tur: IzinTuru;
     durum: IzinDurumu;
+    /** "Her zaman" konum iki adımdır: önce telefonun konum penceresi, sonra ayar sayfası. */
+    onceKonum: boolean;
     bitir: (verildi: boolean) => void;
 }
 
@@ -34,12 +36,14 @@ export function izinHostuBagla(host: Host): () => void {
 }
 
 async function karar(tur: IzinTuru): Promise<boolean> {
-    const { izinOku } = require('../../../domain/services/IzinServisi') as typeof import('../../../domain/services/IzinServisi');
+    const { ayardaBiter, izinOku } = require('../../../domain/services/IzinServisi') as typeof import('../../../domain/services/IzinServisi');
     const durum = await izinOku(tur);
     // Okunamayan izinde kart çıkmaz: izin belki var. İşi yapan yer kendi hatasını gösterir.
     if (durum === 'verildi' || durum === null) return true;
     const host = hostlar[hostlar.length - 1];
-    return host ? new Promise<boolean>((bitir) => host({ tur, durum, bitir })) : false;
+    if (!host) return false;
+    const onceKonum = ayardaBiter(tur) && (await izinOku('konum')) === 'sorulabilir';
+    return new Promise<boolean>((bitir) => host({ tur, durum, onceKonum, bitir }));
 }
 
 export function izinAl(tur: IzinTuru): Promise<boolean> {

@@ -34,6 +34,7 @@ export const ortak: Sozluk['ortak'] = {
       herZaman: 'Leisti visada',
       dnd: 'Leisti „Netrukdyti“',
       takvim: 'Leisti',
+      izinler: 'Leidimai',
       takvimIos: 'Visa prieiga',
       alarm: 'Leisti nustatyti signalus ir priminimus',
       alarmIos: 'Signalai',

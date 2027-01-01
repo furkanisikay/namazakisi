@@ -116,7 +116,8 @@ export const IzinSahnesi: React.FC<{ tur: IzinTuru; en: number; verildi: boolean
     const toplanti = () => kartcik('calendar-alt', '13:00 - 15:30', vakit.ogle);
     const katmanlar: Record<IzinTuru, () => React.ReactNode> = {
         bildirim: () => kartcik('mosque', bicim(m.otomasyon.vakitGirdiBasligi, { ad: vakit.ikindi }), m.ortak.marka, '15:18'),
-        konum: () => hap('map-marker-alt', `${vakit.ikindi} 15:30`, { left: b(22), top: b(22) }),
+        // Resim gecedir (ay, ışıklı cami).
+        konum: () => hap('map-marker-alt', `${vakit.yatsi} 20:15`, { left: b(22), top: b(22) }),
         cami: () => hap('bell-slash', m.cami.ios.telefonSessiz, { left: b(22), bottom: b(80) }, kay),
         yol: () => (
             <>

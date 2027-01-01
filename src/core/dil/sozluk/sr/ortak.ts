@@ -33,6 +33,7 @@ export const ortak: Sozluk['ortak'] = {
       herZaman: 'Дозволи увек',
       dnd: 'Дозволи Не узнемиравај',
       takvim: 'Дозволи',
+      izinler: 'Дозволе',
       takvimIos: 'Потпун приступ',
       alarm: 'Дозволи подешавање аларма и подсетника',
       alarmIos: 'Аларми',

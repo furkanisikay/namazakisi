@@ -33,6 +33,7 @@ export const ortak: Sozluk['ortak'] = {
       herZaman: 'Lejo gjatë gjithë kohës',
       dnd: 'Lejo "Mos shqetëso"',
       takvim: 'Lejo',
+      izinler: 'Lejet',
       takvimIos: 'Qasje e plotë',
       alarm: 'Lejo caktimin e alarmeve dhe kujtesave',
       alarmIos: 'Alarmet',

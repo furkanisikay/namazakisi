@@ -79,4 +79,7 @@ env:
 - back
 - waitForAnimationToEnd:
     timeout: 4000
+# Izin verilmeden donulunce kart yolu gostermek icin acik kalir.
+- assertVisible:
+    id: "izin-ayar-satiri"
 - takeScreenshot: ozk/39-izin-6-donus

@@ -1,0 +1,32 @@
+# tohum: ozellik
+# hazirlik: izinsiz
+# Bildirim karti: Ayarlar'in ustundeki "izni acin" dugmesi, telefonun penceresi, onay isareti.
+appId: com.furkanisikay.namazakisi
+env:
+  IZINSIZ: "1"
+---
+- runFlow: _ayarlar.yaml
+- tapOn: "(İzni açın|Turn on permission)"
+- extendedWaitUntil:
+    visible:
+      id: "izin-karti-bildirim"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-diger-bildirim
+- tapOn:
+    id: "izin-devam"
+- extendedWaitUntil:
+    visible:
+      id: "com.android.permissioncontroller:id/permission_allow_button"
+    timeout: 15000
+- takeScreenshot: ozk/39-diger-bildirim-pencere
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_button"
+- takeScreenshot: ozk/39-diger-bildirim-onay
+- extendedWaitUntil:
+    notVisible:
+      id: "izin-karti-bildirim"
+    timeout: 15000
+- assertNotVisible: "(İzni açın|Turn on permission)"
+- takeScreenshot: ozk/39-diger-bildirim-sonra

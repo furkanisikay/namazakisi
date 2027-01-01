@@ -34,6 +34,7 @@ export const ortak: Sozluk['ortak'] = {
       herZaman: 'ሁልጊዜ ፍቀድ',
       dnd: 'አትረብሽን ፍቀድ',
       takvim: 'ፍቀድ',
+      izinler: 'ፈቃዶች',
       takvimIos: 'ሙሉ መዳረሻ',
       alarm: 'ማንቂያዎችን እና አስታዋሾችን ማቀናበር ፍቀድ',
       alarmIos: 'ማንቂያዎች',

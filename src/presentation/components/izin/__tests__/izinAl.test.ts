@@ -1,6 +1,6 @@
 /** İzin kapısı: izin yetiyorsa kart HİÇ çıkmaz; yetmiyorsa önce açıklama kartına gidilir. */
 const mockIzinOku = jest.fn();
-jest.mock('../../../../domain/services/IzinServisi', () => ({ izinOku: (...a: unknown[]) => mockIzinOku(...a) }));
+jest.mock('../../../../domain/services/IzinServisi', () => ({ ayardaBiter: () => false, izinOku: (...a: unknown[]) => mockIzinOku(...a) }));
 
 import { izinAl, izinHostuBagla, type IzinIstegi } from '../izinAl';
 import type { IzinTuru } from '../../../../core/cihaz/izinTurleri';

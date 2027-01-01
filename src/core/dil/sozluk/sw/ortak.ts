@@ -33,6 +33,7 @@ export const ortak: Sozluk['ortak'] = {
       herZaman: 'Ruhusu wakati wote',
       dnd: 'Ruhusu Usinisumbue',
       takvim: 'Ruhusu',
+      izinler: 'Ruhusa',
       takvimIos: 'Ufikiaji Kamili',
       alarm: 'Ruhusu kuweka kengele na vikumbusho',
       alarmIos: 'Kengele',

@@ -34,6 +34,7 @@ export const ortak: Sozluk['ortak'] = {
       herZaman: 'Consenti sempre',
       dnd: 'Consenti Non disturbare',
       takvim: 'Consenti',
+      izinler: 'Autorizzazioni',
       takvimIos: 'Accesso completo',
       alarm: 'Consenti l’impostazione di sveglie e promemoria',
       alarmIos: 'Sveglie',

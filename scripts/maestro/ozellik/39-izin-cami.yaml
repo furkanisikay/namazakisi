@@ -1,6 +1,6 @@
 # tohum: ozellik
 # hazirlik: izinsiz
-# Arka plan konumu ve Rahatsız Etmeyin kartları; "Şimdi değil" yalnız kartı kapatır.
+# Arka plan konumu ve Rahatsız Etmeyin kartları; cami karti bastan sona yurunur.
 appId: com.furkanisikay.namazakisi
 env:
   IZINSIZ: "1"
@@ -24,12 +24,41 @@ env:
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: ozk/39-cami-1-konum-karti
+# Iki adim: once telefonun konum penceresi, sonra ayni kartta "Her zaman izin ver" satiri.
+- startRecording: ozk/39-izin-cami
 - tapOn:
-    id: "izin-vazgec"
+    id: "izin-devam"
+- extendedWaitUntil:
+    visible:
+      id: "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+    timeout: 15000
+- takeScreenshot: ozk/39-cami-1b-pencere
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+- extendedWaitUntil:
+    visible:
+      id: "izin-ayar-satiri"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ozk/39-cami-1c-ikinci-adim
+- tapOn:
+    id: "izin-devam"
+- extendedWaitUntil:
+    visible:
+      id: "com.android.permissioncontroller:id/allow_always_radio_button"
+    timeout: 15000
+- takeScreenshot: ozk/39-cami-1d-her-zaman
+- tapOn:
+    id: "com.android.permissioncontroller:id/allow_always_radio_button"
+- back
+- takeScreenshot: ozk/39-cami-1e-onay
 - extendedWaitUntil:
     notVisible:
       id: "izin-karti-cami"
-    timeout: 10000
+    timeout: 15000
+- stopRecording
+- takeScreenshot: ozk/39-cami-1f-sonra
 - tapOn:
     text: "(Açın|Turn on|Erişim verin|Grant access)"
 - extendedWaitUntil:
