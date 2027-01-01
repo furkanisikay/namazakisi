@@ -40,7 +40,7 @@ Ne zaman okunur: `.github/workflows` düzenlerken, PR birleştirirken/release be
 
 ## EAS / Play gönderimi (`expo-build.yml`)
 - **Sürüm hattı `expo-build.yml`'i dalın ucuyla değil sürüm ETİKETİYLE tetikler:** uçtan derlenen Play paketi araya giren birleştirmeyi notunda yazmadan taşır. Etiket koşuları tek sıradadır (`concurrency`), eski sürüm yenisinin üstüne yazmaz. Nöbetçi: `yayinHatti.test.ts`.
-- **Play'de bir edit kaydedilince açık öbür edit'ler silinir** ("This Edit has been deleted"): telefon ve saat aynı anda yüklenir → `play-magaza.js` işi yeni edit'le yeniden dener (`play-tekrar.js`).
+- **Play'de bir edit kaydedilince açık öbür edit'ler silinir** ("This Edit has been deleted"): telefon ve saat aynı anda yüklenir → `play-magaza.js` işi yeni edit'le yeniden dener (`play-tekrar.js`). Telefonun olağan yolu `eas submit` bu korumanın dışındadır; aynı hatayla düşerse yalnız düşen iş yeniden başlatılır.
 - **Eşzamanlılık grubunda `queue: max` durur:** GitHub varsayılan olarak grup başına bir bekleyen koşu tutar ve yenisi gelince onu iptal eder; buradaki koşuların girdileri farklıdır (iOS, yalnız gönderim, saat/TV), biri ötekinin yerini tutmaz. `cancel-in-progress: true` ile birlikte kullanılamaz. `ci.yml`'de gerekmez (sonraki koşu öncekinin commit'lerini kapsar). `actionlint` 1.7.12 anahtarı tanımaz, uyarısı yanlıştır.
 - **iOS teslim kapısı:** `build_ios` istenip paket üretilmediyse iş düşer; EAS kuyruğunda bekleyen build yalnız uyarıdır. Özetin TestFlight satırı gönderim adımının gerçek sonucundan yazılır.
 - **`node_modules` önbellek anahtarı `patches/**`'i de içerir:** önbellek tutunca `npm ci` ile `postinstall: patch-package` de atlanır, yalnız yaması değişen dal eski yamayla derlenirdi.
