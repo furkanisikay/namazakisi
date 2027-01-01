@@ -28,7 +28,8 @@ struct DesteKarti: View {
                     .font(SaatYaziTipi.stil(.headline))
                     .foregroundStyle(renk)
                     .widgetAccentable()
-                Text(timerInterval: min(simdi, bitis)...bitis, countsDown: true)
+                // Birimli ("23 dk, 29 sn"): "23:29" kartta gunun saati saniliyordu.
+                Text(max(simdi, bitis), style: .relative)
                     .font(SaatYaziTipi.stil(.title2, tasarim: .rounded).weight(.semibold))
                     .monospacedDigit()
                 Text(alt).font(SaatYaziTipi.stil(.caption2)).opacity(0.85)
@@ -38,11 +39,15 @@ struct DesteKarti: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if dugme {
                 Button(intent: SaatNiyeti(kildim)) {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 20, weight: .bold))
-                        .foregroundStyle(Color(.sRGB, red: 0.02, green: 0.13, blue: 0.04))
-                        .frame(width: 44, height: 44)
-                        .background(Color(.sRGB, red: 0.4, green: 0.73, blue: 0.42), in: Circle())
+                    // Yazisiz onay isareti "kilindi" gibi okunuyordu.
+                    VStack(spacing: 1) {
+                        Image(systemName: "checkmark").font(.system(size: 16, weight: .bold))
+                        Text(SaatDili.vakit.kildim).font(SaatYaziTipi.stil(.caption2).weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                    .foregroundStyle(Color(.sRGB, red: 0.02, green: 0.13, blue: 0.04))
+                    .padding(.horizontal, 4)
+                    .frame(width: 52, height: 46)
+                    .background(Color(.sRGB, red: 0.4, green: 0.73, blue: 0.42), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .parmakKisayolu()

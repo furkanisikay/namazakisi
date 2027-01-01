@@ -222,6 +222,7 @@ struct SahneYazisi: View {
             .foregroundStyle(renk)
             .lineLimit(satir)
             .minimumScaleFactor(0.45)
+            .shadow(color: .black.opacity(0.55), radius: 2.5) // yazi minare ve kubbenin onune gelir
     }
 }
 
