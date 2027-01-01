@@ -2,7 +2,7 @@ import subprocess,sys,csv,io,collections
 from PIL import Image,ImageOps
 im=Image.open(sys.argv[1]).convert('L'); g=collections.OrderedDict()
 def oku(r,tur):
-    r.save('/tmp/ocr.png'); t=subprocess.run(['tesseract','/tmp/ocr.png','-','-l','tur','--psm','11','tsv'],capture_output=True,text=True).stdout
+    r.save('/tmp/ocr.png'); t=subprocess.run(['tesseract','/tmp/ocr.png','-','-l','tur','--psm','11','tsv'],capture_output=True,text=True,errors='replace').stdout
     sat=collections.OrderedDict()
     for w in csv.DictReader(io.StringIO(t),delimiter='\t',quoting=csv.QUOTE_NONE):
         if w['text'].strip() and float(w['conf'])>25: sat.setdefault((w['block_num'],w['par_num'],w['line_num']),[]).append((int(w['left']),int(w['top']),int(w['width']),int(w['height']),w['text']))

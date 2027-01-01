@@ -3,8 +3,8 @@ const U = process.argv[2]; const kosul = (c, a) => execFileSync(c, a, { encoding
 const sim = (...a) => { try { return kosul('xcrun', ['simctl', ...a]); } catch (e) { if (a[0] === 'terminate') return ''; throw e; } }; const bekle = (s) => new Promise((r) => setTimeout(r, s * 1000));
 let n = 10;
 const agac = () => { let v = []; try { v = JSON.parse(kosul('idb', ['ui', 'describe-all', '--udid', U])); } catch (e) { console.log('AGAC?', e.message.slice(0, 200)); } return v.filter((q) => q.AXLabel || q.AXValue).map((q) => ({ x: q.frame.x + q.frame.width / 2, y: q.frame.y + q.frame.height / 2, m: String(q.AXLabel || q.AXValue).replace(/\n/g, ' ') })); };
-let goz = true;
-const oku = () => { sim('io', U, 'screenshot', '/tmp/k.png'); if (goz) { try { return execFileSync('python3', ['deneme/ocr.py', '/tmp/k.png'], { encoding: 'utf8' }).split('\n').filter(Boolean).map((l) => { const [, x, y, m] = l.match(/^(\S+) (\S+) (.*)$/); return { x: +x / 3, y: +y / 3, m }; }); } catch (e) { goz = false; console.log('GOZ?', String(e.stderr || e.message).slice(0, 600)); } } return agac(); };
+const ocr = () => { try { return execFileSync('python3', ['deneme/ocr.py', '/tmp/k.png'], { encoding: 'utf8' }).split('\n').filter(Boolean).map((l) => { const [, x, y, m] = l.match(/^(\S+) (\S+) (.*)$/); return { x: +x / 3, y: +y / 3, m }; }); } catch (e) { console.log('GOZ?', String(e.stderr || e.message).slice(-300)); return []; } };
+const oku = () => { sim('io', U, 'screenshot', '/tmp/k.png'); return [...agac(), ...ocr()]; };
 const kare = (ad, o = oku()) => { const y = `cikti/${n++}-${ad}`; fs.copyFileSync('/tmp/k.png', `${y}.png`); fs.writeFileSync(`${y}.txt`, o.map((q) => `${q.x | 0},${q.y | 0} ${q.m}`).join('\n')); return o; };
 const tap = (x, y) => kosul('idb', ['ui', 'tap', String(Math.round(x)), String(Math.round(y)), '--udid', U]);
 const gorun = async (re, sn = 40) => { for (let i = 0; i < sn / 2; i++) { const a = oku().filter((q) => re.test(q.m)); if (a.length) return a; await bekle(1.5); } return null; };
@@ -35,10 +35,10 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
   const AYETVAR = () => oku().some((q) => /^Ayet$|, Ayet$/.test(q.m));
   await blok('kestirmeler-ilk', async () => { await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); if (ON7) await dok('surdur', /Sürdür/, 220, 890); await don('uygulama'); });
   await blok('uygulamadan', async () => {
-    await adim('ayarlar', /^Ayarlar$/, /nün ayeti/i, { son: true }); await bekle(3);
+    await adim('ayarlar', /^Ayarlar(, tab|$)/, /nün ayeti/i, { son: true }); await bekle(3);
     await adim('ayet-ekrani', /nün ayeti|^.*suresi, \d+\. ayet/i, /Kilit ekran/i, { sn: 40 });
-    await adim('panel', /Kilit ekran/i, /^Ekleyin$/, { sn: 20 }); kare('PANEL');
-    await adim('paylasim', /^Ekleyin$/, /Kestirmeler|AirDrop|Kopyala/i); await bekle(4); const o = kare('PAYLASIM');
+    await adim('panel', /Kilit ekran/i, /^Ekleyin/, { sn: 20 }); kare('PANEL');
+    await adim('paylasim', /^Ekleyin/, /Kestirmeler|AirDrop|Kopyala/i); await bekle(4); const o = kare('PAYLASIM');
     const k = o.filter((q) => /^Kestirmeler$/.test(q.m) && q.y > 500).pop(); console.log('PAYLASIMDA KESTIRMELER', !!k, k && [k.x | 0, k.y | 0]);
     if (k) { tap(k.x, k.y - 40); await dene('uygulamadan'); }
   });
@@ -51,8 +51,9 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
     } else { await adim('saat', /Günün belirli/, null); await adim('hemen', /Hemen Çalıştır/, null); await adim('sonraki', /^Sonraki$/, null); await adim('sec', /^Ayet$/, null); kare('son'); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar2'); }
   });
   await blok('calistir', async () => {
-    await don('panele-donus2'); if (!(await adim('calistir', /^İzin verin$/, /Allow|İzin Ver$/, { son: true, sn: 15 }))) await ac('shortcuts://run-shortcut?name=Ayet', /./, 'calis-adres');
-    for (let i = 0; i < 4; i++) { const o = oku().filter((q) => /^Allow$|^İzin Ver$/.test(q.m)).pop(); console.log('IZIN', i, !!o); tap(o ? o.x : 321, o ? o.y : 175); await bekle(5); kare('izin' + i); }
+    await don('panele-donus2'); if (!(await adim('calistir', /^İzin verin/, null, { son: true }))) await ac('shortcuts://run-shortcut?name=Ayet', /./, 'calis-adres');
+    for (const [i, x, y] of [[0, 320, 175], [1, 320, 151], [2, 220, 556]]) { tap(x, y); await bekle(7); kare('izin' + i); }
+    await don('ikinci-oncesi'); await adim('ikinci', /^İzin verin/, null, { son: true }); await bekle(6); kare('ikinci-sonra');
     await bekle(8); kare('calis-bitti'); dugme('HOME'); await bekle(3); dugme('LOCK'); await bekle(3); dugme('LOCK'); await bekle(4); kare('son-kilit');
   });
 })();
