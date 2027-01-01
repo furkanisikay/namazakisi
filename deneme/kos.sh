@@ -31,7 +31,7 @@ for f in ('WorkflowKit','WorkflowUI','ActionKit'):
     for l,v in oku(p).items():
       if isinstance(v,dict): H.setdefault(l,{}).update(v)
   for k,v in H.get('tr',{}).items():
-    if isinstance(v,str) and len(v)<60 and re.search(r'nizlemeyi G|Kestirme Yarat|lem Aray|Kilitli Ekran|Hemen Çal|^Sonraki$',v): print('CUMLE',f,json.dumps([k,{l:x.get(k) for l,x in H.items()}],ensure_ascii=False))
+    if isinstance(v,str) and len(v)<60 and (re.search(r'WFWallpaper',k) or re.search(r'nizlemeyi G|Kestirme Yarat|lem Aray|Kilitli Ekran|Hemen Çal|^Sonraki$',v)): print('CUMLE',f,json.dumps([k,{l:x.get(k) for l,x in H.items()}],ensure_ascii=False))
 D
 echo "== SIMULATOR"
 UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];print([c["udid"] for k in sorted(d) if "iOS" in k for c in d[k] if c["name"].endswith("Pro Max")][-1])')
@@ -49,7 +49,7 @@ node scripts/simulator-tohumla.js "$(xcrun simctl get_app_container $UDID $B dat
 xcrun swiftc -O -o /tmp/metin-bul scripts/simulator-metin-bul.swift
 idb connect $UDID
 (cd cikti && python3 -m http.server 8123 >/dev/null 2>&1 &)
-node deneme/akis.js $UDID
+xcrun simctl io $UDID recordVideo --codec h264 --force cikti/kayit.mp4 & KP=$!; node deneme/akis.js $UDID; kill -INT $KP; wait $KP
 DB=$(find "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data" -iname 'Shortcuts.sqlite' | head -1)
 python3 - "$DB" <<'P'
 import sqlite3,sys,plistlib,json
@@ -64,5 +64,5 @@ for t in ('ZTRIGGEREVENT','ZTRIGGER','ZSHORTCUTRUNEVENT'):
   except Exception as e: print(e)
 P
 mkdir -p cikti/poster; PB="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data"; find "$PB" -ipath '*poster*' -type f -size +20k \( -iname '*.heic' -o -iname '*.png' -o -iname '*.jp*g' -o -iname '*.plist' -o -iname '*.layerStack*' \) -mmin -40 | tee cikti/poster/liste.txt | head -60 | nl | while read i f; do cp "$f" "cikti/poster/$i-$(basename "$f")"; done; for f in cikti/poster/*.[hH][eE][iI][cC]; do sips -s format png "$f" --out "$f.png" >/dev/null 2>&1; done
-xcrun simctl spawn $UDID log show --last 25m --style compact --predicate 'subsystem BEGINSWITH "com.apple.shortcuts" OR process == "siriactionsd" OR process == "BackgroundShortcutRunner"' 2>/dev/null | gzip > cikti/kestirme-gunluk.txt.gz
+xcrun simctl spawn $UDID log show --last 12m --style compact --predicate 'subsystem BEGINSWITH "com.apple.shortcuts" OR process == "siriactionsd" OR process == "BackgroundShortcutRunner"' 2>/dev/null | gzip > cikti/kestirme-gunluk.txt.gz
 exit 0
