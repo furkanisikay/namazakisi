@@ -4,7 +4,7 @@
 
 <!-- OTOMATIK bölgeler (OTOMATIK:BASLA … OTOMATIK:BITIR) scripts/belgeleri-guncelle.js ile kaynaktan üretilir; elle düzenlemeyin. -->
 <!-- OTOMATIK:BASLA rozetler -->
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.101.1-2e7d32.svg) ![Lisans](https://img.shields.io/badge/license-GPLv3-blue.svg) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Wear%20OS%20%7C%20watchOS-lightgrey.svg) ![Çevrimdışı](https://img.shields.io/badge/mode-Offline%20First-green.svg)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.102.0-2e7d32.svg) ![Lisans](https://img.shields.io/badge/license-GPLv3-blue.svg) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Wear%20OS%20%7C%20watchOS-lightgrey.svg) ![Çevrimdışı](https://img.shields.io/badge/mode-Offline%20First-green.svg)
 <!-- OTOMATIK:BITIR rozetler -->
 
 Namaz Akışı, internet bağlantısına ihtiyaç duymadan namaz vakitlerini takip etmenizi, kaza namazlarınızı kaydetmenizi ve ibadet istikrarınızı korumanızı sağlayan modern, açık kaynaklı bir mobil uygulamadır.
@@ -17,7 +17,7 @@ Namaz Akışı, internet bağlantısına ihtiyaç duymadan namaz vakitlerini tak
   <a href="https://apps.apple.com/tr/app/id6813061360"><img alt="App Store'dan indirin" height="40" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
 </p>
 
-Kaynak koddaki sürüm: **0.101.1** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
+Kaynak koddaki sürüm: **0.102.0** · Mağazada: Google Play: **0.73.0** · App Store: **0.73.0**
 <!-- OTOMATIK:BITIR magaza -->
 
 ## 📸 Ekran Görüntüleri
@@ -383,6 +383,7 @@ Bu proje, ticari bir kaygı güdülmeden, **"Sadaka-i Cariye"** niyetiyle geliş
 ### 🆕 Son Eklenenler
 
 <!-- OTOMATIK:BASLA yenilikler -->
+- **Alt kattaki mescidi telefonunuz tanır** — Aynı binada mescide indiğinizi ofisinizden ayırt eder. Haritada yerinizi ekleyin, içindeyken bir kez dokunun. <sub>Android · 0.102.0</sub>
 - **Camiden çıkınca "Kıldınız mı?" diye sorar** — Vakit yakınında bir camide birkaç dakika kalınca sessiz bir bildirim gelir, çıkınca kılıp kılmadığınızı sorar. "Kıldım"a basmanız yeter, uygulama açılmaz. <sub>iOS · 0.96.0</sub>
 - **Bize yazın** — İsteğinizi ya da yaşadığınız sorunu tek sayfadan iletin. Neyin gideceğini görür, istemediğinizi çıkarırsınız. <sub>Android · iOS · 0.102.0</sub>
 - **Cuma hutbesi telefonunuzda** — Diyanet’in haftalık hutbesi gelir, internetsiz okunur. Öne çıkan sözlerini kart kart görürsünüz. <sub>Android · iOS · 0.96.0</sub>
@@ -390,11 +391,11 @@ Bu proje, ticari bir kaygı güdülmeden, **"Sadaka-i Cariye"** niyetiyle geliş
 - **Vakit kaçınca size göre bir yol önerir** — İşaretlerinize bakar, işinize yarayacak bir özellik varsa haftada en çok bir kez önerir. <sub>Android · iOS · 0.94.0</sub>
 - **Vakit dünyayı dolaşıp size geliyor** — Telefonunuzun ana ekranına ekleyebileceğiniz yeni kutuda, vaktin dünyada nereye ulaştığını ve size ne kadar kaldığını görürsünüz. <sub>Android · iOS · 0.93.0</sub>
 - **Yolda, sahurda ve kıblede yanınızda** — Başka şehirde vaktin ne kadar değiştiğini söyler, sahurda teheccüdü hatırlatır, kıbleye baktığınızda bekler. <sub>Android · iOS · 0.88.0</sub>
-- **İşaretlemeyi unuttuğunuz vakit serinizi bozmaz** — Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler. <sub>Android · iOS · 0.82.0</sub>
 
 <details>
-<summary>Diğer 52 özellik</summary>
+<summary>Diğer 53 özellik</summary>
 
+- **İşaretlemeyi unuttuğunuz vakit serinizi bozmaz** — Kıldığınız ama işaretlemediğiniz vakti ertesi gün öğle girene kadar işaretleyebilirsiniz. Seriniz o zamana kadar bekler. <sub>Android · iOS · 0.82.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Bildirimin yanında o vaktin gökyüzü durur. Basılı tutunca kart açılır, asıl haber büyük yazılır. <sub>iOS · 0.87.0</sub>
 - **Bildirimleriniz vaktin gökyüzüyle geliyor** — Her bildirimde vaktin adı ve kalan süre büyük yazılır, yanında o vaktin gökyüzü durur. Ne olduğunu okumadan anlarsınız. <sub>Android · 0.84.0</sub>
 - **Bayram namazı, teravih ve teşrik tekbiri vaktinde karşınızda** — Günü gelince ana ekranda görünürler. Dokununca nasıl kılındığını ya da ne söylendiğini görürsünüz. <sub>Android · iOS · 0.82.0</sub>

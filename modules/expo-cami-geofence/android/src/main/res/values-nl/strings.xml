@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Gebed</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı zet het aan tijdens de khutba van Djoemoe\'a, in de moskee of wanneer een gebedstijd begint</string>
+
+    <string name="camigeofence_tanit_govde">Tik één keer als u binnen bent, dan leert uw telefoon de ruimte.</string>
+    <string name="camigeofence_eylem_icindeyim">Ik ben nu binnen</string>
+    <string name="camigeofence_eylem_icinde_degilim">Ik ben niet binnen</string>
+    <string name="camigeofence_tanindi_baslik">%1$s herkend</string>
+    <string name="camigeofence_tanindi_govde">U kunt uw telefoon in uw zak stoppen.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s niet herkend</string>
+    <string name="camigeofence_taninmadi_govde">Zet wifi aan en probeer het opnieuw.</string>
 </resources>

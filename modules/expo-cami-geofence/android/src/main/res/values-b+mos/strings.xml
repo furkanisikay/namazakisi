@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Pʋʋsgo</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı pakda-a Arzũma kʋʋtbã wakatẽ, miisrẽ maa pʋʋsg wakat sã n ta</string>
+
+    <string name="camigeofence_tanit_govde">Dig-y vugr y sẽn be pʋgẽ wã, tɩ y telefõ wã bãng roogã.</string>
+    <string name="camigeofence_eylem_icindeyim">M bee pʋgẽ masã</string>
+    <string name="camigeofence_eylem_icinde_degilim">M ka be pʋgẽ ye</string>
+    <string name="camigeofence_tanindi_baslik">B bãnga %1$s</string>
+    <string name="camigeofence_tanindi_govde">Y tõe n ninga telefõ wã y gɩfẽ.</string>
+    <string name="camigeofence_taninmadi_baslik">B ka bãng %1$s ye</string>
+    <string name="camigeofence_taninmadi_govde">Yo-y Wi-Fi, la y leb n mak.</string>
 </resources>

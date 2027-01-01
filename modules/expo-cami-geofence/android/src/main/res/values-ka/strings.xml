@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">ლოცვა</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı რთავს პარასკევის ხუტბის დროს, მეჩეთში ან ლოცვის დროის დადგომისას</string>
+
+    <string name="camigeofence_tanit_govde">შიგნით ყოფნისას ერთხელ შეეხეთ, რომ ტელეფონმა ოთახი ისწავლოს.</string>
+    <string name="camigeofence_eylem_icindeyim">ახლა შიგნით ვარ</string>
+    <string name="camigeofence_eylem_icinde_degilim">შიგნით არ ვარ</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: ამოცნობილია</string>
+    <string name="camigeofence_tanindi_govde">შეგიძლიათ ტელეფონი ჯიბეში ჩაიდოთ.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: ვერ ამოიცნო</string>
+    <string name="camigeofence_taninmadi_govde">ჩართეთ Wi-Fi და ხელახლა სცადეთ.</string>
 </resources>

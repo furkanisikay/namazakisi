@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Salah</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı bật chế độ này trong bài khutbah Jumu’ah, tại Masjid hoặc khi vào giờ Salah</string>
+
+    <string name="camigeofence_tanit_govde">Chạm một lần khi bạn ở bên trong để điện thoại ghi nhớ phòng.</string>
+    <string name="camigeofence_eylem_icindeyim">Tôi đang ở bên trong</string>
+    <string name="camigeofence_eylem_icinde_degilim">Tôi không ở bên trong</string>
+    <string name="camigeofence_tanindi_baslik">Đã nhận ra %1$s</string>
+    <string name="camigeofence_tanindi_govde">Bạn có thể cất điện thoại vào túi.</string>
+    <string name="camigeofence_taninmadi_baslik">Không nhận ra %1$s</string>
+    <string name="camigeofence_taninmadi_govde">Bật Wi-Fi rồi thử lại.</string>
 </resources>

@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Намаз</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı аны жума кутбасында, мечитте же намаз убактысы киргенде күйгүзөт</string>
+
+    <string name="camigeofence_tanit_govde">Ичинде болгондо бир жолу басыңыз, телефонуңуз бөлмөнү үйрөнөт.</string>
+    <string name="camigeofence_eylem_icindeyim">Азыр ичиндемин</string>
+    <string name="camigeofence_eylem_icinde_degilim">Ичинде эмесмин</string>
+    <string name="camigeofence_tanindi_baslik">%1$s таанылды</string>
+    <string name="camigeofence_tanindi_govde">Телефонуңузду чөнтөгүңүзгө салсаңыз болот.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s таанылган жок</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi’ды күйгүзүп, кайра аракет кылыңыз.</string>
 </resources>

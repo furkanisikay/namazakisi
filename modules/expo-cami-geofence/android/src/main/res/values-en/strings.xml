@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Prayer</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı turns it on during the Jumu\'ah sermon, at the mosque or when a prayer time begins</string>
+
+    <string name="camigeofence_tanit_govde">Tap once while you’re inside so your phone learns the room.</string>
+    <string name="camigeofence_eylem_icindeyim">I’m inside now</string>
+    <string name="camigeofence_eylem_icinde_degilim">I’m not inside</string>
+    <string name="camigeofence_tanindi_baslik">%1$s recognised</string>
+    <string name="camigeofence_tanindi_govde">You can put your phone in your pocket.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s not recognised</string>
+    <string name="camigeofence_taninmadi_govde">Turn on Wi-Fi, then try again.</string>
 </resources>

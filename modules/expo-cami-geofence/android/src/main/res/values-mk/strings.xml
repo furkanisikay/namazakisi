@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Намаз</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı го вклучува за време на џума-хутбата, во џамија или кога ќе настапи времето за намаз</string>
+
+    <string name="camigeofence_tanit_govde">Допрете еднаш кога сте внатре за телефонот да ја научи просторијата.</string>
+    <string name="camigeofence_eylem_icindeyim">Сега сум внатре</string>
+    <string name="camigeofence_eylem_icinde_degilim">Не сум внатре</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: препознаено</string>
+    <string name="camigeofence_tanindi_govde">Можете да го ставите телефонот во џеб.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: не е препознаено</string>
+    <string name="camigeofence_taninmadi_govde">Вклучете Wi-Fi, па обидете се повторно.</string>
 </resources>

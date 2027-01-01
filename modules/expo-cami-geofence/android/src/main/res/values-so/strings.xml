@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Salaad</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı wuxuu shidaa inta lagu jiro khudbadda Jimce, masjidka ama marka waqti salaadeed galo</string>
+
+    <string name="camigeofence_tanit_govde">Taabo hal mar marka aad gudaha joogto si uu telefoonku u barto qolka.</string>
+    <string name="camigeofence_eylem_icindeyim">Hadda gudaha ayaan joogaa</string>
+    <string name="camigeofence_eylem_icinde_degilim">Gudaha ma joogo</string>
+    <string name="camigeofence_tanindi_baslik">%1$s waa la aqoonsaday</string>
+    <string name="camigeofence_tanindi_govde">Telefoonka jeebka waad gelin kartaa.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s lama aqoonsan</string>
+    <string name="camigeofence_taninmadi_govde">Shid Wi-Fi, ka dib isku day mar kale.</string>
 </resources>

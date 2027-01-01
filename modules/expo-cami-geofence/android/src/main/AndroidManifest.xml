@@ -4,7 +4,11 @@
   <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
   <!-- Yeniden başlatmada geofence + mod planı geri kurulur (CamiYenidenKurucu). -->
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-  <!-- Konum izinleri (FINE + BACKGROUND) uygulama manifestinde zaten var; yeni izin YOK. -->
+  <!-- Hassas algılama: çevredeki ağların izini okumak ve tarama istemek (normal izinler;
+       tarama ayrıca konum izni ister). Ağ adı kaydedilmez, hiçbir şey telefondan çıkmaz. -->
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+  <!-- Konum izinleri (FINE + BACKGROUND) uygulama manifestinde zaten var. -->
 
   <application>
     <!-- Geofence olayları + camide üst süre alarmı. Karar burada (goAsync). FGS YOK. -->

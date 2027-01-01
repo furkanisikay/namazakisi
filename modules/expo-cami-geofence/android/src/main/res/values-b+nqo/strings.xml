@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">ߛߊߟߌ</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı ߓߍ߫ ߊ߬ ߘߊߦߟߍ߬ ߛߌ߬ߣߌ߲߬ߟߏ߲ ߥߊߖߎߟߌ ߥߊ߯ߕߌ߫߸ ߕߌ߲ߓߌߘߌ߲ߘߊ ߟߊ߫ ߥߟߊ߫ ߣߌ߫ ߛߊߟߌ ߥߊ߯ߕߌ߫ ߛߋߙߊ</string>
+
+    <string name="camigeofence_tanit_govde">ߊߟߎ߫ ߦߋ߫ ߞߣߐ߫ ߕߎ߬ߡߊ ߡߍ߲ ߘߌ߯߸ ߊ߬ ߘߌߜߌ߫ ߛߌߢߊ߫ ߞߋߟߋ߲߫.</string>
+    <string name="camigeofence_eylem_icindeyim">ߒ ߦߋ߫ ߞߣߐ߫ ߕߊ߲߬</string>
+    <string name="camigeofence_eylem_icinde_degilim">ߒ ߕߍ߫ ߞߣߐ߫</string>
+    <string name="camigeofence_tanindi_baslik">%1$s ߡߊߟߐ߲ߣߍ߲߫</string>
+    <string name="camigeofence_tanindi_govde">ߊߟߎ߫ ߘߌ߫ ߛߋ߫ ߜߋߟߋ߲ߜߋߟߋ߲ ߘߏ߲߬ ߠߊ߫ ߓߌ߬ߟߌ ߘߐ߫.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s ߡߊ߫ ߡߊߟߐ߲߫</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi ߟߊߞߊ߬ ߸ ߊߟߎ߫ ߦߋ߫ ߊ߬ ߡߊߝߍߣߍ߲߫ ߕߎ߲߯.</string>
 </resources>

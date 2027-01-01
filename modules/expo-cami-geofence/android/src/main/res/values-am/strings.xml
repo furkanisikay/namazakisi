@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">ሶላት</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı በጁሙዓ ኹጥባ ጊዜ፣ መስጂድ ውስጥ ሲሆኑ ወይም የሶላት ሰዓት ሲገባ ያበራዋል</string>
+
+    <string name="camigeofence_tanit_govde">ውስጥ ሲሆኑ አንድ ጊዜ ይንኩ፣ ስልክዎ ክፍሉን ይማራል።</string>
+    <string name="camigeofence_eylem_icindeyim">አሁን ውስጥ ነኝ</string>
+    <string name="camigeofence_eylem_icinde_degilim">ውስጥ አይደለሁም</string>
+    <string name="camigeofence_tanindi_baslik">%1$s ታውቋል</string>
+    <string name="camigeofence_tanindi_govde">ስልክዎን ኪስዎ ውስጥ ማስገባት ይችላሉ።</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s አልታወቀም</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
 </resources>

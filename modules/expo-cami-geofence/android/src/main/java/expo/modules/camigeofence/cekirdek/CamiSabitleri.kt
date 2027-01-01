@@ -46,6 +46,7 @@ object CamiSabitleri {
     const val CAMIDE_CUMA_AZAMI_DK = 150L
 
     const val KAPI_ONCE_DK = 20L
+    const val KAPI_CUMA_ONCE_DK = 90L
 
     // Güven puanı (Faz 2) — JS: GUVEN_* / HIZ_* / SORU_AZAMI_DK
     const val GUVEN_EZAN_ONCE_DK = 10L

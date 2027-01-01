@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Preghiera</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı la attiva durante il sermone del venerdì, in moschea o all’inizio di un orario di preghiera</string>
+
+    <string name="camigeofence_tanit_govde">Tocchi una volta quando è all’interno, così il telefono impara la stanza.</string>
+    <string name="camigeofence_eylem_icindeyim">Sono dentro adesso</string>
+    <string name="camigeofence_eylem_icinde_degilim">Non sono dentro</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: luogo riconosciuto</string>
+    <string name="camigeofence_tanindi_govde">Può mettere il telefono in tasca.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: luogo non riconosciuto</string>
+    <string name="camigeofence_taninmadi_govde">Attivi il Wi-Fi, poi riprovi.</string>
 </resources>

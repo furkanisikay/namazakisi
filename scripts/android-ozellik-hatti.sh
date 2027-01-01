@@ -382,6 +382,11 @@ hazirlik_uygula() {
       saat_kur "$(TZ=Europe/Istanbul node -e 'const g=require("./scripts/ozellik-tohum-verisi").kocGunu(process.argv[1]),i=(n)=>String(n).padStart(2,"0");console.log(i(g.getMonth()+1)+i(g.getDate())+"0830"+g.getFullYear())' "$varyant")"
       ;;
     sahur-ani|sehir-ani) ;;
+    mescit-ani)
+      # Hafta ici ogle vakti: tanitilan yerde durum hemen acilir.
+      saat_kur 010613252027
+      adb emu sensor set pressure 1013.25
+      ;;
     gunun-ayeti-cihaz|ayet-ikisi|ayet-bilgi)
       # Kilit ekrani karesi icin tus kilidi (kaydirma) acik olmali; emulator imajinda kapali olabilir.
       adb shell locksettings set-disabled false >/dev/null 2>&1 || true
@@ -579,6 +584,12 @@ hazirlik_bitir() {
         sleep 3
         kare "$CIKIS/${PROFIL}-$2/38-$varyant-kuruldu.png"
         adb shell input keyevent KEYCODE_HOME || true
+      fi
+      saati_geri_al
+      ;;
+    mescit-ani)
+      if [ "$2" != koyu ]; then
+        bash scripts/android-mescit-ani.sh "$PAKET" "$CIKIS/${PROFIL}-$2" 010615452027 || echo "UYARI: hassas algilama beklendigi gibi degil"
       fi
       saati_geri_al
       ;;

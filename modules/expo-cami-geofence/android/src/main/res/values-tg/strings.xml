@@ -32,4 +32,12 @@
 
     <string name="camigeofence_mod_kural_adi">Намоз</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı онро ҳангоми хутбаи ҷумъа, дар масҷид ё ҳангоми расидани вақт фаъол мекунад</string>
+
+    <string name="camigeofence_tanit_govde">Вақте дарун ҳастед, як бор пахш кунед, то телефон утоқро омӯзад.</string>
+    <string name="camigeofence_eylem_icindeyim">Ҳоло дарунам</string>
+    <string name="camigeofence_eylem_icinde_degilim">Дарун нестам</string>
+    <string name="camigeofence_tanindi_baslik">%1$s шинохта шуд</string>
+    <string name="camigeofence_tanindi_govde">Метавонед телефонро ба ҷайб гузоред.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s шинохта нашуд</string>
+    <string name="camigeofence_taninmadi_govde">Wi-Fi-ро фаъол кунед, баъд аз нав кӯшиш кунед.</string>
 </resources>

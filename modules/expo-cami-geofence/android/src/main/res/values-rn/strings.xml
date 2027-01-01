@@ -31,4 +31,12 @@
 
     <string name="camigeofence_mod_kural_adi">Isengesho</string>
     <string name="camigeofence_mod_tetik_aciklama">Namaz Akışı iburafungura mu gihe ca khutba ya Ijuma, ku musigiti canke iyo igihe c’isengesho kigeze</string>
+
+    <string name="camigeofence_tanit_govde">Mukande rimwe muri imbere kugira telefone yige icumba.</string>
+    <string name="camigeofence_eylem_icindeyim">Ndi imbere ubu</string>
+    <string name="camigeofence_eylem_icinde_degilim">Sindi imbere</string>
+    <string name="camigeofence_tanindi_baslik">%1$s: harabonetse</string>
+    <string name="camigeofence_tanindi_govde">Murashobora gushira telefone mu mufuko.</string>
+    <string name="camigeofence_taninmadi_baslik">%1$s: ntiharabonetse</string>
+    <string name="camigeofence_taninmadi_govde">Mwatse Wi-Fi, maze musubire mugerageze.</string>
 </resources>
