@@ -71,7 +71,7 @@ node scripts/simulator-tohumla.js "$(xcrun simctl get_app_container $UDID $B dat
 xcrun swiftc -O -o /tmp/metin-bul scripts/simulator-metin-bul.swift; xcrun simctl io $UDID screenshot /tmp/k.png; /tmp/metin-bul /tmp/k.png | head -5; sw_vers; /tmp/metin-bul /tmp/k.png | head -3
 idb connect $UDID
 xcrun -sdk iphonesimulator clang -fobjc-arc -fmodules -arch arm64 -mios-simulator-version-min=17.0 -framework Foundation deneme/sor.m -o /tmp/sor && codesign -s - -f /tmp/sor && xcrun simctl spawn $UDID /tmp/sor "$PWD/cikti/ayet.shortcut" > cikti/sor.txt 2>&1; grep -vE '^  ' cikti/sor.txt | tail -40
-(cd cikti && python3 -m http.server 8123 >/dev/null 2>&1 &)
+cp deneme/dosya/ayet.shortcut cikti/imzali.shortcut; (cd deneme/dosya && python3 -m http.server 8123 >/dev/null 2>&1 &)
 xcrun simctl io $UDID recordVideo --codec h264 --force cikti/kayit.mp4 & KP=$!; node deneme/akis.js $UDID; kill -INT $KP; wait $KP
 DB=$(find "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data" -iname 'Shortcuts.sqlite' | head -1)
 python3 - "$DB" <<'P'

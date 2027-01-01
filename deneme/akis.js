@@ -28,16 +28,18 @@ const AYET = /ayeti g.rseli/i, DUVAR = /Foto.raf.n. Ayarla/i, ARA = /lem Aray/i;
   const sur = (y1, y2) => kosul('idb', ['ui', 'swipe', '220', String(y1), '220', String(y2), '--duration', '0.5', '--udid', U]);
   const uzun = (x, y) => kosul('idb', ['ui', 'tap', String(x), String(y), '--duration', '1.8', '--udid', U]);
   const dok = async (ad, re, x, y) => { const o = oku().filter((q) => re && re.test(q.m))[0]; tap(o ? o.x : x, o ? o.y : y); console.log('dok', ad, o ? o.m : 'konumla', o ? o.x | 0 : x, o ? o.y | 0 : y); await bekle(6); kare(ad); return !!o; };
-  const dur = async () => { sim('terminate', U, 'com.apple.shortcuts'); await bekle(3); for (const b of ['siriactionsd', 'BackgroundShortcutRunner']) { try { kosul('xcrun', ['simctl', 'spawn', U, 'killall', '-9', b]); } catch { try { kosul('pkill', ['-9', '-f', `RuntimeRoot.*${b}`]); } catch { console.log('durmadi', b); } } } await bekle(4); };
-  await blok('hazir', async () => {
+  const EKLE = /Kestirme Ekle|Kestirmeyi Ekle/; let eklendi = false;
+  const dene = async (ad) => { await bekle(6); let o = kare(ad); if (!o.some((q) => EKLE.test(q.m))) { sur(800, 300); await bekle(2); o = kare(ad + '-alt'); } if (!eklendi && o.some((q) => EKLE.test(q.m))) { await dok(ad + '-ekle', EKLE, 220, 890); await bekle(4); kare(ad + '-eklendi'); eklendi = true; console.log('EKLENDI', ad); } else { const k = o.find((q) => /^(Tamam|Bitti)$/.test(q.m)); if (k) { tap(k.x, k.y); await bekle(3); } } };
+  await blok('ice-aktar', async () => {
     await ac('shortcuts://', /Kestirmeler|Sürdür/, 'arsiv'); await dok('surdur', /Sürdür/, 220, 890);
-    await ac('shortcuts://create-automation', /Kestirme|Otomasyon/, 'otomasyon'); await dok('duzenle', /^Düzenle$/, 372, 84); await bekle(2);
-    await dok('oto', /tomasyon$/, 92, 606); await dok('saatli', /belirli bir saat/, 220, 214); await dok('kapat', null, 40, 84); await bekle(3);
-    await dur(); console.log(execFileSync('python3', ['deneme/tohum.py', U, 't'], { encoding: 'utf8' }));
-    await ac('shortcuts://', /Kestirme/, 'hazir-arsiv'); await ac('shortcuts://open-shortcut?name=Yeni%20Kestirme', /Kestirme/, 'hazir-ac'); await dok('hazir-duzenle', /^Düzenle$/, 372, 84); await bekle(3); kare('hazir-islemler');
-    await ac('shortcuts://automations', /Otomasyon/, 'hazir-otomasyonlar');
-    await ac('shortcuts://run-shortcut?name=Yeni%20Kestirme', /./, 'hazir-calis'); for (let i = 0; i < 4; i++) { await bekle(6); kare('hazir-calis' + i); }
-    for (const re of [/^(İzin Ver|Her Zaman İzin Ver|Sürdür)$/]) if (oku().some((q) => re.test(q.m))) { await dok('hazir-izin', re, 294, 604); await bekle(8); kare('hazir-izin2'); }
-    dugme('HOME'); await bekle(3); dugme('LOCK'); await bekle(3); dugme('LOCK'); await bekle(4); kare('hazir-kilit');
+    await ac('shortcuts://import-shortcut?url=http%3A%2F%2Flocalhost%3A8123%2Fayet.shortcut&name=G%C3%BCn%C3%BCn%20ayeti', /./, 'url'); await dene('url2');
+    const h = `${process.env.HOME}/Library/Developer/CoreSimulator/Devices/${U}/data/tmp/Günün ayeti.shortcut`; fs.copyFileSync('deneme/dosya/ayet.shortcut', h);
+    try { sim('openurl', U, 'file://' + encodeURI(h)); await dene('dosya'); } catch (e) { console.log('DUSTU dosya', e.message.slice(0, 200)); }
+    await ac('http://localhost:8123/ayet.shortcut', /./, 'safari'); await dok('safari-indir', /İndir/, 300, 540); await bekle(4); kare('safari-indi'); await dok('safari-ok', null, 40, 900); kare('safari-ok2');
+  });
+  await blok('sonra', async () => {
+    await ac('shortcuts://', /Kestirme/, 'liste'); await ac('shortcuts://automations', /Otomasyon/, 'otomasyonlar'); await dok('ac-anahtar', null, 390, 265); await bekle(3); kare('anahtar-acik');
+    for (const ad of ['G%C3%BCn%C3%BCn%20ayeti', 'ayet']) { await ac('shortcuts://run-shortcut?name=' + ad, /./, 'calis'); for (let i = 0; i < 2; i++) { await bekle(4); kare('calis' + i); } if (oku().some((q) => /^Allow$|İzin Ver$/.test(q.m))) { await dok('izin', /^Allow$|^İzin Ver$/, 320, 176); await bekle(8); kare('izin-sonra'); if (oku().some((q) => /^Allow$|İzin Ver$/.test(q.m))) { await dok('izin2', /^Allow$|^İzin Ver$/, 320, 176); await bekle(8); kare('izin-sonra2'); } break; } }
+    await bekle(6); dugme('HOME'); await bekle(3); dugme('LOCK'); await bekle(3); dugme('LOCK'); await bekle(4); kare('son-kilit');
   });
 })();
