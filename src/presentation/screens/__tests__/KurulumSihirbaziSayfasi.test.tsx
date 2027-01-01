@@ -139,6 +139,14 @@ describe('KurulumSihirbaziSayfasi', () => {
         expect(muhafizEylemi()).toBeUndefined();
     });
 
+    it('adres sorgusu hiç yanıt vermezse kurulum beklemez, konum adsız kurulur', async () => {
+        (Location.reverseGeocodeAsync as jest.Mock).mockReturnValue(new Promise(() => undefined));
+        const e = await kur();
+        await bas(e, 'konum-bul');
+        await waitFor(() => e.getByTestId('haber-verin'), { timeout: 8000 });
+        expect(e.getByTestId('vakit-ogle')).toBeTruthy();
+    }, 15000);
+
     it('"Haber verin": Normal düzey, gece sessiz, sesli rıza YOK; bayrak en son; seccadeden girilir', async () => {
         const e = await kur();
         await haberSorusunaGit(e);
@@ -184,6 +192,7 @@ describe('KurulumSihirbaziSayfasi', () => {
         await waitFor(() => expect(navigation.replace).toHaveBeenCalled());
         expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
         expect(muhafizEylemi()?.payload?.aktif).toBe(false);
+        expect(AsyncStorage.setItem).toHaveBeenCalledWith('@namaz_akisi/kurulum_onarim_erteleme', expect.stringContaining('bildirimIzni'));
         await waitFor(() => expect(mockBant).toHaveBeenCalled(), { timeout: 3000 });
         mockDispatch.mockClear();
         await act(async () => {

@@ -52,6 +52,7 @@ import {
 } from '../../core/constants/UygulamaSabitleri';
 import { yerAdi } from '../../core/konum/yerAdi';
 import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
+import { ADRES_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
 /**
  * ESKİ arka plan konum görevi adı.
@@ -374,7 +375,7 @@ export async function yeniKonumuUygula(
     // takvimi önerisi yeni ülkede hiç çıkmaz; yokluğunda koordinattan bulunur).
     let ulkeKodu: string | undefined;
     try {
-        const adresler = await Location.reverseGeocodeAsync(adresSorguKoordinati(yeniLat, yeniLng));
+        const adresler = await zamanAsimiyla(Location.reverseGeocodeAsync(adresSorguKoordinati(yeniLat, yeniLng)), ADRES_ZAMAN_ASIMI_MS);
         if (adresler && adresler.length > 0) {
             const adres = adresler[0];
             gpsAdres = { semt: '', ...yerAdi(adres) };

@@ -54,7 +54,7 @@ import { useMetin } from '../hooks/useMetin';
 import { bicim, metin, sayili } from '../../core/dil/aktifDil';
 import { yerAdi } from '../../core/konum/yerAdi';
 import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
-import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
+import { ADRES_ZAMAN_ASIMI_MS, GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
 /**
  * Bildirim modalı durumu — Alert.alert yerine tema-uyumlu BildirimModali ile gösterilir.
@@ -313,7 +313,7 @@ const KonumAyarlariIcerik: React.FC = () => {
             let ulkeKodu: string | undefined;
 
             try {
-                const adres = (await Location.reverseGeocodeAsync(adresSorguKoordinati(koordinatlar.lat, koordinatlar.lng)))?.[0];
+                const adres = (await zamanAsimiyla(Location.reverseGeocodeAsync(adresSorguKoordinati(koordinatlar.lat, koordinatlar.lng)), ADRES_ZAMAN_ASIMI_MS))?.[0];
                 if (adres) {
                     gpsAdres = { semt: '', ...yerAdi(adres) };
                     if (adres.isoCountryCode && /^[A-Z]{2}$/.test(adres.isoCountryCode)) ulkeKodu = adres.isoCountryCode;

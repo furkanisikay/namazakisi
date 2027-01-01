@@ -58,7 +58,7 @@ import { cihazYerelAyari, DilServisi } from '../../domain/services/DilServisi';
 import { dilSeciciGorunur } from '../../core/dil/diller';
 import { yerAdi } from '../../core/konum/yerAdi';
 import { adresSorguKoordinati } from '../../core/konum/adresSorgusu';
-import { GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
+import { ADRES_ZAMAN_ASIMI_MS, GPS_ZAMAN_ASIMI_MS, zamanAsimiyla } from '../../core/utils/zamanAsimi';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'KurulumSihirbazi'>;
 
@@ -249,7 +249,7 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
             let gpsAdres = { il: '', ilce: '', semt: '' };
             let ulkeKodu: string | undefined;
             try {
-                const g = (await Location.reverseGeocodeAsync(adresSorguKoordinati(lat, lng)))[0];
+                const g = (await zamanAsimiyla(Location.reverseGeocodeAsync(adresSorguKoordinati(lat, lng)), ADRES_ZAMAN_ASIMI_MS))[0];
                 if (g) gpsAdres = { semt: '', ...yerAdi(g) };
                 ulkeKodu = g?.isoCountryCode || undefined;
             } catch (error) {
@@ -370,6 +370,8 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
                 await hatirlatmalariYaz(dispatch, istedi || !izinli).catch((error) =>
                     Logger.error('KurulumSihirbazi', 'Vakit bildirimi ayarı yazılamadı', error),
                 );
+                // "Şimdi değil" cevabı ana ekranda sayılır: izin kartı aynı şeyi hemen yeniden sormaz.
+                if (!istedi) await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.KURULUM_ONARIM_ERTELEME, JSON.stringify({ bildirimIzni: Date.now() }));
                 // Bayrak EN SON: yarıda kalan kurulum bir sonraki açılışta yeniden sorulsun.
                 await AsyncStorage.setItem(DEPOLAMA_ANAHTARLARI.ILK_KURULUM_TAMAMLANDI, 'true');
                 if (seccade.current) await seccadedenGir(seccade.current.poz());

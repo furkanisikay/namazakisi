@@ -19,6 +19,7 @@ import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import { konumDegistiUygula } from '../KonumDegisikligiServisi';
 import { konumDegisimBildirimiGonder } from '../KonumBildirimServisi';
+import { ADRES_ZAMAN_ASIMI_MS } from '../../../core/utils/zamanAsimi';
 
 jest.mock('../KonumBildirimServisi', () => ({
     konumDegisimBildirimiGonder: jest.fn(() => Promise.resolve()),
@@ -644,7 +645,7 @@ describe('Arka Plan Bolge Gorevi (defineTask callback)', () => {
     beforeEach(() => jest.replaceProperty(Platform, 'OS', 'android'));
     // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
     beforeEach(() => {
-        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void, ms?: number) => { if (ms !== ADRES_ZAMAN_ASIMI_MS) fn(); return 0; }) as never);
     });
     afterEach(() => jest.mocked(setTimeout).mockRestore());
 
@@ -1068,7 +1069,7 @@ describe('Otomatik konum degisikligi bildirimi', () => {
     beforeEach(() => jest.replaceProperty(Platform, 'OS', 'android'));
     // Celisen olcumde yeniden deneme beklemesi testte beklenmez.
     beforeEach(() => {
-        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void, ms?: number) => { if (ms !== ADRES_ZAMAN_ASIMI_MS) fn(); return 0; }) as never);
     });
     afterEach(() => jest.mocked(setTimeout).mockRestore());
 
@@ -1148,7 +1149,7 @@ describe('Otomatik konum degisikligi bildirimi', () => {
 
 describe('iPhone: cami bildirimi takipten bagimsiz', () => {
     beforeEach(() => {
-        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void) => { fn(); return 0; }) as never);
+        jest.spyOn(global, 'setTimeout').mockImplementation(((fn: () => void, ms?: number) => { if (ms !== ADRES_ZAMAN_ASIMI_MS) fn(); return 0; }) as never);
         jest.clearAllMocks();
         jest.replaceProperty(Platform, 'OS', 'ios');
         (Location.startGeofencingAsync as jest.Mock).mockResolvedValue(undefined);
