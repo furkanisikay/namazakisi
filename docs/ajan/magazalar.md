@@ -15,5 +15,6 @@ Ne zaman okunur: Huawei AppGallery, Samsung Galaxy Store gibi Google Play dış�
 
 ## Mağaza şartları
 - **Huawei AppGallery:** kişi hesabı açılır; kimlik + banka belgesi, ad Latin harfleriyle. Gizlilik adresi, yaş anketi ve arka plan konumunun gerekçesi istenir. Kurallar: https://developer.huawei.com/consumer/en/doc/50140
+- **Huawei gönderimi:** `huawei-magaza.yml` sürümün GitHub APK'sını ve notunu taslağa yazar; `incelemeye` işaretlenirse incelemeye de gider. Elle başlar: her birleştirme sürüm kestiği için kendiliğinden gönderim bağlanmaz. Gizli değerler `HUAWEI_CLIENT_ID`, `HUAWEI_CLIENT_SECRET`, `HUAWEI_APP_ID` (kayıttan sonra, AppGallery Connect API istemcisinden). Uygulama kaydını ve ilk gönderimi API yapamaz. Gerçek hesapla denenmedi. Nöbetçi: `huaweiGonder.test.ts`.
 - **Samsung Galaxy Store:** ücretsiz uygulama için de ticari satıcı statüsü ister; kişiye verilip verilmediği belgelerde çelişkili.
 - **Amazon Appstore** telefonlarda kapandı (Ağustos 2025), yalnız Fire TV ve tablet. **RuStore** ve **vivo** kişi kabul etmiyor. **F-Droid** `play-services-*` içeren paketi almaz, ayrı derleme çeşidi gerekir. **IzzyOnDroid** boyut sınırı (~30 MB) yüzünden uygun değil.
