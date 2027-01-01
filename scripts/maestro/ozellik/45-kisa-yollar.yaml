@@ -7,11 +7,9 @@ appId: com.furkanisikay.namazakisi
 ---
 - runFlow: _ayarlar.yaml
 - extendedWaitUntil:
-    visible:
-      id: "sistem-durumu-cipi"
+    visible: "(Pil ayarlarını açın|Open battery settings)"
     timeout: 15000
-- tapOn:
-    id: "sistem-durumu-cipi"
+- tapOn: "(Pil ayarlarını açın|Open battery settings)"
 - extendedWaitUntil:
     visible:
       id: "pil-rehberi"
