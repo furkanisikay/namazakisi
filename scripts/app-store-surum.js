@@ -18,7 +18,8 @@
  *   surum acar (releaseType onceki surumden). "Yenilikler" metnini
  *   docs/app-store/surum-notlari.md > ## App Store > #### X.Y.Z kod blogundan
  *   yazar. Inceleme iletisim bilgisi yeni surume TASINMAZ; onceki surumunkini
- *   kopyalar (degerler loga YAZILMAZ — depo herkese acik).
+ *   kopyalar (degerler loga YAZILMAZ — depo herkese acik). Nota magaza-metinleri.md
+ *   > "İnceleme notu" konum izni paragrafini ekler.
  * build-bagla: o surumun en yeni build'i VALID olana kadar bekler, ihracat
  *   uyumlulugunu (usesNonExemptEncryption=false) yazar ve surume baglar.
  * incelemeye-gonder: eksik var mi denetler, sonra reviewSubmission olusturup
@@ -49,6 +50,8 @@ const INCELEME_ALANLARI = [
     'notes',
 ];
 
+const KONUM_NOTU_BASI = 'Namaz Akışı asks for "Always" location';
+
 const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
 
 function argumanlar() {
@@ -78,6 +81,22 @@ function surumNotu(surum) {
     const metin = m[1].trim();
     if (metin.length > 4000) throw new Error('Not 4000 karakteri asiyor (' + metin.length + ').');
     return metin;
+}
+
+/** magaza-metinleri.md > "## İnceleme notu" alintisi, tek satir paragraf. */
+function konumNotu(md = fs.readFileSync(path.join(KOK, 'docs/app-store/magaza-metinleri.md'), 'utf8')) {
+    const bolum = md.split(/^## /m).find((b) => b.startsWith('İnceleme notu'));
+    const metin = ((bolum || '').match(/^>.*$/gm) || []).map((s) => s.replace(/^> ?/, '').trim()).join(' ');
+    if (!metin.startsWith(KONUM_NOTU_BASI)) throw new Error('magaza-metinleri.md icinde konum izni inceleme notu yok.');
+    return metin;
+}
+
+/** Nottaki eski konum paragrafini gunceliyle degistirir, sahibin yazdigi gerisine dokunmaz. */
+function notaKonumEkle(not, konum) {
+    const kalan = (not || '').split(/\n{2,}/).filter((p) => p.trim() && !p.startsWith(KONUM_NOTU_BASI));
+    const yeni = [...kalan, konum].join('\n\n');
+    if (yeni.length > 4000) throw new Error('Inceleme notu 4000 karakteri asiyor (' + yeni.length + ').');
+    return yeni;
 }
 
 async function surumler() {
@@ -225,6 +244,7 @@ async function duzenlenebilirSurum(sv) {
 
 async function surumHazirla(a) {
     const dilNotu = yerelNotlari(surumNotu(a.surum), a.surum); // magazaya dokunmadan once denetlenir
+    const konum = konumNotu();
     const sv = await surumler();
     const onceki = sv.find((s) => !DUZENLENEBILIR.includes(s.attributes.appStoreState));
     let hedef = await duzenlenebilirSurum(sv);
@@ -293,6 +313,16 @@ async function surumHazirla(a) {
         console.log(
             '  inceleme detayi ' + kaynakSurum.attributes.versionString + ' surumunden kopyalandi (' + Object.keys(attributes).join(', ') + ')'
         );
+    }
+
+    const detay = await incelemeDetayi(hedef.id);
+    const notes = notaKonumEkle(detay.attributes.notes, konum);
+    if (notes !== detay.attributes.notes) {
+        const r = await api('PATCH', '/v1/appStoreReviewDetails/' + detay.id, {
+            data: { type: 'appStoreReviewDetails', id: detay.id, attributes: { notes } },
+        });
+        if (r.kod >= 300) hata('inceleme notu yazilamadi', r);
+        console.log('  inceleme notuna konum izni paragrafi yazildi');
     }
 
     for (const l of locs) console.log('  ' + l.attributes.locale + ' ekranlari: ' + JSON.stringify(await ekranSayilari(l.id)));
@@ -643,7 +673,9 @@ async function ulkelerAc() {
     await ulkeler();
 }
 
-(async () => {
+module.exports = { konumNotu, notaKonumEkle };
+
+const calistir = async () => {
     kimlikDenetle();
     const a = argumanlar();
     const islemler = {
@@ -659,7 +691,11 @@ async function ulkelerAc() {
     const f = islemler[a.islem];
     if (!f) throw new Error('Bilinmeyen islem: ' + a.islem + ' (' + Object.keys(islemler).join(', ') + ')');
     await f(a);
-})().catch((e) => {
-    console.error('HATA', e.message);
-    process.exit(1);
-});
+};
+
+if (require.main === module) {
+    calistir().catch((e) => {
+        console.error('HATA', e.message);
+        process.exit(1);
+    });
+}
