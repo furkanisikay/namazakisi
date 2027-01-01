@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu ekber</string>
+    <string name="rehber_not">Diňe öwrenmek üçin. Ekrandaky ymama eýerip namaz okalmaýar.</string>
+    <string name="ezan">Azan</string>
+    <string name="ezan_sorusu">Wagt girende azan aýdylsynmy?</string>
+    <string name="ezan_yazi">Diňe ýazgy</string>
+    <string name="ezan_cami">Metjit sesi</string>
+    <string name="ezan_yakin">Ýakyn ses</string>
+    <string name="ezan_sabah_notu">Ertir namazynda ses çykmaýar, sözleri ýazylýar.</string>
+    <string name="oruc_soru">Ertir agyz beklejekmi?</string>
+    <string name="oruc_niyet">Alla razylygy üçin oraza tutmaga niýet etdim</string>
+    <string name="ezber">Süre ýatlamak</string>
+    <string name="ezber_hafiz">Kary okaýar</string>
+    <string name="ezber_sira">Nobat sizde</string>
 </resources>

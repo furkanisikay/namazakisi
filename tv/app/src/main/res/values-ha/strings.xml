@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Don koyo ne kawai. Kada ku yi salla bayan limamin da ke kan allo.</string>
+    <string name="ezan">Kiran salla</string>
+    <string name="ezan_sorusu">A kunna kiran salla idan lokaci ya yi?</string>
+    <string name="ezan_yazi">Rubutu kawai</string>
+    <string name="ezan_cami">Sautin masallaci</string>
+    <string name="ezan_yakin">Murya ta kusa</string>
+    <string name="ezan_sabah_notu">Babu sauti da Asuba, ana rubuta kalmomin.</string>
+    <string name="oruc_soru">Za ku yi azumi gobe?</string>
+    <string name="oruc_niyet">Na yi niyyar yin azumi saboda Allah</string>
+    <string name="ezber">Haddar sura</string>
+    <string name="ezber_hafiz">Alaramma yana karatu</string>
+    <string name="ezber_sira">Lokacinku ne</string>
 </resources>

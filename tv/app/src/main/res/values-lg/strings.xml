@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Kya kuyiga kwokka. Temusaalira mabega wa imaamu ali ku ssikiriini.</string>
+    <string name="ezan">Okwaziina</string>
+    <string name="ezan_sorusu">Okwaziina kuwulirwe ng’ekiseera kituuse?</string>
+    <string name="ezan_yazi">Biwandiiko byokka</string>
+    <string name="ezan_cami">Eddoboozi ly’omu muzikiti</string>
+    <string name="ezan_yakin">Eddoboozi ery’okumpi</string>
+    <string name="ezan_sabah_notu">Ku Subuhi tewaba ddoboozi, ebigambo biwandiikibwa.</string>
+    <string name="oruc_soru">Munaasiiba enkya?</string>
+    <string name="oruc_niyet">Nnuuyidde okusiiba ku lwa Allah</string>
+    <string name="ezber">Okukwata ssuula</string>
+    <string name="ezber_hafiz">Omusomi asoma</string>
+    <string name="ezber_sira">Lwammwe</string>
 </resources>

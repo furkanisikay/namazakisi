@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">ছুবহানাল্লাহ</string>
     <string name="tesbih_elhamdulillah">আলহামদুলিল্লাহ</string>
     <string name="tesbih_allahuekber">আল্লাহু আকবৰ</string>
+    <string name="rehber_not">কেৱল শিকিবৰ বাবে। পৰ্দাৰ ইমামৰ পিছত নামাজ নপঢ়িব।</string>
+    <string name="ezan">আজান</string>
+    <string name="ezan_sorusu">নামাজৰ সময় হ’লে আজান বজোৱা হ’বনে?</string>
+    <string name="ezan_yazi">কেৱল লিখা</string>
+    <string name="ezan_cami">মছজিদৰ শব্দ</string>
+    <string name="ezan_yakin">ওচৰৰ মাত</string>
+    <string name="ezan_sabah_notu">ফজৰত শব্দ নহয়, কথাবোৰ লিখা হ’ব।</string>
+    <string name="oruc_soru">আপুনি কাইলৈ ৰোজা ৰাখিবনে?</string>
+    <string name="oruc_niyet">মই আল্লাহৰ বাবে ৰোজা ৰখাৰ নিয়ত কৰিলোঁ</string>
+    <string name="ezber">চূৰা মুখস্থ</string>
+    <string name="ezber_hafiz">ক্বাৰীয়ে পঢ়ি আছে</string>
+    <string name="ezber_sira">এতিয়া আপোনাৰ পাল</string>
 </resources>

@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Barittoh dibuk. Iskiriinil yan Imaam lakal masallatina.</string>
+    <string name="ezan">Adan</string>
+    <string name="ezan_sorusu">Wakti culek adan yaabbantoo?</string>
+    <string name="ezan_yazi">Kutbe dibuk</string>
+    <string name="ezan_cami">Masgidih xongolo</string>
+    <string name="ezan_yakin">Xayih xongolo</string>
+    <string name="ezan_sabah_notu">Subcil xongolo ma tan, qangoora tuktubeh.</string>
+    <string name="oruc_soru">Beera soomettoonuu?</string>
+    <string name="oruc_niyet">Yallah taagah soom aba niya abeh</string>
+    <string name="ezber">Suurat kafaz</string>
+    <string name="ezber_hafiz">Qaari yakriyeh</string>
+    <string name="ezber_sira">Sin maray</string>
 </resources>

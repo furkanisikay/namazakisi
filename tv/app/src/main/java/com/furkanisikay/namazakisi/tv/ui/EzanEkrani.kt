@@ -33,9 +33,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -47,6 +44,7 @@ import com.furkanisikay.namazakisi.tv.cekirdek.Bicim
 import com.furkanisikay.namazakisi.tv.cekirdek.Ezan
 import com.furkanisikay.namazakisi.tv.cekirdek.EzanSecimi
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
+import com.furkanisikay.namazakisi.tv.cekirdek.cumlelerine
 import com.furkanisikay.namazakisi.tv.veri.OkumaDeposu
 import com.furkanisikay.namazakisi.tv.veri.RehberSesi
 import kotlinx.coroutines.delay
@@ -83,11 +81,11 @@ fun EzanOkuma(secim: EzanSecimi, vakit: Vakit, halkali: Boolean, modifier: Modif
     val cumle = dilimler[sira].cumle
     val anlam = when (cumle) {
         0 -> soz("rehber.sayfa.anlam.tekbir")
-        1 -> stringResource(R.string.ezan_sehadet1)
-        2 -> stringResource(R.string.ezan_sehadet2)
+        1, 2 -> soz("rehber.sayfa.anlam.sehadet")
         3 -> stringResource(R.string.haydi_namaza)
-        4 -> stringResource(R.string.ezan_felah)
-        5 -> stringResource(R.string.ezan_hayrun)
+        // "Namaz uykudan hayırlıdır. Haydi kurtuluşa!"
+        4 -> cumlelerine(soz(UYKUDAN)).last()
+        5 -> cumlelerine(soz(UYKUDAN)).first()
         else -> soz("rehber.sayfa.anlam.ilahYok")
     }
     Box(Modifier.fillMaxSize()) {
@@ -117,7 +115,14 @@ fun EzanOkuma(secim: EzanSecimi, vakit: Vakit, halkali: Boolean, modifier: Modif
     }
 }
 
-/** Ezandan sonra okunan dua. */
+private const val UYKUDAN = "icerik.vakitGirdi.uykudan"
+
+/** Ezandan sonra okunan dua. Anlamı yalnız bilinen çevirisi olan dillerde yazar, makineye çevirtilmez. */
+private val EZAN_DUASI_ANLAMI = mapOf(
+    "tr" to "Allah’ım! Bu eksiksiz çağrının ve kılınacak namazın Rabbi! Muhammed’e vesileyi ve fazileti ver, onu vaat ettiğin makam-ı mahmûda ulaştır.",
+    "en" to "O Allah, Lord of this perfect call and of the prayer to be offered, grant Muhammad al-wasilah and al-fadilah, and raise him to the praised station You have promised him.",
+)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EzanDuasi(dugmeler: List<Dugme>) {
@@ -125,7 +130,7 @@ fun EzanDuasi(dugmeler: List<Dugme>) {
     val odak = remember { FocusRequester() }
     IlkOdak(odak)
     Column(Modifier.fillMaxSize().padding(start = 56.dp, top = 84.dp, end = 56.dp, bottom = 35.dp)) {
-        OkumaYazisi(dua, stringResource(R.string.ezan_dua_anlam), Modifier.weight(1f).widthIn(max = 620.dp).belir(), boy = 38.sp, satir = 4)
+        OkumaYazisi(dua, EZAN_DUASI_ANLAMI[stringResource(R.string.dil_kodu)], Modifier.weight(1f).widthIn(max = 620.dp).belir(), boy = 38.sp, satir = 4)
         SahneYazisi(if (stringResource(R.string.dil_kodu) == "tr") "Buhârî, Ezân 8" else "Bukhārī, Adhān 8", 17.sp, renk = SOLUK, buyuk = false)
         Spacer(Modifier.height(14.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -148,6 +153,7 @@ fun EzanEkrani(g: PanoGirdisi, onTamam: () -> Unit, onGeri: () -> Unit) {
     BackHandler { if (asama == EzanAsamasi.SOR) onGeri() else asama = EzanAsamasi.SOR }
     Box(Modifier.fillMaxSize()) {
         Sahne(vakitSahnesi(Vakit.AKSAM, kandil = true), p.simdi)
+        if (asama == EzanAsamasi.SOR && bakilan.dosya != null) SesHalkalari()
         Box(Modifier.fillMaxSize().yaziPerdesi(if (asama == EzanAsamasi.OKU) 0f else 1f, LocalLayoutDirection.current == LayoutDirection.Rtl)) {
             when (asama) {
                 EzanAsamasi.SOR -> {
@@ -168,7 +174,8 @@ fun EzanEkrani(g: PanoGirdisi, onTamam: () -> Unit, onGeri: () -> Unit) {
                         Column(Modifier.weight(1f)) {
                             SahneYazisi(stringResource(R.string.ezan_sorusu), 62.sp, Modifier.weight(1f, fill = false).widthIn(max = 540.dp), satir = 3)
                             Spacer(Modifier.height(14.dp))
-                            SahneYazisi(stringResource(bakilan.alt), 28.sp, Modifier.widthIn(max = 480.dp).semantics { liveRegion = LiveRegionMode.Polite }, satir = 2, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
+                            // Seçilince ne göreceği: yazı seçeneğinde ezanın ilk sözü.
+                            if (bakilan != EzanSecimi.YOK) key(bakilan) { OkumaYazisi(OkumaDeposu.al(baglam).ezan[0], null, Modifier.widthIn(max = 480.dp).belir(), boy = 48.sp, satir = 1) }
                         }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             for (s in EzanSecimi.entries) SahneDugmesi(
@@ -210,14 +217,8 @@ fun EzanEkrani(g: PanoGirdisi, onTamam: () -> Unit, onGeri: () -> Unit) {
 }
 
 val EzanSecimi.ad get() = when (this) {
-    EzanSecimi.YOK -> R.string.ezan_yok
+    EzanSecimi.YOK -> R.string.ayar_kapali
     EzanSecimi.YAZI -> R.string.ezan_yazi
     EzanSecimi.CAMI -> R.string.ezan_cami
     EzanSecimi.YAKIN -> R.string.ezan_yakin
-}
-private val EzanSecimi.alt get() = when (this) {
-    EzanSecimi.YOK -> R.string.ezan_yok_alt
-    EzanSecimi.YAZI -> R.string.ezan_yazi_alt
-    EzanSecimi.CAMI -> R.string.ezan_cami_alt
-    EzanSecimi.YAKIN -> R.string.ezan_yakin_alt
 }

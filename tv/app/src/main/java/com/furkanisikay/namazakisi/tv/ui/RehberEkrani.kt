@@ -88,11 +88,7 @@ fun RehberEkrani(g: PanoGirdisi, hedef: RehberHedefi?, uzaktan: Int?, onGeri: ()
     val dil = stringResource(R.string.dil_kodu)
     val sifir = LocalRakamSifiri.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val tv = mapOf(
-        "not" to stringResource(R.string.rehber_not), "sorular" to stringResource(R.string.rehber_sorular),
-        "rekatSec" to stringResource(R.string.rehber_rekat_secin), "bastan" to stringResource(R.string.rehber_oynat),
-        "say" to stringResource(R.string.rehber_sayin), "sayilir" to stringResource(R.string.rehber_sayilir),
-    )
+    val tv = mapOf("not" to stringResource(R.string.rehber_not), "bastan" to stringResource(R.string.rehber_oynat))
     val an = panoAni(g)
     val ayarMetni = remember {
         Rehber.ayar(

@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="rehber_not">صرف سیکھنے کے لیے ہے۔ اسکرین کے امام کے پیچھے نماز نہ پڑھیں۔</string>
+    <string name="ezan">اذان</string>
+    <string name="ezan_sorusu">وقت داخل ہونے پر اذان سنائی جائے؟</string>
+    <string name="ezan_yazi">صرف تحریر</string>
+    <string name="ezan_cami">مسجد کی آواز</string>
+    <string name="ezan_yakin">قریب کی آواز</string>
+    <string name="ezan_sabah_notu">فجر میں آواز نہیں آتی، الفاظ لکھے جاتے ہیں۔</string>
+    <string name="oruc_soru">کیا آپ کل روزہ رکھیں گے؟</string>
+    <string name="oruc_niyet">نیت کی میں نے روزہ رکھنے کی، اللہ تعالیٰ کے لیے</string>
+    <string name="ezber">سورت حفظ</string>
+    <string name="ezber_hafiz">قاری پڑھ رہے ہیں</string>
+    <string name="ezber_sira">اب آپ کی باری</string>
 </resources>

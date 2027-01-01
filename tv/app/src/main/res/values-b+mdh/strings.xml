@@ -196,4 +196,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Para bu sa kapangagi. Da kanu edsambayang sa likud nu imam sa screen.</string>
+    <string name="ezan">Bang</string>
+    <string name="ezan_sorusu">Pakineg su bang amayka makawma su waktu?</string>
+    <string name="ezan_yazi">Sulat bu</string>
+    <string name="ezan_cami">Suwara sa masjid</string>
+    <string name="ezan_yakin">Masupeg a suwara</string>
+    <string name="ezan_sabah_notu">Da suwara sa Subuh, isulat su manga kadtalu.</string>
+    <string name="oruc_soru">Edpuwasa kanu namag?</string>
+    <string name="oruc_niyet">Pegniyyat aku sa edpuwasa sabap sa Allah</string>
+    <string name="ezber">Kapamemorya sa surah</string>
+    <string name="ezber_hafiz">Pembatya su qari</string>
+    <string name="ezber_sira">Seka den</string>
 </resources>

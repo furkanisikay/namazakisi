@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">ซุบฮานัลลอฮ์</string>
     <string name="tesbih_elhamdulillah">อัลฮัมดุลิลลาฮ์</string>
     <string name="tesbih_allahuekber">อัลลอฮุอักบัร</string>
+    <string name="rehber_not">เพื่อการเรียนรู้เท่านั้น อย่าละหมาดตามอิหม่ามบนหน้าจอ</string>
+    <string name="ezan">อะซาน</string>
+    <string name="ezan_sorusu">ให้เปิดเสียงอะซานเมื่อเข้าเวลาหรือไม่</string>
+    <string name="ezan_yazi">ข้อความเท่านั้น</string>
+    <string name="ezan_cami">เสียงจากมัสยิด</string>
+    <string name="ezan_yakin">เสียงใกล้</string>
+    <string name="ezan_sabah_notu">ตอนซุบฮ์จะไม่มีเสียง แต่แสดงถ้อยคำแทน</string>
+    <string name="oruc_soru">พรุ่งนี้คุณจะถือศีลอดไหม</string>
+    <string name="oruc_niyet">ฉันตั้งเนียตถือศีลอดเพื่ออัลลอฮ์</string>
+    <string name="ezber">ท่องจำซูเราะฮ์</string>
+    <string name="ezber_hafiz">กอรีกำลังอ่าน</string>
+    <string name="ezber_sira">ถึงตาคุณแล้ว</string>
 </resources>

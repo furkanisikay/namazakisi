@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">സുബ്ഹാനല്ലാഹ്</string>
     <string name="tesbih_elhamdulillah">അൽഹംദുലില്ലാഹ്</string>
     <string name="tesbih_allahuekber">അല്ലാഹു അക്ബർ</string>
+    <string name="rehber_not">പഠിക്കാൻ മാത്രം. സ്ക്രീനിലെ ഇമാമിനെ പിന്തുടർന്ന് നമസ്കരിക്കരുത്.</string>
+    <string name="ezan">ബാങ്ക്</string>
+    <string name="ezan_sorusu">സമയമാകുമ്പോൾ ബാങ്ക് കേൾപ്പിക്കണോ?</string>
+    <string name="ezan_yazi">എഴുത്ത് മാത്രം</string>
+    <string name="ezan_cami">പള്ളിയിലെ ശബ്ദം</string>
+    <string name="ezan_yakin">അടുത്തുള്ള ശബ്ദം</string>
+    <string name="ezan_sabah_notu">സുബ്ഹിക്ക് ശബ്ദമില്ല, വാക്കുകൾ എഴുതിക്കാണിക്കും.</string>
+    <string name="oruc_soru">നാളെ നോമ്പുണ്ടോ?</string>
+    <string name="oruc_niyet">അല്ലാഹുവിനു വേണ്ടി നോമ്പെടുക്കാൻ നിയ്യത്ത് ചെയ്യുന്നു</string>
+    <string name="ezber">സൂറ മനഃപാഠം</string>
+    <string name="ezber_hafiz">ഖാരിഅ് ഓതുന്നു</string>
+    <string name="ezber_sira">ഇനി നിങ്ങളുടെ ഊഴം</string>
 </resources>

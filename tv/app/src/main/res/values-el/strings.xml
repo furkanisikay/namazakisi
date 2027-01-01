@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Σουμπχαναλλάχ</string>
     <string name="tesbih_elhamdulillah">Αλχαμντουλιλλάχ</string>
     <string name="tesbih_allahuekber">Αλλάχου Άκμπαρ</string>
+    <string name="rehber_not">Μόνο για μάθηση. Μην προσεύχεστε πίσω από τον ιμάμη της οθόνης.</string>
+    <string name="ezan">Αδάν</string>
+    <string name="ezan_sorusu">Να ακούγεται το Αδάν όταν μπαίνει η ώρα;</string>
+    <string name="ezan_yazi">Μόνο κείμενο</string>
+    <string name="ezan_cami">Ήχος από το τζαμί</string>
+    <string name="ezan_yakin">Κοντινή φωνή</string>
+    <string name="ezan_sabah_notu">Στο Φατζρ δεν ακούγεται ήχος, γράφονται τα λόγια.</string>
+    <string name="oruc_soru">Θα νηστέψετε αύριο;</string>
+    <string name="oruc_niyet">Έχω πρόθεση να νηστέψω για τον Αλλάχ</string>
+    <string name="ezber">Αποστήθιση σουρών</string>
+    <string name="ezber_hafiz">Διαβάζει ο απαγγέλλων</string>
+    <string name="ezber_sira">Η σειρά σας</string>
 </resources>

@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Barachuuf qofa. Imaama fuula irra jiru duubaan hin salaatinaa.</string>
+    <string name="ezan">Azaana</string>
+    <string name="ezan_sorusu">Yeroon yoo gahe azaanni haa dhagahamuu?</string>
+    <string name="ezan_yazi">Barreeffama qofa</string>
+    <string name="ezan_cami">Sagalee masjiidaa</string>
+    <string name="ezan_yakin">Sagalee dhihoo</string>
+    <string name="ezan_sabah_notu">Fajrii irratti sagaleen hin jiru, jechoonni ni barreeffamu.</string>
+    <string name="oruc_soru">Boru ni soomtuu?</string>
+    <string name="oruc_niyet">Rabbiif soomuu niyyadheera</string>
+    <string name="ezber">Suuraa haffazuu</string>
+    <string name="ezber_hafiz">Qaariin qara\'aa jira</string>
+    <string name="ezber_sira">Dabareen keessan</string>
 </resources>

@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Sübhanəllah</string>
     <string name="tesbih_elhamdulillah">Əlhəmdülillah</string>
     <string name="tesbih_allahuekber">Allahu əkbər</string>
+    <string name="rehber_not">Öyrənmək üçündür. Ekrandakı imama uyaraq namaz qılınmaz.</string>
+    <string name="ezan">Azan</string>
+    <string name="ezan_sorusu">Vaxt girəndə azan oxunsun?</string>
+    <string name="ezan_yazi">Yalnız yazı</string>
+    <string name="ezan_cami">Məscid səsi</string>
+    <string name="ezan_yakin">Yaxın səs</string>
+    <string name="ezan_sabah_notu">Sübhdə səs çıxmır, sözləri yazılır.</string>
+    <string name="oruc_soru">Sabah oruc tutacaqsınız?</string>
+    <string name="oruc_niyet">Allah rizası üçün oruc tutmağa niyyət etdim</string>
+    <string name="ezber">Surə əzbəri</string>
+    <string name="ezber_hafiz">Qari oxuyur</string>
+    <string name="ezber_sira">Növbə sizdədir</string>
 </resources>

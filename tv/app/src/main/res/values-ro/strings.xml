@@ -201,4 +201,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Doar pentru învățare. Nu vă rugați în spatele imamului de pe ecran.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Să se audă adhanul când intră ora?</string>
+    <string name="ezan_yazi">Doar text</string>
+    <string name="ezan_cami">Sunet din moschee</string>
+    <string name="ezan_yakin">Voce apropiată</string>
+    <string name="ezan_sabah_notu">La Fajr nu se aude nimic, cuvintele sunt afișate.</string>
+    <string name="oruc_soru">Postiți mâine?</string>
+    <string name="oruc_niyet">Am intenția să postesc de dragul lui Allah</string>
+    <string name="ezber">Memorarea surelor</string>
+    <string name="ezber_hafiz">Recitatorul recită</string>
+    <string name="ezber_sira">Este rândul dvs.</string>
 </resources>

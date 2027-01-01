@@ -43,3 +43,11 @@ object Ezan {
     /** Ezan yalnız vaktin girdiği anda başlar: televizyon sonradan açılırsa geç ezan okunmaz. */
     const val BASLAMA_PAYI_MS = 90_000L
 }
+
+/** Cümle bitirenler: Latin, Çince, Arap, Hint (danda), Habeş ve Khmer noktaları. */
+private const val NOKTALAR = ".!?\u3002\uFF01\uFF1F\u06D4\u061F\u0964\u1362\u17D4"
+
+/** Noktalama ile ayrılan cümleler; her yazının kendi noktasıyla. */
+fun cumlelerine(metin: String): List<String> = Regex("[^$NOKTALAR\\n]+[$NOKTALAR]*")
+    .findAll(metin.replace(Regex("(?<=[\\u0E00-\\u0E7F]) "), "\n")) // Tayca cümleyi noktayla değil boşlukla ayırır
+    .map { it.value.trim() }.filter { it.any(Char::isLetter) }.toList()

@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">ஸுப்ஹானல்லாஹ்</string>
     <string name="tesbih_elhamdulillah">அல்ஹம்துலில்லாஹ்</string>
     <string name="tesbih_allahuekber">அல்லாஹு அக்பர்</string>
+    <string name="rehber_not">கற்றுக்கொள்ள மட்டுமே. திரையில் உள்ள இமாமைப் பின்பற்றித் தொழ வேண்டாம்.</string>
+    <string name="ezan">பாங்கு</string>
+    <string name="ezan_sorusu">நேரம் வந்ததும் பாங்கு ஒலிக்க வேண்டுமா?</string>
+    <string name="ezan_yazi">எழுத்து மட்டும்</string>
+    <string name="ezan_cami">பள்ளிவாசல் ஒலி</string>
+    <string name="ezan_yakin">அருகிலுள்ள குரல்</string>
+    <string name="ezan_sabah_notu">ஃபஜ்ரில் ஒலி வராது, சொற்கள் எழுதப்படும்.</string>
+    <string name="oruc_soru">நாளை நோன்பு வைப்பீர்களா?</string>
+    <string name="oruc_niyet">அல்லாஹ்வுக்காக நோன்பு நோற்க நிய்யத் செய்கிறேன்</string>
+    <string name="ezber">சூரா மனனம்</string>
+    <string name="ezber_hafiz">காரி ஓதுகிறார்</string>
+    <string name="ezber_sira">இப்போது உங்கள் முறை</string>
 </resources>

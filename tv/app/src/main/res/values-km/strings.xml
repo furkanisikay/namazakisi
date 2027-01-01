@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">ស៊ូប់ហាណាល់ឡោះ</string>
     <string name="tesbih_elhamdulillah">អាល់ហាំឌូលីលឡះ</string>
     <string name="tesbih_allahuekber">អល់ឡោះហ៊ូអាក់ហ្ពារ</string>
+    <string name="rehber_not">សម្រាប់រៀនប៉ុណ្ណោះ។ កុំធ្វើសឡាត់តាមអ៊ីម៉ាំនៅលើអេក្រង់។</string>
+    <string name="ezan">អាហ្សាន</string>
+    <string name="ezan_sorusu">ចាក់អាហ្សាននៅពេលចូលម៉ោងឬ?</string>
+    <string name="ezan_yazi">អក្សរប៉ុណ្ណោះ</string>
+    <string name="ezan_cami">សំឡេងពីម៉ាស្ជិត</string>
+    <string name="ezan_yakin">សំឡេងជិត</string>
+    <string name="ezan_sabah_notu">នៅស៊ូពុសគ្មានសំឡេងទេ ពាក្យត្រូវបានបង្ហាញជាអក្សរ។</string>
+    <string name="oruc_soru">ថ្ងៃស្អែក តើអ្នកបួសទេ?</string>
+    <string name="oruc_niyet">ខ្ញុំតាំងនីយ៉ាត់បួសដើម្បីអល់ឡោះ</string>
+    <string name="ezber">ទន្ទេញស៊ូរ៉ោះ</string>
+    <string name="ezber_hafiz">អ្នកសូត្រកំពុងសូត្រ</string>
+    <string name="ezber_sira">ដល់វេនអ្នក</string>
 </resources>

@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">赞主清净</string>
     <string name="tesbih_elhamdulillah">一切赞颂全归真主</string>
     <string name="tesbih_allahuekber">真主至大</string>
+    <string name="rehber_not">仅供学习。请勿跟随屏幕上的伊玛目礼拜。</string>
+    <string name="ezan">宣礼</string>
+    <string name="ezan_sorusu">礼拜时间到时播放宣礼吗？</string>
+    <string name="ezan_yazi">仅文字</string>
+    <string name="ezan_cami">清真寺的声音</string>
+    <string name="ezan_yakin">近处的声音</string>
+    <string name="ezan_sabah_notu">晨礼时不出声，只显示文字。</string>
+    <string name="oruc_soru">您明天封斋吗？</string>
+    <string name="oruc_niyet">我举意为安拉封斋</string>
+    <string name="ezber">背诵古兰经章节</string>
+    <string name="ezber_hafiz">诵读者正在诵读</string>
+    <string name="ezber_sira">轮到您了</string>
 </resources>

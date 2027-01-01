@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Bɔhimbu zuɣu kɔŋko. Di puhi ya ka doli limaam ŋun be screen ni maa.</string>
+    <string name="ezan">Jiŋli molibu</string>
+    <string name="ezan_sorusu">Saha yi paai, ka jiŋli molibu kumda?</string>
+    <string name="ezan_yazi">Sabbu kɔŋko</string>
+    <string name="ezan_cami">Jiŋli yili kukoli</string>
+    <string name="ezan_yakin">Kukoli din miri</string>
+    <string name="ezan_sabah_notu">Subaahi kukoli kani, yɛltɔɣa maa n-sabirda.</string>
+    <string name="oruc_soru">A ni lo nolɔri biɛɣuni?</string>
+    <string name="oruc_niyet">N niya n-yɛn lo nolɔri Naawuni zuɣu</string>
+    <string name="ezber">Suura gbubbu suhu ni</string>
+    <string name="ezber_hafiz">Karimba maa karimdila</string>
+    <string name="ezber_sira">A saha m-bɔŋɔ</string>
 </resources>

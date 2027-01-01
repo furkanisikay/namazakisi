@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="rehber_not">یوازې د زده کړې لپاره دی. د سکرین امام پسې لمونځ مه کوئ.</string>
+    <string name="ezan">اذان</string>
+    <string name="ezan_sorusu">چې وخت داخل شي، اذان دې واورول شي؟</string>
+    <string name="ezan_yazi">یوازې لیکنه</string>
+    <string name="ezan_cami">د جومات غږ</string>
+    <string name="ezan_yakin">نږدې غږ</string>
+    <string name="ezan_sabah_notu">په سهار کې غږ نشته، کلمې یې لیکل کېږي.</string>
+    <string name="oruc_soru">سبا روژه نیسئ؟</string>
+    <string name="oruc_niyet">ما نیت وکړ چې د الله لپاره روژه ونیسم</string>
+    <string name="ezber">د سورت حفظ</string>
+    <string name="ezber_hafiz">قاري لولي</string>
+    <string name="ezber_sira">ستاسو وار دی</string>
 </resources>

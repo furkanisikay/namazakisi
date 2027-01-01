@@ -60,6 +60,7 @@ fun HutbeEkrani(g: PanoGirdisi, rehber: (RehberHedefi) -> Unit, onGeri: () -> Un
     LaunchedEffect(Unit) { HutbeDeposu.tazele(baglam, dil) }
     val kapak = { asama = HutbeAsamasi.KAPAK }
     val h = HutbeDeposu.hutbe
+    val tamami = soz("hutbe.tamami", "sure" to Bicim.kalanDakika(h?.sayfalar().orEmpty().sumOf { it.okumaMs() }, dil)).yerelRakam()
     // Camide hutbe okunurken (öğleden beş dakika önce başlar, yarım saat sonra biter) evdeki de onu dinlesin.
     val okunuyor = p.durum.tarih.dayOfWeek == java.time.DayOfWeek.FRIDAY && p.simdi - p.durum.vakitler.ogle in -5 * DK..30 * DK
     when {
@@ -80,8 +81,8 @@ fun HutbeEkrani(g: PanoGirdisi, rehber: (RehberHedefi) -> Unit, onGeri: () -> Un
         asama == HutbeAsamasi.KAPAK -> SoruSahnesi(
             HUTBE_SAHNESI, h.baslik, "${Bicim.tarih(h.tarih, dil)}\nDiyanet İşleri Başkanlığı".yerelRakam(),
             listOfNotNull(
-                Dugme(stringResource(R.string.hutbe_oku), R.drawable.ic_ezber) { asama = HutbeAsamasi.OKU },
-                h.ses?.let { Dugme(stringResource(R.string.hutbe_dinle), R.drawable.ic_ses) { asama = HutbeAsamasi.DINLE } },
+                Dugme(tamami, R.drawable.ic_ezber) { asama = HutbeAsamasi.OKU },
+                h.ses?.let { Dugme(soz("kurulum.duzey.dinleyin"), R.drawable.ic_ses) { asama = HutbeAsamasi.DINLE } },
                 h.soru?.let { Dugme(soz("hutbe.soru"), R.drawable.ic_birlikte) { asama = HutbeAsamasi.SORU } },
                 Dugme(soz("ozelGun.nasilKilinir"), R.drawable.ic_rehber) { rehber(RehberHedefi("cuma")) },
             ),
@@ -91,13 +92,14 @@ fun HutbeEkrani(g: PanoGirdisi, rehber: (RehberHedefi) -> Unit, onGeri: () -> Un
         asama == HutbeAsamasi.DINLE -> HutbeDinleme(h, p.durum.aktif, onBitti = { asama = if (h.soru != null) HutbeAsamasi.SORU else HutbeAsamasi.KAPAK }, onGeri = kapak)
         else -> SoruSahnesi(
             HUTBE_SAHNESI, h.soru.orEmpty(), h.ayet?.let { (metin, kunye) -> "$metin\n$kunye" },
-            listOf(Dugme(stringResource(R.string.hutbe_oku), R.drawable.ic_ezber) { asama = HutbeAsamasi.OKU }, Dugme(soz("genel.ortak.kapat"), R.drawable.ic_tamam, kapak)),
+            listOf(Dugme(tamami, R.drawable.ic_ezber) { asama = HutbeAsamasi.OKU }, Dugme(soz("genel.ortak.kapat"), R.drawable.ic_tamam, kapak)),
             onGeri = kapak, ust = soz("hutbe.soru"),
         )
     }
 }
 
 private const val DK = 60_000L
+private fun Hutbe.Sayfa.okumaMs() = (metin.length * 75L).coerceAtLeast(6000)
 
 /** Sayfalar kendi ilerler; OK durdurur, sol ve sağ çevirir. */
 @Composable
@@ -109,7 +111,7 @@ private fun HutbeOkuma(h: Hutbe, onBitti: () -> Unit, onGeri: () -> Unit) {
     val s = sayfalar[i]
     LaunchedEffect(i, kendi) {
         if (!kendi) return@LaunchedEffect
-        delay((s.metin.length * 75L).coerceAtLeast(6000))
+        delay(s.okumaMs())
         if (i < sayfalar.lastIndex) i++ else onBitti()
     }
     Box(
@@ -178,7 +180,7 @@ private fun HutbeDinleme(h: Hutbe, aktif: Vakit, onBitti: () -> Unit, onGeri: ()
     }
     if (hata) return SoruSahnesi(
         HUTBE_SAHNESI, soz("hutbe.inmedi"), null,
-        listOf(Dugme(soz("ortak.tekrarDeneyin"), R.drawable.ic_ses) { deneme++ }, Dugme(stringResource(R.string.hutbe_oku), R.drawable.ic_ezber, onBitti)),
+        listOf(Dugme(soz("ortak.tekrarDeneyin"), R.drawable.ic_ses) { deneme++ }, Dugme(soz("genel.ortak.kapat"), null, onGeri)),
         onGeri = onGeri,
     )
     Box(Modifier.fillMaxSize().kumanda { if (it == Yon.TAMAM && sureSn > 0) { duruyor = !duruyor; ses.duraklat(duruyor) }; true }) {

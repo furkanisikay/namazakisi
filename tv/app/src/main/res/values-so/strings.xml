@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Waxbarasho oo keliya. Ha ku tukan imaamka shaashadda gadaashiisa.</string>
+    <string name="ezan">Aadaan</string>
+    <string name="ezan_sorusu">Ma la dhegeysiiyaa aadaanka marka waqtigu galo?</string>
+    <string name="ezan_yazi">Qoraal oo keliya</string>
+    <string name="ezan_cami">Codka masjidka</string>
+    <string name="ezan_yakin">Cod dhow</string>
+    <string name="ezan_sabah_notu">Subaxdii cod ma jiro, erayada ayaa la qoraa.</string>
+    <string name="oruc_soru">Berri ma soomaysaa?</string>
+    <string name="oruc_niyet">Waxaan niyeystay inaan Ilaahay u soomo</string>
+    <string name="ezber">Xifdinta suurad</string>
+    <string name="ezber_hafiz">Qaarigu wuu akhrinayaa</string>
+    <string name="ezber_sira">Waa markaaga</string>
 </resources>

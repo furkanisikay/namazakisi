@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">ߛߎߓߑߤ߭ߊߣߊߟߊ߫</string>
     <string name="tesbih_elhamdulillah">ߊߟߑߤ߭ߊߡߑߘߎߟߌߟߊ߫</string>
     <string name="tesbih_allahuekber">ߊߟߊߤߎ߫ ߊߞߑߓߊߙ</string>
+    <string name="rehber_not">ߞߊ߬ߙߊ߲ ߘߐߙߐ߲߫ ߠߋ߬ ߦߋ߫. ߊߟߎ߫ ߞߊߣߊ߬ ߛߊߟߌ ߞߍ߫ ߟߌߡߊߡߎ ߞߐ߫ ߡߍ߲ ߦߋ߫ ߜߍߟߎ߲ ߞߊ߲߬.</string>
+    <string name="ezan">ߛߊߟߌ ߡߊߞߟߌ</string>
+    <string name="ezan_sorusu">ߥߊ߯ߕߌ߫ ߛߋ߫ ߕߎߡߊ߸ ߛߊߟߌ ߡߊߞߟߌ ߦߋ߫ ߟߊߡߍ߲߫ ߓߊ߬؟</string>
+    <string name="ezan_yazi">ߛߓߍߟߌ ߘߐߙߐ߲߫</string>
+    <string name="ezan_cami">ߡߌ߬ߛߙߌ߬ ߞߊ߲</string>
+    <string name="ezan_yakin">ߞߊ߲߫ ߛߎߙߎ߲</string>
+    <string name="ezan_sabah_notu">ߖߍߡߎߙߍ߲߫ ߕߎߡߊ ߞߊ߲߫ ߕߍ߫ ߓߐ߫߸ ߞߎߡߊߘߋ߲ ߠߎ߬ ߦߋ߫ ߛߓߍ߫ ߟߊ߫.</string>
+    <string name="oruc_soru">ߊߟߎ߫ ߓߍ߫ ߛߎ߲߫ ߛߌ߬ߣߌ߲߬ ߓߊ߬؟</string>
+    <string name="oruc_niyet">ߒ ߓߘߊ߫ ߣߌߦߊ ߞߍ߫ ߞߊ߬ ߛߎ߲߫ ߊߟߊ߫ ߦߋ߫</string>
+    <string name="ezber">ߛߎߙߊ ߟߊߡߙߊ߫ ߛߏ߲ߞߏߡߍ ߘߐ߫</string>
+    <string name="ezber_hafiz">ߞߊ߬ߙߊ߲߬ߠߊ ߦߋ߫ ߞߊ߬ߙߊ߲߬ ߠߊ߫</string>
+    <string name="ezber_sira">ߊߟߎ߫ ߥߊ߯ߕߌ ߓߘߊ߫ ߛߋ߫</string>
 </resources>

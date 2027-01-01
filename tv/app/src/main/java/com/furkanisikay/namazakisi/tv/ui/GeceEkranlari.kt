@@ -84,7 +84,7 @@ fun TeravihEkrani(g: PanoGirdisi, rehber: (RehberHedefi) -> Unit, onGeri: () -> 
             IlkOdak(odak, bitti)
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 if (bitti) SahneDugmesi(soz("ozelGun.nasilKilinir"), R.drawable.ic_rehber, { rehber(RehberHedefi("vitir")) }, Modifier.focusRequester(odak), ana = true)
-                else SahneDugmesi(stringResource(R.string.teravih_dort), R.drawable.ic_tamam, { g.ayar.teravihYaz(gun, n + 1) }, Modifier.focusRequester(odak), ana = true)
+                else SahneDugmesi(soz("rehber.sayfa.rekatSayi", "n" to "+4").yerelRakam(), R.drawable.ic_tamam, { g.ayar.teravihYaz(gun, n + 1) }, Modifier.focusRequester(odak), ana = true)
                 if (n > 0) SahneDugmesi(soz("genel.ortak.geriAl"), null, { g.ayar.teravihYaz(gun, n - 1) })
                 SahneDugmesi(soz("genel.ortak.kapat"), null, onGeri)
             }
@@ -152,7 +152,7 @@ fun NiyetEkrani(g: PanoGirdisi, gun: LocalDate, onGeri: () -> Unit) {
     val v = remember(gun) { VakitHesabi.hesapla(g.il.lat, g.il.lng, gun, g.il.hesap) }
     val saatler = "${Vakit.IMSAK.ad(dil)} ${Bicim.saat(v.imsak, p.bolge)}, ${stringResource(R.string.imsakiye_iftar)} ${Bicim.saat(v.aksam, p.bolge)}"
     SoruSahnesi(
-        SahneTarifi(R.drawable.sahne_sahur, CanliCizim.SAHUR), stringResource(R.string.oruc_niyet), stringResource(R.string.oruc_niyet_not),
+        SahneTarifi(R.drawable.sahne_sahur, CanliCizim.SAHUR), stringResource(R.string.oruc_niyet), soz("rehber.sayfa.niyet.kalben"),
         listOf(Dugme(stringResource(R.string.tamam), R.drawable.ic_tamam, onGeri)),
         onGeri = onGeri, ust = "${Bicim.tarih(gun, dil)}. $saatler".yerelRakam(),
     )
@@ -177,7 +177,8 @@ fun YazEkrani(onGeri: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 SahneYazisi(soz("genel.ekranlar.TaniGeriBildirim"), 64.sp, satir = 2)
                 Spacer(Modifier.height(14.dp))
-                SahneYazisi(stringResource(R.string.yaz_alt), 27.sp, Modifier.weight(1f, fill = false), satir = 6, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .6f)
+                // Okutulacak yer yazıyla değil biçimle anlatılır: telefon ve kare yan yana.
+                Ikon(R.drawable.ic_telefon, ALTIN, 64.dp)
                 Spacer(Modifier.height(24.dp))
                 val odak = remember { FocusRequester() }
                 IlkOdak(odak)

@@ -5,6 +5,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -101,5 +102,21 @@ class YeniAnlarTest {
         assertTrue(Hutbe.indirilsinMi(null, saat, t("2027-01-01T10:00")))
         assertTrue(!Hutbe.indirilsinMi(cuma, 5 * saat, t("2027-01-01T10:00")))
         assertTrue(Hutbe.indirilsinMi(cuma, -1, t("2027-01-01T10:00")))
+    }
+
+    /** Telefonun sözlüğünde bir yol değişirse ekran o dilde açılırken düşer; derleyici bunu göremez. */
+    @Test
+    fun `koddaki her sozluk yolu her dilde var`() {
+        val kod = File("src/main/java").walk().filter { it.extension == "kt" }.map { it.readText() }.toList()
+        val yollar = kod.flatMap { k -> Regex("""(?:\bsoz\(|\.al\()"([a-zA-Z.]+)"""").findAll(k).map { it.groupValues[1] } }.toSet()
+        assertTrue("yollar bulunamadı", yollar.size > 30)
+        val diller = File("../../src/core/dil/paket").listFiles()!!.map { it.nameWithoutExtension } - setOf("index", "dillerArasi")
+        assertTrue(diller.size >= 78)
+        val eksik = diller.flatMap { d ->
+            val s = sozluk(d)
+            yollar.filter { runCatching { s.al(it) }.getOrNull().isNullOrBlank() }.map { "$d $it" } +
+                listOfNotNull("$d uykudan iki cümle değil".takeIf { cumlelerine(s.al("icerik.vakitGirdi.uykudan")).size != 2 })
+        }
+        assertEquals(emptyList<String>(), eksik)
     }
 }

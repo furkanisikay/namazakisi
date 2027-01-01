@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">For learning only. Do not pray behind the imam on the screen.</string>
+    <string name="ezan">Adhan</string>
+    <string name="ezan_sorusu">Play the adhan when a prayer time begins?</string>
+    <string name="ezan_yazi">Text only</string>
+    <string name="ezan_cami">From the mosque</string>
+    <string name="ezan_yakin">Close voice</string>
+    <string name="ezan_sabah_notu">No sound at Fajr; the words are shown.</string>
+    <string name="oruc_soru">Are you fasting tomorrow?</string>
+    <string name="oruc_niyet">I intend to fast for the sake of Allah</string>
+    <string name="ezber">Surah memorization</string>
+    <string name="ezber_hafiz">The reciter is reciting</string>
+    <string name="ezber_sira">Your turn</string>
 </resources>

@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Ɛyɛ adesua nko ara. Mommɔ mpae nni imam a ɔwɔ screen no so no akyi.</string>
+    <string name="ezan">Azaan</string>
+    <string name="ezan_sorusu">Berɛ no du a, yɛmmɔ Azaan no?</string>
+    <string name="ezan_yazi">Atwerɛ nko ara</string>
+    <string name="ezan_cami">Nne a ɛfiri masjid</string>
+    <string name="ezan_yakin">Nne a ɛbɛn</string>
+    <string name="ezan_sabah_notu">Fajr deɛ nne biara nni mu, yɛtwerɛ nsɛm no.</string>
+    <string name="oruc_soru">Mobɛdi buada ɔkyena?</string>
+    <string name="oruc_niyet">Masi me bo sɛ mɛdi buada ama Allah</string>
+    <string name="ezber">Sura a wosua gu tirim</string>
+    <string name="ezber_hafiz">Ɔkenkanfo no rekenkan</string>
+    <string name="ezber_sira">Mo nso mo berɛ</string>
 </resources>

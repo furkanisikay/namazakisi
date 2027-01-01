@@ -110,7 +110,7 @@ fun AyarlarEkrani(
         if (g.turkiye) AyarSatiri(Ayar.SAHUR, R.drawable.ic_sahur, stringResource(R.string.ayar_sahur), if (ayar.sahur && izinVar) stringResource(R.string.ayar_sahur_acilsin) else kapali, true) {
             if (ayar.sahur && izinVar) ayar.sahur = false else if (izinVar) { ayar.sahur = true; onSahur() } else onIzin(Izin.SAHUR)
         } else null,
-        if (g.turkiye) AyarSatiri(Ayar.ORUC, R.drawable.ic_imsakiye, stringResource(R.string.oruc_soru), if (ayar.orucSor) stringResource(R.string.oruc_sorulsun) else kapali, true) {
+        if (g.turkiye) AyarSatiri(Ayar.ORUC, R.drawable.ic_imsakiye, stringResource(R.string.oruc_soru), if (ayar.orucSor) soz("ayarlar.ozet.acik") else kapali, true) {
             ayar.orucSor = !ayar.orucSor
         } else null,
         AyarSatiri(Ayar.KIBLE, R.drawable.ic_kible, stringResource(R.string.kible), "", false) { git(Ekran.KIBLE) },

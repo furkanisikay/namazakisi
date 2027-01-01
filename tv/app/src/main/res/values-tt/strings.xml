@@ -196,4 +196,16 @@
     <string name="tesbih_subhanallah">Сөбханаллаһ</string>
     <string name="tesbih_elhamdulillah">Әлхәмдүлилләһ</string>
     <string name="tesbih_allahuekber">Аллаһу әкбәр</string>
+    <string name="rehber_not">Өйрәнү өчен генә. Экрандагы имамга ияреп намаз укылмый.</string>
+    <string name="ezan">Азан</string>
+    <string name="ezan_sorusu">Вакыт кергәч азан яңгырасынмы?</string>
+    <string name="ezan_yazi">Язу гына</string>
+    <string name="ezan_cami">Мәчет тавышы</string>
+    <string name="ezan_yakin">Якын тавыш</string>
+    <string name="ezan_sabah_notu">Иртәнге намазда тавыш чыкмый, сүзләре языла.</string>
+    <string name="oruc_soru">Иртәгә ураза тотасызмы?</string>
+    <string name="oruc_niyet">Аллаһ ризалыгы өчен ураза тотарга ният кылдым</string>
+    <string name="ezber">Сүрә ятлау</string>
+    <string name="ezber_hafiz">Кари укый</string>
+    <string name="ezber_sira">Чират сездә</string>
 </resources>

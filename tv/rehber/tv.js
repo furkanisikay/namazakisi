@@ -49,7 +49,7 @@
     $('#kah .u').textContent = id === s.id ? M.secim.simdi + (s.saat ? `, ${s.saat}` : '') : s.saatler[id] ? s.saatler[id] : '';
     $('#kah .n').textContent = konu ? (id === 'yanilma' ? M.yanilma.tek : M.secim.rukuNot) : imamli && BEY.includes(id) ? T.not : M.not[id] || AYAR.aciklama?.[id] || '';
     $('#kah .n').classList.toggle('uy', !!imamli);
-    $('#bol').innerHTML = konu ? `<div class="d" data-y="konu" data-x="${id}">${OYNAT}${id === 'yanilma' ? T.sorular : T.rekatSec}</div>` : (namOku(id), bolumler(id).join('')); siraSigdir($('#bol'));
+    $('#bol').innerHTML = konu ? `<div class="d" data-y="konu" data-x="${id}">${OYNAT}${M.dugme.basla}</div>` : (namOku(id), bolumler(id).join('')); siraSigdir($('#bol'));
   }
   let gosterilen = '';
   function goster(id, konu, hemen) { // odak gezerken figür sıraya girmesin: durunca değişir
@@ -107,7 +107,7 @@
     l.push(['yakin', IK.yakin, M.erisim.yakindan], ['yavas', IK.yavas, M.dugme.yavas, k.yavas], ['ses', k.ses ? IK.ses : IK.sessiz, k.ses ? M.dugme.sesAcik : M.dugme.sesKapali], ['cins', IK.kisi, M.dugme[k.cins === 'erkek' ? 'kadin' : 'erkek']], ['bas', IK.bas, T.bastan]);
     di = kisitla(di, 0, l.length - 1); $('#dug').innerHTML = l.map(([y, i, a, s], n) => `<div class="d${n === di ? ' od' : ''}${s ? ' se' : ''}" data-y="${y}">${i}${a}</div>`).join(''); siraSigdir($('#dug'));
   }
-  const ipucuCiz = () => { const say = H().a[H().no]?.yap === 'say'; $('#ipu').innerHTML = (say && !oynuyor() ? `<span><i>OK</i>${T.say}</span>` : `<span><i>OK</i>${oynuyor() ? M.dugme.durdur : M.dugme.oynat}</span>`) + `<span><i>${IK.yan}</i>${M.erisim.duruslar}</span><span><i>${IK.ust}</i>${M.erisim.yakindan}</span><span><i>${IK.alt}</i>${AYAR.ayarlar}</span>`; };
+  const ipucuCiz = () => { const say = H().a[H().no]?.yap === 'say'; $('#ipu').innerHTML = (say && !oynuyor() ? `<span><i>OK</i>+1</span>` : `<span><i>OK</i>${oynuyor() ? M.dugme.durdur : M.dugme.oynat}</span>`) + `<span><i>${IK.yan}</i>${M.erisim.duruslar}</span><span><i>${IK.ust}</i>${M.erisim.yakindan}</span><span><i>${IK.alt}</i>${AYAR.ayarlar}</span>`; };
   const oynuyor = () => B.classList.contains('oynuyor'), seritGoster = ms => { B.classList.add('serit'); seritSon = performance.now() + ms; };
   const parla = i => { const p = $('#parla'); p.innerHTML = i; p.classList.remove('p'); void p.offsetWidth; p.classList.add('p'); };
   function yakinSira() { const l = ['butun', 'bas', 'el', 'ayak'], k = H(), y = l[(l.indexOf(k.odak) + 1) % 4]; if (y === 'butun') $('#butun').click(); else $(`.odak [data-o=${y}]`).click(); yakinYaz(); }

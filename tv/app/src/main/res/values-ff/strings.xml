@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Ngam janngude tan. Hoto njuulee caggal imaam gonɗo e yaynirde nde.</string>
+    <string name="ezan">Ewnaango</string>
+    <string name="ezan_sorusu">So waqutu heewii, ewnaango nanee?</string>
+    <string name="ezan_yazi">Binndi tan</string>
+    <string name="ezan_cami">Daande juulirde</string>
+    <string name="ezan_yakin">Daande ɓadiinde</string>
+    <string name="ezan_sabah_notu">E subaka daande alaa, konngi ɗii mbinndetee.</string>
+    <string name="oruc_soru">On koorat janngo?</string>
+    <string name="oruc_niyet">Mi anniyiima hoorde ngam Alla</string>
+    <string name="ezber">Teskaade simoore</string>
+    <string name="ezber_hafiz">Janngoowo ina jannga</string>
+    <string name="ezber_sira">Yontii on</string>
 </resources>

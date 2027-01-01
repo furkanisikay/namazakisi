@@ -51,6 +51,7 @@ import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.Surface
 import com.furkanisikay.namazakisi.tv.R
+import com.furkanisikay.namazakisi.tv.cekirdek.EvDurumu
 import com.furkanisikay.namazakisi.tv.cekirdek.EzberSuresi
 import com.furkanisikay.namazakisi.tv.cekirdek.Vakit
 import com.furkanisikay.namazakisi.tv.cekirdek.mealAc
@@ -109,7 +110,8 @@ private fun SureSecimi(sureler: List<EzberSuresi>, onSec: (Int) -> Unit, onGeri:
     }
 }
 
-private val TURLAR = listOf(R.string.ezber_bakarak, R.string.ezber_yarim, R.string.ezber_ezberden)
+/** Bakarak, yarısı gizli, hepsi gizli. */
+private const val TUR_SAYISI = 3
 private const val EN_KISA_SIRA_MS = 3500L
 
 @Composable
@@ -138,7 +140,7 @@ private fun EzberCalisma(s: EzberSuresi, sonraki: () -> Unit, onGeri: () -> Unit
         i = yeni % s.ayetler.size
     }
     LaunchedEffect(tur, i, duruyor, hata) {
-        if (duruyor || hata || tur >= TURLAR.size) return@LaunchedEffect
+        if (duruyor || hata || tur >= TUR_SAYISI) return@LaunchedEffect
         bizde = false
         dolum.snapTo(0f)
         var bas = SystemClock.elapsedRealtime()
@@ -154,8 +156,8 @@ private fun EzberCalisma(s: EzberSuresi, sonraki: () -> Unit, onGeri: () -> Unit
         vakitSahnesi(Vakit.YATSI), soz("hutbe.inmedi"), null,
         listOf(Dugme(soz("ortak.tekrarDeneyin"), R.drawable.ic_ses) { hata = false }, Dugme(soz("genel.ortak.kapat"), null, onGeri)), onGeri = onGeri, ust = ad,
     )
-    if (tur >= TURLAR.size) return SoruSahnesi(
-        vakitSahnesi(Vakit.YATSI), stringResource(R.string.ezber_bitti), null,
+    if (tur >= TUR_SAYISI) return SoruSahnesi(
+        vakitSahnesi(Vakit.YATSI), EvDurumu.kabulDuasi(dil), null,
         listOf(
             Dugme(soz("gununAyeti.sayfa.sonraki"), R.drawable.ic_ezber, sonraki),
             Dugme(soz("ortak.tekrarDeneyin"), null) { i = 0; tur = 0 },
@@ -178,7 +180,7 @@ private fun EzberCalisma(s: EzberSuresi, sonraki: () -> Unit, onGeri: () -> Unit
         Column(Modifier.fillMaxSize().background(Color(0xA3060A1C)).padding(start = 64.dp, top = 40.dp, end = 64.dp, bottom = 32.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
                 SahneYazisi(ad, 28.sp)
-                TURLAR.forEachIndexed { k, t -> SahneYazisi(stringResource(t), 22.sp, Modifier.weight(1f, fill = false), renk = if (k == tur) ALTIN else SOLUK, buyuk = false, enKucuk = .6f) }
+                for (k in 0 until TUR_SAYISI) Box(Modifier.size(if (k == tur) 34.dp else 14.dp, 14.dp).background(if (k <= tur) ALTIN else Color(0x4DFFFFFF), CircleShape))
             }
             val ayet = s.ayetler[i]
             key(tur, i) {

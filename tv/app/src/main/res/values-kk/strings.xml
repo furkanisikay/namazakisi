@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">Субханаллаһ</string>
     <string name="tesbih_elhamdulillah">Әлхамдулилләһ</string>
     <string name="tesbih_allahuekber">Аллаһу әкбар</string>
+    <string name="rehber_not">Үйрену үшін ғана. Экрандағы имамға ұйып намаз оқылмайды.</string>
+    <string name="ezan">Азан</string>
+    <string name="ezan_sorusu">Уақыт кіргенде азан айтылсын ба?</string>
+    <string name="ezan_yazi">Тек жазу</string>
+    <string name="ezan_cami">Мешіт дауысы</string>
+    <string name="ezan_yakin">Жақын дауыс</string>
+    <string name="ezan_sabah_notu">Таңда дауыс шықпайды, сөздері жазылады.</string>
+    <string name="oruc_soru">Ертең ораза ұстайсыз ба?</string>
+    <string name="oruc_niyet">Алла разылығы үшін ораза ұстауға ниет еттім</string>
+    <string name="ezber">Сүре жаттау</string>
+    <string name="ezber_hafiz">Қари оқып жатыр</string>
+    <string name="ezber_sira">Кезек сізде</string>
 </resources>

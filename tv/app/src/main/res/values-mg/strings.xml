@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Ho an\'ny fianarana ihany. Aza manao soalat manaraka ny imam eo amin\'ny efijery.</string>
+    <string name="ezan">Azan</string>
+    <string name="ezan_sorusu">Alefa ve ny azan rehefa tonga ny fotoana?</string>
+    <string name="ezan_yazi">Soratra ihany</string>
+    <string name="ezan_cami">Feo avy amin\'ny moske</string>
+    <string name="ezan_yakin">Feo akaiky</string>
+    <string name="ezan_sabah_notu">Tsy misy feo amin\'ny Fajr, aseho an-tsoratra ny teny.</string>
+    <string name="oruc_soru">Hifady hanina ve ianao rahampitso?</string>
+    <string name="oruc_niyet">Mikasa hifady hanina ho an\'i Allah aho</string>
+    <string name="ezber">Fianarana sorata tsianjery</string>
+    <string name="ezber_hafiz">Mamaky ny qari</string>
+    <string name="ezber_sira">Anjaranao izao</string>
 </resources>

@@ -204,4 +204,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Tik mokymuisi. Nesimelskite paskui imamą ekrane.</string>
+    <string name="ezan">Azanas</string>
+    <string name="ezan_sorusu">Ar leisti azaną atėjus maldos laikui?</string>
+    <string name="ezan_yazi">Tik tekstas</string>
+    <string name="ezan_cami">Garsas iš mečetės</string>
+    <string name="ezan_yakin">Artimas balsas</string>
+    <string name="ezan_sabah_notu">Per Fadžr garso nėra, rodomi žodžiai.</string>
+    <string name="oruc_soru">Ar rytoj pasninkausite?</string>
+    <string name="oruc_niyet">Ketinu dėl Alacho pasninkauti</string>
+    <string name="ezber">Surų mokymasis atmintinai</string>
+    <string name="ezber_hafiz">Skaito karis</string>
+    <string name="ezber_sira">Jūsų eilė</string>
 </resources>

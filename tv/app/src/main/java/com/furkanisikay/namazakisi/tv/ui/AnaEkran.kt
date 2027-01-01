@@ -448,8 +448,8 @@ private fun AnYazisi(an: An, p: PanoAni, g: PanoGirdisi, yollar: AnaEkranYollari
             Column(sol.padding(top = 90.dp)) {
                 SahneYazisi(soz("rehber.sayfa.namaz.teravih"), 92.sp, Modifier.widthIn(max = 560.dp))
                 val dortluk = g.ayar.teravih(an.gun)
-                val alt = if (dortluk > 0) soz("rehber.sayfa.rekatSayi", "n" to "${dortluk * 4}/20") else if (an.ilkGece) stringResource(R.string.teravih_ilk) else null
-                if (alt != null) SahneYazisi(alt.yerelRakam(), 38.sp, Modifier.widthIn(max = 480.dp))
+                val alt = if (dortluk > 0) soz("rehber.sayfa.rekatSayi", "n" to "${dortluk * 4}/20") else soz("rehber.sayfa.not.teravih")
+                SahneYazisi(alt.yerelRakam(), 30.sp, Modifier.widthIn(max = 440.dp), satir = 4, agirlik = FontWeight.Medium, buyuk = false, enKucuk = .7f)
             }
         }
         is An.OrucSorusu -> {
@@ -513,7 +513,7 @@ private fun VakitGirdiYazisi(an: An.VakitGirdi, p: PanoAni, g: PanoGirdisi, yoll
             FlowRow(Modifier.belir(1000), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 listOfNotNull(
                     birlikte, nasil,
-                    if (g.ayar.ezanSoruldu) null else Dugme(stringResource(R.string.ezan_ac), R.drawable.ic_ses) { g.ayar.kapat(an); yollar.git(Ekran.EZAN) },
+                    if (g.ayar.ezanSoruldu) null else Dugme(stringResource(R.string.ezan), R.drawable.ic_ses) { g.ayar.kapat(an); yollar.git(Ekran.EZAN) },
                     tamam,
                 ).forEachIndexed { i, d -> SahneDugmesi(d.metin, d.ikon, d.onClick, if (i == 0) Modifier.focusRequester(odak) else Modifier, ana = i == 0) }
             }

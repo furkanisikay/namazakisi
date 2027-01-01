@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Bara för att lära. Be inte bakom imamen på skärmen.</string>
+    <string name="ezan">Böneutrop</string>
+    <string name="ezan_sorusu">Ska böneutropet höras när bönetiden börjar?</string>
+    <string name="ezan_yazi">Bara text</string>
+    <string name="ezan_cami">Från moskén</string>
+    <string name="ezan_yakin">Nära röst</string>
+    <string name="ezan_sabah_notu">Inget ljud vid Fajr, orden visas.</string>
+    <string name="oruc_soru">Fastar du i morgon?</string>
+    <string name="oruc_niyet">Jag har för avsikt att fasta för Allahs skull</string>
+    <string name="ezber">Lär dig suror utantill</string>
+    <string name="ezber_hafiz">Recitatören läser</string>
+    <string name="ezber_sira">Din tur</string>
 </resources>

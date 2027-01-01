@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Hanya untuk belajar. Jangan salat mengikuti imam di layar.</string>
+    <string name="ezan">Azan</string>
+    <string name="ezan_sorusu">Putar azan saat waktu salat masuk?</string>
+    <string name="ezan_yazi">Teks saja</string>
+    <string name="ezan_cami">Suara dari masjid</string>
+    <string name="ezan_yakin">Suara dekat</string>
+    <string name="ezan_sabah_notu">Tidak ada suara saat Subuh, lafaznya ditampilkan.</string>
+    <string name="oruc_soru">Apakah Anda berpuasa besok?</string>
+    <string name="oruc_niyet">Saya berniat berpuasa karena Allah</string>
+    <string name="ezber">Hafalan surah</string>
+    <string name="ezber_hafiz">Qari sedang membaca</string>
+    <string name="ezber_sira">Giliran Anda</string>
 </resources>

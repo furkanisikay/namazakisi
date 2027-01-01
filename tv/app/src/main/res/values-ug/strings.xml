@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">سبحان اللہ</string>
     <string name="tesbih_elhamdulillah">الحمد للہ</string>
     <string name="tesbih_allahuekber">اللہ اکبر</string>
+    <string name="rehber_not">پەقەت ئۆگىنىش ئۈچۈن. ئېكراندىكى ئىمامغا ئەگىشىپ ناماز ئوقۇلمايدۇ.</string>
+    <string name="ezan">ئەزان</string>
+    <string name="ezan_sorusu">ۋاقىت كىرگەندە ئەزان ئاڭلىتىلسۇنمۇ؟</string>
+    <string name="ezan_yazi">پەقەت يېزىق</string>
+    <string name="ezan_cami">مەسچىت ئاۋازى</string>
+    <string name="ezan_yakin">يېقىن ئاۋاز</string>
+    <string name="ezan_sabah_notu">بامداتتا ئاۋاز چىقمايدۇ، سۆزلىرى يېزىلىدۇ.</string>
+    <string name="oruc_soru">ئەتە روزا تۇتامسىز؟</string>
+    <string name="oruc_niyet">ئاللاھ رازىلىقى ئۈچۈن روزا تۇتۇشقا نىيەت قىلدىم</string>
+    <string name="ezber">سۈرە يادلاش</string>
+    <string name="ezber_hafiz">قارى ئوقۇۋاتىدۇ</string>
+    <string name="ezber_sira">نۆۋەت سىزدە</string>
 </resources>

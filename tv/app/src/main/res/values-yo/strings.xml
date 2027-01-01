@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Alhamdulillah</string>
     <string name="tesbih_allahuekber">Allahu akbar</string>
+    <string name="rehber_not">Fún ẹ̀kọ́ nìkan ni. Ẹ má kírun lẹ́yìn imam tó wà lójú ìbòjú.</string>
+    <string name="ezan">Ìpè ìrun</string>
+    <string name="ezan_sorusu">Ṣé kí ìpè ìrun dún nígbà tí àkókò bá wọlé?</string>
+    <string name="ezan_yazi">Ọ̀rọ̀ nìkan</string>
+    <string name="ezan_cami">Ohùn láti mọ́sálásí</string>
+    <string name="ezan_yakin">Ohùn tó súnmọ́</string>
+    <string name="ezan_sabah_notu">Kò sí ohùn ní Subh, a máa ń kọ àwọn ọ̀rọ̀ náà.</string>
+    <string name="oruc_soru">Ṣé ẹ máa gba ààwẹ̀ lọ́la?</string>
+    <string name="oruc_niyet">Mo ṣe àníyàn láti gba ààwẹ̀ nítorí Allāhu</string>
+    <string name="ezber">Híhá sura sórí</string>
+    <string name="ezber_hafiz">Olùkàwé ń kà á</string>
+    <string name="ezber_sira">Ó kàn yín</string>
 </resources>

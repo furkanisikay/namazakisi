@@ -198,4 +198,16 @@
     <string name="tesbih_subhanallah">Subhanallah</string>
     <string name="tesbih_elhamdulillah">Elhemdulillah</string>
     <string name="tesbih_allahuekber">Allahu ekber</string>
+    <string name="rehber_not">Tenê ji bo fêrbûnê ye. Li pey îmamê li ser ekranê nimêj nekin.</string>
+    <string name="ezan">Ezan</string>
+    <string name="ezan_sorusu">Dema wext hat bila ezan bê xwendin?</string>
+    <string name="ezan_yazi">Tenê nivîs</string>
+    <string name="ezan_cami">Dengê mizgeftê</string>
+    <string name="ezan_yakin">Dengê nêzîk</string>
+    <string name="ezan_sabah_notu">Serê sibê deng dernakeve, gotinên wê tên nivîsandin.</string>
+    <string name="oruc_soru">Hûn ê sibê bi rojî bin?</string>
+    <string name="oruc_niyet">Min niyet kir ku ji bo Xwedê rojî bigirim</string>
+    <string name="ezber">Jiberkirina sûreyan</string>
+    <string name="ezber_hafiz">Hafiz dixwîne</string>
+    <string name="ezber_sira">Dor a we ye</string>
 </resources>

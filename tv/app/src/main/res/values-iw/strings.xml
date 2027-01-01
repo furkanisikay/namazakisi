@@ -204,4 +204,16 @@
     <string name="tesbih_subhanallah">סובחאן אללה</string>
     <string name="tesbih_elhamdulillah">אלחמדוללה</string>
     <string name="tesbih_allahuekber">אללהו אכבר</string>
+    <string name="rehber_not">ללימוד בלבד. אין להתפלל אחרי האימאם שעל המסך.</string>
+    <string name="ezan">אד\'אן</string>
+    <string name="ezan_sorusu">להשמיע אד\'אן כשנכנס הזמן?</string>
+    <string name="ezan_yazi">טקסט בלבד</string>
+    <string name="ezan_cami">קול מהמסגד</string>
+    <string name="ezan_yakin">קול קרוב</string>
+    <string name="ezan_sabah_notu">בפג\'ר אין צליל, המילים מוצגות.</string>
+    <string name="oruc_soru">האם תצומו מחר?</string>
+    <string name="oruc_niyet">נתכוונתי לצום למען אללה</string>
+    <string name="ezber">שינון סורות</string>
+    <string name="ezber_hafiz">הקורא מדקלם</string>
+    <string name="ezber_sira">תורכם</string>
 </resources>

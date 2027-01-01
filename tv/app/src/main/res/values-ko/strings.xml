@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">수브하날라</string>
     <string name="tesbih_elhamdulillah">알함두릴라</string>
     <string name="tesbih_allahuekber">알라후 아크바르</string>
+    <string name="rehber_not">학습용입니다. 화면 속 이맘을 따라 예배하지 마세요.</string>
+    <string name="ezan">아잔</string>
+    <string name="ezan_sorusu">예배 시간이 되면 아잔을 들려 드릴까요?</string>
+    <string name="ezan_yazi">글자만</string>
+    <string name="ezan_cami">모스크 소리</string>
+    <string name="ezan_yakin">가까운 목소리</string>
+    <string name="ezan_sabah_notu">파즈르에는 소리 없이 글자로 표시됩니다.</string>
+    <string name="oruc_soru">내일 단식하시나요?</string>
+    <string name="oruc_niyet">알라를 위해 단식하기로 니야합니다</string>
+    <string name="ezber">수라 암송</string>
+    <string name="ezber_hafiz">낭송자가 낭송 중입니다</string>
+    <string name="ezber_sira">이제 차례입니다</string>
 </resources>

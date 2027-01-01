@@ -199,4 +199,16 @@
     <string name="tesbih_subhanallah">સુબ્હાનલ્લાહ</string>
     <string name="tesbih_elhamdulillah">અલ્હમ્દુલિલ્લાહ</string>
     <string name="tesbih_allahuekber">અલ્લાહુ અકબર</string>
+    <string name="rehber_not">ફક્ત શીખવા માટે. સ્ક્રીન પરના ઇમામની પાછળ નમાઝ ન પઢો.</string>
+    <string name="ezan">અઝાન</string>
+    <string name="ezan_sorusu">સમય થાય ત્યારે અઝાન વગાડવી?</string>
+    <string name="ezan_yazi">ફક્ત લખાણ</string>
+    <string name="ezan_cami">મસ્જિદનો અવાજ</string>
+    <string name="ezan_yakin">નજીકનો અવાજ</string>
+    <string name="ezan_sabah_notu">ફજરમાં અવાજ નથી થતો, શબ્દો લખાય છે.</string>
+    <string name="oruc_soru">આવતીકાલે રોઝો રાખશો?</string>
+    <string name="oruc_niyet">હું અલ્લાહ માટે રોઝો રાખવાની નિય્યત કરું છું</string>
+    <string name="ezber">સૂરહ હિફ્ઝ</string>
+    <string name="ezber_hafiz">કારી પઢે છે</string>
+    <string name="ezber_sira">હવે તમારો વારો</string>
 </resources>

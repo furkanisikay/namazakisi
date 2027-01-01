@@ -195,4 +195,16 @@
     <string name="tesbih_subhanallah">スブハーナッラー</string>
     <string name="tesbih_elhamdulillah">アルハムドゥリッラー</string>
     <string name="tesbih_allahuekber">アッラーフ・アクバル</string>
+    <string name="rehber_not">学習用です。画面のイマームに従って礼拝しないでください。</string>
+    <string name="ezan">アザーン</string>
+    <string name="ezan_sorusu">礼拝の時刻にアザーンを流しますか？</string>
+    <string name="ezan_yazi">文字のみ</string>
+    <string name="ezan_cami">モスクの音</string>
+    <string name="ezan_yakin">近くの声</string>
+    <string name="ezan_sabah_notu">ファジュルでは音は出ず、言葉が表示されます。</string>
+    <string name="oruc_soru">明日は断食しますか？</string>
+    <string name="oruc_niyet">アッラーのために断食するニーヤをしました</string>
+    <string name="ezber">スーラの暗記</string>
+    <string name="ezber_hafiz">読み手が朗誦中</string>
+    <string name="ezber_sira">あなたの番です</string>
 </resources>
