@@ -480,10 +480,10 @@ export const KurulumSihirbaziSayfasi: React.FC<Props> = ({ navigation }) => {
                                         key={v.ad}
                                         accessible
                                         testID={`vakit-${v.ad}`}
-                                        style={{ flexGrow: 1, minWidth: 58, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: v.siradaki ? renkler.birincil + '20' : 'transparent' }}
+                                        style={{ flexGrow: 1, minWidth: 58, alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4, borderRadius: 12, backgroundColor: v.siradaki ? renkler.birincil + '20' : 'transparent' }}
                                     >
-                                        <Text style={{ fontSize: 13, color: v.siradaki ? renkler.metin : renkler.metinIkincil }}>{m.vakit.adlar[v.ad]}</Text>
-                                        <Text style={{ marginTop: 2, fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'], color: renkler.metin }}>{v.saat}</Text>
+                                        <Text maxFontSizeMultiplier={1.6} style={{ fontSize: 13, color: v.siradaki ? renkler.metin : renkler.metinIkincil }}>{m.vakit.adlar[v.ad]}</Text>
+                                        <Text maxFontSizeMultiplier={1.6} style={{ marginTop: 2, fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'], color: renkler.metin }}>{v.saat}</Text>
                                     </View>
                                 ))}
                             </View>
