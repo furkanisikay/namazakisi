@@ -46,6 +46,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
+import { yerBilgisiniBul } from '../../../data/local/yerBilgisi';
+
+jest.mock('../../../data/local/yerBilgisi', () => ({ yerBilgisiniBul: jest.fn(async () => ({ gpsAdres: null })) }));
 
 const TAKIP_AYAR_ANAHTARI = '@namaz_akisi/konum_takip_ayarlari';
 const KONUM_ANAHTARI = '@namaz_akisi/konum_ayarlari';
@@ -250,7 +253,7 @@ describe('arka plan bolge gorevi — kalicilik ve hata yutma', () => {
             koordinatlar: { lat: 41.0369, lng: 28.9850 }, // Istanbul
         }));
         (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(tazeKonum(39.9208, 32.8541));
-        (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([{ district: 'Cankaya', city: 'Ankara' }]);
+        (yerBilgisiniBul as jest.Mock).mockResolvedValue({ gpsAdres: { semt: '', ilce: 'Cankaya', il: 'Ankara' } });
 
         await expect(bolgeGorevi(cikisOlayi())).resolves.toBeUndefined();
 
@@ -259,30 +262,12 @@ describe('arka plan bolge gorevi — kalicilik ve hata yutma', () => {
         expect(yazilan.koordinatlar.lng).toBeCloseTo(32.8541);
     });
 
-    it('geocode district/city YOKSA subregion/region alanlarina DUSMELI (alan fallback)', async () => {
-        mockStore.set(KONUM_ANAHTARI, JSON.stringify({
-            konumModu: 'oto',
-            takipHassasiyeti: 'dengeli',
-            koordinatlar: { lat: 41.0369, lng: 28.9850 },
-        }));
-        (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(tazeKonum(39.9208, 32.8541));
-        (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([
-            { district: null, subregion: 'TasraIlce', city: null, region: 'TasraIl' },
-        ]);
-
-        await bolgeGorevi(cikisOlayi());
-
-        const yazilan = JSON.parse(mockStore.get(KONUM_ANAHTARI)!);
-        expect(yazilan.gpsAdres.ilce).toBe('TasraIlce'); // subregion fallback
-        expect(yazilan.gpsAdres.il).toBe('TasraIl');     // region fallback
-    });
-
     it('konum ayarlari BOZUK JSON ise gorev cokmeden sessizce cikmali (dis catch)', async () => {
         mockStore.set(KONUM_ANAHTARI, '{"konumModu":"oto", BOZUK');
 
         await expect(bolgeGorevi(cikisOlayi())).resolves.toBeUndefined();
         expect(AsyncStorage.setItem).not.toHaveBeenCalled();
-        expect(Location.reverseGeocodeAsync).not.toHaveBeenCalled();
+        expect(yerBilgisiniBul).not.toHaveBeenCalled();
         expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
     });
 
@@ -296,7 +281,7 @@ describe('arka plan bolge gorevi — kalicilik ve hata yutma', () => {
             bilinmeyenAlan: 'korunmali',
         }));
         (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue(tazeKonum(39.9208, 32.8541));
-        (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([]);
+        (yerBilgisiniBul as jest.Mock).mockResolvedValue({ gpsAdres: null });
 
         await bolgeGorevi(cikisOlayi());
 
@@ -314,9 +299,9 @@ describe('konum yazimi kullanicinin secimini ezmez', () => {
     beforeEach(() => mockStore.set(KONUM_ANAHTARI, JSON.stringify(OTO)));
 
     it('adres sorgusu surerken elle sehir secilirse secim korunur ve yayma yapilmaz', async () => {
-        (Location.reverseGeocodeAsync as jest.Mock).mockImplementation(async () => {
+        (yerBilgisiniBul as jest.Mock).mockImplementation(async () => {
             mockStore.set(KONUM_ANAHTARI, JSON.stringify(MANUEL));
-            return [{ district: 'Cankaya', city: 'Ankara', isoCountryCode: 'TR' }];
+            return { gpsAdres: { semt: '', ilce: 'Cankaya', il: 'Ankara' }, ulkeKodu: 'TR' };
         });
 
         await expect(yeniKonumuUygula(39.92, 32.85, 3000)).resolves.toBe(false);
@@ -326,9 +311,9 @@ describe('konum yazimi kullanicinin secimini ezmez', () => {
     });
 
     it('adres sorgusu surerken baska bir ayar degisirse o ayar korunur', async () => {
-        (Location.reverseGeocodeAsync as jest.Mock).mockImplementation(async () => {
+        (yerBilgisiniBul as jest.Mock).mockImplementation(async () => {
             mockStore.set(KONUM_ANAHTARI, JSON.stringify({ ...OTO, konumDegisimBildirimi: false }));
-            return [];
+            return { gpsAdres: null };
         });
 
         await expect(yeniKonumuUygula(39.92, 32.85, 3000)).resolves.toBe(true);

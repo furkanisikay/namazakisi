@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Cercare distretti...',
     ilSayisi: cogul({ one: '{n} provincia in elenco', many: '{n} di province in elenco', other: '{n} province in elenco' }),
     ilceSayisi: cogul({ one: '{n} distretto in elenco', many: '{n} di distretti in elenco', other: '{n} distretti in elenco' }),
-    ilcelerYukleniyor: 'Caricamento dei distretti...',
     sonucYok: 'Nessun risultato per «{arama}»',
     ilceVerisiYok: 'Nessun dato sui distretti per questa provincia',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Non ora',
     },
     kapatIos: "Può disattivare questa funzione nell’app o modificare l’autorizzazione alla posizione in Impostazioni dell’iPhone → Namaz Akışı → Posizione.",
+    yedekIos: "Se esegue il backup del telefono, sono presenti anche nel suo backup personale.",
     arkaPlan: {
       baslik: 'Uso della posizione in background',
       altBaslik: 'Prima di attivare gli aggiornamenti automatici in viaggio, veda come verranno usati i dati di posizione in background.',

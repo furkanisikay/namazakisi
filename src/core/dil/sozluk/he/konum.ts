@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'חיפוש נפה...',
     ilSayisi: cogul({ one: 'מוצג מחוז אחד', two: 'מוצגים {n} מחוזות', other: 'מוצגים {n} מחוזות' }),
     ilceSayisi: cogul({ one: 'מוצגת נפה אחת', two: 'מוצגות {n} נפות', other: 'מוצגות {n} נפות' }),
-    ilcelerYukleniyor: 'הנפות נטענות...',
     sonucYok: 'לא נמצאו תוצאות עבור "{arama}"',
     ilceVerisiYok: 'לא נמצאו נתוני נפות למחוז הזה',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'לא עכשיו',
     },
     kapatIos: "אפשר לכבות את התכונה מתוך האפליקציה או לשנות את הרשאת המיקום דרך הגדרות iPhone ← Namaz Akışı ← מיקום.",
+    yedekIos: "אם אתם מגבים את הטלפון, הם נמצאים גם בגיבוי שלכם.",
     arkaPlan: {
       baslik: 'שימוש במיקום ברקע',
       altBaslik: 'לפני הפעלת העדכון האוטומטי בנסיעה, עיינו באופן שבו ייעשה שימוש בנתוני המיקום ברקע.',

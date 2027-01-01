@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Rayon axtarın...',
     ilSayisi: cogul({ one: '{n} vilayət göstərilir', other: '{n} vilayət göstərilir' }),
     ilceSayisi: cogul({ one: '{n} rayon göstərilir', other: '{n} rayon göstərilir' }),
-    ilcelerYukleniyor: 'Rayonlar yüklənir...',
     sonucYok: '"{arama}" üçün nəticə tapılmadı',
     ilceVerisiYok: 'Bu vilayət üçün rayon məlumatı tapılmadı',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'İndi yox',
     },
     kapatIos: "Bu funksiyanı tətbiqdən söndürə və ya iPhone Parametrlər → Namaz Akışı → Məkan yolu ilə məkan icazəsini dəyişə bilərsiniz.",
+    yedekIos: "Telefonunuzun ehtiyat nüsxəsini yaratsanız, öz ehtiyat nüsxənizdə də olur.",
     arkaPlan: {
       baslik: 'Arxa fonda məkan istifadəsi',
       altBaslik: 'Səfərdə avtomatik yeniləmə açılmazdan əvvəl arxa fonda məkan məlumatlarının necə istifadə olunacağını nəzərdən keçirin.',

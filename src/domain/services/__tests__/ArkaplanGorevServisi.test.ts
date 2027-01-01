@@ -31,6 +31,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 
 // expo-location: gorev govdesinin ADIM-1'i (arkaplandanKonumTakibiniYenidenBaslat)
 // erken donsun diye takip ayarlari okunmadiginda hicbir sey yapmaz.
+jest.mock('../../../data/local/yerBilgisi', () => ({ yerBilgisiniBul: jest.fn() }));
 jest.mock('expo-location', () => ({
     getForegroundPermissionsAsync: jest.fn(() => Promise.resolve({ status: 'granted' })),
     getBackgroundPermissionsAsync: jest.fn(() => Promise.resolve({ status: 'granted' })),

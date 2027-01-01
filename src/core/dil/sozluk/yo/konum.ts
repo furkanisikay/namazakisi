@@ -105,7 +105,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Wá agbègbè...',
     ilSayisi: cogul({ other: 'Ìpínlẹ̀ {n} wà nínú àkójọ' }),
     ilceSayisi: cogul({ other: 'Agbègbè {n} wà nínú àkójọ' }),
-    ilcelerYukleniyor: 'À ń gbé àwọn agbègbè wọlé...',
     sonucYok: 'Kò sí èsì fún "{arama}"',
     ilceVerisiYok: 'Kò sí dátà agbègbè fún ìpínlẹ̀ yìí',
   },
@@ -123,6 +122,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Kì í ṣe báyìí',
     },
     kapatIos: "Ẹ lè pa ẹ̀yà yìí nínú ìṣàfilọ́lẹ̀ tàbí kí ẹ yí àṣẹ ibùdó padà nínú iPhone Settings → Namaz Akışı → Location.",
+    yedekIos: "Bí ẹ bá ṣe ẹ̀dà ìpamọ́ fóònù yín, ó tún máa wà nínú ẹ̀dà ìpamọ́ tiyín.",
     arkaPlan: {
       baslik: 'Lílo ibùdó lẹ́yìn',
       altBaslik: 'Kí a tó tan àfikún aládàáṣe nígbà ìrìn-àjò, ẹ ṣàyẹ̀wò bí a ó ṣe lo dátà ibùdó lẹ́yìn.',

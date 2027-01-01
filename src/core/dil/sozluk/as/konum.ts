@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'জিলা বিচাৰক...',
     ilSayisi: cogul({ one: '{n}টা প্ৰদেশ তালিকাভুক্ত', other: '{n}টা প্ৰদেশ তালিকাভুক্ত' }),
     ilceSayisi: cogul({ one: '{n}খন জিলা তালিকাভুক্ত', other: '{n}খন জিলা তালিকাভুক্ত' }),
-    ilcelerYukleniyor: 'জিলাসমূহ ল’ড হৈ আছে...',
     sonucYok: '“{arama}”ৰ বাবে কোনো ফলাফল নাই',
     ilceVerisiYok: 'এই প্ৰদেশৰ বাবে জিলাৰ তথ্য নাই',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'এতিয়া নহয়',
     },
     kapatIos: "এপত এই সুবিধা অফ কৰিব পাৰে বা iPhone ছেটিং → Namaz Akışı → অৱস্থানত অৱস্থানৰ অনুমতি সলনি কৰিব পাৰে।",
+    yedekIos: "আপুনি আপোনাৰ ফোনৰ বেকআপ ল’লে, ই আপোনাৰ নিজৰ বেকআপতো থাকে।",
     arkaPlan: {
       baslik: 'নেপথ্যত অৱস্থানৰ ব্যৱহাৰ',
       altBaslik: 'যাত্ৰাৰ সময়ত স্বয়ংক্ৰিয় আপডে’ট অন কৰাৰ আগতে নেপথ্যৰ অৱস্থানৰ তথ্য কেনেকৈ ব্যৱহাৰ কৰা হ’ব চাই লওক।',

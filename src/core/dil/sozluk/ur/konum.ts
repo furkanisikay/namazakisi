@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'ضلع تلاش کریں...',
     ilSayisi: cogul({ one: '{n} صوبہ درج ہے', other: '{n} صوبے درج ہیں' }),
     ilceSayisi: cogul({ one: '{n} ضلع درج ہے', other: '{n} اضلاع درج ہیں' }),
-    ilcelerYukleniyor: 'اضلاع لوڈ ہو رہے ہیں...',
     sonucYok: '"{arama}" کے لیے کوئی نتیجہ نہیں ملا',
     ilceVerisiYok: 'اس صوبے کے اضلاع کا ڈیٹا نہیں ملا',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'ابھی نہیں',
     },
     kapatIos: "یہ خصوصیت ایپ کے اندر سے بند کی جا سکتی ہے، یا iPhone ترتیبات → Namaz Akışı → مقام میں مقام کی اجازت بدلی جا سکتی ہے۔",
+    yedekIos: "اگر آپ فون کا بیک اپ لیں تو یہ آپ کے اپنے بیک اپ میں بھی ہوتا ہے۔",
     arkaPlan: {
       baslik: 'پس منظر میں مقام کا استعمال',
       altBaslik: 'سفر میں خودکار اپ ڈیٹ آن ہونے سے پہلے دیکھ لیں کہ پس منظر میں مقام کا ڈیٹا کیسے استعمال ہوگا۔',

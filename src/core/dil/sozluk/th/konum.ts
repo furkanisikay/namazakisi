@@ -103,7 +103,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'ค้นหาอำเภอ...',
     ilSayisi: cogul({ other: 'แสดง {n} จังหวัด' }),
     ilceSayisi: cogul({ other: 'แสดง {n} อำเภอ' }),
-    ilcelerYukleniyor: 'กำลังโหลดอำเภอ...',
     sonucYok: 'ไม่พบผลลัพธ์สำหรับ "{arama}"',
     ilceVerisiYok: 'ไม่มีข้อมูลอำเภอของจังหวัดนี้',
   },
@@ -121,6 +120,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'ไว้ทีหลัง',
     },
     kapatIos: "คุณปิดฟีเจอร์นี้ได้ในแอป หรือเปลี่ยนสิทธิ์ตำแหน่งในการตั้งค่า iPhone → Namaz Akışı → ตำแหน่งที่ตั้ง",
+    yedekIos: "หากคุณสำรองข้อมูลโทรศัพท์ ข้อมูลนี้จะอยู่ในข้อมูลสำรองของคุณเองด้วย",
     arkaPlan: {
       baslik: 'การใช้ตำแหน่งในเบื้องหลัง',
       altBaslik: 'ก่อนเปิดการอัปเดตอัตโนมัติขณะเดินทาง โปรดตรวจดูว่าข้อมูลตำแหน่งในเบื้องหลังจะถูกใช้อย่างไร',

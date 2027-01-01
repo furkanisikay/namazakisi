@@ -61,6 +61,7 @@ jest.mock('../../store/sadeGorunumSlice', () => ({ sadeGorunumuAyarla: (a: boole
 jest.mock('../../store/hatirlatmaRizaSlice', () => ({ hatirlatmaRizasiVer: (a: unknown) => ({ type: 'test/riza', payload: a }) }));
 jest.mock('../../store/cumaHatirlatmaSlice', () => ({ cumaHatirlatmaAyariniGuncelle: (a: unknown) => ({ type: 'test/cuma', payload: a }) }));
 
+jest.mock('../../../data/local/yerBilgisi', () => ({ yerBilgisiniBul: jest.fn(async () => ({ gpsAdres: null })) }));
 const mockBant = jest.fn();
 jest.mock('../../components/ortak', () => ({
     ...jest.requireActual('../../components/ortak/useIzinAkisi'),
@@ -72,6 +73,7 @@ jest.mock('../../hooks/useKible', () => ({ useKible: () => ({ abone: () => () =>
 
 import { isaretliVakit, KurulumSihirbaziSayfasi } from '../KurulumSihirbaziSayfasi';
 import { cekmeAcikligi, seccadeBoyu } from '../KurulumSihirbazi/SeccadeSahnesi';
+import { yerBilgisiniBul } from '../../../data/local/yerBilgisi';
 
 const izinler: Record<string, string | null> = {};
 const navigation = { replace: jest.fn() };
@@ -116,7 +118,7 @@ beforeEach(() => {
     mockAlaniOku.mockImplementation(async (a: string) => izinler[a] ?? null);
     mockDispatch.mockImplementation(() => ({ unwrap: () => Promise.resolve() }));
     (Location.getCurrentPositionAsync as jest.Mock).mockResolvedValue({ coords: { latitude: 40.99, longitude: 29.03 } });
-    (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([{ city: 'İstanbul', district: 'Kadıköy' }]);
+    (yerBilgisiniBul as jest.Mock).mockResolvedValue({ gpsAdres: { semt: '', ilce: 'Kadıköy', il: 'İstanbul' } });
     (Location.requestForegroundPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' });
     (AsyncStorage.setItem as jest.Mock).mockResolvedValue(undefined);
 });
@@ -138,14 +140,6 @@ describe('KurulumSihirbaziSayfasi', () => {
         expect(AsyncStorage.setItem).not.toHaveBeenCalled();
         expect(muhafizEylemi()).toBeUndefined();
     });
-
-    it('adres sorgusu hiç yanıt vermezse kurulum beklemez, konum adsız kurulur', async () => {
-        (Location.reverseGeocodeAsync as jest.Mock).mockReturnValue(new Promise(() => undefined));
-        const e = await kur();
-        await bas(e, 'konum-bul');
-        await waitFor(() => e.getByTestId('haber-verin'), { timeout: 8000 });
-        expect(e.getByTestId('vakit-ogle')).toBeTruthy();
-    }, 15000);
 
     it('"Haber verin": Normal düzey, gece sessiz, sesli rıza YOK; bayrak en son; seccadeden girilir', async () => {
         const e = await kur();

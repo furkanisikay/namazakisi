@@ -108,7 +108,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Vihimi ya tiŋa...',
     ilSayisi: cogul({ one: 'Tiŋgbani yaɣa {n}', other: 'Tiŋgbani yaɣa {n}' }),
     ilceSayisi: cogul({ one: 'Tiŋa {n}', other: 'Tiŋa {n}' }),
-    ilcelerYukleniyor: 'Tiŋa kpɛri...',
     sonucYok: 'Shɛli kani “{arama}” zuɣu',
     ilceVerisiYok: 'Tiŋa lahabali kani tiŋgbani yaɣili ŋɔ zuɣu',
   },
@@ -126,6 +125,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Pa pumpɔŋɔ',
     },
     kapatIos: "Yi ni tooi kpari nahingbaŋ ŋɔ app maa ni bee ka taɣi Location soli iPhone Settings → Namaz Akışı → Location ni.",
+    yedekIos: "Yi yi nammi yi tilifoŋ gubu, di beni yi maŋmaŋa gubu ni gba.",
     arkaPlan: {
       baslik: 'Luɣili zaŋ tumbu nyaaŋa',
       altBaslik: 'Pɔi ka taɣibu din niŋdi di maŋ sochɛndi ni yooi, lihimi ya shɛm bɛ ni zaŋ luɣili lahabali nyaaŋa tum.',

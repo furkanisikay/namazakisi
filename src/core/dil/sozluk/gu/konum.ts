@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'જિલ્લો શોધો...',
     ilSayisi: cogul({ one: '{n} પ્રાંત દેખાય છે', other: '{n} પ્રાંત દેખાય છે' }),
     ilceSayisi: cogul({ one: '{n} જિલ્લો દેખાય છે', other: '{n} જિલ્લા દેખાય છે' }),
-    ilcelerYukleniyor: 'જિલ્લા લોડ થાય છે...',
     sonucYok: '"{arama}" માટે કોઈ પરિણામ નથી',
     ilceVerisiYok: 'આ પ્રાંત માટે જિલ્લાનો ડેટા નથી',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'હમણાં નહીં',
     },
     kapatIos: "તમે આ સુવિધા ઍપમાં બંધ કરી શકો છો અથવા iPhone સેટિંગ → Namaz Akışı → સ્થાનમાં સ્થાનની પરવાનગી બદલી શકો છો.",
+    yedekIos: "તમે ફોનનો બૅકઅપ લો તો તે તમારા પોતાના બૅકઅપમાં પણ રહે છે.",
     arkaPlan: {
       baslik: 'બૅકગ્રાઉન્ડમાં લોકેશનનો ઉપયોગ',
       altBaslik: 'સફર દરમિયાન આપમેળે અપડેટ ચાલુ થાય તે પહેલાં, બૅકગ્રાઉન્ડ લોકેશન ડેટા કેવી રીતે વપરાશે તે જુઓ.',

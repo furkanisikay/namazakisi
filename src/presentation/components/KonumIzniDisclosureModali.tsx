@@ -95,7 +95,12 @@ export const KonumIzniDisclosureModali: React.FC<Props> = ({
     ikon: gorsel.ikon,
     // iPhone'da Camideyim yok ve izin Android yolundan geri alınmaz.
     maddeler: gorsel.maddeler
-      .map((g, i) => ({ ...g, ...metinler.maddeler[i], ...(ios && i === sonMadde ? { aciklama: izin.kapatIos } : {}) }))
+      .map((g, i) => {
+        const madde = metinler.maddeler[i];
+        if (ios && tip !== 'onPlan' && i === sonMadde) return { ...g, ...madde, aciklama: izin.kapatIos };
+        if (ios && tip === 'onPlan' && g.ikon === 'mobile-alt') return { ...g, ...madde, aciklama: `${madde.aciklama} ${izin.yedekIos}` };
+        return { ...g, ...madde };
+      })
       .filter((m) => !(ios && tip === 'arkaPlan' && m.ikon === 'mosque')),
   };
 

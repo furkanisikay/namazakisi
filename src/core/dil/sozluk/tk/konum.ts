@@ -104,7 +104,6 @@ export const konum: Sozluk['konum'] = {
     ilceAra: 'Etrap gözläň...',
     ilSayisi: cogul({ one: '{n} welaýat görkezildi', other: '{n} welaýat görkezildi' }),
     ilceSayisi: cogul({ one: '{n} etrap görkezildi', other: '{n} etrap görkezildi' }),
-    ilcelerYukleniyor: 'Etraplar ýüklenýär...',
     sonucYok: '"{arama}" boýunça netije ýok',
     ilceVerisiYok: 'Bu welaýat üçin etrap maglumaty ýok',
   },
@@ -122,6 +121,7 @@ export const konum: Sozluk['konum'] = {
       reddetButonMetni: 'Häzir däl',
     },
     kapatIos: "Bu aýratynlygy programmada öçürip ýa-da iPhone Sazlamalar → Namaz Akışı → Ýerleşiş bölüminde ýerleşiş rugsadyny üýtgedip bilersiňiz.",
+    yedekIos: "Telefonyňyzyň ätiýaçlyk nusgasyny döretseňiz, öz nusgaňyzda-da bolýar.",
     arkaPlan: {
       baslik: 'Fon ýerleşişiniň ulanylyşy',
       altBaslik: 'Syýahatda awtomatik täzelenme açylmazdan öň fon ýerleşiş maglumatynyň nähili ulanyljakdygy bilen tanyşyň.',
