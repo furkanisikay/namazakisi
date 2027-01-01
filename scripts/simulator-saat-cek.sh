@@ -125,6 +125,17 @@ saatiAc || echo "UYARI: saat ilk açılışta ayağa kalkmadı"
 # Ilk acilis tercih dosyasini olusturdu: kapat → Turkce bolge yaz → yeniden ac.
 xcrun simctl shutdown "$SAAT" || true
 yerellestir "$SAAT"
+# Magaza turu: telefon, iPad ve televizyon kareleriyle ayni an (29 Aralik 16:12). Saat KAPALIYKEN
+# kurulur: acik simulatorun kosedeki saati sonradan degisen Mac saatini gormez.
+SAAT_FARKI=0
+MAGAZA_TURU=""
+if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${SAAT_HEDEF:-}" = "simdi" ]; then
+  SAAT_FARKI=$(node scripts/mac-saati.js kur 16:08)
+  if [ "${SAAT_FARKI:-0}" != "0" ]; then MAGAZA_TURU=1; else SAAT_FARKI=0; echo "UYARI: ortak an kurulamadı"; fi
+  TOHUM=$(node scripts/saat-tohum-yuku.js)
+  tohumuUygula
+  macDilimi
+fi
 saatiAc || echo "UYARI: saat yeniden açılışta ayağa kalkmadı"
 
 xcrun simctl install "$SAAT" "$APP"
@@ -145,30 +156,30 @@ GECICI=$(mktemp -d)
 EKSIKLER=""
 
 # Uyandirma karesi SABAHI gostermeli: kendi dilimi (06.xx) ve yukuyle cekilir. Magaza turunda
-# ($1 = 1, `SAAT_HEDEF=simdi`, yalniz CI) Mac'in saati de sabaha alinir: telefondaki alarm
+# ($1 = 1) Mac'in saati de sabaha alinir: telefondaki alarm
 # cizimi 06:51 / 07:16 der. Acik simulatorun kosedeki saati sonradan degisen Mac saatini
 # gormez: saat KAPALIYKEN 06:43'e alinir, acildiktan sonra 06:51 beklenir.
-SAAT_FARKI=""
 sabahaGec() {
   xcrun simctl shutdown "$SAAT" >/dev/null 2>&1 || true
   TOHUM=$(node scripts/saat-tohum-yuku.js --hedef sabah)
   tohumuUygula
   macDilimi
-  if [ "${1:-0}" = "1" ] && [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${SAAT_HEDEF:-}" = "simdi" ]; then
+  local magaza=""
+  if [ "${1:-0}" = "1" ]; then magaza="$MAGAZA_TURU"; fi
+  if [ -n "$magaza" ]; then
     local once
     once=$(date +%s)
-    sudo date "$(date +%m%d)0643$(date +%Y).00" && SAAT_FARKI=$((once - $(date +%s)))
+    sudo date "$(date +%m%d)0643$(date +%Y).00" && SAAT_FARKI=$((SAAT_FARKI + once - $(date +%s)))
   fi
   saatiAc || true
-  if [ -n "$SAAT_FARKI" ]; then
+  if [ -n "$magaza" ]; then
     while [ "$(date +%H%M)" -lt 0651 ]; do sleep 2; done
     echo "uyandırma karesi anı: $(date '+%H:%M')"
   fi
 }
 macSaatiniGeriAl() {
-  [ -n "$SAAT_FARKI" ] || return 0
-  sudo date "$(date -r $(($(date +%s) + SAAT_FARKI)) +%m%d%H%M%Y.%S)" || echo "UYARI: Mac saati geri alınamadı"
-  SAAT_FARKI=""
+  node scripts/mac-saati.js geri "$SAAT_FARKI" || echo "UYARI: Mac saati geri alınamadı"
+  SAAT_FARKI=0
 }
 
 # Uygulamayi verilen ekranla baslatir (`simctl launch` gecici hatalarina karsi 4 deneme).
@@ -248,16 +259,16 @@ VIDEO_DIZINI="${3:-}"
 BEKLENEN=0
 KUCUK_BEKLENEN=0
 KUCUK_CEKILEN=0
+if [ -n "$MAGAZA_TURU" ]; then while [ "$(date +%H%M)" -lt 1612 ]; do sleep 2; done; fi
 for k in $KARELER; do
   IFS=: read -r AD EKRAN BEKLE <<<"$k"
   BEKLENEN=$((BEKLENEN + 1))
   HAM="$CIKTI/$AD.ham.png"
   if [ "$EKRAN" = "uyandirma" ]; then
-    ANA_TOHUM="$TOHUM"
     sabahaGec 1
     kareCek "$AD" "$EKRAN" "$HAM" "$BEKLE" || true
     macSaatiniGeriAl
-    TOHUM="$ANA_TOHUM"
+    TOHUM=$(node scripts/saat-tohum-yuku.js)
     tohumuUygula
     macDilimi
     [ -f "$HAM" ] || continue

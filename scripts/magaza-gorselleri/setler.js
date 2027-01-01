@@ -104,8 +104,8 @@ const ORTAK = {
         vakit: 2,
         kaynak: ['07-muhafiz-zaman-seridi.png', '02-muhafiz-zaman-seridi.png', '06-muhafiz.png'],
         // Uygulamanin GERCEK bildirim bicimi (basligiOlustur + muhafizMetinYardimcisi).
-        // Android kareleri IKINDI vaktinde cekilir (scripts/kare-hatlarini-baslat.sh, HAT_ZAMANLARI): bildirim o
-        // ana uyar. iPhone seti yatsida cekilir, bildirimi orada ezilir.
+        // Kareler IKINDI vaktini gosterir (iPhone, iPad, saat, TV: scripts/mac-saati.js > ortak an; Android
+        // telefon: scripts/kare-hatlarini-baslat.sh, HAT_ZAMANLARI): bildirim o ana uyar.
         // Gercek metin: giris yonu, ton 2 (muhafizMetinYardimcisi > basligiOlustur + GIRIS_ICERIK_HAVUZU).
         bildirim: { baslik: 'İkindi · 45 dk oldu · namazını geciktirme ⚠️', govde: 'Erteledikçe ağırlaşır; namazı sona bırakma.', y: 0.04 },
         iddialar: ['muhafiz'],
@@ -205,9 +205,7 @@ const SETLER = {
         cihaz: 'iphone',
         yukleme: true,
         kareler: [
-            kare('01-muhafiz', ORTAK.muhafiz, {
-                bildirim: { ...ORTAK.muhafiz.bildirim, baslik: 'Yatsı · 45 dk oldu · namazını geciktirme ⚠️' },
-            }),
+            kare('01-muhafiz', ORTAK.muhafiz),
             // Alarm aninda saatte de "Kildim" (Apple Watch sessiz uyandirma ekrani).
             kare('02-sabah', ORTAK.sabah, {
                 dipnot: 'Gerçek alarm iOS 26 ve sonrasında çalar.',
@@ -273,7 +271,7 @@ const SETLER = {
                 vakit: 1,
                 yerlesim: 'kolaj',
                 katmanlar: [
-                    { cihaz: 'tv', kaynak: ['04-pano-telefondan.png', '01-pano.png'] },
+                    { cihaz: 'tv', kaynak: ['11-ana.png'] },
                     { cihaz: 'ipadYatay', kaynak: ['yatay-01-bugun.png'] },
                     { cihaz: 'iphone', kaynak: ['01-ana-ekran.png', '19-kabul-once.png'] },
                     { cihaz: 'appleWatch', kaynak: ['01-simdi.png', '01-ana.png'] },
@@ -447,7 +445,7 @@ const SETLER = {
                 vakit: 1,
                 yerlesim: 'kolaj',
                 katmanlar: [
-                    { cihaz: 'tv', kaynak: ['04-pano-telefondan.png', '01-pano.png'] },
+                    { cihaz: 'tv', kaynak: ['11-ana.png'] },
                     // Tablet icin magaza turu yok; 16:32'deki ozellik karesi saat/TV anina (16:23-16:24) en yakin.
                     { cihaz: 'tablet', kaynak: ['19-kabul-once.png', '01-ana-ekran.png'], kirpAlt: 0.075 },
                     { cihaz: 'androidTelefon', kaynak: ['01-ana-ekran.png', '19-kabul-once.png'] },
@@ -686,8 +684,8 @@ const IPUCLARI = {
         '01-muhafiz': { metin: 'Vakit daraldıkça sıklaşır', hedef: { x: 0.762, y: 0.553 }, yon: 'sol' },
         '02-sabah': { metin: 'Her sabah\nvakte göre kayar', hedef: { x: 0.585, y: 0.43 }, yon: 'sag' },
         '03-takvim': { metin: 'Toplantı vakti yutuyor', hedef: { x: 0.52, y: 0.775 }, yon: 'ust' },
-        '05-saat': { metin: 'Bilekten işaretleyin', hedef: { x: 0.78, y: 0.722 }, yon: 'alt' },
-        '07-kible': { metin: 'Yöne dönünce söyler', hedef: { x: 0.65, y: 0.705 }, yon: 'sol' },
+        '05-saat': { metin: 'Bilekten işaretleyin', hedef: { x: 0.735, y: 0.739 }, yon: 'alt' },
+        '07-kible': { metin: 'Yöne dönünce söyler', hedef: { x: 0.618, y: 0.705 }, yon: 'sol' },
         '08-kaza': { metin: 'Kıldıkça düşer', hedef: { x: 0.73, y: 0.562 }, yon: 'ust' },
         // Samimiyet (#373): Kildim sonrasi dugme dua eder.
         '10-gizlilik': { metin: 'Kılınca\ndua eder', hedef: { x: 0.268, y: 0.717 }, yon: 'sol' },

@@ -21,6 +21,7 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const macSaati = require('./mac-saati');
 
 const [UDID, BUNDLE, APP, CIKIS] = process.argv.slice(2);
 if (!UDID || !BUNDLE || !APP || !CIKIS) {
@@ -280,10 +281,21 @@ function boyut(f) {
         plistIleYatay();
     }
     await bekle(4000);
-    await turCek('yatay');
-    if (evEkraniniAc(true)) {
-        await yenidenAc();
-        kare('yatay-06-ev-ekrani');
+    // Magaza kareleri: telefon, saat ve televizyonla ayni an (tohum o gune gore yeniden yazilir).
+    simctl('terminate', UDID, BUNDLE);
+    const fark = macSaati.kur('16:11:40');
+    try {
+        const kap = (simctl('get_app_container', UDID, BUNDLE, 'data') || '').trim();
+        calistir('node', [path.join(__dirname, 'simulator-tohumla.js'), kap, BUNDLE]);
+        simctl('status_bar', UDID, 'override', '--time', macSaati.MAGAZA_SAATI);
+        evEkraniniAc(false);
+        await turCek('yatay');
+        if (evEkraniniAc(true)) {
+            await yenidenAc();
+            kare('yatay-06-ev-ekrani');
+        }
+    } finally {
+        macSaati.geriAl(fark);
     }
     console.log(`Yatay yolu: ${yol}`);
     // `simctl io screenshot` cihazın dikey çerçevesinde kaydedebilir: gerçek dönüşte

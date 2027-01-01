@@ -421,6 +421,13 @@ describe('magaza pazarlama gorselleri — ham kare secimi', () => {
         expect(kareBul(dizin, 'androidTelefon', ['02-muhafiz-zaman-seridi.png'])).toBeNull();
     });
 
+    it('ortak an: iPhone, iPad ve saat televizyon karesiyle ayni gun ve saatte cekilir', () => {
+        const { MAGAZA_GUNU, MAGAZA_SAATI, macTarihi } = require(path.join(KOK, 'scripts/mac-saati'));
+        const tv = fs.readFileSync(path.join(KOK, 'scripts/tv-kare-hatti.sh'), 'utf8');
+        expect(tv).toContain(`IKINDI=${MAGAZA_GUNU}T${MAGAZA_SAATI}:00`);
+        expect(macTarihi(Date.UTC(2026, 11, 29, 13, 8, 5))).toBe('122913082026.05');
+    });
+
     it('eksik cihaz = atla; yalniz tabletsiz alt metni olan kolaj tabletsiz cizilir', () => {
         const dizin = pngleriTara([kok]);
         const kolaj = SETLER['play-telefon'].kareler.find((k: Kare) => k.yerlesim === 'kolaj' || k.ad.includes('cihazlar'));

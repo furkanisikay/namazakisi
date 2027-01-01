@@ -9,6 +9,9 @@
  * (`ozellik-tohum-verisi.js` varyantlari): bir bolum yarida kalsa da sonrakiler
  * cekilir, acik kalan bir sheet sekme cubugunu ortmez.
  *
+ * `--bolum magaza`: magaza gorsellerinin ham kareleri (MAGAZA_BOLUMLERI), hepsi ortak anda
+ * (`mac-saati.js`): yanlarinda cizilen saat ve televizyonla ayni saat, ayni kalan sure.
+ *
  * Android'e ozgu ekranlar (Now Bar, Camideyim, Otomasyon, Kildim uygulamalari,
  * bileklik karti) iOS'ta YOK — burada aranmaz.
  *
@@ -23,6 +26,7 @@ const os = require('os');
 const path = require('path');
 const { m, sablon } = require('./sozlukKaliplari');
 const { idbOlustur } = require('./simulator-idb');
+const macSaati = require('./mac-saati');
 const { imsagaKalanYer, kocCikisi } = require('./ozellik-tohum-verisi');
 
 const cikis = process.argv[2];
@@ -35,6 +39,7 @@ const BUNDLE = arg('bundle');
 const TEMA = arg('tema') || 'acik';
 /** Verilirse yalniz bu adli bolum kosar. */
 const BOLUM = arg('bolum');
+const MAGAZA_BOLUMLERI = ['ana ekran', 'kabul', 'muhafiz', 'kaza', 'kible', 'namazda sessiz'];
 if (!cikis || !BUNDLE) {
     console.error('Kullanim: simulator-ozellik-cek.js <cikis> --udid <UDID> --bundle <bundleId> [--tema acik|koyu]');
     process.exit(1);
@@ -124,12 +129,21 @@ async function kutulariKoy(tur) {
 
 /** Bolumu calistirir; hata digerlerini durdurmaz. */
 async function bolum(ad, fn) {
-    if (BOLUM && BOLUM !== ad && ad !== 'yazi bulucu') return;
+    const magaza = BOLUM === 'magaza' && MAGAZA_BOLUMLERI.includes(ad);
+    if (BOLUM && BOLUM !== ad && !magaza && ad !== 'yazi bulucu') return;
     console.log(`\n=== ${ad} ===`);
+    let fark = 0;
     try {
+        if (magaza) {
+            // Acilis ~1 dk surer: kare 16:12'de cekilsin.
+            fark = macSaati.kur('16:11:10');
+            s.simctl('status_bar', UDID || 'booted', 'override', '--time', macSaati.MAGAZA_SAATI);
+        }
         await fn();
     } catch (e) {
         console.error(`UYARI: bolum dustu (${ad}): ${e.message}`);
+    } finally {
+        macSaati.geriAl(fark);
     }
 }
 
@@ -490,6 +504,11 @@ async function sahurdaAc(dk) {
         if (!(await dokun(await agac('kaza-diger'), new RegExp(`^${sablon('Diğer: hedef, geçmiş, ayarlar')}`, 'i'), 'kaza diger menusu', { bekle: 2000 }))) return;
         if (!(await dokun(await agac('kaza-diger-acik'), new RegExp(`^${m('Kaza ayarları')}`, 'i'), 'kaza ayarlari', { bekle: 3000 }))) return;
         if (await getir(new RegExp(`^${m('Her farzdan sonra kaza önerin')}(?: \\||$)`, 'i'), 'her-farzla', { ust: 0.3, alt: 0.65 })) cek('20-kaza-her-farzla');
+    });
+
+    await bolum('kible', async () => {
+        await temizAcilis('ozellik');
+        if (await dokun(await agac('kible-oncesi'), SEKME('Kıble'), 'kible sekmesi', { bekle: 6000 })) cek('05-kible');
     });
 
     await bolum('neler yeni', async () => {

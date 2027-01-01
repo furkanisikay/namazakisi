@@ -160,7 +160,8 @@ function uret(secenek) {
                 }
             }
             if (atla) {
-                o.eksik.push(kare.ad + ' <- ' + eksik.join(', '));
+                // Magazaya gitmeyen karenin eksigi yuklemeyi durdurmaz (`eksik.txt`).
+                if (!kare.magazaDisi) o.eksik.push(kare.ad + ' <- ' + eksik.join(', '));
                 console.error(`  UYARI ${setAdi}/${kare.ad}: ham kare yok (${eksik.join(', ')})`);
                 continue;
             }
