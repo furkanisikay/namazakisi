@@ -81,7 +81,7 @@
     },
     "name": "Namaz Akisi",
     "slug": "namazakisi",
-    "version": "0.103.1",
+    "version": "0.104.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -148,7 +148,7 @@
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.WAKE_LOCK"
       ],
-      "versionCode": 209
+      "versionCode": 210
     },
     "web": {
       "favicon": "./assets/favicon.png"
